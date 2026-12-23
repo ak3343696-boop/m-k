@@ -4,7 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مکتب فیض ابوسفیان - آل اِن ون ایپ رجسٹر</title>
-<style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b4628">
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }
+</script>
+
+  <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Devanagari:wght@500;700&family=Poppins:wght@500;700&display=swap');
   :root {
     --p: #0b4628;
