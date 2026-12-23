@@ -1,15 +1,16 @@
 {
-  "name": "Maktab Report",
+  "name": "مکتب فیض ابوسفیان",
   "short_name": "Maktab Report",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0d6efd",
+  "background_color": "#0b4628",
+  "theme_color": "#0b4628",
   "icons": [
     {
-      "src": "https://flaticon.com",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
