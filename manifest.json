@@ -1,6 +1,6 @@
 {
-  "name": "مکتب فیض ابوسفیان",
-  "short_name": "مکتب فیض",
+  "name": "M.K",
+  "short_name": "M.K",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
