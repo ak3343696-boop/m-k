@@ -3037,6 +3037,164 @@ init();
     document.getElementById('emNote').textContent = document.getElementById('rcNoteSum')?.textContent || '-';
   }, 400);
 </script>
+<style>
+  #exactImageMehrab {
+    max-width: 390px !important;
+    margin: 10px auto !important;
+    border: 4px solid #c59b27 !important;
+    border-radius: 30px !important;
+    background-color: #f8f3e3 !important;
+    background-image:
+      linear-gradient(45deg, rgba(212,175,55,0.13) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(212,175,55,0.13) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(212,175,55,0.13) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(212,175,55,0.13) 75%) !important;
+    background-size: 24px 24px !important;
+    background-position: 0 0, 0 12px, 12px -12px, -12px 0 !important;
+    box-shadow: inset 0 0 0 4px #ffffff, inset 0 0 0 6px #d4af37, 0 15px 35px rgba(0,0,0,0.3) !important;
+    overflow: hidden !important;
+    padding: 0 0 16px !important;
+    direction: rtl !important;
+  }
+  .final-arch-box {
+    position: relative;
+    width: 100%;
+    height: 270px;
+  }
+  .final-arch-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .final-arch-overlay {
+    position: absolute;
+    top: 18px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 0 28px;
+  }
+  #cardColorDots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #ffffff;
+    border: 2px solid #d4af37;
+    border-radius: 50px;
+    max-width: 380px;
+    margin: 10px auto 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  }
+  .c-dot-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #d4af37;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+  }
+</style>
+
+<script>
+  window.changeAllColors = function(c1, c2, bg) {
+    document.documentElement.style.setProperty('--m-c1', c1);
+    document.documentElement.style.setProperty('--m-c2', c2);
+    document.documentElement.style.setProperty('--m-bg', bg);
+
+    // 1. محراب کا اندرونی رنگ بدلنا
+    const archPath = document.getElementById('finalMehrabFill');
+    if (archPath) archPath.setAttribute('fill', c2);
+
+    // 2. رپورٹ کارڈ کا بیک گراؤنڈ اور واٹس ایپ بٹن بدلنا
+    const card = document.getElementById('exactImageMehrab');
+    if (card) {
+      card.style.backgroundColor = bg;
+      const waBtn = card.querySelector('button');
+      if (waBtn) waBtn.style.background = `linear-gradient(180deg, ${c1}, ${c2})`;
+    }
+
+    // 3. پوری ایپ کے ہیڈر اور بیک گراؤنڈ کا رنگ بدلنا
+    const hdr = document.querySelector('.header-3d');
+    if (hdr) hdr.style.background = `linear-gradient(160deg, ${c1}, ${c2})`;
+    document.body.style.backgroundColor = bg;
+  };
+
+  setInterval(() => {
+    const mCard = document.getElementById('exactImageMehrab');
+    if (!mCard) return;
+
+    // 1. کارڈ کے بالکل اوپر 8 رنگوں والا بار لگانا
+    if (!document.getElementById('cardColorDots')) {
+      const bar = document.createElement('div');
+      bar.id = 'cardColorDots';
+      const themes = [
+        ['#1b6b3a', '#0e4222', '#f8f3e3'], // شاہی سبز
+        ['#1d5aa6', '#0d2b52', '#f2f7fc'], // شاہی نیلا
+        ['#9c1f38', '#590f1e', '#fdf4f5'], // عنابی
+        ['#a67324', '#593b0e', '#fcf8f0'], // سنہری کتھئی
+        ['#6f2da8', '#381354', '#f8f3fc'], // شاہی جامنی
+        ['#149494', '#084747', '#f0fbfb'], // فیروزی
+        ['#3d424a', '#181a1e', '#f5f6f7'], // شاہی سیاہ
+        ['#6d872c', '#374713', '#f8fbf0']  // زیتونی سبز
+      ];
+      bar.innerHTML = '<span style="font-size:12px;font-weight:bold;color:#111;">رنگ بدلیں:</span>' +
+        themes.map(t => `<button class="c-dot-btn" style="background:${t[1]};" onclick="changeAllColors('${t[0]}','${t[1]}','${t[2]}')"></button>`).join('');
+      mCard.parentNode.insertBefore(bar, mCard);
+    }
+
+    // 2. پرانے محراب کو ہٹا کر بالکل تصویر جیسا محراب لگانا
+    const oldHeader = mCard.firstElementChild;
+    if (oldHeader && !oldHeader.classList.contains('final-arch-box')) {
+      const mTxt = document.getElementById('emMonth')?.textContent || 'دسمبر 2026';
+      const archDiv = document.createElement('div');
+      archDiv.className = 'final-arch-box';
+      archDiv.innerHTML = `
+        <svg class="final-arch-svg" viewBox="0 0 400 270" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="fGoldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f9e28b"/>
+              <stop offset="50%" stop-color="#c59b27"/>
+              <stop offset="100%" stop-color="#8c6812"/>
+            </linearGradient>
+          </defs>
+          <!-- سنہری محراب بارڈر -->
+          <path d="M 14,258 C 34,244 38,218 22,196 C 6,174 6,138 24,116 C 42,96 72,94 84,102 C 78,66 116,46 156,34 C 180,26 192,15 200,5 C 208,15 220,26 244,34 C 284,46 322,66 316,102 C 328,94 358,96 376,116 C 394,138 394,174 378,196 C 362,218 366,244 386,258 Z" fill="url(#fGoldGrad)"/>
+          <!-- اندرونی رنگین محراب -->
+          <path id="finalMehrabFill" d="M 24,251 C 41,238 45,215 30,194 C 15,174 15,141 31,121 C 47,103 74,101 89,110 C 84,74 120,54 158,42 C 181,34 193,23 200,14 C 207,23 219,34 242,42 C 280,54 316,74 311,110 C 326,101 353,103 369,121 C 385,141 385,174 370,194 C 355,215 359,238 376,251 Z" fill="#0e4222"/>
+          <!-- اندرونی باریک سنہری لکیر -->
+          <path d="M 31,245 C 46,233 50,212 36,192 C 22,174 22,144 37,126 C 51,109 76,108 93,117 C 89,81 123,61 160,49 C 182,41 193,31 200,22 C 207,31 218,41 240,49 C 277,61 311,81 307,117 C 324,108 349,109 363,126 C 378,144 378,174 364,192 C 350,212 354,233 369,245 Z" fill="none" stroke="#f6e08b" stroke-width="1.8"/>
+          <!-- دونوں کونوں کے سنہری نقش -->
+          <circle cx="54" cy="145" r="14" fill="none" stroke="#d4af37" stroke-width="1.5" opacity="0.65"/>
+          <circle cx="346" cy="145" r="14" fill="none" stroke="#d4af37" stroke-width="1.5" opacity="0.65"/>
+        </svg>
+
+        <div class="final-arch-overlay">
+          <div style="width:60px;height:60px;margin:14px auto 4px;border-radius:50%;background:#0e3d20;border:2.5px solid #f6e08b;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,0.4);">
+            <img src="./MK_Logo_Small.png" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#f6e08b;font-weight:bold;font-size:16px>M.K</span>';">
+          </div>
+          <div style="color:#fce38a;font-size:23px;font-weight:bold;line-height:1.4;text-shadow:0 2px 4px rgba(0,0,0,0.5);">مکتب فیض ابوسفیان</div>
+          <div style="color:#ffffff;font-size:11.5px;">والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ</div>
+          <div id="emMonth" style="color:#fce38a;font-size:13px;font-weight:bold;margin-top:2px;">${mTxt}</div>
+        </div>
+      `;
+      oldHeader.replaceWith(archDiv);
+    }
+
+    // 3. امتحان کے نمبر سیدھے 85/100 دکھانا
+    const mkEl = document.getElementById('emMk');
+    if (mkEl) {
+      mkEl.style.direction = 'ltr';
+      const raw = document.getElementById('rcExamSum')?.textContent || '0 / 100';
+      const parts = raw.split('/').map(s => s.trim());
+      if (parts.length === 2 && parts[0] === '100') {
+        mkEl.textContent = `${parts[1]}/${parts[0]}`;
+      }
+    }
+  }, 400);
+</script>
 
 </body>
 </html>
