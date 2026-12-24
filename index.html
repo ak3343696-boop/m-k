@@ -2311,6 +2311,77 @@ init();
     `;
   }, 400);
 </script>
+<style>
+  /* 1. پوری ایپ کے مرکزی ہیڈر پر اسلامی محراب اور سنہری بارڈر */
+  .header-3d {
+    position: relative !important;
+    border-radius: 0 0 50% 50% / 0 0 38px 38px !important;
+    border-bottom: 5px solid #e6c15a !important;
+    padding-top: 18px !important;
+    padding-bottom: 26px !important;
+  }
+
+  /* 2. پوری ایپ کے ہر کارڈ کے اوپر محرابی کمان */
+  .card-3d {
+    border-radius: 55px 55px 20px 20px !important;
+    border-top: 5px solid #d4af37 !important;
+  }
+
+  /* 3. رپورٹ کارڈ کا نوکدار محرابی ڈیزائن (Pure CSS Pointed Arch) */
+  #royalArchCard {
+    max-width: 390px !important;
+    margin: 14px auto !important;
+    border: 4px solid #c59b27 !important;
+    border-radius: 195px 195px 26px 26px / 145px 145px 26px 26px !important;
+    background: #fcf8ee !important;
+    box-shadow: inset 0 0 0 4px #ffffff, inset 0 0 0 6px #d4af37, 0 15px 35px rgba(0,0,0,0.28) !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+  }
+  .css-arch-head {
+    background: linear-gradient(160deg, var(--m-c1, #16794a) 0%, var(--m-c2, #093d23) 100%) !important;
+    padding: 42px 16px 32px !important;
+    text-align: center !important;
+    border-bottom: 5px solid #e6c15a !important;
+    border-radius: 188px 188px 50% 50% / 138px 138px 28px 28px !important;
+    box-shadow: inset 0 0 0 3px rgba(246, 224, 139, 0.55), 0 6px 15px rgba(0,0,0,0.22) !important;
+    position: relative !important;
+  }
+  .css-arch-head::before {
+    content: "❖ ۩ ❖";
+    display: block;
+    color: #fce38a;
+    font-size: 16px;
+    letter-spacing: 6px;
+    margin-bottom: 4px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+  }
+</style>
+
+<script>
+  setInterval(() => {
+    const card = document.getElementById('royalArchCard');
+    if (!card || card.dataset.cssArch === '1') return;
+    card.dataset.cssArch = '1';
+
+    // اگر پچھلا SVG والا حصہ موجود ہو تو اسے صاف محرابی ہیڈر سے بدل دیں
+    const oldSvgWrap = card.querySelector('.exact-arch-wrap') || document.getElementById('ryArchTop');
+    if (oldSvgWrap) {
+      const monthTxt = document.getElementById('raMonth')?.textContent || '';
+      const newHead = document.createElement('div');
+      newHead.className = 'css-arch-head';
+      newHead.innerHTML = `
+        <div style="width:66px;height:66px;margin:0 auto 6px;border-radius:50%;background:#0e3d20;border:3px solid #f6e08b;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.35);">
+          <img src="./MK_Logo_Small.png" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#f6e08b;font-weight:bold;font-size:17px>M.K</span>';">
+        </div>
+        <div style="color:#fce38a;font-size:24px;font-weight:bold;line-height:1.4;text-shadow:0 2px 4px rgba(0,0,0,0.5);">مکتب فیض ابوسفیان</div>
+        <div style="color:#ffffff;font-size:12px;margin-top:2px;">والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ</div>
+        <div id="raMonth" style="color:#fce38a;font-size:13px;font-weight:bold;margin-top:3px;">${monthTxt}</div>
+      `;
+      oldSvgWrap.replaceWith(newHead);
+    }
+  }, 400);
+</script>
 
 </body>
 </html>
