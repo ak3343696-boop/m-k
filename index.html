@@ -2057,6 +2057,260 @@ init();
     }
   }, 500);
 </script>
+<style>
+  /* پوری ایپ کے لیے الٹرا ایچ ڈی (Ultra HD) اور 3D ابھار */
+  html, body {
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    text-rendering: optimizeLegibility !important;
+    perspective: 1200px !important;
+  }
+
+  /* 3D ابھرا ہوا مرکزی ہیڈر */
+  .header-3d {
+    box-shadow:
+      0 14px 28px rgba(0, 0, 0, 0.35),
+      inset 0 3px 6px rgba(255, 255, 255, 0.35),
+      inset 0 -5px 10px rgba(0, 0, 0, 0.45) !important;
+    border-bottom: 5px solid #e6c15a !important;
+  }
+
+  /* 3D کارڈز اور ڈبے */
+  .card-3d, #royalArchCard, .ex-card-box, .ex-stat-row {
+    background: linear-gradient(145deg, #ffffff 0%, #fbf7eb 100%) !important;
+    border: 2.5px solid #d4af37 !important;
+    box-shadow:
+      0 12px 24px rgba(11, 70, 40, 0.16),
+      0 4px 8px rgba(0, 0, 0, 0.08),
+      inset 0 2px 3px rgba(255, 255, 255, 0.95),
+      inset 0 -3px 6px rgba(212, 175, 55, 0.22) !important;
+    transform: translateZ(0) !important;
+  }
+
+  /* 3D تعداد والے خانے */
+  .stat-pill {
+    background: linear-gradient(160deg, #ffffff 0%, #f7efd7 100%) !important;
+    border: 2px solid #d4af37 !important;
+    box-shadow:
+      0 6px 14px rgba(0, 0, 0, 0.12),
+      inset 0 2px 3px rgba(255, 255, 255, 0.9),
+      inset 0 -2px 5px rgba(184, 134, 11, 0.25) !important;
+  }
+
+  /* 3D چمکدار بٹن (دبانے پر اندر دبنے والا اثر) */
+  button, .btn-3d {
+    box-shadow:
+      0 5px 12px rgba(0, 0, 0, 0.22),
+      inset 0 2px 3px rgba(255, 255, 255, 0.4),
+      inset 0 -3px 5px rgba(0, 0, 0, 0.28) !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+  }
+  button:active, .btn-3d:active {
+    transform: translateY(3px) scale(0.98) !important;
+    box-shadow:
+      0 2px 5px rgba(0, 0, 0, 0.25),
+      inset 0 2px 5px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  /* 3D حاضری بٹن (P, A, L) */
+  .att-btn {
+    border-radius: 9px !important;
+    box-shadow:
+      0 3px 6px rgba(0, 0, 0, 0.18),
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.45),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.25) !important;
+  }
+
+  /* 3D نیچے والا نیویگیشن بار */
+  .bottom-nav {
+    background: linear-gradient(180deg, #ffffff 0%, #f5eedc 100%) !important;
+    border-top: 3px solid #d4af37 !important;
+    box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.15) !important;
+  }
+</style>
+<style>
+  #royalArchCard {
+    max-width: 395px !important;
+    margin: 12px auto !important;
+    border: 4px solid #c59b27 !important;
+    border-radius: 36px !important;
+    background-color: #f8f3e3 !important;
+    background-image: radial-gradient(#d4af37 0.85px, transparent 0.85px), radial-gradient(#c59b27 0.85px, #f8f3e3 0.85px) !important;
+    background-size: 28px 28px !important;
+    background-position: 0 0, 14px 14px !important;
+    box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 5px #d4af37, 0 15px 35px rgba(0,0,0,0.3) !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+  }
+  .exact-arch-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 8px;
+  }
+  .exact-arch-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .exact-arch-content {
+    position: absolute;
+    top: 22px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 0 22px;
+  }
+  .ex-card-box {
+    background: #fffdf7;
+    border: 2px solid #d4af37;
+    border-radius: 14px;
+    padding: 10px 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+  }
+  .ex-stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fffdf7;
+    border: 2px solid #d4af37;
+    border-radius: 14px;
+    padding: 8px 10px;
+  }
+  .ex-circle-ic {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+</style>
+
+<script>
+  window.applyMasterTheme = function(c1, c2, bg) {
+    document.documentElement.style.setProperty('--m-c1', c1);
+    document.documentElement.style.setProperty('--m-c2', c2);
+    document.documentElement.style.setProperty('--m-bg', bg);
+    const p1 = document.getElementById('archFillPath');
+    const card = document.getElementById('royalArchCard');
+    if (p1) p1.setAttribute('fill', c2);
+    if (card) card.style.backgroundColor = bg;
+  };
+
+  setInterval(() => {
+    const card = document.getElementById('royalArchCard');
+    if (!card || card.dataset.exactDone === '1') return;
+    card.dataset.exactDone = '1';
+
+    card.innerHTML = `
+      <div class="exact-arch-wrap">
+        <svg class="exact-arch-svg" viewBox="0 0 400 265" xmlns="http://w3.org">
+          <defs>
+            <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f9e28b"/>
+              <stop offset="50%" stop-color="#c59b27"/>
+              <stop offset="100%" stop-color="#8c6812"/>
+            </linearGradient>
+          </defs>
+          <!-- سنہری نوکدار محراب بارڈر -->
+          <path d="M 10,255 L 10,125 Q 10,65 110,42 Q 175,28 200,6 Q 225,28 290,42 Q 390,65 390,125 L 390,255 Z" fill="url(#goldRim)"/>
+          <!-- اندرونی شاہی سبز محراب -->
+          <path id="archFillPath" d="M 18,248 L 18,128 Q 18,72 114,50 Q 176,36 200,16 Q 224,36 286,50 Q 382,72 382,128 L 382,248 Z" fill="#134e2a"/>
+          <!-- اندرونی باریک سنہری لکیر -->
+          <path d="M 24,243 L 24,130 Q 24,78 117,56 Q 177,42 200,23 Q 223,42 283,56 Q 376,78 376,130 L 376,243 Z" fill="none" stroke="#f6e08b" stroke-width="2"/>
+          <!-- دونوں کونوں کے سنہری بیل بوٹے -->
+          <path d="M 28,115 Q 45,75 88,68 Q 55,88 45,120 Z" fill="#d4af37" opacity="0.65"/>
+          <path d="M 372,115 Q 355,75 312,68 Q 345,88 355,120 Z" fill="#d4af37" opacity="0.65"/>
+        </svg>
+
+        <div class="exact-arch-content">
+          <div style="width:62px;height:62px;margin:12px auto 4px;border-radius:50%;background:#0e3d20;border:2.5px solid #f6e08b;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,0.35);">
+            <img src="./MK_Logo_Small.png" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#f6e08b;font-weight:bold;font-size:16px>M.K</span>';">
+          </div>
+          <div style="color:#fce38a;font-size:24px;font-weight:bold;line-height:1.4;text-shadow:0 2px 4px rgba(0,0,0,0.5);">مکتب فیض ابوسفیان</div>
+          <div style="color:#ffffff;font-size:12px;margin-top:2px;">والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ</div>
+          <div id="raMonth" style="color:#fce38a;font-size:13px;font-weight:bold;margin-top:2px;"></div>
+        </div>
+      </div>
+
+      <div style="padding:10px 16px 18px;direction:rtl;">
+        <!-- نام اور رول نمبر کا باکس -->
+        <div class="ex-card-box" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div>
+            <div style="font-size:15px;font-weight:bold;color:#111;">نام: <span id="raName">-</span></div>
+            <div style="font-size:12px;color:#444;">رول نمبر: <span id="raRoll">1</span></div>
+          </div>
+          <div style="width:42px;height:42px;border-radius:50%;background:#e9efe6;border:2px solid #165b33;display:flex;align-items:center;justify-content:center;font-size:22px;color:#165b33;">👤</div>
+        </div>
+
+        <!-- 4 خانے تصویر جیسے گول آئیکنز کے ساتھ -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px;">
+          <div class="ex-stat-row">
+            <div style="text-align:right;">
+              <div style="font-size:12px;color:#222;">کل حاضری:</div>
+              <div id="raP" style="font-size:19px;font-weight:bold;color:#157347;font-family:sans-serif;">0</div>
+            </div>
+            <div class="ex-circle-ic" style="background:#198754;color:#fff;">✓</div>
+          </div>
+
+          <div class="ex-stat-row">
+            <div style="text-align:right;">
+              <div style="font-size:12px;color:#222;">غیر حاضری:</div>
+              <div id="raA" style="font-size:19px;font-weight:bold;color:#dc3545;font-family:sans-serif;">0</div>
+            </div>
+            <div class="ex-circle-ic" style="background:#dc3545;color:#fff;">✕</div>
+          </div>
+
+          <div class="ex-stat-row">
+            <div style="text-align:right;">
+              <div style="font-size:12px;color:#222;">ایامِ رخصت:</div>
+              <div id="raL" style="font-size:19px;font-weight:bold;color:#d97706;font-family:sans-serif;">0</div>
+            </div>
+            <div class="ex-circle-ic" style="background:#fef3c7;color:#d97706;border:1.5px solid #f59e0b;">📅</div>
+          </div>
+
+          <div class="ex-stat-row">
+            <div style="text-align:right;">
+              <div style="font-size:12px;color:#222;">ماہانہ امتحان:</div>
+              <div id="raMk" style="font-size:18px;font-weight:bold;color:#111;font-family:sans-serif;">0/100</div>
+            </div>
+            <div class="ex-circle-ic" style="background:#f3f4f6;color:#4b5563;border:1.5px solid #d4af37;">📝</div>
+          </div>
+        </div>
+
+        <!-- تعلیمی نصاب و کارکردگی -->
+        <div class="ex-card-box" style="margin-bottom:12px;">
+          <div style="text-align:center;font-weight:bold;color:#111;font-size:14px;margin-bottom:8px;">تعلیمی نصاب و کارکردگی</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:5px 0;">
+            <span style="font-size:12px;font-weight:bold;color:#222;width:45px;">حاضری</span>
+            <div style="width:52%;height:8px;background:#e5e7eb;border-radius:10px;overflow:hidden;"><div id="raBar1" style="height:100%;background:#2e8b57;width:90%;"></div></div>
+            <span style="color:#d4af37;font-size:13px;">★★★★★</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:5px 0;">
+            <span style="font-size:12px;font-weight:bold;color:#222;width:45px;">امتحان</span>
+            <div style="width:52%;height:8px;background:#e5e7eb;border-radius:10px;overflow:hidden;"><div id="raBar2" style="height:100%;background:#2e8b57;width:85%;"></div></div>
+            <span style="color:#d4af37;font-size:13px;">★★★★★</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:5px 0;">
+            <span style="font-size:12px;font-weight:bold;color:#222;width:45px;">اخلاق</span>
+            <div style="width:52%;height:8px;background:#e5e7eb;border-radius:10px;overflow:hidden;"><div style="height:100%;background:#2e8b57;width:95%;"></div></div>
+            <span style="color:#d4af37;font-size:13px;">★★★★★</span>
+          </div>
+          <div style="font-size:11px;margin-top:6px;border-top:1px dashed #d4af37;padding-top:4px;color:#333;">
+            <div>📖 <b>نصاب:</b> <span id="raSyl">-</span></div>
+            <div>💬 <b>کیفیت:</b> <span id="raNote">-</span></div>
+          </div>
+        </div>
+
+        <!-- واٹس ایپ بٹن -->
+        <button onclick="shareReportWA()" style="width:100%;background:linear-gradient(180deg,#1b6b3a,#0e4222);color:#ffffff;border:2.5px solid #d4af37;border-radius:50px;padding:10px;font-size:16px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,0.25);cursor:pointer;">والدین کو رپورٹ بھیجیں 💬</button>
+      </div>
+    `;
+  }, 400);
+</script>
 
 </body>
 </html>
