@@ -935,6 +935,19 @@ init();
 
   setInterval(syncRoyalData, 600);
 </script>
+<script>
+  function printFullMonth() {
+    const tbl = document.querySelector('table');
+    if (tbl) {
+      const pageW = 1050;
+      const tblW = tbl.scrollWidth || 1400;
+      tbl.style.zoom = tblW > pageW ? (pageW / tblW).toFixed(2) : 1;
+    }
+    setTimeout(() => { window.print(); }, 250);
+  }
+  const pBtn = document.querySelector('.no-print-btn');
+  if (pBtn) { pBtn.setAttribute('onclick', 'printFullMonth()'); }
+</script>
 
 </body>
 </html>
