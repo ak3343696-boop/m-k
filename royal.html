@@ -7,738 +7,34 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <script src="https://cloudflare.com"></script>
   <style>
-    :root {
-      --c1: #165b33;
-      --c2: #0b3b1e;
-      --bg: #f9f6ee;
-    }
+    :root { --c1: #165b33; --c2: #0b3b1e; --bg: #f8f3e3; }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 12px 10px 80px;
-      font-family: 'Noto Nastaliq Urdu', serif;
-      background-color: #f4f1ea;
-      direction: rtl;
-    }
-
-    /* تصویر جیسی اوپر والی 8 رنگوں کی پٹی */
-    .top-color-pill {
-      max-width: 390px;
-      margin: 0 auto 12px;
-      padding: 8px 14px;
-      background: #ffffff;
-      border: 2px solid #d4af37;
-      border-radius: 50px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-    .c-circle {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid #d4af37;
-      cursor: pointer;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-    }
-
-    /* تصویر جیسا مکمل کارڈ فریم */
-    .phone-card {
-      max-width: 390px;
-      margin: 0 auto;
-      background: #ffffff;
-      border: 3px solid #c59b27;
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.18);
-    }
-
-    /* اوپر والا جالی دار بیک گراؤنڈ اور الٹا محرابی سبز تاج */
-    .crown-header {
-      position: relative;
-      width: 100%;
-      height: 255px;
-      background-color: #f7f2e4;
-      background-image:
-        radial-gradient(circle, transparent 10px, #f7f2e4 11px),
-        linear-gradient(45deg, rgba(212,175,55,0.22) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(212,175,55,0.22) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(212,175,55,0.22) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(212,175,55,0.22) 75%);
-      background-size: 26px 26px;
-      background-position: 0 0, 0 0, 0 13px, 13px -13px, -13px 0;
-    }
-    .crown-svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .crown-text {
-      position: absolute;
-      top: 14px;
-      left: 0;
-      right: 0;
-      text-align: center;
-      padding: 0 20px;
-    }
-    .mk-badge {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 2px;
-      border-radius: 50%;
-      background: #0d3d20;
-      border: 2.5px solid #f6e08b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fce38a;
-      font-weight: bold;
-      font-size: 15px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.35);
-      overflow: hidden;
-    }
-
-    /* اندرونی سفید و سنہری خانے */
-    .card-body {
-      padding: 12px 15px 18px;
-      background: #ffffff;
-    }
-    .name-banner {
-      background: #fffdf8;
-      border: 1.5px solid #d4af37;
-      border-radius: 14px;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 11px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-    }
-    .grid-2x2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-bottom: 11px;
-    }
-    .stat-box {
-      background: #fffdf8;
-      border: 1.5px solid #e2d1a3;
-      border-radius: 14px;
-      padding: 9px 11px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .circle-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      font-weight: bold;
-      flex-shrink: 0;
-    }
-    .perf-card {
-      background: #fffdf8;
-      border: 1.5px solid #e2d1a3;
-      border-radius: 14px;
-      padding: 11px 14px;
-      margin-bottom: 14px;
-    }
-    .p-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 6px 0;
-    }
-    .bar-track {
-      width: 50%;
-      height: 8px;
-      background: #e9ecef;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #1b6b3a, #40916c);
-      border-radius: 10px;
-    }
-    .wa-btn {
-      width: 100%;
-      background: linear-gradient(180deg, var(--c1), var(--c2));
-      color: #ffffff;
-      border: 2.5px solid #d4af37;
-      border-radius: 50px;
-      padding: 10px;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
-    }
-    .edit-txt {
-      border: none;
-      background: transparent;
-      font-family: inherit;
-      font-weight: bold;
-      color: #111;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- اوپر 8 رنگوں کی پٹی (بالکل تصویر جیسی) -->
-  <div class="top-color-pill">
-    <span style="font-size:13px;font-weight:bold;color:#111;">رنگ بدلیں:</span>
-    <button class="c-circle" style="background:#0b3b1e;" onclick="setRoyalColor('#165b33','#0b3b1e')"></button>
-    <button class="c-circle" style="background:#0d2b52;" onclick="setRoyalColor('#1d5aa6','#0d2b52')"></button>
-    <button class="c-circle" style="background:#590f1e;" onclick="setRoyalColor('#9c1f38','#590f1e')"></button>
-    <button class="c-circle" style="background:#593b0e;" onclick="setRoyalColor('#a67324','#593b0e')"></button>
-    <button class="c-circle" style="background:#381354;" onclick="setRoyalColor('#6f2da8','#381354')"></button>
-    <button class="c-circle" style="background:#084747;" onclick="setRoyalColor('#149494','#084747')"></button>
-    <button class="c-circle" style="background:#181a1e;" onclick="setRoyalColor('#3d424a','#181a1e')"></button>
-    <button class="c-circle" style="background:#374713;" onclick="setRoyalColor('#6d872c','#374713')"></button>
-  </div>
-
-  <!-- مکمل کارڈ (بالکل تصویر جیسا) -->
-  <div id="royalCapture" class="phone-card">
-    <div class="crown-header">
-      <svg class="crown-svg" viewBox="0 0 400 265" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="rimGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#f9e28b"/>
-            <stop offset="50%" stop-color="#c59b27"/>
-            <stop offset="100%" stop-color="#8c6812"/>
-          </linearGradient>
-        </defs>
-        <!-- اوپر سے الٹا کٹا ہوا محراب جس کے دونوں طرف سنہری جالی نظر آتی ہے -->
-        <path d="M 0,105 C 35,105 58,82 78,60 C 102,34 125,45 142,26 C 162,5 182,22 200,4 C 218,22 238,5 258,26 C 275,45 298,34 322,60 C 342,82 365,105 400,105 L 400,248 Q 200,268 0,248 Z" fill="url(#rimGold)"/>
-        <path id="crownFill" d="M 0,112 C 38,112 62,88 83,65 C 106,40 128,50 145,31 C 164,11 183,27 200,10 C 217,27 236,11 255,31 C 272,50 294,40 317,65 C 338,88 362,112 400,112 L 400,242 Q 200,261 0,242 Z" fill="#0b3b1e"/>
-        <path d="M 0,118 C 40,118 65,94 87,70 C 109,46 130,55 148,36 C 166,17 184,32 200,16 C 216,32 234,17 252,36 C 270,55 291,46 313,70 C 335,94 360,118 400,118" fill="none" stroke="#f6e08b" stroke-width="2"/>
-        <!-- دونوں طرف کے بیل بوٹے -->
-        <g fill="none" stroke="#f6e08b" stroke-width="1.8" opacity="0.7">
-          <path d="M 22,165 C 32,140 60,138 68,158 C 75,175 56,192 42,182 C 30,174 36,156 50,158"/>
-          <path d="M 378,165 C 368,140 340,138 332,158 C 325,175 344,192 358,182 C 370,174 364,156 350,158"/>
-        </g>
-      </svg>
-
-      <div class="crown-text">
-        <div class="mk-badge">
-          <img src="./MK_Logo_Small.png" style="width:100%;height:100%;object-fit:cover;" onerror="this.remove();">M.K
-        </div>
-        <div style="color:#fce38a;font-size:25px;font-weight:bold;line-height:1.4;text-shadow:0 2px 4px rgba(0,0,0,0.45);">مکتب فیض ابوسفیان</div>
-        <div style="color:#ffffff;font-size:12px;">والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ</div>
-        <input value="دسمبر 2026" style="background:transparent;border:none;color:#fce38a;text-align:center;font-family:inherit;font-size:13px;font-weight:bold;width:130px;">
-      </div>
-    </div>
-
-    <div class="card-body">
-      <!-- نام اور رول نمبر -->
-      <div class="name-banner">
-        <div>
-          <div style="font-size:15px;font-weight:bold;color:#111;">نام: <input class="edit-txt" style="width:170px;font-size:15px;" value="محمد صلاح الدین اختر خان"></div>
-          <div style="font-size:12px;color:#444;">رول نمبر: <input class="edit-txt" style="width:50px;font-size:12px;" value="1"></div>
-        </div>
-        <div style="width:42px;height:42px;border-radius:50%;background:#e9efe6;border:2px solid #165b33;display:flex;align-items:center;justify-content:center;font-size:22px;color:#165b33;">👤</div>
-      </div>
-
-      <!-- 4 خانے -->
-      <div class="grid-2x2">
-        <div class="stat-box">
-          <div><div style="font-size:12px;color:#222;">کل حاضری:</div><input value="26" style="width:55px;border:none;background:transparent;font-size:20px;font-weight:bold;color:#157347;font-family:sans-serif;"></div>
-          <div class="circle-icon" style="background:#198754;color:#fff;">✓</div>
-        </div>
-        <div class="stat-box">
-          <div><div style="font-size:12px;color:#222;">غیر حاضری:</div><input value="2" style="width:55px;border:none;background:transparent;font-size:20px;font-weight:bold;color:#dc3545;font-family:sans-serif;"></div>
-          <div class="circle-icon" style="background:#dc3545;color:#fff;">✕</div>
-        </div>
-        <div class="stat-box">
-          <div><div style="font-size:12px;color:#222;">ایامِ رخصت:</div><input value="1" style="width:55px;border:none;background:transparent;font-size:20px;font-weight:bold;color:#d97706;font-family:sans-serif;"></div>
-          <div class="circle-icon" style="background:#fef3c7;color:#d97706;border:1.5px solid #f59e0b;">📅</div>
-        </div>
-        <div class="stat-box">
-          <div><div style="font-size:12px;color:#222;">ماہانہ امتحان:</div><input value="92/100" style="width:75px;border:none;background:transparent;font-size:18px;font-weight:bold;color:#111;font-family:sans-serif;direction:ltr;"></div>
-          <div class="circle-icon" style="background:#f3f4f6;color:#4b5563;border:1.5px solid #d4af37;">📝</div>
-        </div>
-      </div>
-
-      <!-- تعلیمی نصاب و کارکردگی -->
-      <div class="perf-card">
-        <div style="text-align:center;font-weight:bold;font-size:15px;color:#111;margin-bottom:8px;">تعلیمی نصاب و کارکردگی</div>
-        <div class="p-row"><span style="font-size:12px;font-weight:bold;width:45px;">حاضری</span><div class="bar-track"><div class="bar-fill" style="width:94%;"></div></div><span style="color:#d4af37;font-size:13px;">★★★★★</span></div>
-        <div class="p-row"><span style="font-size:12px;font-weight:bold;width:45px;">امتحان</span><div class="bar-track"><div class="bar-fill" style="width:92%;"></div></div><span style="color:#d4af37;font-size:13px;">★★★★★</span></div>
-        <div class="p-row"><span style="font-size:12px;font-weight:bold;width:45px;">اخلاق</span><div class="bar-track"><div class="bar-fill" style="width:98%;"></div></div><span style="color:#d4af37;font-size:13px;">★★★★★</span></div>
-      </div>
-
-      <button class="wa-btn" onclick="downloadCard()">والدین کو رپورٹ بھیجیں 💬</button>
-    </div>
-  </div>
-
-  <script>
-    function setRoyalColor(c1, c2) {
-      document.documentElement.style.setProperty('--c1', c1);
-      document.documentElement.style.setProperty('--c2', c2);
-      document.getElementById('crownFill').setAttribute('fill', c2);
-    }
-    async function downloadCard() {
-      const el = document.getElementById('royalCapture');
-      const canvas = await html2canvas(el, { scale: 2, useCORS: true });
-      canvas.toBlob(async (blob) => {
-        const file = new File([blob], 'Maktab-Report-Card.png', { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: 'مکتب فیض ابوسفیان - رپورٹ کارڈ' });
-        } else {
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = 'Maktab-Report-Card.png';
-          a.click();
-        }
-      });
-    }
-  </script>
-  <!DOCTYPE html>
-<html lang="ur" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مکتب فیض ابوسفیان - شاہی رپورٹ کارڈ</title>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <script src="https://cloudflare.com"></script>
-  <style>
-    :root {
-      --c1: #165b33;
-      --c2: #0b3b1e;
-      --bg: #f9f6ee;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 12px 10px 70px;
-      font-family: 'Noto Nastaliq Urdu', serif;
-      background-color: #f4f1ea;
-      direction: rtl;
-    }
-    .top-color-pill {
-      max-width: 390px;
-      margin: 0 auto 12px;
-      padding: 8px 14px;
-      background: #ffffff;
-      border: 2px solid #d4af37;
-      border-radius: 50px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-    .c-circle {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid #d4af37;
-      cursor: pointer;
-    }
-    .phone-card {
-      max-width: 390px;
-      margin: 0 auto;
-      background: #ffffff;
-      border: 3px solid #c59b27;
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.18);
-    }
-    .crown-header {
-      position: relative;
-      width: 100%;
-      height: 250px;
-      background-color: #f7f2e4;
-      background-image:
-        linear-gradient(45deg, rgba(212,175,55,0.16) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(212,175,55,0.16) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(212,175,55,0.16) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(212,175,55,0.16) 75%);
-      background-size: 24px 24px;
-      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
-    }
-    .crown-svg { width: 100%; height: 100%; display: block; }
-    .crown-text {
-      position: absolute;
-      top: 12px;
-      left: 0;
-      right: 0;
-      text-align: center;
-      padding: 0 20px;
-    }
-    .mk-badge {
-      width: 62px;
-      height: 62px;
-      margin: 0 auto 4px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 2.5px solid #d4af37;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.35);
-      overflow: hidden;
-      padding: 2px;
-    }
-    .mk-badge img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 50%;
-    }
-    .card-body { padding: 12px 15px 18px; background: #ffffff; }
-    .name-banner {
-      background: #fffdf8;
-      border: 1.5px solid #d4af37;
-      border-radius: 14px;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 11px;
-    }
-    .grid-2x2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-bottom: 11px;
-    }
-    .stat-box {
-      background: #fffdf8;
-      border: 1.5px solid #e2d1a3;
-      border-radius: 14px;
-      padding: 9px 11px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .circle-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      font-weight: bold;
-      flex-shrink: 0;
-    }
-    .perf-card {
-      background: #fffdf8;
-      border: 1.5px solid #e2d1a3;
-      border-radius: 14px;
-      padding: 11px 14px;
-      margin-bottom: 14px;
-    }
-    .p-row { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; }
-    .bar-track { width: 50%; height: 8px; background: #e9ecef; border-radius: 10px; overflow: hidden; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, #1b6b3a, #40916c); border-radius: 10px; }
-    .wa-btn {
-      width: 100%;
-      background: linear-gradient(180deg, var(--c1), var(--c2));
-      color: #ffffff;
-      border: 2.5px solid #d4af37;
-      border-radius: 50px;
-      padding: 10px;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .edit-txt { border: none; background: transparent; font-family: inherit; font-weight: bold; color: #111; }
-  </style>
-</head>
-<body>
-
-  <div class="top-color-pill">
-    <span style="font-size:13px;font-weight:bold;color:#111;">رنگ بدلیں:</span>
-    <button class="c-circle" style="background:#0b3b1e;" onclick="setRoyalColor('#165b33','#0b3b1e')"></button>
-    <button class="c-circle" style="background:#0d2b52;" onclick="setRoyalColor('#1d5aa6','#0d2b52')"></button>
-    <button class="c-circle" style="background:#590f1e;" onclick="setRoyalColor('#9c1f38','#590f1e')"></button>
-    <button class="c-circle" style="background:#593b0e;" onclick="setRoyalColor('#a67324','#593b0e')"></button>
-    <button class="c-circle" style="background:#381354;" onclick="setRoyalColor('#6f2da8','#381354')"></button>
-    <button class="c-circle" style="background:#084747;" onclick="setRoyalColor('#149494','#084747')"></button>
-    <button class="c-circle" style="background:#181a1e;" onclick="setRoyalColor('#3d424a','#181a1e')"></button>
-    <button class="c-circle" style="background:#374713;" onclick="setRoyalColor('#6d872c','#374713')"></button>
-  </div>
-
-  <div id="royalCapture" class="phone-card">
-    <div class="crown-header">
-      <svg class="crown-svg" viewBox="0 0 400 260" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="rimGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#f9e28b"/>
-            <stop offset="50%" stop-color="#c59b27"/>
-            <stop offset="100%" stop-color="#8c6812"/>
-          </linearGradient>
-        </defs>
-        <!-- سیدھی نیچے والی بنیاد اور اوپر گنبدی محراب -->
-        <path d="M 0,108 C 35,108 58,85 78,62 C 102,36 125,47 142,28 C 162,7 182,24 200,5 C 218,24 238,7 258,28 C 275,47 298,36 322,62 C 342,85 365,108 400,108 L 400,256 L 0,256 Z" fill="url(#rimGold)"/>
-        <path id="crownFill" d="M 0,115 C 38,115 62,91 83,68 C 106,43 128,53 145,34 C 164,14 183,30 200,12 C 217,30 236,14 255,34 C 272,53 294,43 317,68 C 338,91 362,115 400,115 L 400,250 L 0,250 Z" fill="#0b3b1e"/>
-        <path d="M 0,121 C 40,121 65,97 87,73 C 109,49 130,58 148,39 C 166,20 184,35 200,19 C 216,35 234,20 252,39 C 270,58 291,49 313,73 C 335,97 360,121 400,121" fill="none" stroke="#f6e08b" stroke-width="2"/>
-        <!-- اصل اسلامی بیل بوٹے (سادہ دائروں کی جگہ) -->
-        <g fill="#f6e08b" opacity="0.72">
-          <path d="M 38,185 C 26,162 46,138 66,150 C 54,160 50,174 62,186 C 48,190 40,188 38,185 Z"/>
-          <path d="M 55,146 C 66,130 86,132 92,144 C 78,143 66,150 62,160 Z"/>
-          <path d="M 362,185 C 374,162 354,138 334,150 C 346,160 350,174 338,186 C 352,190 360,188 362,185 Z"/>
-          <path d="M 345,146 C 334,130 314,132 308,144 C 322,143 334,150 338,160 Z"/>
-        </g>
-      </svg>
-
-      <div class="crown-text">
-        <div class="mk-badge">
-          <img src="./MK_Logo_Small.png" alt="Logo" onerror="this.style.display='none';this.parentElement.innerHTML='🕌';">
-        </div>
-        <div style="color:#fce38a;font-size:25px;font-weight:bold;line-height:1.4;text-shadow:0 2px 4px rgba(0,0,0,0.45);">مکتب فیض ابوسفیان</div>
-        <div style="color:#ffffff;font-size:12px;">والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ</div>
-        <input value="دسمبر 2026" style="background:transparent;border:none;color:#fce38a;text-align:center;font-family:inherit;font-size:13px;font-weight:bold;width:130px;">
-      </div>
-    </div>
-
-    <div class="card-body">
-      <div class="name-banner">
-        <div>
-          <div style="font-size:15px;font-weight:bold;color:#111;">نام: <input class="edit-txt" style="width:170px;font-size:15px;" value="محمد صلاح الدین اختر خان"></div>
-          <div style="font-size:12px;color:#444;">رول نمبر: <input class="edit-txt" style="width:50px;font-size:12px;" value="1"></div>
-        </div>
-        <div style="width:42px;height:42px;border-radius:50%;background:#e9efe6;border:2px solid #165b33;display:flex;align-items:center;justify-content:center;font-size:22px;color:#165b33;">👤</div>
-      </div>
-
-      <div class="grid-2x2">
-        <div class="stat-box">
-          <div><div style="font-size:12px;color:#222;">کل حاضری:</div><input value="26" style="width:55px;border:none;background:transparent;font-size:20px;font-weight:bold;color:#157347;font-family:sans-serif;"></div>
-          <div class="circle-icon" style="background:#198754;color:#fff;">✓</div>
-        </div>
-        <div class="stat-box">
-          <div><div style="font-size:12px;color:#222;">غیر حاضری:</div><input value="2" style="width:55px;border:none;background:transparent;font-size:20px;font-weight:bold;color:#dc3545;font-family:sans-serif;"></div>
-          <div class="circle-icon" style="background:#dc3545;color:#fff;">✕</div>
-        </div>
-        <div class="stat-box">
-          <div><div style="font-size:12px;color:#222;">ایامِ رخصت:</div><input value="1" style="width:55px;border:none;background:transparent;font-size:20px;font-weight:bold;color:#d97706;font-family:sans-serif;"></div>
-          <div class="circle-icon" style="background:#fef3c7;color:#d97706;border:1.5px solid #f59e0b;">📅</div>
-        </div>
-        <div class="stat-box">
-          <div><div style="font-size:12px;color:#222;">ماہانہ امتحان:</div><input value="92/100" style="width:75px;border:none;background:transparent;font-size:18px;font-weight:bold;color:#111;font-family:sans-serif;direction:ltr;"></div>
-          <div class="circle-icon" style="background:#f3f4f6;color:#4b5563;border:1.5px solid #d4af37;">📝</div>
-        </div>
-      </div>
-
-      <div class="perf-card">
-        <div style="text-align:center;font-weight:bold;font-size:15px;color:#111;margin-bottom:8px;">تعلیمی نصاب و کارکردگی</div>
-        <div class="p-row"><span style="font-size:12px;font-weight:bold;width:45px;">حاضری</span><div class="bar-track"><div class="bar-fill" style="width:94%;"></div></div><span style="color:#d4af37;font-size:13px;">★★★★★</span></div>
-        <div class="p-row"><span style="font-size:12px;font-weight:bold;width:45px;">امتحان</span><div class="bar-track"><div class="bar-fill" style="width:92%;"></div></div><span style="color:#d4af37;font-size:13px;">★★★★★</span></div>
-        <div class="p-row"><span style="font-size:12px;font-weight:bold;width:45px;">اخلاق</span><div class="bar-track"><div class="bar-fill" style="width:98%;"></div></div><span style="color:#d4af37;font-size:13px;">★★★★★</span></div>
-      </div>
-
-      <button class="wa-btn" onclick="downloadCard()">والدین کو رپورٹ بھیجیں 💬</button>
-    </div>
-  </div>
-
-  <script>
-    function setRoyalColor(c1, c2) {
-      document.documentElement.style.setProperty('--c1', c1);
-      document.documentElement.style.setProperty('--c2', c2);
-      document.getElementById('crownFill').setAttribute('fill', c2);
-    }
-    async function downloadCard() {
-      const el = document.getElementById('royalCapture');
-      const canvas = await html2canvas(el, { scale: 2, useCORS: true });
-      canvas.toBlob(async (blob) => {
-        const file = new File([blob], 'Maktab-Report-Card.png', { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: 'مکتب فیض ابوسفیان - رپورٹ کارڈ' });
-        } else {
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = 'Maktab-Report-Card.png';
-          a.click();
-        }
-      });
-    }
-  </script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ur" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مکتب فیض ابوسفیان - شاہی رپورٹ کارڈ</title>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <script src="https://cloudflare.com"></script>
-  <style>
-    :root {
-      --c1: #165b33;
-      --c2: #0b3b1e;
-      --bg: #f8f3e3;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 12px 10px 60px;
-      font-family: 'Noto Nastaliq Urdu', serif;
-      background-color: #f4f1ea;
-      direction: rtl;
-    }
-    .top-ctrl-box {
-      max-width: 390px;
-      margin: 0 auto 8px;
-      padding: 8px 10px;
-      background: #ffffff;
-      border: 2px solid #d4af37;
-      border-radius: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-    }
-    .st-select {
-      flex: 1;
-      padding: 6px 10px;
-      border: 1.5px solid #d4af37;
-      border-radius: 10px;
-      background: #fffdf8;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: bold;
-      color: #111;
-    }
-    .pdf-gold-btn {
-      padding: 7px 12px;
-      background: linear-gradient(180deg, #f3d06b, #c59b27);
-      border: 1.5px solid #8c6812;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: bold;
-      color: #111;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .color-pill-bar {
-      max-width: 390px;
-      margin: 0 auto 10px;
-      padding: 7px 14px;
-      background: #ffffff;
-      border: 2px solid #d4af37;
-      border-radius: 50px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-    }
-    .c-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid #d4af37;
-      cursor: pointer;
-    }
-    .exact-card {
-      max-width: 390px;
-      margin: 0 auto;
-      border: 4px solid #c59b27;
-      border-radius: 30px;
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(45deg, rgba(212,175,55,0.13) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(212,175,55,0.13) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(212,175,55,0.13) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(212,175,55,0.13) 75%);
-      background-size: 24px 24px;
-      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
-      box-shadow: inset 0 0 0 4px #ffffff, inset 0 0 0 6px #d4af37, 0 15px 35px rgba(0,0,0,0.28);
-      overflow: hidden;
-      padding-bottom: 16px;
-    }
+    body { margin: 0; padding: 12px 10px 60px; font-family: 'Noto Nastaliq Urdu', serif; background-color: #f4f1ea; direction: rtl; }
+    .top-ctrl-box { max-width: 390px; margin: 0 auto 8px; padding: 8px 10px; background: #fff; border: 2px solid #d4af37; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
+    .st-select { flex: 1; padding: 6px 10px; border: 1.5px solid #d4af37; border-radius: 10px; background: #fffdf8; font-family: inherit; font-size: 13px; font-weight: bold; color: #111; }
+    .pdf-gold-btn { padding: 7px 12px; background: linear-gradient(180deg, #f3d06b, #c59b27); border: 1.5px solid #8c6812; border-radius: 10px; font-family: inherit; font-size: 12px; font-weight: bold; color: #111; cursor: pointer; white-space: nowrap; }
+    .color-pill-bar { max-width: 390px; margin: 0 auto 10px; padding: 7px 14px; background: #fff; border: 2px solid #d4af37; border-radius: 50px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
+    .c-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #d4af37; cursor: pointer; }
+    .exact-card { max-width: 390px; margin: 0 auto; border: 4px solid #c59b27; border-radius: 30px; background-color: var(--bg); background-image: linear-gradient(45deg, rgba(212,175,55,0.13) 25%, transparent 25%), linear-gradient(-45deg, rgba(212,175,55,0.13) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(212,175,55,0.13) 75%), linear-gradient(-45deg, transparent 75%, rgba(212,175,55,0.13) 75%); background-size: 24px 24px; background-position: 0 0, 0 12px, 12px -12px, -12px 0; box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 6px #d4af37, 0 15px 35px rgba(0,0,0,0.28); overflow: hidden; padding-bottom: 16px; }
     .arch-box { position: relative; width: 100%; height: 268px; }
     .arch-svg { width: 100%; height: 100%; display: block; }
-    .arch-text {
-      position: absolute;
-      top: 16px;
-      left: 0;
-      right: 0;
-      text-align: center;
-      padding: 0 26px;
-    }
-    .logo-circle {
-      width: 60px;
-      height: 60px;
-      margin: 12px auto 4px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 2.5px solid #d4af37;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #0b3b1e;
-      font-weight: bold;
-      font-size: 15px;
-      overflow: hidden;
-      padding: 2px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.4);
-    }
+    .arch-text { position: absolute; top: 16px; left: 0; right: 0; text-align: center; padding: 0 26px; }
+    .logo-circle { width: 60px; height: 60px; margin: 12px auto 4px; border-radius: 50%; background: #fff; border: 2.5px solid #d4af37; display: flex; align-items: center; justify-content: center; color: #0b3b1e; font-weight: bold; font-size: 15px; overflow: hidden; padding: 2px; box-shadow: 0 3px 10px rgba(0,0,0,0.4); }
     .logo-circle img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
     .inner-pad { padding: 8px 14px 0; }
-    .white-box {
-      background: #fffdf7;
-      border: 2px solid #d4af37;
-      border-radius: 14px;
-      padding: 9px 12px;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.05);
-    }
+    .white-box { background: #fffdf7; border: 2px solid #d4af37; border-radius: 14px; padding: 9px 12px; box-shadow: 0 3px 8px rgba(0,0,0,0.05); }
     .grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .stat-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #fffdf7;
-      border: 2px solid #d4af37;
-      border-radius: 14px;
-      padding: 8px 10px;
-    }
-    .ic-dot {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      font-weight: bold;
-      flex-shrink: 0;
-    }
+    .stat-card { display: flex; justify-content: space-between; align-items: center; background: #fffdf7; border: 2px solid #d4af37; border-radius: 14px; padding: 8px 10px; }
+    .ic-dot { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: bold; flex-shrink: 0; }
     .p-row { display: flex; justify-content: space-between; align-items: center; margin: 5px 0; }
     .p-bar { width: 52%; height: 8px; background: #e5e7eb; border-radius: 10px; overflow: hidden; }
     .p-fill { height: 100%; background: #2e8b57; border-radius: 10px; }
-    .send-btn {
-      width: 100%;
-      background: linear-gradient(180deg, var(--c1), var(--c2));
-      color: #ffffff;
-      border: 2.5px solid #d4af37;
-      border-radius: 50px;
-      padding: 10px;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: bold;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-      cursor: pointer;
-    }
+    .send-btn { width: 100%; background: linear-gradient(180deg, var(--c1), var(--c2)); color: #fff; border: 2.5px solid #d4af37; border-radius: 50px; padding: 10px; font-family: inherit; font-size: 16px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.25); cursor: pointer; }
     .inp-inline { border: none; background: transparent; font-family: inherit; font-weight: bold; color: #111; }
-    @media print {
-      .top-ctrl-box, .color-pill-bar, .send-btn { display: none !important; }
-      body { background: #fff !important; padding: 0 !important; }
-    }
+    @media print { .top-ctrl-box, .color-pill-bar, .send-btn { display: none !important; } body { background: #fff !important; padding: 0 !important; } }
   </style>
 </head>
 <body>
-
   <div class="top-ctrl-box">
     <select class="st-select" onchange="document.getElementById('stName').value=this.value">
       <option value="محمد صلاح الدین اختر خان">1. محمد صلاح الدین اختر خان</option>
@@ -747,7 +43,6 @@
     </select>
     <button class="pdf-gold-btn" onclick="window.print()">🖨️ کارڈ پرنٹ / PDF</button>
   </div>
-
   <div class="color-pill-bar">
     <span style="font-size:13px;font-weight:bold;color:#111;">رنگ بدلیں:</span>
     <button class="c-dot" style="background:#0b3b1e;" onclick="setTheme('#165b33','#0b3b1e','#f8f3e3')"></button>
@@ -759,38 +54,22 @@
     <button class="c-dot" style="background:#181a1e;" onclick="setTheme('#3d424a','#181a1e','#f5f6f7')"></button>
     <button class="c-dot" style="background:#374713;" onclick="setTheme('#6d872c','#374713','#f8fbf0')"></button>
   </div>
-
   <div id="exactReportCard" class="exact-card">
     <div class="arch-box">
       <svg class="arch-svg" viewBox="0 0 400 270" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="goldBorder" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#f9e28b"/>
-            <stop offset="50%" stop-color="#c59b27"/>
-            <stop offset="100%" stop-color="#8c6812"/>
-          </linearGradient>
-        </defs>
+        <defs><linearGradient id="goldBorder" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f9e28b"/><stop offset="50%" stop-color="#c59b27"/><stop offset="100%" stop-color="#8c6812"/></linearGradient></defs>
         <path d="M 14,258 C 34,244 38,218 22,196 C 6,174 6,138 24,116 C 42,96 72,94 84,102 C 78,66 116,46 156,34 C 180,26 192,15 200,5 C 208,15 220,26 244,34 C 284,46 322,66 316,102 C 328,94 358,96 376,116 C 394,138 394,174 378,196 C 362,218 366,244 386,258 Z" fill="url(#goldBorder)"/>
         <path id="archFill" d="M 24,251 C 41,238 45,215 30,194 C 15,174 15,141 31,121 C 47,103 74,101 89,110 C 84,74 120,54 158,42 C 181,34 193,23 200,14 C 207,23 219,34 242,42 C 280,54 316,74 311,110 C 326,101 353,103 369,121 C 385,141 385,174 370,194 C 355,215 359,238 376,251 Z" fill="#0b3b1e"/>
         <path d="M 31,245 C 46,233 50,212 36,192 C 22,174 22,144 37,126 C 51,109 76,108 93,117 C 89,81 123,61 160,49 C 182,41 193,31 200,22 C 207,31 218,41 240,49 C 277,61 311,81 307,117 C 324,108 349,109 363,126 C 378,144 378,174 364,192 C 350,212 354,233 369,245 Z" fill="none" stroke="#f6e08b" stroke-width="1.8"/>
-        <g fill="none" stroke="#f6e08b" stroke-width="1.6" opacity="0.72">
-          <circle cx="52" cy="148" r="14"/>
-          <circle cx="348" cy="148" r="14"/>
-          <path d="M 44,148 Q 52,136 60,148 Q 52,160 44,148 Z"/>
-          <path d="M 340,148 Q 348,136 356,148 Q 348,160 340,148 Z"/>
-        </g>
+        <g fill="none" stroke="#f6e08b" stroke-width="1.6" opacity="0.72"><circle cx="52" cy="148" r="14"/><circle cx="348" cy="148" r="14"/><path d="M 44,148 Q 52,136 60,148 Q 52,160 44,148 Z"/><path d="M 340,148 Q 348,136 356,148 Q 348,160 340,148 Z"/></g>
       </svg>
-
       <div class="arch-text">
-        <div class="logo-circle">
-          <img src="./MK_Logo_Small.png" alt="M.K" onerror="this.style.display='none';this.parentElement.innerHTML='🕌';">
-        </div>
+        <div class="logo-circle"><img src="./MK_Logo_Small.png" alt="M.K" onerror="this.remove();">M.K</div>
         <div style="color:#fce38a;font-size:24px;font-weight:bold;line-height:1.4;text-shadow:0 2px 4px rgba(0,0,0,0.5);">مکتب فیض ابوسفیان</div>
-        <div style="color:#ffffff;font-size:12px;">والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ</div>
+        <div style="color:#fff;font-size:12px;">والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ</div>
         <input value="دسمبر 2026" style="background:transparent;border:none;color:#fce38a;text-align:center;font-family:inherit;font-size:13px;font-weight:bold;width:130px;">
       </div>
     </div>
-
     <div class="inner-pad">
       <div class="white-box" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <div>
@@ -799,26 +78,12 @@
         </div>
         <div style="width:42px;height:42px;border-radius:50%;background:#e9efe6;border:2px solid #165b33;display:flex;align-items:center;justify-content:center;font-size:22px;color:#165b33;">👤</div>
       </div>
-
       <div class="grid-4">
-        <div class="stat-card">
-          <div><div style="font-size:12px;color:#222;">کل حاضری:</div><input value="0" style="width:50px;border:none;background:transparent;font-size:19px;font-weight:bold;color:#157347;font-family:sans-serif;"></div>
-          <div class="ic-dot" style="background:#198754;color:#fff;">✓</div>
-        </div>
-        <div class="stat-card">
-          <div><div style="font-size:12px;color:#222;">غیر حاضری:</div><input value="0" style="width:50px;border:none;background:transparent;font-size:19px;font-weight:bold;color:#dc3545;font-family:sans-serif;"></div>
-          <div class="ic-dot" style="background:#dc3545;color:#fff;">✕</div>
-        </div>
-        <div class="stat-card">
-          <div><div style="font-size:12px;color:#222;">ایامِ رخصت:</div><input value="0" style="width:50px;border:none;background:transparent;font-size:19px;font-weight:bold;color:#d97706;font-family:sans-serif;"></div>
-          <div class="ic-dot" style="background:#fef3c7;color:#d97706;border:1.5px solid #f59e0b;">📅</div>
-        </div>
-        <div class="stat-card">
-          <div><div style="font-size:12px;color:#222;">ماہانہ امتحان:</div><input value="85 / 100" style="width:78px;border:none;background:transparent;font-size:17px;font-weight:bold;color:#111;font-family:sans-serif;direction:ltr;"></div>
-          <div class="ic-dot" style="background:#f3f4f6;color:#4b5563;border:1.5px solid #d4af37;">📝</div>
-        </div>
+        <div class="stat-card"><div><div style="font-size:12px;color:#222;">کل حاضری:</div><input value="0" style="width:50px;border:none;background:transparent;font-size:19px;font-weight:bold;color:#157347;font-family:sans-serif;"></div><div class="ic-dot" style="background:#198754;color:#fff;">✓</div></div>
+        <div class="stat-card"><div><div style="font-size:12px;color:#222;">غیر حاضری:</div><input value="0" style="width:50px;border:none;background:transparent;font-size:19px;font-weight:bold;color:#dc3545;font-family:sans-serif;"></div><div class="ic-dot" style="background:#dc3545;color:#fff;">✕</div></div>
+        <div class="stat-card"><div><div style="font-size:12px;color:#222;">ایامِ رخصت:</div><input value="0" style="width:50px;border:none;background:transparent;font-size:19px;font-weight:bold;color:#d97706;font-family:sans-serif;"></div><div class="ic-dot" style="background:#fef3c7;color:#d97706;border:1.5px solid #f59e0b;">📅</div></div>
+        <div class="stat-card"><div><div style="font-size:12px;color:#222;">ماہانہ امتحان:</div><input value="85 / 100" style="width:78px;border:none;background:transparent;font-size:17px;font-weight:bold;color:#111;font-family:sans-serif;direction:ltr;"></div><div class="ic-dot" style="background:#f3f4f6;color:#4b5563;border:1.5px solid #d4af37;">📝</div></div>
       </div>
-
       <div class="white-box" style="margin-bottom:12px;">
         <div style="text-align:center;font-weight:bold;color:#111;font-size:15px;margin-bottom:8px;">تعلیمی نصاب و کارکردگی</div>
         <div class="p-row"><span style="font-size:12px;font-weight:bold;width:45px;">حاضری</span><div class="p-bar"><div class="p-fill" style="width:92%;"></div></div><span style="color:#d4af37;font-size:13px;">★★★★★</span></div>
@@ -829,35 +94,12 @@
           <div>💬 <b>کیفیت:</b> <input class="inp-inline" style="width:80%;font-size:11px;font-weight:normal;" value="ماشاء اللہ حاضری اور پڑھائی بہترین ہے"></div>
         </div>
       </div>
-
       <button class="send-btn" onclick="shareExactCard()">والدین کو رپورٹ بھیجیں 💬</button>
     </div>
   </div>
-
   <script>
-    function setTheme(c1, c2, bg) {
-      document.documentElement.style.setProperty('--c1', c1);
-      document.documentElement.style.setProperty('--c2', c2);
-      document.documentElement.style.setProperty('--bg', bg);
-      document.getElementById('archFill').setAttribute('fill', c2);
-    }
-    async function shareExactCard() {
-      const el = document.getElementById('exactReportCard');
-      const canvas = await html2canvas(el, { scale: 2, useCORS: true });
-      canvas.toBlob(async (blob) => {
-        const file = new File([blob], 'Maktab-Report-Card.png', { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: 'مکتب فیض ابوسفیان - رپورٹ کارڈ' });
-        } else {
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = 'Maktab-Report-Card.png';
-          a.click();
-        }
-      });
-    }
+    function setTheme(c1, c2, bg) { document.documentElement.style.setProperty('--c1', c1); document.documentElement.style.setProperty('--c2', c2); document.documentElement.style.setProperty('--bg', bg); document.getElementById('archFill').setAttribute('fill', c2); }
+    async function shareExactCard() { const el = document.getElementById('exactReportCard'); const canvas = await html2canvas(el, { scale: 2, useCORS: true }); canvas.toBlob(async (blob) => { const file = new File([blob], 'Maktab-Report-Card.png', { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'مکتب فیض ابوسفیان - رپورٹ کارڈ' }); } else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Maktab-Report-Card.png'; a.click(); } }); }
   </script>
-</body>
-</html>
 </body>
 </html>
