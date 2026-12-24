@@ -2382,6 +2382,372 @@ init();
     }
   }, 400);
 </script>
+<script src="https://cloudflare.com"></script>
+<style>
+  :root {
+    --m-c1: #16794a;
+    --m-c2: #093d23;
+    --m-bg: #f8f3e3;
+  }
+
+  /* پرانے تمام کارڈز چھپائیں */
+  #repCardBox, #royalCardBox, #trueRoyalBox, #royalArchCard, .no-print-btn {
+    display: none !important;
+  }
+
+  /* 1. پوری ایپ کا الٹرا ایچ ڈی 3D محرابی تھیم */
+  body {
+    background-color: var(--m-bg) !important;
+    background-image: radial-gradient(#d4af37 0.8px, transparent 0.8px), radial-gradient(#c59b27 0.8px, var(--m-bg) 0.8px) !important;
+    background-size: 26px 26px !important;
+    background-position: 0 0, 13px 13px !important;
+  }
+  .header-3d {
+    background: linear-gradient(160deg, var(--m-c1) 0%, var(--m-c2) 100%) !important;
+    border-bottom: 5px solid #e6c15a !important;
+    border-radius: 0 0 50% 50% / 0 0 34px 34px !important;
+    box-shadow: 0 12px 26px rgba(0,0,0,0.32), inset 0 2px 5px rgba(255,255,255,0.3) !important;
+  }
+  .card-3d {
+    background: linear-gradient(145deg, #ffffff 0%, #fbf7eb 100%) !important;
+    border: 2.5px solid #d4af37 !important;
+    border-radius: 42px 42px 20px 20px !important;
+    box-shadow: 0 10px 22px rgba(11,70,40,0.14), inset 0 2px 3px rgba(255,255,255,0.95) !important;
+  }
+  .stat-pill {
+    background: linear-gradient(160deg, #ffffff 0%, #f7efd7 100%) !important;
+    border: 2px solid #d4af37 !important;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.12) !important;
+  }
+  .bottom-nav {
+    background: linear-gradient(180deg, #ffffff 0%, #f5eedc 100%) !important;
+    border-top: 3px solid #d4af37 !important;
+    box-shadow: 0 -6px 18px rgba(0,0,0,0.15) !important;
+  }
+
+  /* 2. نوکدار سنہری محراب رپورٹ کارڈ */
+  #exactImageMehrab {
+    max-width: 390px;
+    margin: 14px auto;
+    border: 4px solid #c59b27;
+    border-radius: 32px;
+    background-color: var(--m-bg);
+    background-image: radial-gradient(#d4af37 0.85px, transparent 0.85px), radial-gradient(#c59b27 0.85px, var(--m-bg) 0.85px);
+    background-size: 26px 26px;
+    background-position: 0 0, 13px 13px;
+    box-shadow: inset 0 0 0 4px #ffffff, inset 0 0 0 6px #d4af37, 0 15px 35px rgba(0,0,0,0.3);
+    overflow: hidden;
+    padding: 8px 8px 16px;
+    direction: rtl;
+    font-family: 'Noto Nastaliq Urdu', serif;
+  }
+  .mehrab-gold-shell {
+    background: linear-gradient(135deg, #f9e28b 0%, #c59b27 50%, #8c6812 100%);
+    padding: 5px;
+    clip-path: polygon(50% 0%, 72% 11%, 91% 22%, 100% 38%, 100% 100%, 0% 100%, 0% 38%, 9% 22%, 28% 11%);
+    border-radius: 18px 18px 12px 12px;
+  }
+  .mehrab-green-inner {
+    background: radial-gradient(circle at top, var(--m-c1) 0%, var(--m-c2) 85%);
+    padding: 26px 14px 22px;
+    text-align: center;
+    clip-path: polygon(50% 1%, 71% 12%, 90% 23%, 99% 38%, 99% 99%, 1% 99%, 1% 38%, 10% 23%, 29% 12%);
+    border-bottom: 4px solid #e6c15a;
+  }
+  .m-pill-card {
+    background: #fffdf7;
+    border: 2px solid #d4af37;
+    border-radius: 14px;
+    padding: 9px 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+  }
+  .m-stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fffdf7;
+    border: 2px solid #d4af37;
+    border-radius: 14px;
+    padding: 8px 10px;
+  }
+  .m-ic-round {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+
+  /* 3. آٹھ (8) شاہی ڈیزائنوں والی سندِ فراغت */
+  #sanadModal8 {
+    display: none; position: fixed; inset: 0; z-index: 99999;
+    background: rgba(0,0,0,0.82); overflow-y: auto; padding: 14px 10px 75px;
+    direction: rtl; font-family: 'Noto Nastaliq Urdu', serif;
+  }
+  .sn8-panel {
+    max-width: 440px; margin: 0 auto; background: #fffdf7;
+    border: 3px solid #d4af37; border-radius: 22px; padding: 15px;
+  }
+  .sn8-inp {
+    width: 100%; padding: 8px 10px; margin: 4px 0 8px;
+    border: 1.5px solid #d4af37; border-radius: 10px; font-family: inherit; font-size: 13px;
+  }
+  .sn8-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin: 6px 0 12px;
+  }
+  .sn8-btn {
+    padding: 6px 2px; border-radius: 9px; border: 1.5px solid #d4af37;
+    background: #fff; font-size: 10px; font-weight: bold; cursor: pointer; color: #0b4628;
+  }
+  .sn8-btn.active { background: #0b4628; color: #fce38a; }
+
+  #sn8Canvas {
+    padding: 20px 14px; text-align: center; margin: 10px 0; transition: 0.3s; position: relative;
+  }
+  /* 1. شاہی سبز محراب */
+  .sd-1 { background: radial-gradient(circle at top, #187a4b, #093b21); border: 5px solid #d4af37; border-radius: 150px 150px 18px 18px; box-shadow: inset 0 0 0 3px #fce38a; color: #fff; }
+  /* 2. شاہی نیلا گنبد */
+  .sd-2 { background: radial-gradient(circle at top, #1e5ea8, #0b264a); border: 5px double #f6e08b; border-radius: 130px 130px 20px 20px; box-shadow: inset 0 0 0 3px #d4af37; color: #fff; }
+  /* 3. عنابی کلاسک عثمانی */
+  .sd-3 { background: radial-gradient(circle at top, #8f1d34, #4a0b18); border: 6px ridge #d4af37; border-radius: 24px; box-shadow: inset 0 0 0 3px #f6e08b; color: #fff; }
+  /* 4. فیروزی اندلسی */
+  .sd-4 { background: radial-gradient(circle at top, #138a8a, #064242); border: 5px solid #e6c15a; border-radius: 90px 90px 24px 24px; box-shadow: inset 0 0 0 3px #fff; color: #fff; }
+  /* 5. سفید و سنہری منڈلا */
+  .sd-5 { background: radial-gradient(circle, #ffffff 55%, #f5ebd1 100%); border: 6px double #b8860b; border-radius: 140px 140px 18px 18px; box-shadow: inset 0 0 0 3px #0b4628; color: #0b4628; }
+  /* 6. مغلیہ کتھئی */
+  .sd-6 { background: linear-gradient(160deg, #6e471b, #382209); border: 5px solid #f6e08b; border-radius: 20px; box-shadow: inset 0 0 0 4px #c59b27; color: #fffdf7; }
+  /* 7. شاہی جامنی ستون */
+  .sd-7 { background: radial-gradient(circle at top, #68289e, #310e4f); border: 5px double #fce38a; border-radius: 110px 110px 18px 18px; color: #fff; }
+  /* 8. سیاہ و سنہری خطاطی */
+  .sd-8 { background: radial-gradient(circle at center, #2b2e33, #111214); border: 5px solid #d4af37; border-radius: 22px; box-shadow: inset 0 0 0 3px #fce38a; color: #fce38a; }
+</style>
+
+<!-- آٹھ ڈیزائنوں والی سند کا پینل -->
+<div id="sanadModal8">
+  <div class="sn8-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #d4af37;padding-bottom:6px;margin-bottom:8px;">
+      <span style="font-size:16px;font-weight:bold;color:#0b4628;">🎓 سندِ فراغت (8 شاہی ڈیزائن)</span>
+      <button onclick="document.getElementById('sanadModal8').style.display='none'" style="background:#dc3545;color:#fff;border:none;border-radius:50%;width:28px;height:28px;font-weight:bold;cursor:pointer;">✕</button>
+    </div>
+
+    <div class="sn8-grid">
+      <button class="sn8-btn active" onclick="pickSn8(1,this)">1. سبز محراب</button>
+      <button class="sn8-btn" onclick="pickSn8(2,this)">2. نیلا گنبد</button>
+      <button class="sn8-btn" onclick="pickSn8(3,this)">3. عنابی عثمانی</button>
+      <button class="sn8-btn" onclick="pickSn8(4,this)">4. فیروزی اندلس</button>
+      <button class="sn8-btn" onclick="pickSn8(5,this)">5. سفید منڈلا</button>
+      <button class="sn8-btn" onclick="pickSn8(6,this)">6. مغلیہ کتھئی</button>
+      <button class="sn8-btn" onclick="pickSn8(7,this)">7. شاہی جامنی</button>
+      <button class="sn8-btn" onclick="pickSn8(8,this)">8. سیاہ و سونا</button>
+    </div>
+
+    <input id="in8Name" class="sn8-inp" placeholder="طالب علم کا نام (مثلاً: محمد صلاح الدین)" oninput="syncSn8()">
+    <input id="in8Father" class="sn8-inp" placeholder="ولدیت (مثلاً: اختر خان)" oninput="syncSn8()">
+    <input id="in8Course" class="sn8-inp" value="تکمیلِ ناظرہ قرآن مجید و دینیات" oninput="syncSn8()">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+      <input id="in8Date" class="sn8-inp" value="دسمبر 2026" oninput="syncSn8()">
+      <input id="in8Sign" class="sn8-inp" value="مہتمم مکتب فیض ابوسفیان" oninput="syncSn8()">
+    </div>
+
+    <div id="sn8Canvas" class="sd-1">
+      <div style="width:54px;height:54px;margin:0 auto 5px;border-radius:50%;background:#0e3d20;border:2.5px solid #f6e08b;overflow:hidden;display:flex;align-items:center;justify-content:center;">
+        <img src="./MK_Logo_Small.png" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#f6e08b;font-weight:bold;font-size:14px>M.K</span>';">
+      </div>
+      <div style="font-size:20px;font-weight:bold;color:#fce38a;text-shadow:0 1px 3px rgba(0,0,0,0.45);">مکتب فیض ابوسفیان</div>
+      <div style="font-size:11px;opacity:0.92;">بلال مسجد، داناپور</div>
+      <div style="display:inline-block;background:#d4af37;color:#0b4628;padding:2px 15px;border-radius:50px;font-size:12px;font-weight:bold;margin:6px 0;">سندِ فراغت و اعزاز</div>
+      <div style="font-size:12px;line-height:1.95;padding:2px 6px;">
+        تصدیق کی جاتی ہے کہ عزیزِ محترم<br>
+        <span id="out8Name" style="font-size:16px;font-weight:bold;border-bottom:1.5px dashed #d4af37;padding:0 10px;">محمد صلاح الدین</span><br>
+        بن <span id="out8Father" style="font-weight:bold;">اختر خان</span> نے اس مکتب سے<br>
+        <span id="out8Course" style="font-size:14px;font-weight:bold;color:#fce38a;">تکمیلِ ناظرہ قرآن مجید و دینیات</span><br>
+        مکمل کامیابی اور حسنِ اخلاق کے ساتھ حاصل کی۔
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px;padding-top:6px;border-top:1px dashed #d4af37;font-size:11px;">
+        <div>تاریخ: <span id="out8Date">دسمبر 2026</span></div>
+        <div style="width:36px;height:36px;border-radius:50%;border:1.5px solid #d4af37;display:flex;align-items:center;justify-content:center;font-size:9px;color:#d4af37;">مہر مکتب</div>
+        <div><span id="out8Sign">مہتمم مکتب فیض ابوسفیان</span></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+      <button onclick="saveSn8Png()" style="background:linear-gradient(135deg,#16794a,#093d23);color:#fff;border:2px solid #d4af37;border-radius:50px;padding:10px;font-size:13px;font-weight:bold;cursor:pointer;">📲 سند بھیجیں / محفوظ</button>
+      <button onclick="window.print()" style="background:#f8f1dc;color:#0b4628;border:2px solid #d4af37;border-radius:50px;padding:10px;font-size:13px;font-weight:bold;cursor:pointer;">🖨️ پرنٹ کریں</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.applyMasterTheme = function(c1, c2, bg) {
+    document.documentElement.style.setProperty('--m-c1', c1);
+    document.documentElement.style.setProperty('--m-c2', c2);
+    document.documentElement.style.setProperty('--m-bg', bg);
+    const inner = document.getElementById('mehrabInnerBg');
+    const card = document.getElementById('exactImageMehrab');
+    if (inner) inner.style.background = `radial-gradient(circle at top, ${c1} 0%, ${c2} 85%)`;
+    if (card) card.style.backgroundColor = bg;
+  };
+
+  function pickSn8(n, btn) {
+    document.getElementById('sn8Canvas').className = 'sd-' + n;
+    document.querySelectorAll('.sn8-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
+
+  function syncSn8() {
+    document.getElementById('out8Name').textContent = document.getElementById('in8Name').value || 'محمد صلاح الدین';
+    document.getElementById('out8Father').textContent = document.getElementById('in8Father').value || 'اختر خان';
+    document.getElementById('out8Course').textContent = document.getElementById('in8Course').value || 'تکمیلِ ناظرہ قرآن مجید';
+    document.getElementById('out8Date').textContent = document.getElementById('in8Date').value || 'دسمبر 2026';
+    document.getElementById('out8Sign').textContent = document.getElementById('in8Sign').value || 'مہتمم مکتب';
+  }
+
+  async function saveSn8Png() {
+    const area = document.getElementById('sn8Canvas');
+    if (typeof html2canvas === 'undefined') return;
+    const canvas = await html2canvas(area, { scale: 2, useCORS: true });
+    canvas.toBlob(async (blob) => {
+      const name = document.getElementById('in8Name').value || 'Sanad';
+      const file = new File([blob], `${name}-Sanad.png`, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'سندِ فراغت - مکتب فیض ابوسفیان' });
+      } else {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${name}-Sanad.png`;
+        a.click();
+      }
+    });
+  }
+
+  setInterval(() => {
+    // 1. کل تعداد طلباء کے ساتھ کل فارغین طلباء کا خانہ
+    const allPill = document.getElementById('allCnt')?.closest('.stat-pill');
+    if (allPill && !document.getElementById('farighPill')) {
+      const savedF = localStorage.getItem('mk_farigh_cnt') || '0';
+      const fPill = document.createElement('div');
+      fPill.id = 'farighPill';
+      fPill.className = 'stat-pill';
+      fPill.innerHTML = `<label>🎓 کل فارغین طلباء</label><input type="number" id="cntFarigh" value="${savedF}" onchange="localStorage.setItem('mk_farigh_cnt', this.value)">`;
+      allPill.parentNode.insertBefore(fPill, allPill.nextSibling);
+    }
+
+    // 2. نیچے مینو میں سند بٹن
+    const nav = document.querySelector('.bottom-nav');
+    if (nav && !document.getElementById('navSanadBtn')) {
+      const sBtn = document.createElement('button');
+      sBtn.id = 'navSanadBtn';
+      sBtn.className = 'nav-item';
+      sBtn.innerHTML = '<span>🎓</span>سند';
+      sBtn.onclick = () => { document.getElementById('sanadModal8').style.display = 'block'; };
+      nav.insertBefore(sBtn, nav.children[3] || null);
+    }
+
+    // 3. اوپر 8 رنگوں والا بار
+    const hdr = document.querySelector('.header-3d');
+    if (hdr && !document.getElementById('globalColorBar')) {
+      const bar = document.createElement('div');
+      bar.id = 'globalColorBar';
+      bar.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;padding:6px 10px;background:#fff;border-radius:50px;border:1.5px solid #d4af37;max-width:390px;margin:8px auto;box-shadow:0 3px 10px rgba(0,0,0,0.1);';
+      const cols = [
+        ['#16794a','#093d23','#f8f3e3'], ['#1d5aa6','#0d2b52','#f4f8fc'],
+        ['#9c1f38','#590f1e','#fdf5f6'], ['#a67324','#593b0e','#fcf9f2'],
+        ['#6f2da8','#381354','#f9f5fc'], ['#149494','#084747','#f2fcfc'],
+        ['#434852','#1a1c20','#f7f7f8'], ['#6d872c','#374713','#f9fcf2']
+      ];
+      bar.innerHTML = '<span style="font-size:11px;color:#0b4628;font-weight:bold;">رنگ بدلیں:</span>' +
+        cols.map(c => `<button onclick="applyMasterTheme('${c[0]}','${c[1]}','${c[2]}')" style="width:22px;height:22px;border-radius:50%;background:${c[0]};border:2px solid #d4af37;cursor:pointer;"></button>`).join('');
+      hdr.parentNode.insertBefore(bar, hdr.nextSibling);
+    }
+
+    // 4. نوکدار محراب رپورٹ کارڈ
+    const oldTarget = document.getElementById('repCardBox');
+    if (oldTarget && !document.getElementById('exactImageMehrab')) {
+      const mCard = document.createElement('div');
+      mCard.id = 'exactImageMehrab';
+      mCard.innerHTML = `
+        <div class="mehrab-gold-shell">
+          <div id="mehrabInnerBg" class="mehrab-green-inner">
+            <div style="width:62px;height:62px;margin:10px auto 4px;border-radius:50%;background:#0e3d20;border:2.5px solid #f6e08b;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,0.4);">
+              <img src="./MK_Logo_Small.png" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#f6e08b;font-weight:bold;font-size:16px>M.K</span>';">
+            </div>
+            <div style="color:#fce38a;font-size:24px;font-weight:bold;line-height:1.45;text-shadow:0 2px 4px rgba(0,0,0,0.5);">مکتب فیض ابوسفیان</div>
+            <div style="color:#ffffff;font-size:12px;">والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ</div>
+            <div id="emMonth" style="color:#fce38a;font-size:13px;font-weight:bold;margin-top:2px;"></div>
+          </div>
+        </div>
+        <div style="padding:10px 6px 2px;">
+          <div class="m-pill-card" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div>
+              <div style="font-size:15px;font-weight:bold;color:#111;">نام: <span id="emName">-</span></div>
+              <div style="font-size:12px;color:#444;">رول نمبر: <span id="emRoll">1</span></div>
+            </div>
+            <div style="width:42px;height:42px;border-radius:50%;background:#e9efe6;border:2px solid #165b33;display:flex;align-items:center;justify-content:center;font-size:22px;color:#165b33;">👤</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+            <div class="m-stat-item">
+              <div style="text-align:right;"><div style="font-size:12px;color:#222;">کل حاضری:</div><div id="emP" style="font-size:19px;font-weight:bold;color:#157347;font-family:sans-serif;">0</div></div>
+              <div class="m-ic-round" style="background:#198754;color:#fff;">✓</div>
+            </div>
+            <div class="m-stat-item">
+              <div style="text-align:right;"><div style="font-size:12px;color:#222;">غیر حاضری:</div><div id="emA" style="font-size:19px;font-weight:bold;color:#dc3545;font-family:sans-serif;">0</div></div>
+              <div class="m-ic-round" style="background:#dc3545;color:#fff;">✕</div>
+            </div>
+            <div class="m-stat-item">
+              <div style="text-align:right;"><div style="font-size:12px;color:#222;">ایامِ رخصت:</div><div id="emL" style="font-size:19px;font-weight:bold;color:#d97706;font-family:sans-serif;">0</div></div>
+              <div class="m-ic-round" style="background:#fef3c7;color:#d97706;border:1.5px solid #f59e0b;">📅</div>
+            </div>
+            <div class="m-stat-item">
+              <div style="text-align:right;"><div style="font-size:12px;color:#222;">ماہانہ امتحان:</div><div id="emMk" style="font-size:18px;font-weight:bold;color:#111;font-family:sans-serif;">0/100</div></div>
+              <div class="m-ic-round" style="background:#f3f4f6;color:#4b5563;border:1.5px solid #d4af37;">📝</div>
+            </div>
+          </div>
+          <div class="m-pill-card" style="margin-bottom:12px;">
+            <div style="text-align:center;font-weight:bold;color:#111;font-size:14px;margin-bottom:8px;">تعلیمی نصاب و کارکردگی</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:5px 0;">
+              <span style="font-size:12px;font-weight:bold;color:#222;width:45px;">حاضری</span>
+              <div style="width:52%;height:8px;background:#e5e7eb;border-radius:10px;overflow:hidden;"><div id="emB1" style="height:100%;background:#2e8b57;width:90%;"></div></div>
+              <span style="color:#d4af37;font-size:13px;">★★★★★</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:5px 0;">
+              <span style="font-size:12px;font-weight:bold;color:#222;width:45px;">امتحان</span>
+              <div style="width:52%;height:8px;background:#e5e7eb;border-radius:10px;overflow:hidden;"><div id="emB2" style="height:100%;background:#2e8b57;width:85%;"></div></div>
+              <span style="color:#d4af37;font-size:13px;">★★★★★</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:5px 0;">
+              <span style="font-size:12px;font-weight:bold;color:#222;width:45px;">اخلاق</span>
+              <div style="width:52%;height:8px;background:#e5e7eb;border-radius:10px;overflow:hidden;"><div style="height:100%;background:#2e8b57;width:95%;"></div></div>
+              <span style="color:#d4af37;font-size:13px;">★★★★★</span>
+            </div>
+            <div style="font-size:11px;margin-top:6px;border-top:1px dashed #d4af37;padding-top:4px;color:#333;">
+              <div>📖 <b>نصاب:</b> <span id="emSyl">-</span></div>
+              <div>💬 <b>کیفیت:</b> <span id="emNote">-</span></div>
+            </div>
+          </div>
+          <button onclick="shareReportWA()" style="width:100%;background:linear-gradient(180deg,#1b6b3a,#0e4222);color:#ffffff;border:2.5px solid #d4af37;border-radius:50px;padding:10px;font-size:16px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,0.25);cursor:pointer;">والدین کو رپورٹ بھیجیں 💬</button>
+        </div>
+      `;
+      oldTarget.parentNode.insertBefore(mCard, oldTarget);
+    }
+
+    if (document.getElementById('exactImageMehrab')) {
+      const sel = document.getElementById('repStSel');
+      document.getElementById('emName').textContent = document.getElementById('rcName')?.textContent || '-';
+      document.getElementById('emRoll').textContent = sel ? (sel.selectedIndex + 1) : '1';
+      document.getElementById('emMonth').textContent = document.getElementById('rcMonth')?.textContent || '';
+      document.getElementById('emP').textContent = document.getElementById('rcP')?.textContent || '0';
+      document.getElementById('emA').textContent = document.getElementById('rcA')?.textContent || '0';
+      document.getElementById('emL').textContent = document.getElementById('rcL')?.textContent || '0';
+      document.getElementById('emMk').textContent = document.getElementById('rcExamSum')?.textContent || '0/100';
+      document.getElementById('emSyl').textContent = document.getElementById('rcSylSum')?.textContent || '-';
+      document.getElementById('emNote').textContent = document.getElementById('rcNoteSum')?.textContent || '-';
+    }
+  }, 400);
+</script>
 
 </body>
 </html>
