@@ -939,7 +939,8 @@ init();
   function printFullMonth() {
     const tbl = document.querySelector('table');
     if (tbl) {
-      const pageW = 1050;
+      const pageW = window.innerWidth > window.innerHeight ? 1050 : 620;
+
       const tblW = tbl.scrollWidth || 1400;
       tbl.style.zoom = tblW > pageW ? (pageW / tblW).toFixed(2) : 1;
     }
@@ -948,6 +949,12 @@ init();
   const pBtn = document.querySelector('.no-print-btn');
   if (pBtn) { pBtn.setAttribute('onclick', 'printFullMonth()'); }
 </script>
+<style>
+  @media print {
+    table { width: 100% !important; table-layout: auto !important; }
+    th, td { padding: 1px 2px !important; font-size: 8px !important; min-width: 0 !important; }
+  }
+</style>
 
 </body>
 </html>
