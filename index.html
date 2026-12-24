@@ -2748,6 +2748,73 @@ init();
     }
   }, 400);
 </script>
+<style>
+  .mehrab-gold-shell, .mehrab-green-inner {
+    clip-path: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+  .true-dome-wrap {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 24px 24px 0 0;
+  }
+  .true-dome-svg {
+    width: 100%;
+    height: 255px;
+    display: block;
+  }
+  .true-dome-inner {
+    position: absolute;
+    top: 14px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 0 20px;
+  }
+</style>
+
+<script>
+  setInterval(() => {
+    const shell = document.querySelector('.mehrab-gold-shell');
+    if (!shell || shell.dataset.domeFixed === '1') return;
+    shell.dataset.domeFixed = '1';
+
+    const mTxt = document.getElementById('emMonth')?.textContent || 'دسمبر 2026';
+    shell.innerHTML = `
+      <div class="true-dome-wrap">
+        <svg class="true-dome-svg" viewBox="0 0 400 265" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="gBorder" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f9e28b"/>
+              <stop offset="50%" stop-color="#c59b27"/>
+              <stop offset="100%" stop-color="#8c6812"/>
+            </linearGradient>
+          </defs>
+          <!-- سنہری محرابی کمان -->
+          <path d="M 8,260 L 8,118 C 8,68 95,48 155,34 C 180,28 192,16 200,5 C 208,16 220,28 245,34 C 305,48 392,68 392,118 L 392,260 Z" fill="url(#gBorder)"/>
+          <!-- گہرا شاہی سبز محراب -->
+          <path id="mehrabInnerBg" d="M 15,254 L 15,121 C 15,74 99,55 157,41 C 181,35 193,23 200,13 C 207,23 219,35 243,41 C 301,55 385,74 385,121 L 385,254 Z" fill="#134e2a"/>
+          <!-- اندرونی باریک سنہری لکیر -->
+          <path d="M 21,248 L 21,124 C 21,80 103,61 159,47 C 182,41 193,30 200,20 C 207,30 218,41 241,47 C 297,61 379,80 379,124 L 379,248 Z" fill="none" stroke="#f6e08b" stroke-width="2"/>
+          <!-- دونوں کونوں کے بیل بوٹے -->
+          <path d="M 26,115 C 32,82 68,72 95,68 C 68,85 52,102 44,126 Z" fill="#d4af37" opacity="0.55"/>
+          <path d="M 374,115 C 368,82 332,72 305,68 C 332,85 348,102 356,126 Z" fill="#d4af37" opacity="0.55"/>
+        </svg>
+        <div class="true-dome-inner">
+          <div style="width:62px;height:62px;margin:16px auto 4px;border-radius:50%;background:#0e3d20;border:2.5px solid #f6e08b;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,0.4);">
+            <img src="./MK_Logo_Small.png" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#f6e08b;font-weight:bold;font-size:16px>M.K</span>';">
+          </div>
+          <div style="color:#fce38a;font-size:24px;font-weight:bold;line-height:1.45;text-shadow:0 2px 4px rgba(0,0,0,0.5);">مکتب فیض ابوسفیان</div>
+          <div style="color:#ffffff;font-size:12px;">والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ</div>
+          <div id="emMonth" style="color:#fce38a;font-size:13px;font-weight:bold;margin-top:2px;">${mTxt}</div>
+        </div>
+      </div>
+    `;
+  }, 400);
+</script>
 
 </body>
 </html>
