@@ -1188,6 +1188,93 @@ init();
     document.getElementById('ryBF2').style.width = Math.min(100, parseInt(mk) || 85) + '%';
   }, 500);
 </script>
+<style>
+  @media print {
+    @page { size: A4 landscape; margin: 2mm; }
+    body * { visibility: hidden !important; }
+    table, table * { visibility: visible !important; }
+    table {
+      position: fixed !important;
+      top: 0 !important;
+      right: 0 !important;
+      width: 1450px !important;
+      transform: scale(0.68) !important;
+      transform-origin: top right !important;
+      border-collapse: collapse !important;
+      background: #fff !important;
+    }
+    th, td { padding: 2px !important; font-size: 9px !important; border: 1px solid #000 !important; }
+  }
+</style>
+
+<script>
+  function forceRoyalUpgrade() {
+    const sel = document.getElementById('repStSel');
+    if (!sel || document.getElementById('royalBoxFinal')) return;
+    const host = sel.closest('div').parentElement;
+    const oldBox = document.getElementById('rcName')?.closest('div[style], div[class]');
+    if (oldBox) oldBox.style.display = 'none';
+
+    const card = document.createElement('div');
+    card.id = 'royalBoxFinal';
+    card.style.cssText = 'max-width:380px;margin:15px auto;border-radius:24px;overflow:hidden;border:3px solid #d4af37;background:#fcf8ee;box-shadow:0 12px 30px rgba(0,0,0,0.25);direction:rtl;font-family:"Noto Nastaliq Urdu",serif;';
+    card.innerHTML = `
+      <div id="capArea" style="background:#fcf8ee;">
+        <div style="background:linear-gradient(160deg,#16794a,#093d23);padding:20px 15px 28px;text-align:center;border-bottom:4px solid #d4af37;border-bottom-left-radius:50% 24px;border-bottom-right-radius:50% 24px;">
+          <div style="width:68px;height:68px;margin:0 auto 8px;border-radius:50%;background:#fff;border:3px solid #d4af37;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:30px;">
+            <img src="./MK_Logo_Small.png" style="width:100%;height:100%;object-fit:cover;" onerror="this.remove();">
+          </div>
+          <div style="color:#fce38a;font-size:23px;font-weight:bold;">مکتب فیض ابوسفیان</div>
+          <div style="color:#e8f5e9;font-size:12px;">والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ</div>
+          <div id="fMonth" style="color:#fce38a;font-size:12px;margin-top:3px;"></div>
+        </div>
+        <div style="padding:14px;">
+          <div style="background:#fff;border:1.5px solid #d4af37;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div>
+              <div style="font-size:14px;font-weight:bold;color:#0b4628;">نام: <span id="fName">-</span></div>
+              <div style="font-size:12px;color:#555;">رول نمبر: <span id="fRoll">1</span></div>
+            </div>
+            <div style="width:40px;height:40px;border-radius:50%;background:#f5edd6;border:1.5px solid #d4af37;display:flex;align-items:center;justify-content:center;font-size:20px;">👤</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;text-align:center;">
+            <div style="background:#fff;border:1px solid #e5d5a8;border-radius:12px;padding:8px;"><div style="font-size:12px;">✅ کل حاضری</div><div id="fP" style="font-size:18px;font-weight:bold;color:#157347;font-family:sans-serif;">0</div></div>
+            <div style="background:#fff;border:1px solid #e5d5a8;border-radius:12px;padding:8px;"><div style="font-size:12px;">❌ غیر حاضری</div><div id="fA" style="font-size:18px;font-weight:bold;color:#dc3545;font-family:sans-serif;">0</div></div>
+            <div style="background:#fff;border:1px solid #e5d5a8;border-radius:12px;padding:8px;"><div style="font-size:12px;">🟡 ایامِ رخصت</div><div id="fL" style="font-size:18px;font-weight:bold;color:#d97706;font-family:sans-serif;">0</div></div>
+            <div style="background:#fff;border:1px solid #e5d5a8;border-radius:12px;padding:8px;"><div style="font-size:12px;">📝 ماہانہ امتحان</div><div id="fMk" style="font-size:18px;font-weight:bold;color:#0b4628;font-family:sans-serif;">0/100</div></div>
+          </div>
+          <div style="background:#fff;border:1.5px solid #d4af37;border-radius:14px;padding:10px 12px;font-size:12px;line-height:1.8;">
+            <div style="text-align:center;font-weight:bold;color:#0b4628;border-bottom:1px solid #eee;margin-bottom:5px;">تعلیمی نصاب و کارکردگی</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span style="color:#e0a800;">★★★★★</span><span>حاضری</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span style="color:#e0a800;">★★★★★</span><span>امتحان</span></div>
+            <div style="margin-top:5px;border-top:1px dashed #d4af37;padding-top:4px;">
+              <div>📖 <b>نصاب:</b> <span id="fSyl">-</span></div>
+              <div>💬 <b>کیفیت:</b> <span id="fNote">-</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:0 14px 14px;">
+        <button onclick="if(typeof shareReportWA==='function')shareReportWA();" style="width:100%;background:linear-gradient(135deg,#198754,#0b4628);color:#fff;border:2px solid #d4af37;border-radius:50px;padding:10px;font-size:15px;font-weight:bold;cursor:pointer;">💬 والدین کو رپورٹ بھیجیں</button>
+      </div>
+    `;
+    host.appendChild(card);
+  }
+
+  setInterval(() => {
+    forceRoyalUpgrade();
+    if (!document.getElementById('royalBoxFinal')) return;
+    const sel = document.getElementById('repStSel');
+    document.getElementById('fName').textContent = document.getElementById('rcName')?.textContent || '-';
+    document.getElementById('fRoll').textContent = sel ? (sel.selectedIndex + 1) : '1';
+    document.getElementById('fMonth').textContent = document.getElementById('rcMonth')?.textContent || '';
+    document.getElementById('fP').textContent = document.getElementById('rcP')?.textContent || '0';
+    document.getElementById('fA').textContent = document.getElementById('rcA')?.textContent || '0';
+    document.getElementById('fL').textContent = document.getElementById('rcL')?.textContent || '0';
+    document.getElementById('fMk').textContent = document.getElementById('rcExamSum')?.textContent || '0/100';
+    document.getElementById('fSyl').textContent = document.getElementById('rcSylSum')?.textContent || '-';
+    document.getElementById('fNote').textContent = document.getElementById('rcNoteSum')?.textContent || '-';
+  }, 500);
+</script>
 
 </body>
 </html>
