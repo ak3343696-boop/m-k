@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maktab-report-v11';
+const CACHE_NAME = 'maktab-report-v7';
 const ASSETS = [
   './',
   './index.html',
