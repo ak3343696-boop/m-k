@@ -3643,6 +3643,19 @@ init();
     display: none !important;
   }
 </style>
+<script>
+  setInterval(() => {
+    const nav = document.querySelector('.bottom-nav');
+    if (nav && !document.getElementById('royalPageBtn')) {
+      const btn = document.createElement('button');
+      btn.id = 'royalPageBtn';
+      btn.className = 'nav-item';
+      btn.innerHTML = '<span>👑</span>شاہی کارڈ';
+      btn.onclick = () => { window.location.href = './royal.html'; };
+      nav.appendChild(btn);
+    }
+  }, 500);
+</script>
 
 </body>
 </html>
