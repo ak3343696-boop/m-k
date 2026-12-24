@@ -700,6 +700,241 @@ init();
     th, td { padding: 2px 3px !important; border: 1px solid #444 !important; white-space: nowrap !important; }
   }
 </style>
+<script src="https://cloudflare.com"></script>
+<style>
+  #royalCardBox {
+    max-width: 400px;
+    margin: 18px auto;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    border: 3px solid #d4af37;
+    background: #fdfaf2;
+    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', sans-serif;
+    direction: rtl;
+  }
+  .rc-top-arch {
+    background: radial-gradient(circle at top, #157347, #0b4628 80%);
+    color: #fff;
+    text-align: center;
+    padding: 20px 15px 28px;
+    border-bottom: 4px solid #d4af37;
+    border-bottom-left-radius: 50% 24px;
+    border-bottom-right-radius: 50% 24px;
+  }
+  .rc-logo-circle {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #d4af37;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  }
+  .rc-title-gold {
+    color: #f6e08b;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 2px 0;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+  }
+  .rc-subtitle {
+    color: #e2e8f0;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  .rc-body-pad {
+    padding: 16px;
+  }
+  .rc-student-banner {
+    background: #fff;
+    border: 1.5px solid #d4af37;
+    border-radius: 14px;
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+  }
+  .rc-grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .rc-stat-box {
+    background: #fff;
+    border: 1px solid #e2d5b5;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .rc-stat-num {
+    font-size: 19px;
+    font-weight: bold;
+    margin-top: 4px;
+  }
+  .rc-perf-box {
+    background: #fff;
+    border: 1.5px solid #d4af37;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .rc-bar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 8px 0;
+    font-size: 12px;
+  }
+  .rc-bar-bg {
+    width: 48%;
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .rc-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #198754, #28a745);
+    border-radius: 10px;
+  }
+  .rc-wa-img-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #157347, #0b4628);
+    color: #fff;
+    border: 2px solid #d4af37;
+    border-radius: 50px;
+    padding: 11px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(11,70,40,0.3);
+  }
+</style>
+
+<script>
+  function upgradeRoyalCard() {
+    const oldCard = document.getElementById('rcName')?.closest('div[style], .card, .rep-card') || document.getElementById('rcName')?.parentElement?.parentElement;
+    if (!oldCard || document.getElementById('royalCardBox')) return;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'royalCardBox';
+    wrap.innerHTML = `
+      <div id="royalCaptureArea" style="background:#fdfaf2;">
+        <div class="rc-top-arch">
+          <div class="rc-logo-circle">🕌</div>
+          <div class="rc-title-gold">مکتب فیض ابوسفیان</div>
+          <div class="rc-subtitle">والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ</div>
+          <div id="ryMonth" style="color:#f6e08b;font-size:12px;margin-top:4px;"></div>
+        </div>
+        <div class="rc-body-pad">
+          <div class="rc-student-banner">
+            <div>
+              <div style="font-size:15px;font-weight:bold;color:#0b4628;">نام: <span id="ryName">-</span></div>
+              <div style="font-size:12px;color:#666;">رول نمبر: <span id="ryRoll">1</span></div>
+            </div>
+            <div style="width:42px;height:42px;border-radius:50%;background:#f3ebd3;border:1.5px solid #d4af37;display:flex;align-items:center;justify-content:center;font-size:20px;">👤</div>
+          </div>
+          <div class="rc-grid-4">
+            <div class="rc-stat-box">
+              <div style="font-size:12px;color:#555;">✅ کل حاضری</div>
+              <div class="rc-stat-num" style="color:#157347;" id="ryP">0</div>
+            </div>
+            <div class="rc-stat-box">
+              <div style="font-size:12px;color:#555;">❌ غیر حاضری</div>
+              <div class="rc-stat-num" style="color:#dc3545;" id="ryA">0</div>
+            </div>
+            <div class="rc-stat-box">
+              <div style="font-size:12px;color:#555;">🟡 ایامِ رخصت</div>
+              <div class="rc-stat-num" style="color:#d97706;" id="ryL">0</div>
+            </div>
+            <div class="rc-stat-box">
+              <div style="font-size:12px;color:#555;">📝 ماہانہ امتحان</div>
+              <div class="rc-stat-num" style="color:#0b4628;" id="ryMk">0/100</div>
+            </div>
+          </div>
+          <div class="rc-perf-box">
+            <div style="text-align:center;font-weight:bold;color:#0b4628;font-size:14px;margin-bottom:8px;">تعلیمی نصاب و کارکردگی</div>
+            <div class="rc-bar-row">
+              <span style="color:#d4af37;letter-spacing:1px;">★★★★★</span>
+              <div class="rc-bar-bg"><div class="rc-bar-fill" id="ryBar1" style="width:90%;"></div></div>
+              <span style="font-size:11px;color:#333;">حاضری</span>
+            </div>
+            <div class="rc-bar-row">
+              <span style="color:#d4af37;letter-spacing:1px;">★★★★★</span>
+              <div class="rc-bar-bg"><div class="rc-bar-fill" id="ryBar2" style="width:85%;"></div></div>
+              <span style="font-size:11px;color:#333;">امتحان</span>
+            </div>
+            <div style="font-size:11px;color:#444;margin-top:6px;border-top:1px dashed #e2d5b5;padding-top:6px;">
+              <div>📖 <b>نصاب:</b> <span id="rySyl">-</span></div>
+              <div>💬 <b>کیفیت:</b> <span id="ryNote">-</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:0 16px 16px;">
+        <button class="rc-wa-img-btn" onclick="sendRoyalImage()">📲 والدین کو رپورٹ کارڈ بھیجیں</button>
+      </div>
+    `;
+    oldCard.parentNode.insertBefore(wrap, oldCard);
+    oldCard.style.display = 'none';
+  }
+
+  function syncRoyalData() {
+    upgradeRoyalCard();
+    if (!document.getElementById('royalCardBox')) return;
+    const sel = document.getElementById('repStSel');
+    document.getElementById('ryName').textContent = document.getElementById('rcName')?.textContent || '-';
+    document.getElementById('ryRoll').textContent = sel ? (sel.selectedIndex + 1) : '1';
+    document.getElementById('ryMonth').textContent = document.getElementById('rcMonth')?.textContent || '';
+    const p = parseInt(document.getElementById('rcP')?.textContent) || 0;
+    const a = parseInt(document.getElementById('rcA')?.textContent) || 0;
+    const l = parseInt(document.getElementById('rcL')?.textContent) || 0;
+    document.getElementById('ryP').textContent = p;
+    document.getElementById('ryA').textContent = a;
+    document.getElementById('ryL').textContent = l;
+    const mkText = document.getElementById('rcExamSum')?.textContent || '0 / 100';
+    document.getElementById('ryMk').textContent = mkText;
+    document.getElementById('rySyl').textContent = document.getElementById('rcSylSum')?.textContent || '-';
+    document.getElementById('ryNote').textContent = document.getElementById('rcNoteSum')?.textContent || '-';
+    const tot = (p + a + l) || 1;
+    document.getElementById('ryBar1').style.width = Math.min(100, Math.round((p / tot) * 100)) + '%';
+    const mkNum = parseInt(mkText) || 0;
+    document.getElementById('ryBar2').style.width = Math.min(100, mkNum) + '%';
+  }
+
+  async function sendRoyalImage() {
+    const area = document.getElementById('royalCaptureArea');
+    if (!area || typeof html2canvas === 'undefined') {
+      if (typeof shareReportWA === 'function') shareReportWA();
+      return;
+    }
+    const canvas = await html2canvas(area, { scale: 2, useCORS: true });
+    canvas.toBlob(async (blob) => {
+      const stName = document.getElementById('ryName').textContent || 'Report';
+      const file = new File([blob], `${stName}-Report.png`, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'مکتب فیض ابوسفیان - رپورٹ کارڈ' });
+      } else {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${stName}-Report.png`;
+        a.click();
+        if (typeof shareReportWA === 'function') shareReportWA();
+      }
+    });
+  }
+
+  setInterval(syncRoyalData, 600);
+</script>
 
 </body>
 </html>
