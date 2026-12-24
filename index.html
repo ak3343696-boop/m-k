@@ -1492,6 +1492,132 @@ init();
     th:first-child, td:first-child { width: 85px !important; white-space: nowrap !important; }
   }
 </style>
+<style>
+  /* 1. صاف اور گہرا سیاہ پرنٹ (بغیر دھندلاہٹ کے) */
+  @media print {
+    @page { size: A4 landscape; margin: 4mm; }
+    .bottom-nav, .controls-row, .top-bar, button, select, input, #trueRoyalBox, #ryColorSwitcher, .no-print-btn {
+      display: none !important;
+    }
+    * {
+      box-shadow: none !important;
+      text-shadow: none !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body, html, .container, .view-sec, .card-3d, .table-wrap {
+      width: 100% !important;
+      max-width: none !important;
+      overflow: visible !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+    .header-3d {
+      background: #0b4628 !important;
+      color: #ffffff !important;
+      padding: 6px !important;
+      margin-bottom: 5px !important;
+      border-radius: 6px !important;
+    }
+    table {
+      width: 100% !important;
+      min-width: 0 !important;
+      table-layout: fixed !important;
+      border-collapse: collapse !important;
+      background: #ffffff !important;
+    }
+    th {
+      background: #0b4628 !important;
+      color: #ffffff !important;
+      font-weight: bold !important;
+      font-size: 8px !important;
+      padding: 3px 1px !important;
+      border: 1px solid #000000 !important;
+    }
+    td {
+      color: #000000 !important;
+      font-weight: bold !important;
+      font-size: 8px !important;
+      padding: 2px 1px !important;
+      border: 1px solid #000000 !important;
+      text-align: center !important;
+    }
+    th:first-child, td:first-child { width: 88px !important; white-space: nowrap !important; }
+  }
+
+  /* 2. محراب ڈیزائن اور 8 رنگوں والا بار */
+  #trueRoyalBox {
+    border: 4px solid #d4af37 !important;
+    border-radius: 175px 175px 24px 24px !important;
+    background-color: #fcf8ee !important;
+    background-image: radial-gradient(#d4af37 0.75px, transparent 0.75px), radial-gradient(#d4af37 0.75px, #fcf8ee 0.75px) !important;
+    background-size: 26px 26px !important;
+    background-position: 0 0, 13px 13px !important;
+    box-shadow: inset 0 0 0 4px #ffffff, inset 0 0 0 6px #d4af37, 0 15px 35px rgba(0,0,0,0.28) !important;
+  }
+  #ryArchHeader {
+    border-radius: 168px 168px 50% 50% / 168px 168px 28px 28px !important;
+    padding-top: 34px !important;
+    border-bottom: 4px solid #d4af37 !important;
+  }
+  .ry-theme-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1.5px solid #d4af37;
+    max-width: 390px;
+    margin: 8px auto;
+  }
+  .ry-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #d4af37;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+  }
+</style>
+
+<script>
+  function setCardTheme(c1, c2, bg) {
+    const hdr = document.getElementById('ryArchHeader');
+    const box = document.getElementById('trueRoyalBox');
+    if (hdr) hdr.style.background = `linear-gradient(160deg, ${c1} 0%, ${c2} 100%)`;
+    if (box) box.style.backgroundColor = bg;
+  }
+
+  setInterval(() => {
+    const box = document.getElementById('trueRoyalBox');
+    if (!box) return;
+    const hdr = box.firstElementChild;
+    if (hdr && !hdr.id) hdr.id = 'ryArchHeader';
+
+    if (!document.getElementById('ryColorSwitcher')) {
+      const bar = document.createElement('div');
+      bar.id = 'ryColorSwitcher';
+      bar.className = 'ry-theme-bar';
+      bar.innerHTML = `
+        <span style="font-size:12px;color:#0b4628;font-weight:bold;">رنگ بدلیں:</span>
+        <button class="ry-dot" style="background:#0b4628;" onclick="setCardTheme('#16794a','#093d23','#fcf8ee')"></button>
+        <button class="ry-dot" style="background:#103766;" onclick="setCardTheme('#1d5aa6','#0d2b52','#f4f8fc')"></button>
+        <button class="ry-dot" style="background:#6b1426;" onclick="setCardTheme('#9c1f38','#590f1e','#fdf5f6')"></button>
+        <button class="ry-dot" style="background:#7a5318;" onclick="setCardTheme('#a67324','#593b0e','#fcf9f2')"></button>
+        <button class="ry-dot" style="background:#4a1d6e;" onclick="setCardTheme('#6f2da8','#381354','#f9f5fc')"></button>
+        <button class="ry-dot" style="background:#0d6666;" onclick="setCardTheme('#149494','#084747','#f2fcfc')"></button>
+        <button class="ry-dot" style="background:#26292e;" onclick="setCardTheme('#434852','#1a1c20','#f7f7f8')"></button>
+        <button class="ry-dot" style="background:#4b5e1e;" onclick="setCardTheme('#6d872c','#374713','#f9fcf2')"></button>
+      `;
+      box.parentNode.insertBefore(bar, box);
+    }
+  }, 500);
+</script>
 
 </body>
 </html>
