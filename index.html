@@ -3539,6 +3539,99 @@ init();
     padding: 7px 14px !important;
   }
 </style>
+<style>
+  /* پرانا ڈبل کارڈ مکمل چھپائیں */
+  #vRep .card-3d:not(#photoExactCard), #repCardBox {
+    display: none !important;
+  }
+
+  /* اوپر 8 رنگوں والی ایک سیدھی پٹی */
+  #masterDesignBar {
+    width: 95% !important;
+    max-width: 375px !important;
+    margin: 8px auto !important;
+    padding: 6px 10px !important;
+    background: #ffffff !important;
+    border: 2px solid #d4af37 !important;
+    border-radius: 50px !important;
+    box-sizing: border-box !important;
+  }
+  .md-arch-tabs { display: none !important; }
+  .md-colors-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 3px !important;
+  }
+  .md-dot {
+    width: 20px !important;
+    height: 20px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* تصویر جیسا کارڈ فریم */
+  #photoExactCard {
+    max-width: 385px !important;
+    margin: 6px auto 16px !important;
+    border: 3.5px solid #c59b27 !important;
+    border-radius: 28px !important;
+    background-color: #f9f5e8 !important;
+    background-image:
+      linear-gradient(45deg, rgba(212,175,55,0.11) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(212,175,55,0.11) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(212,175,55,0.11) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(212,175,55,0.11) 75%) !important;
+    background-size: 22px 22px !important;
+    background-position: 0 0, 0 11px, 11px -11px, -11px 0 !important;
+    box-shadow: inset 0 0 0 3px #ffffff, 0 12px 30px rgba(0,0,0,0.22) !important;
+    overflow: hidden !important;
+  }
+  .pe-arch-stage {
+    height: 255px !important;
+  }
+  .pe-arch-content {
+    top: 10px !important;
+  }
+
+  /* نام والے باکس کے کونوں کے نقش */
+  .pe-box:first-child {
+    position: relative !important;
+    background-image: radial-gradient(circle at 8px 8px, rgba(212,175,55,0.35) 2px, transparent 3px),
+                      radial-gradient(circle at calc(100% - 8px) 8px, rgba(212,175,55,0.35) 2px, transparent 3px) !important;
+  }
+</style>
+
+<script>
+  setInterval(() => {
+    const svg = document.querySelector('.pe-arch-svg');
+    if (!svg || svg.dataset.qffDone === '1') return;
+    svg.dataset.qffDone = '1';
+
+    // تصویر جیسا اونچا گنبد اور سنہری بیل بوٹے
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="qffGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f9e28b"/>
+          <stop offset="50%" stop-color="#c59b27"/>
+          <stop offset="100%" stop-color="#8c6812"/>
+        </linearGradient>
+      </defs>
+      <!-- باہر والا سنہری محراب (اونچے گنبد کے ساتھ) -->
+      <path d="M 0,255 L 0,135 C 35,130 65,105 90,78 C 125,42 165,24 200,4 C 235,24 275,42 310,78 C 335,105 365,130 400,135 L 400,255 Q 200,275 0,255 Z" fill="url(#qffGold)"/>
+      <!-- اندرونی گہرا سبز محراب -->
+      <path id="peFillPath" d="M 6,248 L 6,140 C 40,135 70,110 95,84 C 128,49 167,31 200,12 C 233,31 272,49 305,84 C 330,110 360,135 394,140 L 394,248 Q 200,267 6,248 Z" fill="#134e2a"/>
+      <!-- اندرونی سنہری باریک لکیر -->
+      <path d="M 12,242 L 12,145 C 44,140 74,116 99,90 C 131,56 168,38 200,20 C 232,38 269,56 301,90 C 326,116 356,140 388,145 L 388,242 Q 200,260 12,242 Z" fill="none" stroke="#f6e08b" stroke-width="2"/>
+      <!-- دونوں طرف کے سنہری بیل بوٹے (بلکل تصویر جیسے) -->
+      <g fill="none" stroke="#f6e08b" stroke-width="2" opacity="0.75">
+        <path d="M 28,175 C 35,152 62,148 72,165 C 80,178 65,195 50,188 C 38,182 42,165 55,165"/>
+        <path d="M 372,175 C 365,152 338,148 328,165 C 320,178 335,195 350,188 C 362,182 358,165 345,165"/>
+        <circle cx="54" cy="172" r="3" fill="#f6e08b"/>
+        <circle cx="346" cy="172" r="3" fill="#f6e08b"/>
+      </g>
+    `;
+  }, 400);
+</script>
 
 </body>
 </html>
