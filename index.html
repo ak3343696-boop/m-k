@@ -3228,6 +3228,307 @@ init();
     }
   }, 400);
 </script>
+<style>
+  /* پرانے تمام فالتو کارڈز اور پٹیاں صاف کریں */
+  #repCardBox, #royalCardBox, #trueRoyalBox, #royalArchCard, #exactImageMehrab, #globalColorBar, #cardColorDots, .ry-theme-bar, .no-print-btn {
+    display: none !important;
+  }
+
+  /* نیا ماسٹر کنٹرول بار (ڈیزائن + 8 رنگ) */
+  #masterDesignBar {
+    max-width: 390px;
+    margin: 10px auto 8px;
+    background: #ffffff;
+    border: 2px solid #d4af37;
+    border-radius: 18px;
+    padding: 8px 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    direction: rtl;
+    text-align: center;
+  }
+  .md-arch-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px dashed #e5d5a8;
+  }
+  .md-tab {
+    padding: 5px 2px;
+    border-radius: 50px;
+    border: 1.5px solid #d4af37;
+    background: #fcf8ee;
+    color: #0e4222;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .md-tab.active {
+    background: #0e4222;
+    color: #fce38a;
+  }
+  .md-colors-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+  }
+  .md-dot {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    border: 2px solid #d4af37;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  }
+
+  /* تصویر والا اصل کارڈ فریم */
+  #photoExactCard {
+    max-width: 390px;
+    margin: 0 auto 16px;
+    border: 4px solid #c59b27;
+    border-radius: 30px;
+    background-color: #f8f3e3;
+    background-image:
+      linear-gradient(45deg, rgba(212,175,55,0.13) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(212,175,55,0.13) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(212,175,55,0.13) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(212,175,55,0.13) 75%);
+    background-size: 24px 24px;
+    background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    box-shadow: inset 0 0 0 4px #ffffff, inset 0 0 0 6px #d4af37, 0 15px 35px rgba(0,0,0,0.3);
+    overflow: hidden;
+    direction: rtl;
+    font-family: 'Noto Nastaliq Urdu', serif;
+  }
+  .pe-arch-stage {
+    position: relative;
+    width: 100%;
+    height: 268px;
+  }
+  .pe-arch-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .pe-arch-content {
+    position: absolute;
+    top: 16px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 0 26px;
+  }
+  .pe-box {
+    background: #fffdf7;
+    border: 2px solid #d4af37;
+    border-radius: 14px;
+    padding: 9px 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+  }
+  .pe-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fffdf7;
+    border: 2px solid #d4af37;
+    border-radius: 14px;
+    padding: 8px 10px;
+  }
+  .pe-ic {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+</style>
+
+<script>
+  const ARCH_SHAPES = {
+    1: { // تصویر والا اصل نوکدار کٹا ہوا محراب
+      gold: "M 12,262 C 32,248 36,222 20,200 C 4,176 6,136 26,116 C 46,96 78,94 92,104 C 86,66 122,44 158,32 C 180,24 192,14 200,4 C 208,14 220,24 242,32 C 278,44 314,66 308,104 C 322,94 354,96 374,116 C 394,136 396,176 380,200 C 364,222 368,248 388,262 Z",
+      fill: "M 22,255 C 39,242 43,218 28,197 C 13,176 15,139 33,121 C 51,103 80,101 96,111 C 91,73 125,52 160,40 C 181,32 193,22 200,13 C 207,22 219,32 240,40 C 275,52 309,73 304,111 C 320,101 349,103 367,121 C 385,139 387,176 372,197 C 357,218 361,242 378,255 Z",
+      line: "M 29,249 C 44,237 48,215 34,195 C 20,176 22,142 39,126 C 55,109 82,108 100,118 C 96,80 128,59 162,47 C 182,39 193,30 200,21 C 207,30 218,39 238,47 C 272,59 304,80 300,118 C 318,108 345,109 361,126 C 378,142 380,176 366,195 C 352,215 356,237 371,249 Z"
+    },
+    2: { // گول گنبدی عثمانی محراب
+      gold: "M 10,262 L 10,145 C 10,65 110,30 200,6 C 290,30 390,65 390,145 L 390,262 Z",
+      fill: "M 19,255 L 19,147 C 19,72 114,38 200,15 C 286,38 381,72 381,147 L 381,255 Z",
+      line: "M 26,249 L 26,149 C 26,79 118,45 200,23 C 282,45 374,79 374,149 L 374,249 Z"
+    },
+    3: { // اندلسی کمان محراب
+      gold: "M 10,262 L 10,120 Q 10,55 100,45 Q 165,38 200,6 Q 235,38 300,45 Q 390,55 390,120 L 390,262 Z",
+      fill: "M 19,255 L 19,122 Q 19,62 104,52 Q 167,45 200,15 Q 233,45 296,52 Q 381,62 381,122 L 381,255 Z",
+      line: "M 26,249 L 26,124 Q 26,69 108,59 Q 169,52 200,23 Q 231,52 292,59 Q 374,69 374,124 L 374,249 Z"
+    },
+    4: { // شاہی تاج محراب
+      gold: "M 12,262 L 12,175 Q 30,150 16,120 Q 15,85 65,80 Q 85,45 145,35 Q 180,25 200,5 Q 220,25 255,35 Q 315,45 335,80 Q 385,85 384,120 Q 370,150 388,175 L 388,262 Z",
+      fill: "M 21,255 L 21,177 Q 38,152 25,122 Q 24,91 71,86 Q 90,53 148,43 Q 181,33 200,14 Q 219,33 252,43 Q 310,53 329,86 Q 376,91 375,122 Q 362,152 379,177 L 379,255 Z",
+      line: "M 28,249 L 28,179 Q 44,154 32,124 Q 31,97 76,92 Q 94,60 151,50 Q 182,40 200,22 Q 218,40 249,50 Q 306,60 324,92 Q 369,97 368,124 Q 356,154 372,179 L 372,249 Z"
+    }
+  };
+
+  window.switchArchShape = function(num, btn) {
+    const s = ARCH_SHAPES[num];
+    if (!s) return;
+    document.getElementById('peGoldPath')?.setAttribute('d', s.gold);
+    document.getElementById('peFillPath')?.setAttribute('d', s.fill);
+    document.getElementById('peLinePath')?.setAttribute('d', s.line);
+    document.querySelectorAll('.md-tab').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  };
+
+  window.switchAllTheme = function(c1, c2, bg) {
+    document.getElementById('peFillPath')?.setAttribute('fill', c2);
+    const card = document.getElementById('photoExactCard');
+    if (card) {
+      card.style.backgroundColor = bg;
+      const btn = document.getElementById('peWaBtn');
+      if (btn) btn.style.background = `linear-gradient(180deg, ${c1}, ${c2})`;
+    }
+    const hdr = document.querySelector('.header-3d');
+    if (hdr) hdr.style.background = `linear-gradient(160deg, ${c1}, ${c2})`;
+    document.body.style.backgroundColor = bg;
+  };
+
+  setInterval(() => {
+    const anchor = document.getElementById('repCardBox');
+    if (!anchor) return;
+
+    if (!document.getElementById('masterDesignBar')) {
+      const bar = document.createElement('div');
+      bar.id = 'masterDesignBar';
+      const cols = [
+        ['#1b6b3a','#0e4222','#f8f3e3'], ['#1d5aa6','#0d2b52','#f2f7fc'],
+        ['#9c1f38','#590f1e','#fdf4f5'], ['#a67324','#593b0e','#fcf8f0'],
+        ['#6f2da8','#381354','#f8f3fc'], ['#149494','#084747','#f0fbfb'],
+        ['#3d424a','#181a1e','#f5f6f7'], ['#6d872c','#374713','#f8fbf0']
+      ];
+      bar.innerHTML = `
+        <div class="md-arch-tabs">
+          <button class="md-tab active" onclick="switchArchShape(1,this)">🕌 اصل محراب</button>
+          <button class="md-tab" onclick="switchArchShape(2,this)">🕌 گول گنبد</button>
+          <button class="md-tab" onclick="switchArchShape(3,this)">🕌 اندلسی</button>
+          <button class="md-tab" onclick="switchArchShape(4,this)">👑 شاہی تاج</button>
+        </div>
+        <div class="md-colors-row">
+          <span style="font-size:12px;font-weight:bold;color:#111;">رنگ بدلیں:</span>
+          ${cols.map(c => `<button class="md-dot" style="background:${c[1]};" onclick="switchAllTheme('${c[0]}','${c[1]}','${c[2]}')"></button>`).join('')}
+        </div>
+      `;
+      anchor.parentNode.insertBefore(bar, anchor);
+    }
+
+    if (!document.getElementById('photoExactCard')) {
+      const card = document.createElement('div');
+      card.id = 'photoExactCard';
+      card.innerHTML = `
+        <div class="pe-arch-stage">
+          <svg class="pe-arch-svg" viewBox="0 0 400 270" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="peGoldGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f9e28b"/>
+                <stop offset="50%" stop-color="#c59b27"/>
+                <stop offset="100%" stop-color="#8c6812"/>
+              </linearGradient>
+            </defs>
+            <path id="peGoldPath" d="${ARCH_SHAPES[1].gold}" fill="url(#peGoldGrad)"/>
+            <path id="peFillPath" d="${ARCH_SHAPES[1].fill}" fill="#0e4222"/>
+            <path id="peLinePath" d="${ARCH_SHAPES[1].line}" fill="none" stroke="#f6e08b" stroke-width="1.8"/>
+            <!-- دونوں طرف کے بیل بوٹے -->
+            <g fill="#f6e08b" opacity="0.72">
+              <path d="M 44,158 C 34,136 56,114 75,126 C 64,136 60,150 70,162 C 56,166 47,164 44,158 Z"/>
+              <path d="M 356,158 C 366,136 344,114 325,126 C 336,136 340,150 330,162 C 344,166 353,164 356,158 Z"/>
+              <path d="M 56,118 C 68,102 88,102 96,113 C 82,113 70,120 66,131 Z"/>
+              <path d="M 344,118 C 332,102 312,102 304,113 C 318,113 330,120 334,131 Z"/>
+            </g>
+          </svg>
+          <div class="pe-arch-content">
+            <div style="width:62px;height:62px;margin:13px auto 4px;border-radius:50%;background:#0e3d20;border:2.5px solid #f6e08b;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,0.4);">
+              <img src="./MK_Logo_Small.png" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#f6e08b;font-weight:bold;font-size:15px>🕌 M.K</span>';">
+            </div>
+            <div style="color:#fce38a;font-size:24px;font-weight:bold;line-height:1.4;text-shadow:0 2px 4px rgba(0,0,0,0.5);">مکتب فیض ابوسفیان</div>
+            <div style="color:#ffffff;font-size:12px;">والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ</div>
+            <div id="peMonth" style="color:#fce38a;font-size:13px;font-weight:bold;margin-top:2px;"></div>
+          </div>
+        </div>
+
+        <div style="padding:10px 14px 16px;">
+          <div class="pe-box" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div>
+              <div style="font-size:15px;font-weight:bold;color:#111;">نام: <span id="peName">-</span></div>
+              <div style="font-size:12px;color:#444;">رول نمبر: <span id="peRoll">1</span></div>
+            </div>
+            <div style="width:42px;height:42px;border-radius:50%;background:#e9efe6;border:2px solid #165b33;display:flex;align-items:center;justify-content:center;font-size:22px;color:#165b33;">👤</div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+            <div class="pe-stat">
+              <div style="text-align:right;"><div style="font-size:12px;color:#222;">کل حاضری:</div><div id="peP" style="font-size:19px;font-weight:bold;color:#157347;font-family:sans-serif;">0</div></div>
+              <div class="pe-ic" style="background:#198754;color:#fff;">✓</div>
+            </div>
+            <div class="pe-stat">
+              <div style="text-align:right;"><div style="font-size:12px;color:#222;">غیر حاضری:</div><div id="peA" style="font-size:19px;font-weight:bold;color:#dc3545;font-family:sans-serif;">0</div></div>
+              <div class="pe-ic" style="background:#dc3545;color:#fff;">✕</div>
+            </div>
+            <div class="pe-stat">
+              <div style="text-align:right;"><div style="font-size:12px;color:#222;">ایامِ رخصت:</div><div id="peL" style="font-size:19px;font-weight:bold;color:#d97706;font-family:sans-serif;">0</div></div>
+              <div class="pe-ic" style="background:#fef3c7;color:#d97706;border:1.5px solid #f59e0b;">📅</div>
+            </div>
+            <div class="pe-stat">
+              <div style="text-align:right;"><div style="font-size:12px;color:#222;">ماہانہ امتحان:</div><div id="peMk" style="font-size:18px;font-weight:bold;color:#111;font-family:sans-serif;direction:ltr;">0/100</div></div>
+              <div class="pe-ic" style="background:#f3f4f6;color:#4b5563;border:1.5px solid #d4af37;">📝</div>
+            </div>
+          </div>
+
+          <div class="pe-box" style="margin-bottom:12px;">
+            <div style="text-align:center;font-weight:bold;color:#111;font-size:14px;margin-bottom:8px;">تعلیمی نصاب و کارکردگی</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:5px 0;">
+              <span style="font-size:12px;font-weight:bold;color:#222;width:45px;">حاضری</span>
+              <div style="width:52%;height:8px;background:#e5e7eb;border-radius:10px;overflow:hidden;"><div style="height:100%;background:#2e8b57;width:90%;"></div></div>
+              <span style="color:#d4af37;font-size:13px;">★★★★★</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:5px 0;">
+              <span style="font-size:12px;font-weight:bold;color:#222;width:45px;">امتحان</span>
+              <div style="width:52%;height:8px;background:#e5e7eb;border-radius:10px;overflow:hidden;"><div style="height:100%;background:#2e8b57;width:85%;"></div></div>
+              <span style="color:#d4af37;font-size:13px;">★★★★★</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:5px 0;">
+              <span style="font-size:12px;font-weight:bold;color:#222;width:45px;">اخلاق</span>
+              <div style="width:52%;height:8px;background:#e5e7eb;border-radius:10px;overflow:hidden;"><div style="height:100%;background:#2e8b57;width:95%;"></div></div>
+              <span style="color:#d4af37;font-size:13px;">★★★★★</span>
+            </div>
+            <div style="font-size:11px;margin-top:6px;border-top:1px dashed #d4af37;padding-top:4px;color:#333;">
+              <div>📖 <b>نصاب:</b> <span id="peSyl">-</span></div>
+              <div>💬 <b>کیفیت:</b> <span id="peNote">-</span></div>
+            </div>
+          </div>
+
+          <button id="peWaBtn" onclick="shareReportWA()" style="width:100%;background:linear-gradient(180deg,#1b6b3a,#0e4222);color:#ffffff;border:2.5px solid #d4af37;border-radius:50px;padding:10px;font-size:16px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,0.25);cursor:pointer;">والدین کو رپورٹ بھیجیں 💬</button>
+        </div>
+      `;
+      anchor.parentNode.insertBefore(card, anchor);
+    }
+
+    const sel = document.getElementById('repStSel');
+    document.getElementById('peName').textContent = document.getElementById('rcName')?.textContent || '-';
+    document.getElementById('peRoll').textContent = sel ? (sel.selectedIndex + 1) : '1';
+    document.getElementById('peMonth').textContent = document.getElementById('rcMonth')?.textContent || '';
+    document.getElementById('peP').textContent = document.getElementById('rcP')?.textContent || '0';
+    document.getElementById('peA').textContent = document.getElementById('rcA')?.textContent || '0';
+    document.getElementById('peL').textContent = document.getElementById('rcL')?.textContent || '0';
+    const rawMk = document.getElementById('rcExamSum')?.textContent || '0 / 100';
+    const pts = rawMk.split('/').map(s => s.trim());
+    document.getElementById('peMk').textContent = (pts.length === 2 && pts[0] === '100') ? `${pts[1]}/${pts[0]}` : rawMk;
+    document.getElementById('peSyl').textContent = document.getElementById('rcSylSum')?.textContent || '-';
+    document.getElementById('peNote').textContent = document.getElementById('rcNoteSum')?.textContent || '-';
+  }, 400);
+</script>
 
 </body>
 </html>
