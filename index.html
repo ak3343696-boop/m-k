@@ -2878,6 +2878,165 @@ init();
     `;
   }, 400);
 </script>
+<style>
+  #repCardBox, #royalCardBox, #trueRoyalBox, #royalArchCard {
+    display: none !important;
+  }
+  #exactImageMehrab {
+    max-width: 390px !important;
+    margin: 12px auto !important;
+    border: 4px solid #c59b27 !important;
+    border-radius: 30px !important;
+    background-color: #f8f3e3 !important;
+    background-image: radial-gradient(#d4af37 0.85px, transparent 0.85px), radial-gradient(#c59b27 0.85px, #f8f3e3 0.85px) !important;
+    background-size: 26px 26px !important;
+    background-position: 0 0, 13px 13px !important;
+    box-shadow: inset 0 0 0 4px #ffffff, inset 0 0 0 6px #d4af37, 0 15px 35px rgba(0,0,0,0.3) !important;
+    overflow: hidden !important;
+    padding: 6px 6px 16px !important;
+    direction: rtl !important;
+  }
+  .ogee-wrap {
+    position: relative;
+    width: 100%;
+    height: 255px;
+  }
+  .ogee-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .ogee-text-layer {
+    position: absolute;
+    top: 16px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 0 24px;
+  }
+  .img-box-style {
+    background: #fffdf7;
+    border: 2px solid #d4af37;
+    border-radius: 14px;
+    padding: 9px 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+    position: relative;
+  }
+</style>
+
+<script>
+  setInterval(() => {
+    const oldTarget = document.getElementById('repCardBox');
+    if (!oldTarget) return;
+
+    let mCard = document.getElementById('exactImageMehrab');
+    if (!mCard) {
+      mCard = document.createElement('div');
+      mCard.id = 'exactImageMehrab';
+      oldTarget.parentNode.insertBefore(mCard, oldTarget);
+    }
+
+    if (mCard.dataset.ogeeDone !== '1') {
+      mCard.dataset.ogeeDone = '1';
+      mCard.innerHTML = `
+        <div class="ogee-wrap">
+          <svg class="ogee-svg" viewBox="0 0 400 265" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="ogeeGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f9e28b"/>
+                <stop offset="50%" stop-color="#c59b27"/>
+                <stop offset="100%" stop-color="#8c6812"/>
+              </linearGradient>
+            </defs>
+            <!-- باہر والا سنہری محراب -->
+            <path d="M 6,260 L 6,165 C 22,155 24,132 14,115 C 8,92 32,74 62,74 C 68,48 112,42 155,30 C 180,22 192,12 200,3 C 208,12 220,22 245,30 C 288,42 332,48 338,74 C 368,74 392,92 386,115 C 376,132 378,155 394,165 L 394,260 Z" fill="url(#ogeeGold)"/>
+            <!-- اندر والا گہرا سبز محراب -->
+            <path id="mehrabInnerBg" d="M 14,254 L 14,168 C 29,157 31,134 21,117 C 16,96 38,80 67,80 C 73,56 115,49 157,37 C 181,30 193,20 200,11 C 207,20 219,30 243,37 C 285,49 327,56 333,80 C 362,80 384,96 379,117 C 369,134 371,157 386,168 L 386,254 Z" fill="#134e2a"/>
+            <!-- اندرونی سنہری باریک لکیر -->
+            <path d="M 20,248 L 20,170 C 34,159 36,136 27,119 C 22,100 42,86 71,86 C 77,63 118,56 159,44 C 182,37 193,27 200,18 C 207,27 218,37 241,44 C 282,56 323,63 329,86 C 358,86 378,100 373,119 C 364,136 366,159 380,170 L 380,248 Z" fill="none" stroke="#f6e08b" stroke-width="2"/>
+            <!-- دونوں کونوں کے سنہری بیل بوٹے -->
+            <path d="M 32,115 C 36,92 56,88 74,90 C 56,102 46,115 40,135 Z" fill="#d4af37" opacity="0.65"/>
+            <path d="M 368,115 C 364,92 344,88 326,90 C 344,102 354,115 360,135 Z" fill="#d4af37" opacity="0.65"/>
+          </svg>
+
+          <div class="ogee-text-layer">
+            <div style="width:62px;height:62px;margin:14px auto 4px;border-radius:50%;background:#0e3d20;border:2.5px solid #f6e08b;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,0.4);">
+              <img src="./MK_Logo_Small.png" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#f6e08b;font-weight:bold;font-size:16px>M.K</span>';">
+            </div>
+            <div style="color:#fce38a;font-size:24px;font-weight:bold;line-height:1.45;text-shadow:0 2px 4px rgba(0,0,0,0.5);">مکتب فیض ابوسفیان</div>
+            <div style="color:#ffffff;font-size:12px;">والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ</div>
+            <div id="emMonth" style="color:#fce38a;font-size:13px;font-weight:bold;margin-top:2px;"></div>
+          </div>
+        </div>
+
+        <div style="padding:10px 8px 2px;">
+          <div class="img-box-style" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div>
+              <div style="font-size:15px;font-weight:bold;color:#111;">نام: <span id="emName">-</span></div>
+              <div style="font-size:12px;color:#444;">رول نمبر: <span id="emRoll">1</span></div>
+            </div>
+            <div style="width:42px;height:42px;border-radius:50%;background:#e9efe6;border:2px solid #165b33;display:flex;align-items:center;justify-content:center;font-size:22px;color:#165b33;">👤</div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+            <div class="img-box-style" style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="text-align:right;"><div style="font-size:12px;color:#222;">کل حاضری:</div><div id="emP" style="font-size:19px;font-weight:bold;color:#157347;font-family:sans-serif;">0</div></div>
+              <div style="width:34px;height:34px;border-radius:50%;background:#198754;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;">✓</div>
+            </div>
+            <div class="img-box-style" style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="text-align:right;"><div style="font-size:12px;color:#222;">غیر حاضری:</div><div id="emA" style="font-size:19px;font-weight:bold;color:#dc3545;font-family:sans-serif;">0</div></div>
+              <div style="width:34px;height:34px;border-radius:50%;background:#dc3545;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;">✕</div>
+            </div>
+            <div class="img-box-style" style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="text-align:right;"><div style="font-size:12px;color:#222;">ایامِ رخصت:</div><div id="emL" style="font-size:19px;font-weight:bold;color:#d97706;font-family:sans-serif;">0</div></div>
+              <div style="width:34px;height:34px;border-radius:50%;background:#fef3c7;color:#d97706;border:1.5px solid #f59e0b;display:flex;align-items:center;justify-content:center;">📅</div>
+            </div>
+            <div class="img-box-style" style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="text-align:right;"><div style="font-size:12px;color:#222;">ماہانہ امتحان:</div><div id="emMk" style="font-size:18px;font-weight:bold;color:#111;font-family:sans-serif;">0/100</div></div>
+              <div style="width:34px;height:34px;border-radius:50%;background:#f3f4f6;color:#4b5563;border:1.5px solid #d4af37;display:flex;align-items:center;justify-content:center;">📝</div>
+            </div>
+          </div>
+
+          <div class="img-box-style" style="margin-bottom:12px;">
+            <div style="text-align:center;font-weight:bold;color:#111;font-size:14px;margin-bottom:8px;">تعلیمی نصاب و کارکردگی</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:5px 0;">
+              <span style="font-size:12px;font-weight:bold;color:#222;width:45px;">حاضری</span>
+              <div style="width:52%;height:8px;background:#e5e7eb;border-radius:10px;overflow:hidden;"><div id="emB1" style="height:100%;background:#2e8b57;width:90%;"></div></div>
+              <span style="color:#d4af37;font-size:13px;">★★★★★</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:5px 0;">
+              <span style="font-size:12px;font-weight:bold;color:#222;width:45px;">امتحان</span>
+              <div style="width:52%;height:8px;background:#e5e7eb;border-radius:10px;overflow:hidden;"><div id="emB2" style="height:100%;background:#2e8b57;width:85%;"></div></div>
+              <span style="color:#d4af37;font-size:13px;">★★★★★</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:5px 0;">
+              <span style="font-size:12px;font-weight:bold;color:#222;width:45px;">اخلاق</span>
+              <div style="width:52%;height:8px;background:#e5e7eb;border-radius:10px;overflow:hidden;"><div style="height:100%;background:#2e8b57;width:95%;"></div></div>
+              <span style="color:#d4af37;font-size:13px;">★★★★★</span>
+            </div>
+            <div style="font-size:11px;margin-top:6px;border-top:1px dashed #d4af37;padding-top:4px;color:#333;">
+              <div>📖 <b>نصاب:</b> <span id="emSyl">-</span></div>
+              <div>💬 <b>کیفیت:</b> <span id="emNote">-</span></div>
+            </div>
+          </div>
+
+          <button onclick="shareReportWA()" style="width:100%;background:linear-gradient(180deg,#1b6b3a,#0e4222);color:#ffffff;border:2.5px solid #d4af37;border-radius:50px;padding:10px;font-size:16px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,0.25);cursor:pointer;">والدین کو رپورٹ بھیجیں 💬</button>
+        </div>
+      `;
+    }
+
+    const sel = document.getElementById('repStSel');
+    document.getElementById('emName').textContent = document.getElementById('rcName')?.textContent || '-';
+    document.getElementById('emRoll').textContent = sel ? (sel.selectedIndex + 1) : '1';
+    document.getElementById('emMonth').textContent = document.getElementById('rcMonth')?.textContent || '';
+    document.getElementById('emP').textContent = document.getElementById('rcP')?.textContent || '0';
+    document.getElementById('emA').textContent = document.getElementById('rcA')?.textContent || '0';
+    document.getElementById('emL').textContent = document.getElementById('rcL')?.textContent || '0';
+    document.getElementById('emMk').textContent = document.getElementById('rcExamSum')?.textContent || '0/100';
+    document.getElementById('emSyl').textContent = document.getElementById('rcSylSum')?.textContent || '-';
+    document.getElementById('emNote').textContent = document.getElementById('rcNoteSum')?.textContent || '-';
+  }, 400);
+</script>
 
 </body>
 </html>
