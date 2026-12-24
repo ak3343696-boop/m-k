@@ -3195,6 +3195,39 @@ init();
     }
   }, 400);
 </script>
+<style>
+  /* 1. اوپر والی پہلی (فالتو) رنگین پٹی اور نیچے والا فالتو سبز بار چھپائیں */
+  #globalColorBar, #royalCardBox, #trueRoyalBox, #royalArchCard {
+    display: none !important;
+  }
+</style>
+
+<script>
+  setInterval(() => {
+    // 1. اگر دو 'رنگ بدلیں' والی پٹیاں ہوں تو صرف ایک رکھیں
+    const bars = document.querySelectorAll('#cardColorDots, .ry-theme-bar');
+    if (bars.length > 1) {
+      for (let i = 0; i < bars.length - 1; i++) bars[i].remove();
+    }
+
+    // 2. دونوں سادہ دائروں کی جگہ سنہری بیل بوٹے لگانا
+    const svg = document.querySelector('.final-arch-svg');
+    if (svg && !svg.dataset.floralDone) {
+      svg.dataset.floralDone = '1';
+      svg.querySelectorAll('circle').forEach(c => c.remove());
+      const art = document.createElementNS('http://w3.org', 'g');
+      art.setAttribute('fill', '#f6e08b');
+      art.setAttribute('opacity', '0.75');
+      art.innerHTML = `
+        <path d="M 45,155 C 35,135 55,115 72,125 C 62,135 58,148 68,158 C 56,162 48,160 45,155 Z"/>
+        <path d="M 355,155 C 365,135 345,115 328,125 C 338,135 342,148 332,158 C 344,162 352,160 355,155 Z"/>
+        <path d="M 55,120 C 65,105 85,105 92,115 C 80,115 68,122 65,132 Z"/>
+        <path d="M 345,120 C 335,105 315,105 308,115 C 320,115 332,122 335,132 Z"/>
+      `;
+      svg.appendChild(art);
+    }
+  }, 400);
+</script>
 
 </body>
 </html>
