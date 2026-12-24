@@ -3656,6 +3656,23 @@ init();
     }
   }, 500);
 </script>
+<style>
+  #repCardBox, #royalCardBox, #trueRoyalBox, #royalArchCard, #exactImageMehrab, #globalColorBar, #cardColorDots, .ry-theme-bar {
+    display: none !important;
+  }
+</style>
+
+<script>
+  // پہلے تمام پرانے کارڈز اور فالتو پٹیوں کو صفحے سے مکمل اُڑانے (Remove) کے لیے
+  setInterval(() => {
+    const oldIds = ['repCardBox', 'royalCardBox', 'trueRoyalBox', 'royalArchCard', 'exactImageMehrab', 'globalColorBar', 'cardColorDots'];
+    oldIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    });
+    document.querySelectorAll('.ry-theme-bar').forEach(el => el.remove());
+  }, 300);
+</script>
 
 </body>
 </html>
