@@ -1618,6 +1618,193 @@ init();
     }
   }, 500);
 </script>
+<style>
+  #sanadModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0,0,0,0.75);
+    overflow-y: auto;
+    padding: 15px 10px 60px;
+    direction: rtl;
+    font-family: 'Noto Nastaliq Urdu', serif;
+  }
+  .sanad-panel {
+    max-width: 440px;
+    margin: 0 auto;
+    background: #fffdf7;
+    border: 3px solid #d4af37;
+    border-radius: 22px;
+    padding: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  }
+  .sanad-inp {
+    width: 100%;
+    padding: 8px 12px;
+    margin: 5px 0 10px;
+    border: 1.5px solid #d4af37;
+    border-radius: 10px;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 13px;
+    box-sizing: border-box;
+  }
+  .sanad-tpl-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 8px 0 14px;
+  }
+  .tpl-btn {
+    padding: 6px 4px;
+    border-radius: 10px;
+    border: 1.5px solid #d4af37;
+    background: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #0b4628;
+  }
+  .tpl-btn.active {
+    background: #0b4628;
+    color: #fce38a;
+  }
+
+  /* سند کے 4 شاہی ڈیزائن */
+  #sanadCanvasBox {
+    padding: 18px 14px;
+    text-align: center;
+    position: relative;
+    margin: 12px 0;
+    transition: all 0.3s ease;
+  }
+  .s-design-1 {
+    background: radial-gradient(circle, #fffef9 50%, #f5ebd1 100%);
+    border: 6px double #b8860b;
+    border-radius: 140px 140px 18px 18px;
+    box-shadow: inset 0 0 0 3px #0b4628, 0 8px 20px rgba(0,0,0,0.2);
+    color: #0b4628;
+  }
+  .s-design-2 {
+    background: linear-gradient(160deg, #0f5c37 0%, #072e1b 100%);
+    border: 5px solid #d4af37;
+    border-radius: 20px;
+    box-shadow: inset 0 0 0 4px #fce38a;
+    color: #ffffff;
+  }
+  .s-design-3 {
+    background: linear-gradient(160deg, #164887 0%, #092142 100%);
+    border: 5px double #f6e08b;
+    border-radius: 120px 120px 120px 120px / 30px 30px 30px 30px;
+    color: #ffffff;
+  }
+  .s-design-4 {
+    background: radial-gradient(circle, #fff8f8, #f7e1e4);
+    border: 6px ridge #80182b;
+    border-radius: 16px;
+    color: #5c0f1d;
+  }
+</style>
+
+<div id="sanadModal">
+  <div class="sanad-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #d4af37;padding-bottom:8px;margin-bottom:10px;">
+      <span style="font-size:16px;font-weight:bold;color:#0b4628;">🎓 سندِ فراغت تیار کریں</span>
+      <button onclick="document.getElementById('sanadModal').style.display='none'" style="background:#dc3545;color:#fff;border:none;border-radius:50%;width:28px;height:28px;font-weight:bold;cursor:pointer;">✕</button>
+    </div>
+
+    <div style="font-size:12px;font-weight:bold;color:#0b4628;">ڈیزائن منتخب کریں:</div>
+    <div class="sanad-tpl-row">
+      <button class="tpl-btn active" onclick="setSanadStyle(1, this)">🕌 سنہری محراب</button>
+      <button class="tpl-btn" onclick="setSanadStyle(2, this)">🌿 شاہی سبز</button>
+      <button class="tpl-btn" onclick="setSanadStyle(3, this)">💎 نیلا بیج</button>
+      <button class="tpl-btn" onclick="setSanadStyle(4, this)">📜 عنابی کلاسک</button>
+    </div>
+
+    <input id="snStName" class="sanad-inp" placeholder="طالب علم کا نام (مثلاً: محمد صلاح الدین)" oninput="updateSanadPreview()">
+    <input id="snFather" class="sanad-inp" placeholder="ولدیت (مثلاً: اختر خان)" oninput="updateSanadPreview()">
+    <input id="snCourse" class="sanad-inp" value="تکمیلِ ناظرہ قرآن مجید و دینیات" placeholder="کورس / تکمیل" oninput="updateSanadPreview()">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <input id="snDate" class="sanad-inp" value="دسمبر 2026" placeholder="تاریخ" oninput="updateSanadPreview()">
+      <input id="snSign" class="sanad-inp" value="مہتمم مکتب فیض ابوسفیان" placeholder="دستخط / عہدہ" oninput="updateSanadPreview()">
+    </div>
+
+    <!-- سند کا لائیو نمونہ -->
+    <div id="sanadCanvasBox" class="s-design-1">
+      <div style="width:54px;height:54px;margin:0 auto 6px;border-radius:50%;background:#fff;border:2.5px solid #d4af37;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:26px;">
+        <img src="./MK_Logo_Small.png" style="width:100%;height:100%;object-fit:cover;" onerror="this.remove();">
+      </div>
+      <div style="font-size:19px;font-weight:bold;color:#d4af37;text-shadow:0 1px 2px rgba(0,0,0,0.35);">مکتب فیض ابوسفیان</div>
+      <div style="font-size:11px;opacity:0.9;margin-bottom:8px;">بلال مسجد، داناپور</div>
+      <div style="display:inline-block;background:#d4af37;color:#0b4628;padding:2px 16px;border-radius:50px;font-size:13px;font-weight:bold;margin-bottom:8px;">سندِ فراغت و اعزاز</div>
+      <div style="font-size:12px;line-height:2;padding:4px 6px;">
+        تصدیق کی جاتی ہے کہ عزیزِ محترم<br>
+        <span id="pvSnName" style="font-size:17px;font-weight:bold;border-bottom:1.5px dashed #d4af37;padding:0 10px;">محمد صلاح الدین</span><br>
+        بن <span id="pvSnFather" style="font-weight:bold;">اختر خان</span> نے اس مکتب سے<br>
+        <span id="pvSnCourse" style="font-size:14px;font-weight:bold;color:#d4af37;">تکمیلِ ناظرہ قرآن مجید و دینیات</span><br>
+        مکمل کامیابی اور حسنِ اخلاق کے ساتھ حاصل کی۔
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;padding-top:8px;border-top:1px dashed rgba(212,175,55,0.6);font-size:11px;">
+        <div>تاریخ: <span id="pvSnDate">دسمبر 2026</span></div>
+        <div style="width:36px;height:36px;border-radius:50%;border:1.5px solid #d4af37;display:flex;align-items:center;justify-content:center;font-size:9px;color:#d4af37;">مہر مکتب</div>
+        <div><span id="pvSnSign">مہتمم مکتب فیض ابوسفیان</span></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+      <button onclick="downloadSanadImg()" style="background:linear-gradient(135deg,#16794a,#093d23);color:#fff;border:2px solid #d4af37;border-radius:50px;padding:10px;font-size:13px;font-weight:bold;cursor:pointer;">📥 سند ڈاؤن لوڈ / شیئر</button>
+      <button onclick="window.print()" style="background:#f8f1dc;color:#0b4628;border:2px solid #d4af37;border-radius:50px;padding:10px;font-size:13px;font-weight:bold;cursor:pointer;">🖨️ سند پرنٹ کریں</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function setSanadStyle(num, btn) {
+    const box = document.getElementById('sanadCanvasBox');
+    box.className = 's-design-' + num;
+    document.querySelectorAll('.tpl-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
+
+  function updateSanadPreview() {
+    document.getElementById('pvSnName').textContent = document.getElementById('snStName').value || 'طالب علم کا نام';
+    document.getElementById('pvSnFather').textContent = document.getElementById('snFather').value || 'والد کا نام';
+    document.getElementById('pvSnCourse').textContent = document.getElementById('snCourse').value || 'تکمیلِ ناظرہ قرآن مجید';
+    document.getElementById('pvSnDate').textContent = document.getElementById('snDate').value || '2026';
+    document.getElementById('pvSnSign').textContent = document.getElementById('snSign').value || 'مہتمم مکتب';
+  }
+
+  async function downloadSanadImg() {
+    const area = document.getElementById('sanadCanvasBox');
+    if (typeof html2canvas === 'undefined') { alert('براہ کرم انٹرنیٹ آن رکھیں تاکہ سند کی تصویر بن سکے۔'); return; }
+    const canvas = await html2canvas(area, { scale: 2, useCORS: true });
+    canvas.toBlob(async (blob) => {
+      const name = document.getElementById('snStName').value || 'Sanad';
+      const file = new File([blob], `${name}-Sanad.png`, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'سندِ فراغت - مکتب فیض ابوسفیان' });
+      } else {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${name}-Sanad.png`;
+        a.click();
+      }
+    });
+  }
+
+  // کل فارغین والے خانے یا بٹن سے سند کھولنے کا بٹن جوڑنا
+  setInterval(() => {
+    const bar = document.getElementById('globalColorBar');
+    if (bar && !document.getElementById('openSanadBtn')) {
+      const btn = document.createElement('button');
+      btn.id = 'openSanadBtn';
+      btn.textContent = '🎓 سند بنائیں';
+      btn.style.cssText = 'background:linear-gradient(135deg,#0b4628,#16794a);color:#fce38a;border:1.5px solid #d4af37;border-radius:50px;padding:4px 12px;font-size:11px;font-weight:bold;cursor:pointer;margin-right:4px;';
+      btn.onclick = () => { document.getElementById('sanadModal').style.display = 'block'; };
+      bar.appendChild(btn);
+    }
+  }, 600);
+</script>
 
 </body>
 </html>
