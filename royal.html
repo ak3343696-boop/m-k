@@ -3,170 +3,168 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مکتب فیض ابوسفیان - کسٹم فوٹو رپورٹ کارڈ</title>
+  <title>مکتب فیض ابوسفیان - رزلٹ کارڈ میکر</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <script src="https://cloudflare.com"></script>
   <style>
-    :root { --c1: #165b33; --c2: #0b3b1e; --bg: #ffffff; }
     * { box-sizing: border-box; }
-    body {
-      margin: 0; padding: 12px 10px 60px;
-      font-family: 'Noto Nastaliq Urdu', serif;
-      background-color: #f4f1ea;
-      direction: rtl;
-    }
-    .back-home {
-      display: block; max-width: 390px; margin: 0 auto 8px; padding: 8px;
-      background: #0b3b1e; color: #fce38a; text-align: center; text-decoration: none;
-      border: 2px solid #d4af37; border-radius: 50px; font-size: 13px; font-weight: bold;
-    }
-    .top-ctrl-box {
-      max-width: 390px; margin: 0 auto 10px; padding: 10px;
-      background: #ffffff; border: 2px solid #d4af37; border-radius: 16px;
-      display: flex; flex-direction: column; gap: 8px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-    }
-    .upload-photo-btn {
-      display: block; width: 100%; padding: 10px; text-align: center;
-      background: linear-gradient(135deg, #f3d06b, #c59b27);
-      color: #111; border: 1.5px solid #8c6812; border-radius: 50px;
-      font-size: 14px; font-weight: bold; cursor: pointer;
-    }
-    .row-flex { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .st-select {
-      flex: 1; padding: 6px 10px; border: 1.5px solid #d4af37; border-radius: 10px;
-      background: #fffdf8; font-family: inherit; font-size: 13px; font-weight: bold; color: #111;
-    }
-    .mini-btn {
-      padding: 6px 10px; background: #fffdf8; border: 1.5px solid #d4af37;
-      border-radius: 10px; font-family: inherit; font-size: 11px; font-weight: bold; cursor: pointer;
-    }
+    body { margin: 0; padding: 12px 10px 70px; font-family: 'Noto Nastaliq Urdu', serif; background-color: #f4f1ea; direction: rtl; }
+    .back-home { display: block; max-width: 410px; margin: 0 auto 10px; padding: 9px; background: #0b3b1e; color: #fce38a; text-align: center; text-decoration: none; border: 2px solid #d4af37; border-radius: 50px; font-size: 13px; font-weight: bold; }
+    .panel-box { max-width: 410px; margin: 0 auto 12px; background: #ffffff; border: 2.5px solid #d4af37; border-radius: 20px; padding: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+    .upload-btn { display: block; width: 100%; padding: 10px; text-align: center; background: linear-gradient(135deg, #f3d06b, #c59b27); color: #111; border: 2px solid #8c6812; border-radius: 50px; font-size: 13px; font-weight: bold; cursor: pointer; margin-bottom: 10px; }
+    .inp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .inp-field { width: 100%; padding: 7px 10px; border: 1.5px solid #d4af37; border-radius: 10px; font-family: inherit; font-size: 12px; background: #fffdf8; font-weight: bold; }
+    .ctrl-strip { display: flex; justify-content: space-between; align-items: center; gap: 5px; background: #fcf8ee; padding: 6px 10px; border-radius: 12px; border: 1px solid #e5d5a8; margin-bottom: 10px; font-size: 11px; font-weight: bold; }
+    .mini-btn { padding: 4px 8px; border-radius: 8px; border: 1.5px solid #d4af37; background: #fff; font-weight: bold; cursor: pointer; }
 
-    /* بغیر محراب کے صاف کارڈ فریم (صرف آپ کے فوٹو کے لیے) */
-    .clean-photo-card {
-      max-width: 390px; min-height: 520px; margin: 0 auto;
-      border: 3px solid #d4af37; border-radius: 20px;
-      background-color: #ffffff;
-      background-size: 100% 100%;
-      background-position: center;
-      background-repeat: no-repeat;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.2);
-      overflow: hidden;
-      padding: 24px 14px 18px;
-      display: flex; flex-direction: column; justify-content: center;
-    }
-    #repDataBody { transition: transform 0.2s ease; }
-
-    .white-box {
-      background: rgba(255, 255, 255, 0.88);
-      border: 1.5px solid #d4af37; border-radius: 14px;
-      padding: 9px 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-    }
-    .grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .stat-card {
-      display: flex; justify-content: space-between; align-items: center;
-      background: rgba(255, 255, 255, 0.88); border: 1.5px solid #d4af37;
-      border-radius: 14px; padding: 8px 10px;
-    }
-    .ic-dot {
-      width: 32px; height: 32px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 15px; font-weight: bold; flex-shrink: 0;
-    }
-    .p-row { display: flex; justify-content: space-between; align-items: center; margin: 5px 0; }
-    .p-bar { width: 52%; height: 8px; background: #e5e7eb; border-radius: 10px; overflow: hidden; }
-    .p-fill { height: 100%; background: #2e8b57; border-radius: 10px; }
-    .send-btn {
-      max-width: 390px; display: block; margin: 12px auto 0;
-      width: 100%; background: linear-gradient(180deg, var(--c1), var(--c2));
-      color: #ffffff; border: 2.5px solid #d4af37; border-radius: 50px;
-      padding: 11px; font-family: inherit; font-size: 16px; font-weight: bold; cursor: pointer;
-    }
-    .inp-inline { border: none; background: transparent; font-family: inherit; font-weight: bold; color: #111; }
+    #resultCardFrame { width: 100%; border: 4px solid #c59b27; border-radius: 22px; background-color: #fcf8ee; background-image: radial-gradient(#d4af37 0.7px, transparent 0.7px); background-size: 20px 20px; background-position: center; background-repeat: no-repeat; box-shadow: inset 0 0 0 3px #ffffff, 0 12px 28px rgba(0,0,0,0.22); overflow: hidden; padding: 16px 14px; }
+    #resTextLayer { color: #0b3b1e; transition: all 0.2s ease; }
+    .res-header { background: linear-gradient(160deg, #165b33, #0b3b1e); color: #fce38a; padding: 14px 10px; border-radius: 40px 40px 14px 14px; border: 2px solid #d4af37; text-align: center; margin-bottom: 10px; }
+    .st-info-bar { background: rgba(255, 253, 247, 0.94); border: 1.5px solid #d4af37; border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; font-size: 12px; font-weight: bold; display: flex; justify-content: space-between; }
+    .marks-tbl { width: 100%; border-collapse: collapse; background: rgba(255, 255, 255, 0.95); border-radius: 10px; overflow: hidden; margin-bottom: 10px; font-size: 12px; }
+    .marks-tbl th { background: #0b3b1e; color: #fce38a; padding: 6px; border: 1px solid #d4af37; }
+    .marks-tbl td { padding: 6px 8px; border: 1px solid #d4af37; text-align: center; font-weight: bold; }
+    .summary-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: rgba(255, 253, 247, 0.95); border: 1.5px solid #d4af37; border-radius: 12px; padding: 8px; text-align: center; font-size: 12px; font-weight: bold; }
+    .action-btn { width: 100%; margin-top: 12px; background: linear-gradient(180deg, #165b33, #0b3b1e); color: #ffffff; border: 2.5px solid #d4af37; border-radius: 50px; padding: 11px; font-family: inherit; font-size: 15px; font-weight: bold; cursor: pointer; }
   </style>
 </head>
 <body>
 
   <a class="back-home" href="./index.html">🏠 مرکزی 3D ہوم اسکرین پر واپس جائیں</a>
 
-  <div class="top-ctrl-box">
-    <label class="upload-photo-btn">
-      🖼️ گیلری سے اپنا رپورٹ کارڈ فوٹو چنیں
-      <input type="file" accept="image/*" style="display:none;" onchange="applyCustomRepPhoto(event)">
+  <div class="panel-box">
+    <div style="text-align:center;font-size:17px;font-weight:bold;color:#0b3b1e;margin-bottom:8px;">📊 رزلٹ کارڈ میکر (36 طلبہ فہرست)</div>
+
+    <label class="upload-btn">
+      🖼️ گیلری سے رزلٹ کارڈ کا فوٹو چنیں (اختیاری)
+      <input type="file" accept="image/*" style="display:none;" onchange="loadResPhoto(event)">
     </label>
 
-    <div class="row-flex">
-      <select class="st-select" onchange="document.getElementById('stName').value=this.value">
-        <option value="محمد صلاح الدین اختر خان">1. محمد صلاح الدین اختر خان</option>
-        <option value="محمد عبداللہ">2. محمد عبداللہ</option>
-        <option value="فاطمہ زہرا">3. فاطمہ زہرا</option>
-      </select>
-      <button class="mini-btn" onclick="moveRepBody(-12)">⬆️ اوپر</button>
-      <button class="mini-btn" onclick="moveRepBody(12)">⬇️ نیچے</button>
-    </div>
-  </div>
+    <select id="resStDrop" class="inp-field" style="margin-bottom:8px;" onchange="pickResSt()"></select>
 
-  <!-- صاف فریم (پرانا محراب مکمل ہٹا دیا گیا ہے) -->
-  <div id="exactReportCard" class="clean-photo-card">
-    <div id="repDataBody">
-      <div class="white-box" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <div>
-          <div style="font-size:15px;font-weight:bold;color:#111;">نام: <input id="stName" class="inp-inline" style="width:175px;font-size:15px;" value="محمد صلاح الدین اختر خان"></div>
-          <div style="font-size:12px;color:#444;">رول نمبر: <input class="inp-inline" style="width:50px;font-size:12px;" value="1"></div>
+    <div class="inp-grid">
+      <input id="rName" class="inp-field" value="محمد صلاح الدین اختر خان" oninput="calcRes()">
+      <input id="rClass" class="inp-field" value="قرآن مجید" oninput="calcRes()">
+      <input id="m1" type="number" class="inp-field" placeholder="قرآن مجید (100)" value="92" oninput="calcRes()">
+      <input id="m2" type="number" class="inp-field" placeholder="دینیات و مسائل (100)" value="88" oninput="calcRes()">
+      <input id="m3" type="number" class="inp-field" placeholder="اردو / عربی (100)" value="85" oninput="calcRes()">
+      <input id="m4" type="number" class="inp-field" placeholder="اخلاق و حاضری (100)" value="95" oninput="calcRes()">
+    </div>
+
+    <div class="ctrl-strip">
+      <span>سیٹنگ:</span>
+      <button class="mini-btn" onclick="moveRes(-8)">⬆️ اوپر</button>
+      <button class="mini-btn" onclick="moveRes(8)">⬇️ نیچے</button>
+      <input type="color" value="#0b3b1e" title="تحریر کا رنگ" onchange="document.getElementById('resTextLayer').style.color=this.value" style="width:24px;height:22px;border:none;background:transparent;">
+      <button class="mini-btn" onclick="toggleResHead()">ہیڈر چھپائیں</button>
+    </div>
+
+    <div id="resultCardFrame">
+      <div id="resTextLayer" style="transform: translateY(0px);">
+        <div id="resHeaderBox" class="res-header">
+          <div style="font-size:21px;font-weight:bold;">مکتب فیض ابوسفیان</div>
+          <div style="font-size:11px;color:#fff;">بلال مسجد، داناپور — سالانہ امتحان 2026</div>
         </div>
-        <div style="width:40px;height:40px;border-radius:50%;background:#e9efe6;border:2px solid #165b33;display:flex;align-items:center;justify-content:center;font-size:20px;color:#165b33;">👤</div>
-      </div>
 
-      <div class="grid-4">
-        <div class="stat-card"><div><div style="font-size:12px;color:#222;">کل حاضری:</div><input value="26" style="width:50px;border:none;background:transparent;font-size:19px;font-weight:bold;color:#157347;font-family:sans-serif;"></div><div class="ic-dot" style="background:#198754;color:#fff;">✓</div></div>
-        <div class="stat-card"><div><div style="font-size:12px;color:#222;">غیر حاضری:</div><input value="2" style="width:50px;border:none;background:transparent;font-size:19px;font-weight:bold;color:#dc3545;font-family:sans-serif;"></div><div class="ic-dot" style="background:#dc3545;color:#fff;">✕</div></div>
-        <div class="stat-card"><div><div style="font-size:12px;color:#222;">ایامِ رخصت:</div><input value="1" style="width:50px;border:none;background:transparent;font-size:19px;font-weight:bold;color:#d97706;font-family:sans-serif;"></div><div class="ic-dot" style="background:#fef3c7;color:#d97706;border:1.5px solid #f59e0b;">📅</div></div>
-        <div class="stat-card"><div><div style="font-size:12px;color:#222;">ماہانہ امتحان:</div><input value="85 / 100" style="width:78px;border:none;background:transparent;font-size:17px;font-weight:bold;color:#111;font-family:sans-serif;direction:ltr;"></div><div class="ic-dot" style="background:#f3f4f6;color:#4b5563;border:1.5px solid #d4af37;">📝</div></div>
-      </div>
+        <div class="st-info-bar">
+          <div>نام: <span id="vRName">محمد صلاح الدین اختر خان</span></div>
+          <div>رول نمبر: <span id="vRRoll">1</span></div>
+        </div>
 
-      <div class="white-box">
-        <div style="text-align:center;font-weight:bold;color:#111;font-size:15px;margin-bottom:8px;">تعلیمی نصاب و کارکردگی</div>
-        <div class="p-row"><span style="font-size:12px;font-weight:bold;width:45px;">حاضری</span><div class="p-bar"><div class="p-fill" style="width:92%;"></div></div><span style="color:#d4af37;font-size:13px;">★★★★★</span></div>
-        <div class="p-row"><span style="font-size:12px;font-weight:bold;width:45px;">امتحان</span><div class="p-bar"><div class="p-fill" style="width:85%;"></div></div><span style="color:#d4af37;font-size:13px;">★★★★★</span></div>
-        <div class="p-row"><span style="font-size:12px;font-weight:bold;width:45px;">اخلاق</span><div class="p-bar"><div class="p-fill" style="width:96%;"></div></div><span style="color:#d4af37;font-size:13px;">★★★★★</span></div>
+        <table class="marks-tbl">
+          <thead><tr><th>مضمون</th><th>کل نمبر</th><th>حاصل کردہ</th></tr></thead>
+          <tbody>
+            <tr><td>قرآن مجید / ناظرہ</td><td style="font-family:sans-serif;">100</td><td id="vm1" style="font-family:sans-serif;">92</td></tr>
+            <tr><td>دینیات و اسلامی معلومات</td><td style="font-family:sans-serif;">100</td><td id="vm2" style="font-family:sans-serif;">88</td></tr>
+            <tr><td>اردو و عربی قاعدہ</td><td style="font-family:sans-serif;">100</td><td id="vm3" style="font-family:sans-serif;">85</td></tr>
+            <tr><td>اخلاق، آداب و حاضری</td><td style="font-family:sans-serif;">100</td><td id="vm4" style="font-family:sans-serif;">95</td></tr>
+          </tbody>
+        </table>
+
+        <div class="summary-strip">
+          <div>کل میزان:<br><span id="vTotal" style="font-family:sans-serif;font-size:15px;color:#157347;">360 / 400</span></div>
+          <div>فیصد (%):<br><span id="vPerc" style="font-family:sans-serif;font-size:15px;color:#0d2b52;">90%</span></div>
+          <div>درجہ (Grade):<br><span id="vGrade" style="font-size:14px;color:#b8860b;">ممتاز (A+)</span></div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;margin-top:14px;padding-top:6px;border-top:1px dashed currentColor;font-size:11px;font-weight:bold;">
+          <div>دستخط سرپرست: ________</div>
+          <div>دستخط مہتمم مکتب</div>
+        </div>
       </div>
     </div>
-  </div>
 
-  <button class="send-btn" onclick="shareExactCard()">والدین کو رپورٹ بھیجیں 💬</button>
+    <button class="action-btn" onclick="exportRes()">📲 رزلٹ کارڈ ڈاؤن لوڈ / واٹس ایپ پر بھیجیں</button>
+  </div>
 
   <script>
-    let bodyOffset = 0;
+    const ALL_36 = [
+      'محمد صلاح الدین اختر خان', 'محمد عمرین اختر خان', 'رضوان بن صدام', 'ہاشم بن یوسف',
+      'عابد بن شاکر', 'جمعان بن رفیق', 'حسین بن آصف', 'ایان بن ایوب', 'علی بن عبدالرحیم',
+      'افروز بن افسر', 'مزمل بن شفیق', 'عفان بن عبدالعظیم', 'عفان بن ضمیر', 'حمزہ بن عامر',
+      'عمرین بن عارف', 'ریحان بن عبدالرحیم', 'معاف بن سعید', 'عائشہ بنت فہیم', 'حمیرہ بنت عبدالرحیم',
+      'اشمیرہ بنت رفیق', 'ناہید بنت عبدالرحیم', 'اشمیرہ بنت ایوب', 'عنایہ بنت آصف', 'عائشہ بنت ندیم',
+      'مائرہ بنت سمیر', 'عرشیہ بنت فہیم', 'علیزہ بنت یعقوب', 'عائشہ بنت عبدالرحمٰن', 'ثناء بنت رئیس',
+      'ناہید بنت فہیم', 'علینہ بنت شادوخ', 'ذکریٰ بنت شاروخ', 'عالیہ بنت شفیق', 'مائرہ بنت عمران',
+      'علیزہ بنت سمیر', 'عفراء بنت امین'
+    ];
 
-    function applyCustomRepPhoto(e) {
-      const file = e.target.files[0];
-      if (!file) return;
+    const rList = JSON.parse(localStorage.getItem('mk_students_36')) || ALL_36;
+    const rDrop = document.getElementById('resStDrop');
+    rList.forEach((n, i) => {
+      rDrop.innerHTML += `<option value="${i}">${i + 1}. ${n}</option>`;
+    });
+
+    function pickResSt() {
+      const idx = Number(rDrop.value) || 0;
+      document.getElementById('rName').value = rList[idx];
+      document.getElementById('vRRoll').textContent = idx + 1;
+      calcRes();
+    }
+
+    let resY = 0, showRHead = true;
+    function loadResPhoto(e) {
+      const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(ev) {
-        const card = document.getElementById('exactReportCard');
-        card.style.backgroundImage = `url('${ev.target.result}')`;
-        card.style.border = 'none';
+      reader.onload = ev => {
+        const frame = document.getElementById('resultCardFrame');
+        frame.style.backgroundImage = `url('${ev.target.result}')`;
+        frame.style.backgroundSize = '100% 100%';
+        frame.style.border = 'none';
       };
       reader.readAsDataURL(file);
     }
 
-    function moveRepBody(step) {
-      bodyOffset += step;
-      document.getElementById('repDataBody').style.transform = `translateY(${bodyOffset}px)`;
+    function calcRes() {
+      document.getElementById('vRName').textContent = document.getElementById('rName').value || '-';
+      const n1 = +document.getElementById('m1').value || 0, n2 = +document.getElementById('m2').value || 0,
+            n3 = +document.getElementById('m3').value || 0, n4 = +document.getElementById('m4').value || 0;
+      document.getElementById('vm1').textContent = n1; document.getElementById('vm2').textContent = n2;
+      document.getElementById('vm3').textContent = n3; document.getElementById('vm4').textContent = n4;
+      const tot = n1 + n2 + n3 + n4, pct = ((tot / 400) * 100).toFixed(1);
+      document.getElementById('vTotal').textContent = `${tot} / 400`;
+      document.getElementById('vPerc').textContent = `${pct}%`;
+      let gr = 'ممتاز (A+)';
+      if (pct < 85 && pct >= 70) gr = 'جید جداً (A)';
+      else if (pct < 70 && pct >= 50) gr = 'جید (B)';
+      else if (pct < 50 && pct >= 35) gr = 'مقبول (C)';
+      else if (pct < 35) gr = 'محنت کی ضرورت';
+      document.getElementById('vGrade').textContent = gr;
     }
 
-    async function shareExactCard() {
-      const el = document.getElementById('exactReportCard');
-      const canvas = await html2canvas(el, { scale: 2, useCORS: true });
+    function moveRes(s) { resY += s; document.getElementById('resTextLayer').style.transform = `translateY(${resY}px)`; }
+    function toggleResHead() { showRHead = !showRHead; document.getElementById('resHeaderBox').style.display = showRHead ? 'block' : 'none'; }
+
+    async function exportRes() {
+      const area = document.getElementById('resultCardFrame');
+      const canvas = await html2canvas(area, { scale: 2, useCORS: true });
       canvas.toBlob(async (blob) => {
-        const file = new File([blob], 'Maktab-Report-Card.png', { type: 'image/png' });
+        const st = document.getElementById('rName').value || 'Result';
+        const file = new File([blob], `${st}-Result.png`, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: 'مکتب فیض ابوسفیان - رپورٹ کارڈ' });
+          await navigator.share({ files: [file], title: 'رزلٹ کارڈ - مکتب فیض ابوسفیان' });
         } else {
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = 'Maktab-Report-Card.png';
-          a.click();
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${st}-Result.png`; a.click();
         }
       });
     }
