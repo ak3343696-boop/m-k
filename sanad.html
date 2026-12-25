@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مکتب فیض ابوسفیان - کسٹم فوٹو سند اسٹوڈیو</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <script src="https://cloudflare.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px 10px 70px;
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background-color: #f4f1ea;
+      direction: rtl;
+    }
+    .back-home {
+      display: block;
+      max-width: 410px;
+      margin: 0 auto 10px;
+      padding: 9px;
+      background: #0b3b1e;
+      color: #fce38a;
+      text-align: center;
+      text-decoration: none;
+      border: 2px solid #d4af37;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .panel-box {
+      max-width: 410px;
+      margin: 0 auto 12px;
+      background: #ffffff;
+      border: 2.5px solid #d4af37;
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+    .upload-btn {
+      display: block;
+      width: 100%;
+      padding: 11px;
+      text-align: center;
+      background: linear-gradient(135deg, #f3d06b, #c59b27);
+      color: #111;
+      border: 2px solid #8c6812;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .inp-field {
+      width: 100%;
+      padding: 8px 12px;
+      margin: 4px 0 8px;
+      border: 1.5px solid #d4af37;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      background: #fffdf8;
+    }
+    .ctrl-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      background: #fcf8ee;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1px solid #e5d5a8;
+      margin: 6px 0 10px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+    .mini-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1.5px solid #d4af37;
+      background: #fff;
+      font-family: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* سند کا لائیو فریم */
+    #customSanadFrame {
+      width: 100%;
+      min-height: 490px;
+      position: relative;
+      border: 4px solid #c59b27;
+      border-radius: 18px;
+      background-color: #fcf8ee;
+      background-image: radial-gradient(circle, #fffef9 50%, #f3e6c4 100%);
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 28px 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+    }
+    #sanadTextLayer {
+      width: 100%;
+      color: #0b3b1e;
+      transition: all 0.2s ease;
+    }
+    .action-btn {
+      width: 100%;
+      margin-top: 12px;
+      background: linear-gradient(180deg, #165b33, #0b3b1e);
+      color: #ffffff;
+      border: 2.5px solid #d4af37;
+      border-radius: 50px;
+      padding: 11px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+    }
+  </style>
+</head>
+<body>
+
+  <a class="back-home" href="./index.html">🏠 مرکزی 3D ہوم اسکرین پر واپس جائیں</a>
+
+  <div class="panel-box">
+    <div style="text-align:center;font-size:17px;font-weight:bold;color:#0b3b1e;margin-bottom:8px;">🎓 فارغین طلبہ کے لیے فوٹو سند اسٹوڈیو</div>
+
+    <!-- گیلری سے فوٹو اپلوڈ کرنے کا بٹن -->
+    <label class="upload-btn">
+      🖼️ گیلری سے سند کا ڈیزائن / فوٹو چنیں
+      <input type="file" accept="image/*" style="display:none;" onchange="loadSanadPhoto(event)">
+    </label>
+
+    <input id="inName" class="inp-field" placeholder="طالب علم کا نام (مثلاً: محمد صلاح الدین)" oninput="updateText()">
+    <input id="inFather" class="inp-field" placeholder="ولدیت (مثلاً: اختر خان)" oninput="updateText()">
+    <input id="inCourse" class="inp-field" value="تکمیلِ ناظرہ قرآن مجید و دینیات" oninput="updateText()">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+      <input id="inDate" class="inp-field" value="دسمبر 2026" oninput="updateText()">
+      <input id="inSign" class="inp-field" value="مہتمم مکتب فیض ابوسفیان" oninput="updateText()">
+    </div>
+
+    <!-- تحریر کو فوٹو کے مطابق اوپر/نیچے اور رنگ بدلنے کے بٹن -->
+    <div class="ctrl-strip">
+      <span>جگہ سیٹ کریں:</span>
+      <button class="mini-btn" onclick="moveText(-10)">⬆️ اوپر</button>
+      <button class="mini-btn" onclick="moveText(10)">⬇️ نیچے</button>
+      <input type="color" value="#0b3b1e" title="تحریر کا رنگ" onchange="changeTxtColor(this.value)" style="width:26px;height:24px;border:none;background:transparent;cursor:pointer;">
+      <button class="mini-btn" onclick="toggleMaktabHead()">عنوان چھپائیں/دکھائیں</button>
+    </div>
+
+    <!-- لائیو سند کینوس -->
+    <div id="customSanadFrame">
+      <div id="sanadTextLayer" style="transform: translateY(0px);">
+        <div id="maktabHeaderBlock">
+          <div style="font-size:21px;font-weight:bold;color:#b8860b;">مکتب فیض ابوسفیان</div>
+          <div style="font-size:11px;margin-bottom:6px;">بلال مسجد، داناپور</div>
+          <div style="display:inline-block;background:#d4af37;color:#0b3b1e;padding:2px 16px;border-radius:50px;font-size:12px;font-weight:bold;margin-bottom:8px;">سندِ فراغت و اعزاز</div>
+        </div>
+
+        <div style="font-size:13px;line-height:2.1;font-weight:bold;">
+          تصدیق کی جاتی ہے کہ عزیزِ محترم<br>
+          <span id="outName" style="font-size:18px;border-bottom:1.5px dashed currentColor;padding:0 12px;">محمد صلاح الدین</span><br>
+          بن <span id="outFather">اختر خان</span> نے اس مکتب سے<br>
+          <span id="outCourse" style="font-size:15px;color:#b8860b;">تکمیلِ ناظرہ قرآن مجید و دینیات</span><br>
+          مکمل کامیابی اور حسنِ اخلاق کے ساتھ حاصل کی۔
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px;padding-top:8px;border-top:1px dashed currentColor;font-size:11px;font-weight:bold;">
+          <div>تاریخ: <span id="outDate">دسمبر 2026</span></div>
+          <div style="width:38px;height:38px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:9px;">مہر مکتب</div>
+          <div><span id="outSign">مہتمم مکتب فیض ابوسفیان</span></div>
+        </div>
+      </div>
+    </div>
+
+    <button class="action-btn" onclick="exportSanad()">📲 سند ڈاؤن لوڈ / واٹس ایپ پر بھیجیں</button>
+  </div>
+
+  <script>
+    let offsetY = 0;
+    let showHead = true;
+
+    function loadSanadPhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const frame = document.getElementById('customSanadFrame');
+        frame.style.backgroundImage = `url('${ev.target.result}')`;
+        frame.style.border = 'none';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateText() {
+      document.getElementById('outName').textContent = document.getElementById('inName').value || 'محمد صلاح الدین';
+      document.getElementById('outFather').textContent = document.getElementById('inFather').value || 'اختر خان';
+      document.getElementById('outCourse').textContent = document.getElementById('inCourse').value || 'تکمیلِ ناظرہ قرآن مجید و دینیات';
+      document.getElementById('outDate').textContent = document.getElementById('inDate').value || 'دسمبر 2026';
+      document.getElementById('outSign').textContent = document.getElementById('inSign').value || 'مہتمم مکتب فیض ابوسفیان';
+    }
+
+    function moveText(step) {
+      offsetY += step;
+      document.getElementById('sanadTextLayer').style.transform = `translateY(${offsetY}px)`;
+    }
+
+    function changeTxtColor(col) {
+      document.getElementById('sanadTextLayer').style.color = col;
+    }
+
+    function toggleMaktabHead() {
+      showHead = !showHead;
+      document.getElementById('maktabHeaderBlock').style.display = showHead ? 'block' : 'none';
+    }
+
+    async function exportSanad() {
+      const area = document.getElementById('customSanadFrame');
+      const canvas = await html2canvas(area, { scale: 2, useCORS: true });
+      canvas.toBlob(async (blob) => {
+        const st = document.getElementById('inName').value || 'Sanad';
+        const file = new File([blob], `${st}-Sanad.png`, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: 'سندِ فراغت - مکتب فیض ابوسفیان' });
+        } else {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `${st}-Sanad.png`;
+          a.click();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
