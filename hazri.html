@@ -1295,3 +1295,130 @@
   buildTable();
 })();
 </script>
+<style>
+  .addon-3d-wrap { display: none !important; }
+  .table-frame {
+    border: 3px solid var(--c2) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 16px 32px rgba(0,0,0,0.22), inset 0 2px 4px #fff !important;
+  }
+  .reg-tbl th {
+    background: linear-gradient(180deg, var(--c1), var(--c2)) !important;
+    box-shadow: inset 0 1.5px 2px rgba(255,255,255,0.3) !important;
+  }
+  .name-pill {
+    background: linear-gradient(180deg, #ffffff, #f3ebd3) !important;
+    border-width: 2px !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.12), inset 0 1px 2px #fff !important;
+  }
+  .slot-0 { color: #8c96a5 !important; background: #f8f9fa !important; }
+  .slot-H { color: #157347 !important; background: linear-gradient(180deg, #e8f8ee, #d1f0dc) !important; font-weight: bold !important; }
+  .slot-G { color: #dc3545 !important; background: linear-gradient(180deg, #fdebee, #f8d4da) !important; font-weight: bold !important; }
+  .slot-L { color: #0d6efd !important; background: linear-gradient(180deg, #eaf2ff, #d4e4ff) !important; font-weight: bold !important; }
+  .slot-R { color: #d97706 !important; background: linear-gradient(180deg, #fef6e6, #fde9c4) !important; font-weight: bold !important; }
+</style>
+
+<script>
+(function() {
+  let attH = JSON.parse(localStorage.getItem('mk_att_h_zero')) || {};
+  let listSt = (typeof getAllStudents === 'function') ? getAllStudents() : (typeof students !== 'undefined' ? students : []);
+
+  window.calcTotals = function() {
+    let b = 0, g = 0;
+    listSt.forEach(n => { if (n.includes('بنت')) g++; else b++; });
+    document.getElementById('cBoys').textContent = b;
+    document.getElementById('cGirls').textContent = g;
+    document.getElementById('jTotal').textContent = b + g;
+  };
+
+  window.addStudentPrompt = function() {
+    const n = prompt('نئے طالب علم یا طالبہ کا پورا نام لکھیں:');
+    if (!n || !n.trim()) return;
+    const nm = n.trim();
+    let isG = nm.includes('بنت');
+    if (!isG) {
+      const c = prompt('لڑکے کے لیے 1 لکھیں اور لڑکی کے لیے 2 لکھیں:', '1');
+      if (c === null) return;
+      isG = (c.trim() === '2');
+    }
+    if (isG) listSt.push(nm);
+    else {
+      const gIdx = listSt.findIndex(x => x.includes('بنت'));
+      if (gIdx === -1) listSt.push(nm); else listSt.splice(gIdx, 0, nm);
+    }
+    localStorage.setItem('mk_students_36_final', JSON.stringify(listSt));
+    buildTable();
+  };
+
+  window.delStudentPrompt = function() {
+    const idx = Number(prompt('کس نمبر کے طالب علم کا نام کٹ کرنا ہے؟')) - 1;
+    if (idx >= 0 && idx < listSt.length && confirm(`کیا آپ "${listSt[idx]}" کا نام کٹ کرنا چاہتے ہیں؟`)) {
+      listSt.splice(idx, 1);
+      localStorage.setItem('mk_students_36_final', JSON.stringify(listSt));
+      buildTable();
+    }
+  };
+
+  window.clickCellH = function(ck, part, stName, y, m, d) {
+    if (!attH[ck]) attH[ck] = { m: '', e: '' };
+    const seq = ['', 'ح', 'غ', 'ل', 'ر'];
+    const nxt = seq[(seq.indexOf(attH[ck][part]) + 1) % seq.length];
+    attH[ck][part] = nxt;
+    localStorage.setItem('mk_att_h_zero', JSON.stringify(attH));
+
+    if (nxt === 'ل') {
+      const now = new Date();
+      const defT = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+      const userT = prompt(`${stName} کے لیٹ آنے کا وقت درج کریں:`, defT) || defT;
+      const dtStr = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      if (typeof lateList !== 'undefined') {
+        lateList.unshift({ name: stName, date: dtStr, shift: part === 'm' ? 'صبح' : 'شام', time: userT });
+        localStorage.setItem('mk_late_list', JSON.stringify(lateList));
+        if (typeof renderLateTable === 'function') renderLateTable();
+      }
+    }
+    buildTable();
+  };
+
+  window.buildTable = function() {
+    calcTotals();
+    const m = Number(document.getElementById('selMonth').value);
+    const y = Number(document.getElementById('selYear').value);
+    const wkHol = Number(document.getElementById('selHoliday').value);
+    const days = new Date(y, m + 1, 0).getDate();
+
+    let h = '<thead><tr><th class="th-sticky">نام طالب علم</th>';
+    for (let d = 1; d <= days; d++) {
+      const dt = new Date(y, m, d);
+      const hol = (dt.getDay() === wkHol) || (typeof customHolidays !== 'undefined' && customHolidays[`${y}-${m}-${d}`]);
+      h += `<th class="${hol ? 'wk-off' : ''}">${DAYS_URDU[dt.getDay()]}<br>${d}<br>${typeof getHijriDay==='function'?getHijriDay(y,m,d):d}${hol?'<br>چھٹی':''}</th>`;
+    }
+    h += '<th>حاضر</th><th>غیر حاضر</th><th>رخصت</th></tr></thead><tbody>';
+
+    let b = '';
+    listSt.forEach((name, idx) => {
+      let p = 0, a = 0, l = 0, cells = '';
+      for (let d = 1; d <= days; d++) {
+        const dt = new Date(y, m, d);
+        const hol = (dt.getDay() === wkHol) || (typeof customHolidays !== 'undefined' && customHolidays[`${y}-${m}-${d}`]);
+        if (hol) {
+          cells += '<td class="holiday-cell">چھٹی<br>چھٹی</td>';
+        } else {
+          const ck = `${y}-${m}-${d}-${name}`;
+          const v = attH[ck] || { m: '', e: '' };
+          if (v.m === 'ح' || v.m === 'ل') p++; else if (v.m === 'غ') a++; else if (v.m === 'ر') l++;
+          if (v.e === 'ح' || v.e === 'ل') p++; else if (v.e === 'غ') a++; else if (v.e === 'ر') l++;
+          const clsM = v.m ? (v.m==='ح'?'slot-H':v.m==='غ'?'slot-G':v.m==='ل'?'slot-L':'slot-R') : 'slot-0';
+          const clsE = v.e ? (v.e==='ح'?'slot-H':v.e==='غ'?'slot-G':v.e==='ل'?'slot-L':'slot-R') : 'slot-0';
+          const sn = name.replace(/'/g, "\\'");
+          cells += `<td class="day-cell"><span class="slot ${clsM}" onclick="clickCellH('${ck}','m','${sn}',${y},${m},${d})">${v.m||'ص'}</span><span class="slot ${clsE}" onclick="clickCellH('${ck}','e','${sn}',${y},${m},${d})">${v.e||'ش'}</span></td>`;
+        }
+      }
+      b += `<tr><td class="sticky-col"><div class="name-pill"><span class="num-badge">${idx+1}</span><span class="st-txt">${name}</span><button class="wa-ico" onclick="waStudent('${name.replace(/'/g,"\\'")}')">💬</button></div></td>${cells}<td class="sum-col" style="color:#157347;">${p}</td><td class="sum-col" style="color:#dc3545;">${a}</td><td class="sum-col" style="color:#d97706;">${l}</td></tr>`;
+    });
+    document.getElementById('attTable').innerHTML = h + b + '</tbody>';
+  };
+
+  buildTable();
+})();
+</script>
