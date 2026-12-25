@@ -183,6 +183,7 @@
     <div style="font-size:22px;font-weight:bold;text-shadow:0 2px 5px rgba(0,0,0,0.5);">مکتب فیض ابوسفیان</div>
     <div style="font-size:11px;color:#fff;">زیر نگرانی: جامعہ اسلامیہ ریاض العلوم انواء | معلم: محمد اختر خان</div>
   </div>
+
   <div class="wrap">
     <div class="color-bar-3d">
       <span style="font-size:11.5px;font-weight:bold;color:#111;">رنگ بدلیں:</span>
@@ -195,6 +196,7 @@
       <button class="c-dot-3d" style="background:#181a1e;" onclick="set3DTheme('#3d424a','#181a1e','#f3f4f6')"></button>
       <button class="c-dot-3d" style="background:#374713;" onclick="set3DTheme('#6d872c','#374713','#f6faee')"></button>
     </div>
+
     <div class="top-box">
       <div class="grid-4-j">
         <div class="j-card"><label>قرآن مجید کی جماعت</label><input type="number" id="jQuran" value="14" oninput="calcTotals()"></div>
@@ -207,6 +209,7 @@
         <div class="j-card" style="background:#fcf6e3;"><label>کل تعداد</label><span id="jTotal" style="color:#b8860b;">36</span></div>
       </div>
     </div>
+
     <div id="tabHome" class="tab-view active">
       <div class="apps-grid-3d">
         <button class="app-tile-3d" onclick="switchTab('tabHazri')"><div class="icon-sphere-3d">📅</div><div>حاضری رجسٹر</div></button>
@@ -217,6 +220,7 @@
         <button class="app-tile-3d" onclick="switchTab('tabGallery')"><div class="icon-sphere-3d">🖼️</div><div>گیلری و فائلیں</div></button>
       </div>
     </div>
+
     <div id="tabHazri" class="tab-view">
       <div class="hijri-bar">
         <div id="hijriText" class="h-title">🌙 جمادی الاخریٰ / رجب المرجب 1448ھ</div>
@@ -238,6 +242,7 @@
       </div>
       <div class="table-frame"><table class="reg-tbl" id="attTable"></table></div>
     </div>
+
     <div id="tabReport" class="tab-view">
       <div class="panel">
         <div class="sec-title">🕌 گیلری فوٹو سے رپورٹ کارڈ بنائیں</div>
@@ -273,6 +278,7 @@
         <button class="btn-green" style="width:100%;margin-top:10px;" onclick="exportCardImg('customRepBox','Report-Card')">📲 رپورٹ کارڈ ڈاؤن لوڈ / واٹس ایپ پر بھیجیں</button>
       </div>
     </div>
+
     <div id="tabSanad" class="tab-view">
       <div class="panel">
         <div class="sec-title">🎓 گیلری فوٹو سے سندِ فراغت بنائیں</div>
@@ -302,6 +308,7 @@
         <button class="btn-green" style="width:100%;margin-top:10px;" onclick="exportCardImg('customSanadBox','Sanad')">📲 سند ڈاؤن لوڈ / واٹس ایپ پر بھیجیں</button>
       </div>
     </div>
+
     <div id="tabResult" class="tab-view">
       <div class="panel">
         <div class="sec-title">📊 گیلری فوٹو سے رزلٹ کارڈ بنائیں</div>
@@ -335,6 +342,7 @@
         <button class="btn-green" style="width:100%;margin-top:10px;" onclick="exportCardImg('customResBox','Result-Card')">📲 رزلٹ کارڈ ڈاؤن لوڈ / واٹس ایپ پر بھیجیں</button>
       </div>
     </div>
+
     <div id="tabLate" class="tab-view">
       <div class="panel">
         <div class="sec-title">⏰ لیٹ آنے والے بچوں کا ٹائم ٹیبل</div>
@@ -350,6 +358,7 @@
         <table class="data-tbl"><thead><tr><th>#</th><th>نام</th><th>تاریخ</th><th>وقت</th><th>آمد کا وقت</th><th>حذف</th></tr></thead><tbody id="lateTableBody"></tbody></table>
       </div>
     </div>
+
     <div id="tabGallery" class="tab-view">
       <div class="panel">
         <div class="sec-title">🖼️ مکتب گیلری اور اہم تصاویر / فائلیں</div>
@@ -358,6 +367,7 @@
       </div>
     </div>
   </div>
+
   <div class="bottom-nav">
     <button class="nav-btn active" onclick="switchTab('tabHome',this)">🏠 ہوم</button>
     <button class="nav-btn" onclick="switchTab('tabHazri',this)">📅 حاضری</button>
@@ -368,6 +378,7 @@
     <button class="nav-btn" onclick="downloadFullBackup()">💾 بیک اپ</button>
     <label class="nav-btn" style="margin:0;">📂 بحال<input type="file" accept=".json" style="display:none;" onchange="restoreFullBackup(event)"></label>
   </div>
+
   <script>
     const DAYS_URDU = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'];
     const ISLAMIC_MONTHS = ['محرم الحرام', 'صفر المظفر', 'ربیع الاول', 'ربیع الثانی', 'جمادی الاولیٰ', 'جمادی الاخریٰ', 'رجب المرجب', 'شعبان المعظم', 'رمضان المبارک', 'شوال المکرم', 'ذوالقعدہ', 'ذوالحجہ'];
@@ -506,8 +517,7 @@
           const dt = new Date(y, m, d), isHol = (dt.getDay() === wkHol) || customHolidays[`${y}-${m}-${d}`];
           if (isHol) rowCells += `<td class="holiday-cell">چھٹی<br>چھٹی</td>`;
           else {
-            const ck = `${y}-${m}-${d}-${idx}`;
-            const val = gridData[ck] || { m: 'ص', e: 'ش' };
+            const ck = `${y}-${m}-${d}-${idx}`, val = gridData[ck] || { m: 'ص', e: 'ش' };
             if (val.m === 'ص' || val.m === 'ل') pCnt++; else if (val.m === 'غ') aCnt++; else if (val.m === 'ر') lCnt++;
             if (val.e === 'ش' || val.e === 'ل') pCnt++; else if (val.e === 'غ') aCnt++; else if (val.e === 'ر') lCnt++;
             rowCells += `<td class="day-cell"><span class="slot ${getSlotCls(val.m)}" onclick="cycleSlot('${ck}','m')">${val.m}</span><span class="slot ${getSlotCls(val.e)}" onclick="cycleSlot('${ck}','e')">${val.e}</span></td>`;
@@ -529,4 +539,6 @@
 
     function toggleHolidayDay() { const d = prompt('کس تاریخ کو تعطیل کرنی ہے؟ (تاریخ کا نمبر لکھیں مثلاً 15):'); if (!d || isNaN(d)) return; const key = `${document.getElementById('selYear').value}-${document.getElementById('selMonth').value}-${Number(d)}`; if (customHolidays[key]) delete customHolidays[key]; else customHolidays[key] = true; localStorage.setItem('mk_custom_hols', JSON.stringify(customHolidays)); buildTable(); }
     function addStudentPrompt() { const n = prompt('نئے طالب علم یا طالبہ کا پورا نام لکھیں:'); if (!n || !n.trim()) return; students.push(n.trim()); localStorage.setItem('mk_students_36_final', JSON.stringify(students)); buildTable(); }
-    function editStudentPrompt() { const idx = Number(prompt('کس نمبر کے طالب علم کا نام درست کرنا ہے؟')) - 1; if (idx < 0 || idx >= students.length || isNaN(idx)) return; const nn = prompt('نیا درست نام لکھیں:', students[idx]); if (nn && nn.trim()) { students[idx] = nn.trim(); localStorage.setItem('mk_students_36_final', JSON.stringify
+    function editStudentPrompt() { const idx = Number(prompt('کس نمبر کے طالب علم کا نام درست کرنا ہے؟')) - 1; if (idx < 0 || idx >= students.length || isNaN(idx)) return; const nn = prompt('نیا درست نام لکھیں:', students[idx]); if (nn && nn.trim()) { students[idx] = nn.trim(); localStorage.setItem('mk_students_36_final', JSON.stringify(students)); buildTable(); } }
+    function delStudentPrompt() { const idx = Number(prompt('کس نمبر کے طالب علم کا نام کٹ کرنا ہے؟')) - 1; if (idx < 0 || idx >= students.length || isNaN(idx)) return; if (confirm(`کیا آپ "${students[idx]}" کا نام کٹ کرنا چاہتے ہیں؟`)) { students.splice(idx, 1); localStorage.setItem('mk_students_36_final', JSON.stringify(students)); buildTable(); } }
+    function waStudent
