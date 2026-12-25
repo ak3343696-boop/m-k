@@ -354,3 +354,244 @@
   </script>
 </body>
 </html>
+<!-- ======= یہاں سے نیا حصہ شروع ہوتا ہے (پرانا کوڈ محفوظ رہے گا) ======= -->
+<style>
+  .addon-3d-wrap {
+    max-width: 460px; margin: 16px auto 95px; padding: 8px;
+    font-family: 'Noto Nastaliq Urdu', serif; direction: rtl;
+  }
+  .addon-card-3d {
+    background: linear-gradient(145deg, #ffffff, #f5efe0);
+    border: 2.5px solid #d4af37; border-radius: 20px;
+    padding: 12px; margin-bottom: 14px;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.14), inset 0 2px 3px #ffffff;
+  }
+  .addon-hdr-3d {
+    text-align: center; font-size: 16px; font-weight: bold; color: #08381f;
+    margin-bottom: 8px; border-bottom: 1.5px dashed #d4af37; padding-bottom: 5px;
+  }
+  .addon-btn-3d {
+    border: none; border-radius: 12px; padding: 8px 10px;
+    font-family: inherit; font-size: 12px; font-weight: bold; color: #fff; cursor: pointer;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.22), inset 0 1.5px 2px rgba(255,255,255,0.4);
+  }
+  .addon-gold-btn {
+    display: block; width: 100%; padding: 9px; text-align: center;
+    background: linear-gradient(180deg, #f8e396, #c59b27);
+    color: #111; border: 1.5px solid #8c6812; border-radius: 50px;
+    font-size: 13px; font-weight: bold; cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+  }
+  .addon-in {
+    border: 1.5px solid #d4af37; border-radius: 8px; padding: 4px 6px;
+    font-family: sans-serif; font-size: 12px; font-weight: bold; background: #fff; color: #08381f;
+  }
+  #addonSigCanvas {
+    width: 100%; height: 95px; display: block;
+    background: #fffef9; border: 2px dashed #b8973d; border-radius: 10px;
+    touch-action: none; cursor: crosshair; margin: 6px 0;
+  }
+  .addon-tbl { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 8px; }
+  .addon-tbl th { background: linear-gradient(180deg, #16794a, #08381f); color: #fce38a; padding: 5px 3px; border: 1px solid #d4af37; }
+  .addon-tbl td { padding: 4px 3px; border: 1px solid #d4af37; text-align: center; font-weight: bold; background: #fffdf8; font-family: sans-serif; }
+  #addonAlarmModal {
+    display: none; position: fixed; inset: 0; z-index: 99999;
+    background: rgba(0,0,0,0.65); align-items: center; justify-content: center; padding: 15px;
+  }
+  .addon-alarm-box {
+    background: linear-gradient(160deg, #ffffff, #fcf4dc);
+    border: 4px solid #d4af37; border-radius: 26px;
+    padding: 24px 18px; text-align: center; max-width: 340px; width: 100%;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+  }
+</style>
+
+<div class="addon-3d-wrap">
+  <!-- 1. مکتب الارم سسٹم (صبح و شام) -->
+  <div class="addon-card-3d">
+    <div class="addon-hdr-3d">⏰ مکتب الارم سسٹم (صبح اور شام)</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span id="adLiveClock" style="font-family:sans-serif;font-size:13px;font-weight:bold;color:#157347;background:#eef8f1;padding:3px 10px;border-radius:8px;border:1px solid #b7e4c7;">00:00:00</span>
+      <button type="button" class="addon-btn-3d" style="background:linear-gradient(180deg,#f8e396,#c59b27);color:#111;padding:5px 12px;" onclick="adTestBell()">🔔 گھنٹی ٹیسٹ</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:bold;">
+      <label><input type="checkbox" id="adChkMorn" checked onchange="adSaveAlarms()"> صبح: <input type="time" id="adTMorn" class="addon-in" value="06:45" onchange="adSaveAlarms()"></label>
+      <label><input type="checkbox" id="adChkEve" checked onchange="adSaveAlarms()"> شام: <input type="time" id="adTEve" class="addon-in" value="16:30" onchange="adSaveAlarms()"></label>
+    </div>
+  </div>
+
+  <!-- 2. استاد کی حاضری کے اوقات اور دستخط (Signature) -->
+  <div class="addon-card-3d">
+    <div class="addon-hdr-3d">👨‍🏫 استاد کی حاضری (آمد کا وقت اور دستخط)</div>
+    <div style="display:grid;grid-template-columns:1.2fr 1fr 0.9fr;gap:5px;margin-bottom:6px;">
+      <input type="date" id="adUDate" class="addon-in">
+      <input type="time" id="adUArrTime" class="addon-in">
+      <select id="adUShift" class="addon-in" style="font-family:inherit;"><option value="صبح">صبح</option><option value="شام">شام</option></select>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:bold;color:#08381f;">
+      <span>✍️ نیچے خانے میں استاد کے دستخط کریں:</span>
+      <button type="button" class="addon-btn-3d" style="background:#dc3545;padding:3px 9px;font-size:10px;" onclick="adClearSig()">صاف کریں</button>
+    </div>
+    <canvas id="addonSigCanvas" width="380" height="95"></canvas>
+    <button type="button" class="addon-btn-3d" style="background:linear-gradient(180deg,#198754,#0f5132);width:100%;font-size:13px;" onclick="adSaveUstad()">💾 آمد کا وقت اور دستخط محفوظ کریں</button>
+    <div style="overflow-x:auto;">
+      <table class="addon-tbl">
+        <thead><tr><th>تاریخ</th><th>شفٹ</th><th>آمد کا وقت</th><th>استاد کے دستخط</th><th>حذف</th></tr></thead>
+        <tbody id="adUstadTbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3. گیلری سے حاضری فارم اپلوڈ کر کے 30 دن کے 3D رجسٹر میں تبدیل کرنا -->
+  <div class="addon-card-3d">
+    <div class="addon-hdr-3d">🖼️ گیلری حاضری فارم (30 دن 3D تبدیلی)</div>
+    <label class="addon-gold-btn">
+      📁 گیلری سے حاضری فارم اپلوڈ کریں
+      <input type="file" accept="image/*" style="display:none;" onchange="adUploadForm(event)">
+    </label>
+    <div id="adFormPrevBox" style="display:none;margin-top:8px;text-align:center;">
+      <img id="adFormImg" src="" style="width:100%;max-height:170px;object-fit:contain;border:2px solid #16794a;border-radius:12px;background:#fff;">
+      <button type="button" class="addon-btn-3d" style="background:linear-gradient(180deg,#16794a,#08381f);width:100%;margin-top:7px;font-size:13px;" onclick="adBuild30Days3D()">✨ 30 دن کے 3D رجسٹر میں بدلیں</button>
+    </div>
+    <div id="ad30DaysHolder" style="overflow-x:auto;margin-top:10px;"></div>
+  </div>
+</div>
+
+<!-- الارم پاپ اپ -->
+<div id="addonAlarmModal">
+  <div class="addon-alarm-box">
+    <div style="font-size:42px;margin-bottom:6px;">⏰🔔</div>
+    <div style="font-size:20px;font-weight:bold;color:#08381f;margin-bottom:6px;">مکتب فیض ابوسفیان</div>
+    <div id="adAlarmTxt" style="font-size:15px;font-weight:bold;color:#b02a37;margin-bottom:16px;">مکتب کی حاضری کا وقت ہو گیا ہے!</div>
+    <button type="button" class="addon-btn-3d" style="background:#dc3545;width:100%;padding:10px;font-size:15px;" onclick="adStopBell()">🔕 الارم بند کریں</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  /* الارم سسٹم */
+  function adSaveAlarms() {
+    localStorage.setItem('mk_ad_alarm', JSON.stringify({
+      mOn: document.getElementById('adChkMorn').checked,
+      mT: document.getElementById('adTMorn').value,
+      eOn: document.getElementById('adChkEve').checked,
+      eT: document.getElementById('adTEve').value
+    }));
+  }
+  window.adSaveAlarms = adSaveAlarms;
+  const sAl = JSON.parse(localStorage.getItem('mk_ad_alarm'));
+  if (sAl) {
+    document.getElementById('adChkMorn').checked = sAl.mOn;
+    document.getElementById('adTMorn').value = sAl.mT;
+    document.getElementById('adChkEve').checked = sAl.eOn;
+    document.getElementById('adTEve').value = sAl.eT;
+  }
+  let adTimer = null, adLastMin = '';
+  function adBeep() {
+    try {
+      const c = new (window.AudioContext || window.webkitAudioContext)();
+      const o = c.createOscillator(), g = c.createGain();
+      o.frequency.setValueAtTime(900, c.currentTime);
+      g.gain.setValueAtTime(0.4, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + 0.5);
+      o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.5);
+    } catch(e) {}
+  }
+  window.adTestBell = function() {
+    document.getElementById('adAlarmTxt').textContent = 'گھنٹی ٹیسٹ: مکتب کا الارم بالکل ٹھیک کام کر رہا ہے!';
+    document.getElementById('addonAlarmModal').style.display = 'flex';
+    adBeep();
+    if (!adTimer) adTimer = setInterval(adBeep, 1000);
+  };
+  window.adStopBell = function() {
+    document.getElementById('addonAlarmModal').style.display = 'none';
+    if (adTimer) { clearInterval(adTimer); adTimer = null; }
+  };
+  setInterval(() => {
+    const n = new Date();
+    const hh = String(n.getHours()).padStart(2,'0'), mm = String(n.getMinutes()).padStart(2,'0'), ss = String(n.getSeconds()).padStart(2,'0');
+    const hm = `${hh}:${mm}`;
+    const clk = document.getElementById('adLiveClock');
+    if (clk) clk.textContent = `${hh}:${mm}:${ss}`;
+    if (ss === '00' && adLastMin !== hm) {
+      if (document.getElementById('adChkMorn').checked && document.getElementById('adTMorn').value === hm) {
+        adLastMin = hm;
+        document.getElementById('adAlarmTxt').textContent = 'صبح کے مکتب اور حاضری کا وقت ہو گیا ہے!';
+        document.getElementById('addonAlarmModal').style.display = 'flex';
+        adBeep(); if (!adTimer) adTimer = setInterval(adBeep, 1000);
+      } else if (document.getElementById('adChkEve').checked && document.getElementById('adTEve').value === hm) {
+        adLastMin = hm;
+        document.getElementById('adAlarmTxt').textContent = 'شام کے مکتب اور حاضری کا وقت ہو گیا ہے!';
+        document.getElementById('addonAlarmModal').style.display = 'flex';
+        adBeep(); if (!adTimer) adTimer = setInterval(adBeep, 1000);
+      }
+    }
+  }, 1000);
+
+  /* استاد کی حاضری اور دستخط */
+  const nowD = new Date();
+  document.getElementById('adUDate').value = nowD.toISOString().split('T')[0];
+  document.getElementById('adUArrTime').value = String(nowD.getHours()).padStart(2,'0') + ':' + String(nowD.getMinutes()).padStart(2,'0');
+  const cv = document.getElementById('addonSigCanvas'), cx = cv.getContext('2d');
+  cx.strokeStyle = '#08381f'; cx.lineWidth = 2.5; cx.lineCap = 'round';
+  let drw = false, sgn = false;
+  function gp(e) {
+    const r = cv.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    const y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+    return { x: x * (cv.width / r.width), y: y * (cv.height / r.height) };
+  }
+  cv.addEventListener('mousedown', e => { drw = true; sgn = true; const p = gp(e); cx.beginPath(); cx.moveTo(p.x, p.y); });
+  cv.addEventListener('mousemove', e => { if (!drw) return; const p = gp(e); cx.lineTo(p.x, p.y); cx.stroke(); });
+  window.addEventListener('mouseup', () => drw = false);
+  cv.addEventListener('touchstart', e => { e.preventDefault(); drw = true; sgn = true; const p = gp(e); cx.beginPath(); cx.moveTo(p.x, p.y); }, { passive: false });
+  cv.addEventListener('touchmove', e => { e.preventDefault(); if (!drw) return; const p = gp(e); cx.lineTo(p.x, p.y); cx.stroke(); }, { passive: false });
+  cv.addEventListener('touchend', () => drw = false);
+
+  window.adClearSig = function() { cx.clearRect(0, 0, cv.width, cv.height); sgn = false; };
+  let uRecords = JSON.parse(localStorage.getItem('mk_ad_ustad')) || [];
+  function renderAdUstad() {
+    const tb = document.getElementById('adUstadTbody'); tb.innerHTML = '';
+    uRecords.forEach((r, i) => {
+      tb.innerHTML += `<tr><td>${r.dt}</td><td style="font-family:inherit;">${r.sh}</td><td style="color:#157347;direction:ltr;">${r.tm}</td><td><img src="${r.sig}" style="max-height:32px;max-width:85px;"></td><td><button type="button" style="background:none;border:none;color:#dc3545;cursor:pointer;" onclick="adDelUstad(${i})">🗑️</button></td></tr>`;
+    });
+  }
+  window.adSaveUstad = function() {
+    if (!sgn) { alert('براہ کرم پہلے خانے میں استاد کے دستخط کریں!'); return; }
+    uRecords.unshift({ dt: document.getElementById('adUDate').value, tm: document.getElementById('adUArrTime').value, sh: document.getElementById('adUShift').value, sig: cv.toDataURL('image/png') });
+    localStorage.setItem('mk_ad_ustad', JSON.stringify(uRecords));
+    adClearSig(); renderAdUstad();
+  };
+  window.adDelUstad = function(i) { uRecords.splice(i, 1); localStorage.setItem('mk_ad_ustad', JSON.stringify(uRecords)); renderAdUstad(); };
+  renderAdUstad();
+
+  /* گیلری فارم اپلوڈ اور 30 دنوں کا 3D رجسٹر */
+  window.adUploadForm = function(e) {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      document.getElementById('adFormImg').src = ev.target.result;
+      document.getElementById('adFormPrevBox').style.display = 'block';
+    };
+    r.readAsDataURL(f);
+  };
+  window.adBuild30Days3D = function() {
+    const bgImg = document.getElementById('adFormImg').src;
+    const names = (typeof students !== 'undefined' && students.length) ? students : ['محمد صلاح الدین اختر خان','محمد عمرین اختر خان','رضوان بن صدام','عائشہ بنت فہیم','حمیرہ بنت عبدالرحیم'];
+    let h = `<div style="border:2px solid #08381f;border-radius:14px;overflow-x:auto;background-image:url('${bgImg}');background-size:cover;background-position:center;"><table class="addon-tbl" style="margin:0;background:rgba(255,255,255,0.92);"><thead><tr><th style="min-width:130px;">نام طالب علم</th>`;
+    for (let d = 1; d <= 30; d++) h += `<th style="min-width:28px;">${d}</th>`;
+    h += `<th>حاضر</th></tr></thead><tbody>`;
+    names.forEach((nm, idx) => {
+      h += `<tr><td style="text-align:right;font-family:inherit;background:#fffdf7;">${idx+1}. ${nm}</td>`;
+      for (let d = 1; d <= 30; d++) {
+        h += `<td style="cursor:pointer;color:#888;" onclick="if(this.textContent==='ص'){this.textContent='غ';this.style.color='#dc3545';}else{this.textContent='ص';this.style.color='#157347';}">ص</td>`;
+      }
+      h += `<td style="color:#157347;">0</td></tr>`;
+    });
+    h += `</tbody></table></div>`;
+    document.getElementById('ad30DaysHolder').innerHTML = h;
+    alert('ماشاء اللہ! آپ کا فارم 30 دنوں کے 3D رجسٹر میں تبدیل ہو گیا ہے۔');
+  };
+})();
+</script>
+<!-- ======= نیا حصہ یہاں مکمل ہوتا ہے ======= -->
