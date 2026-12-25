@@ -1,955 +1,225 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>M.K</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b4628">
-<script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
-</script>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مکتب فیض ابوسفیان - مرکزی 3D ہوم اسکرین</title>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Devanagari:wght@500;700&family=Poppins:wght@500;700&display=swap');
-  :root {
-    --p: #0b4628;
-    --pl: #146c43;
-    --g: #d4af37;
-    --gl: #fef08a;
-    --z: 1;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Noto Nastaliq Urdu', 'Noto Sans Devanagari', 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #e6f2ea 0%, #f7f4e9 100%);
-    color: #1a2e22;
-    padding-bottom: 90px;
-    line-height: 1.85;
-    zoom: var(--z);
-  }
-  body.ltr { direction: ltr; font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; }
+    :root {
+      --c1: #16794a;
+      --c2: #08381f;
+      --bg: #f6f1e3;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0 0 50px;
+      font-family: 'Noto Nastaliq Urdu', serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(45deg, rgba(212,175,55,0.13) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(212,175,55,0.13) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(212,175,55,0.13) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(212,175,55,0.13) 75%);
+      background-size: 26px 26px;
+      background-position: 0 0, 0 13px, 13px -13px, -13px 0;
+      direction: rtl;
+    }
 
-  .header-3d {
-    background: linear-gradient(145deg, #07331d, #0f5c36);
-    color: #fff;
-    padding: 12px 10px;
-    border-bottom: 4px solid var(--g);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-    border-radius: 0 0 20px 20px;
-    text-align: center;
-  }
-  .top-bar { display: flex; justify-content: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
-  .btn-3d {
-    border: none; border-radius: 10px; padding: 5px 11px; font-weight: bold;
-    cursor: pointer; font-family: inherit; font-size: 12px;
-    box-shadow: 0 3px 0 rgba(0,0,0,0.35); transition: transform 0.1s;
-  }
-  .btn-3d:active { transform: translateY(2px); }
-  .bg { background: linear-gradient(180deg, #f3d060, #c89b28); color: #1b241e; }
-  .bgr { background: linear-gradient(180deg, #1b8a53, #0e5833); color: #fff; }
-  .br { background: linear-gradient(180deg, #e04f5f, #a82030); color: #fff; }
-  .bb { background: linear-gradient(180deg, #2b7de9, #1852a3); color: #fff; }
-  .bd { background: linear-gradient(180deg, #334155, #1e293b); color: #fff; }
+    /* 3D HD شاہی مرکزی ہیڈر */
+    .hd-header {
+      background: linear-gradient(160deg, var(--c1) 0%, var(--c2) 100%);
+      padding: 22px 14px 32px;
+      text-align: center;
+      border-bottom: 5px solid #e6c15a;
+      border-radius: 0 0 50% 50% / 0 0 38px 38px;
+      box-shadow:
+        0 16px 32px rgba(0, 0, 0, 0.35),
+        inset 0 3px 6px rgba(255, 255, 255, 0.35),
+        inset 0 -6px 12px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+    .hd-logo {
+      width: 68px; height: 68px; margin: 0 auto 6px;
+      border-radius: 50%; background: #ffffff;
+      border: 3px solid #f6e08b;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; padding: 2px; font-size: 28px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.9);
+    }
+    .hd-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+    .hd-title {
+      color: #fce38a; font-size: 26px; font-weight: bold;
+      line-height: 1.35; text-shadow: 0 3px 6px rgba(0,0,0,0.55);
+    }
+    .hd-sub { color: #ffffff; font-size: 12px; opacity: 0.95; }
 
-  .logo-box {
-    width: 84px; height: 84px; margin: 0 auto 6px; border-radius: 50%;
-    border: 3px solid var(--g); background: radial-gradient(circle, #143d27, #091f13);
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 5px 12px rgba(0,0,0,0.4); overflow: hidden;
-  }
-  .logo-box img { width: 100%; height: 100%; object-fit: cover; display: none; }
-  .maktab-title { font-size: 20px; color: var(--gl); font-weight: bold; }
-  .maktab-sub { font-size: 11.5px; color: #d1fae5; }
-  .teacher-info { font-size: 11px; color: #fde68a; background: rgba(0,0,0,0.25); display: inline-block; padding: 1px 10px; border-radius: 15px; margin-top: 3px; }
+    .wrap { max-width: 410px; margin: 0 auto; padding: 14px 12px; }
 
-  .container { max-width: 1150px; margin: 10px auto; padding: 0 8px; }
-  .card-3d {
-    background: #fff; border-radius: 15px; padding: 11px; margin-bottom: 10px;
-    border: 2px solid #d5e6dc; box-shadow: 0 5px 0 #c5d9cd, 0 8px 16px rgba(0,0,0,0.07);
-  }
-  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(98px, 1fr)); gap: 6px; text-align: center; }
-  .stat-pill {
-    background: linear-gradient(180deg, #fff, #f0f7f3); border: 1.5px solid var(--g);
-    border-radius: 10px; padding: 5px; box-shadow: 0 2px 0 var(--g);
-  }
-  .stat-pill label { display: block; font-size: 10.5px; font-weight: bold; color: var(--p); }
-  .stat-pill input { width: 58px; text-align: center; font-size: 14px; font-weight: bold; border: 1px solid #cbd5e1; border-radius: 6px; padding: 2px; color: var(--p); }
-  .stat-val { font-size: 15px; font-weight: bold; color: var(--p); }
+    /* 3D رنگ بدلنے والی پٹی */
+    .color-strip-3d {
+      background: linear-gradient(180deg, #ffffff, #f7f0dc);
+      border: 2px solid #d4af37; border-radius: 50px;
+      padding: 8px 14px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12), inset 0 2px 3px #fff;
+    }
+    .dot-3d {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 2px solid #d4af37; cursor: pointer;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.3), inset 0 1.5px 2px rgba(255,255,255,0.5);
+      transition: transform 0.15s;
+    }
+    .dot-3d:active { transform: scale(0.9); }
 
-  .hijri-banner {
-    background: linear-gradient(90deg, #fef9c3, #fde68a, #fef9c3); border: 2px solid var(--g);
-    border-radius: 10px; padding: 6px 10px; font-weight: bold; color: #5c3a00;
-    margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px;
-  }
-  .controls-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin-bottom: 8px; }
-  select, input[type="number"], input[type="text"], input[type="time"], input[type="date"], textarea {
-    padding: 5px 8px; border-radius: 8px; border: 1.5px solid #94a3b8; font-family: inherit; font-size: 12.5px; background: #fff;
-  }
+    /* 3D اعداد و شمار کے خانے */
+    .stats-3d {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 7px; margin-bottom: 16px; text-align: center;
+    }
+    .pill-3d {
+      background: linear-gradient(160deg, #ffffff 0%, #f6eed6 100%);
+      border: 2px solid #d4af37; border-radius: 16px;
+      padding: 8px 2px;
+      box-shadow:
+        0 8px 16px rgba(11, 59, 30, 0.14),
+        inset 0 2px 3px #ffffff,
+        inset 0 -3px 5px rgba(184, 134, 11, 0.25);
+    }
+    .pill-3d label { display: block; font-size: 10.5px; color: #333; font-weight: bold; }
+    .pill-3d input {
+      width: 100%; border: none; background: transparent;
+      text-align: center; font-size: 18px; font-weight: bold;
+      color: var(--c2); font-family: sans-serif;
+    }
 
-  .table-wrap { overflow-x: auto; border-radius: 12px; border: 2px solid var(--p); background: #fff; }
-  table { border-collapse: collapse; width: 100%; min-width: 880px; }
-  th, td { border: 1px solid #cbd5e1; text-align: center; padding: 3px 2px; }
-  th { background: linear-gradient(180deg, #0e5833, #083820); color: #fff; font-size: 10.5px; }
-  th.name-col, td.name-col {
-    position: sticky; right: 0; z-index: 3; min-width: 165px; max-width: 185px;
-    background: #f8fafc; border-left: 3px solid var(--g); padding: 4px 5px;
-  }
-  body.ltr th.name-col, body.ltr td.name-col { right: auto; left: 0; border-left: 1px solid #cbd5e1; border-right: 3px solid var(--g); }
-  th.name-col { background: #07331d; z-index: 4; color: var(--gl); }
-
-  .st-card {
-    display: flex; align-items: center; justify-content: space-between; gap: 4px;
-    background: linear-gradient(145deg, #fff, #eef6f1); border: 1.5px solid var(--pl);
-    border-radius: 9px; padding: 3px 5px; box-shadow: 0 2px 0 #b7d4c3; text-align: right;
-  }
-  body.ltr .st-card { text-align: left; }
-  .st-card.girl { background: linear-gradient(145deg, #fffdf7, #fdf3d7); border-color: var(--g); box-shadow: 0 2px 0 #e6cc80; }
-  .roll-b {
-    min-width: 20px; height: 20px; border-radius: 50%; background: var(--g); color: #fff;
-    font-size: 10px; font-weight: bold; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
-  .st-txt { font-size: 12px; font-weight: bold; color: #0f291e; line-height: 1.4; white-space: normal; flex: 1; }
-  .wa-b {
-    background: #25D366; color: #fff; border: none; border-radius: 7px; width: 22px; height: 22px;
-    font-size: 11px; cursor: pointer; flex-shrink: 0;
-  }
-
-  .att-pair { display: flex; flex-direction: column; gap: 2px; align-items: center; }
-  .att-btn {
-    width: 32px; height: 22px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 10.5px;
-    font-weight: bold; cursor: pointer; background: #f1f5f9; color: #475569;
-  }
-  .att-btn.P { background: #16a34a; color: #fff; border-color: #14532d; }
-  .att-btn.A { background: #dc2626; color: #fff; border-color: #7f1d1d; }
-  .att-btn.L { background: #d97706; color: #fff; border-color: #78350f; }
-  .att-btn.LT { background: #2563eb; color: #fff; border-color: #1e3a8a; }
-  .att-btn.H { background: #e2e8f0; color: #94a3b8; }
-  .hol-col { background: #fef2f2 !important; }
-  .hol-hdr { background: #991b1b !important; color: #fecaca !important; }
-
-  /* Royal Report Card */
-  .report-frame {
-    background: linear-gradient(180deg, #fffdf5, #fff); border: 4px double var(--g);
-    border-radius: 18px; padding: 14px; box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-  }
-  .rep-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; text-align: center; }
-  .rep-box { border-radius: 12px; padding: 8px; color: #fff; font-weight: bold; }
-  .syllabus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
-  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
-  .gal-item { border: 2px solid var(--g); border-radius: 12px; overflow: hidden; background: #fff; text-align: center; }
-  .gal-item img { width: 100%; height: 120px; object-fit: cover; }
-
-  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 999; align-items: center; justify-content: center; padding: 12px; }
-  .modal.active { display: flex; }
-  .modal-box { background: #fff; border-radius: 16px; padding: 15px; width: 100%; max-width: 400px; border: 3px solid var(--g); }
-  .fg { margin-bottom: 8px; }
-  .fg label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 3px; }
-  .fg input, .fg select { width: 100%; }
-
-  .bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0; background: linear-gradient(180deg, #0b4628, #062917);
-    border-top: 3px solid var(--g); display: flex; justify-content: space-around; padding: 6px 2px; z-index: 90;
-  }
-  .nav-item { color: #fff; text-align: center; font-size: 10.5px; cursor: pointer; background: none; border: none; font-family: inherit; }
-  .nav-item span { display: block; font-size: 17px; }
-  .view-sec { display: none; }
-  .view-sec.active { display: block; }
-
-  @media print {
-    .no-print, .bottom-nav, .top-bar, .controls-row { display: none !important; }
-    body { background: #fff; padding: 0; zoom: 1 !important; }
-    th.name-col, td.name-col { position: static; }
-  }
-</style>
+    /* 3D HD ایپس لانچر گرڈ (تمام ایپس اس کے ماتحت چلیں گی) */
+    .apps-grid-3d {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 13px;
+    }
+    .app-tile-3d {
+      background: linear-gradient(155deg, #ffffff 0%, #fbf6e6 100%);
+      border: 2.5px solid #d4af37; border-radius: 26px;
+      padding: 18px 10px; text-align: center;
+      text-decoration: none; color: #0b3b1e;
+      font-family: inherit; font-size: 15px; font-weight: bold;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      box-shadow:
+        0 12px 22px rgba(0, 0, 0, 0.14),
+        0 4px 6px rgba(212, 175, 55, 0.2),
+        inset 0 3px 4px #ffffff,
+        inset 0 -4px 7px rgba(212, 175, 55, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .app-tile-3d:active {
+      transform: translateY(4px) scale(0.97);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18), inset 0 2px 5px rgba(0,0,0,0.15);
+    }
+    .icon-sphere-3d {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--c1), var(--c2));
+      border: 2.5px solid #f6e08b;
+      color: #fce38a; font-size: 25px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow:
+        0 8px 15px rgba(0, 0, 0, 0.3),
+        inset 0 2px 4px rgba(255, 255, 255, 0.45);
+    }
+    .tile-sub { font-size: 10.5px; color: #555; font-weight: normal; }
+  </style>
 </head>
 <body>
 
-<div class="header-3d">
-  <div class="top-bar no-print">
-    <button class="btn-3d bg" onclick="setLang('ur')">اردو</button>
-    <button class="btn-3d bg" onclick="setLang('hi')">हिन्दी</button>
-    <button class="btn-3d bg" onclick="setLang('en')">English</button>
-    <button class="btn-3d bd" onclick="changeZoom(-0.08)">A-</button>
-    <button class="btn-3d bd" onclick="changeZoom(0.08)">A+</button>
-    <label class="btn-3d bb" style="cursor:pointer;">📷 لوگو لگائیں<input type="file" accept="image/*" style="display:none" onchange="uploadLogo(event)"></label>
+  <!-- مرکزی 3D شاہی ہیڈر -->
+  <div class="hd-header">
+    <div class="hd-logo">
+      <img src="./MK_Logo_Small.png" alt="🕌" onerror="this.style.display='none';this.parentElement.textContent='🕌';">
+    </div>
+    <div class="hd-title">مکتب فیض ابوسفیان</div>
+    <div class="hd-sub">بلال مسجد، داناپور — معلم: محمد اختر خان</div>
   </div>
 
-  <div class="logo-box">
-    <img id="customLogoImg" alt="Logo">
-    <svg id="defSvg" width="64" height="64" viewBox="0 0 100 100">
-      <path d="M50 10 C32 25 28 40 28 52 L72 52 C72 40 68 25 50 10 Z" fill="#15803d" stroke="#facc15" stroke-width="2.5"/>
-      <circle cx="50" cy="7" r="3" fill="#facc15"/>
-      <path d="M22 68 Q50 58 50 75 Q50 58 78 68 L74 82 Q50 72 50 86 Q50 72 26 82 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
-    </svg>
-  </div>
+  <div class="wrap">
+    <!-- 8 رنگوں والی 3D پٹی -->
+    <div class="color-strip-3d">
+      <span style="font-size:12px;font-weight:bold;color:#111;">رنگ بدلیں:</span>
+      <button class="dot-3d" style="background:#08381f;" onclick="set3DTheme('#16794a','#08381f','#f6f1e3')"></button>
+      <button class="dot-3d" style="background:#0d2b52;" onclick="set3DTheme('#1d5aa6','#0d2b52','#f2f7fc')"></button>
+      <button class="dot-3d" style="background:#590f1e;" onclick="set3DTheme('#9c1f38','#590f1e','#fdf4f5')"></button>
+      <button class="dot-3d" style="background:#593b0e;" onclick="set3DTheme('#a67324','#593b0e','#fcf8f0')"></button>
+      <button class="dot-3d" style="background:#381354;" onclick="set3DTheme('#6f2da8','#381354','#f8f3fc')"></button>
+      <button class="dot-3d" style="background:#084747;" onclick="set3DTheme('#149494','#084747','#f0fbfb')"></button>
+      <button class="dot-3d" style="background:#181a1e;" onclick="set3DTheme('#3d424a','#181a1e','#f5f6f7')"></button>
+      <button class="dot-3d" style="background:#374713;" onclick="set3DTheme('#6d872c','#374713','#f8fbf0')"></button>
+    </div>
 
-  <div class="maktab-title" data-t="maktabName">مکتب فیض ابوسفیان</div>
-  <div class="maktab-sub" data-t="subName">زیر نگرانی: جامعہ اسلامیہ ریاض العلوم انواء</div>
-  <div class="teacher-info">معلم: محمد اختر خان | فون: 9766903066</div>
-</div>
+    <!-- 3D اعداد و شمار -->
+    <div class="stats-3d">
+      <div class="pill-3d"><label>کل طلبہ</label><input id="stTotal" value="34" onchange="saveStats()"></div>
+      <div class="pill-3d"><label>کل لڑکے</label><input id="stBoys" value="15" onchange="saveStats()"></div>
+      <div class="pill-3d"><label>کل لڑکیاں</label><input id="stGirls" value="19" onchange="saveStats()"></div>
+      <div class="pill-3d"><label>🎓 فارغین</label><input id="stGrad" value="5" onchange="saveStats()"></div>
+    </div>
 
-<div class="container">
-  <!-- Jamaat Counts -->
-  <div class="card-3d">
-    <div class="stats-grid">
-      <div class="stat-pill"><label>قرآن مجید کی جماعت</label><input type="number" id="cntQuran" value="14" onchange="saveSet()"></div>
-      <div class="stat-pill"><label>پارہ عم کی جماعت</label><input type="number" id="cntPara" value="12" onchange="saveSet()"></div>
-      <div class="stat-pill"><label>نورانی قاعدہ کی جماعت</label><input type="number" id="cntQaida" value="8" onchange="saveSet()"></div>
-      <div class="stat-pill"><label>کل طلبہ (لڑکے)</label><div class="stat-val" id="boysCnt">15</div></div>
-      <div class="stat-pill"><label>کل طالبات (لڑکیاں)</label><div class="stat-val" id="girlsCnt">19</div></div>
-      <div class="stat-pill"><label>کل تعداد</label><div class="stat-val" id="allCnt">34</div></div>
+    <!-- تمام ماتحت ایپس کے 3D بٹن -->
+    <div class="apps-grid-3d">
+      <a class="app-tile-3d" href="./home.html">
+        <div class="icon-sphere-3d">📋</div>
+        <div>یومیہ حاضری رجسٹر</div>
+        <div class="tile-sub">حاضری، رخصت و غیر حاضری</div>
+      </a>
+
+      <a class="app-tile-3d" href="./royal.html">
+        <div class="icon-sphere-3d">🕌</div>
+        <div>محرابی رپورٹ کارڈ</div>
+        <div class="tile-sub">والدین کا ماہانہ شاہی کارڈ</div>
+      </a>
+
+      <a class="app-tile-3d" href="./sanad.html">
+        <div class="icon-sphere-3d">🎓</div>
+        <div>فوٹو سندِ فراغت</div>
+        <div class="tile-sub">گیلری فوٹو سے سند بنائیں</div>
+      </a>
+
+      <a class="app-tile-3d" href="./result.html">
+        <div class="icon-sphere-3d">📊</div>
+        <div>رزلٹ کارڈ میکر</div>
+        <div class="tile-sub">امتحانی نمبر، فیصد و درجہ</div>
+      </a>
     </div>
   </div>
 
-  <!-- VIEW 1: REGISTER -->
-  <div id="vReg" class="view-sec active">
-    <div class="hijri-banner">
-      <span id="hijriDisp">رمضان المبارک / شوال المکرم 1447 ھ</span>
-      <div class="no-print">
-        <button class="btn-3d bg" onclick="adjHijri(-1)">-1 ہجری</button>
-        <button class="btn-3d bg" onclick="adjHijri(1)">+1 ہجری</button>
-      </div>
-    </div>
-
-    <div class="card-3d no-print">
-      <div class="controls-row">
-        <select id="mSel" onchange="renderReg()"></select>
-        <select id="ySel" onchange="renderReg()"></select>
-        <label style="font-size:11.5px; font-weight:bold;">ہفتہ واری چھٹی:</label>
-        <select id="wOff" onchange="saveSet(); renderReg();">
-          <option value="5">جمعہ</option><option value="6">ہفتہ</option><option value="0">اتوار</option>
-          <option value="1">پیر</option><option value="2">منگل</option><option value="3">بدھ</option>
-          <option value="4">جمعرات</option><option value="-1">کوئی نہیں</option>
-        </select>
-        <button class="btn-3d br" onclick="openM('holM')">🕌 عید و سالانہ تعطیلات</button>
-      </div>
-      <div class="controls-row" style="border-top:1px dashed #cbd5e1; padding-top:6px;">
-        <button class="btn-3d bgr" onclick="openM('addM')">➕ نیا نام جوڑیں</button>
-        <button class="btn-3d bb" onclick="openEdit()">✏️ نام درست کریں</button>
-        <button class="btn-3d br" onclick="openDel()">✂️ نام کٹ کریں</button>
-        <button class="btn-3d bg" onclick="window.print()">🖨️ پرنٹ / PDF</button>
-      </div>
-    </div>
-
-    <div class="table-wrap"><table id="attTbl"></table></div>
-  </div>
-
-  <!-- VIEW 2: LATE TIMETABLE -->
-  <div id="vLate" class="view-sec">
-    <div class="card-3d">
-      <h3 style="color:var(--p); margin-bottom:8px;">⏰ لیٹ آنے والے بچوں کا ٹائم ٹیبل</h3>
-      <div class="controls-row no-print">
-        <select id="lateStSel"></select>
-        <input type="date" id="lateDt">
-        <select id="lateSh"><option value="M">صبح</option><option value="E">شام</option></select>
-        <input type="time" id="lateTm" value="07:15">
-        <button class="btn-3d bgr" onclick="addManualLate()">💾 محفوظ کریں</button>
-      </div>
-      <div class="table-wrap"><table style="min-width:100%;"><thead><tr><th>#</th><th>نام</th><th>تاریخ</th><th>وقت</th><th>آمد کا وقت</th><th>حذف</th></tr></thead><tbody id="lateBody"></tbody></table></div>
-    </div>
-  </div>
-
-  <!-- VIEW 3: REPORT CARD & EXAM & SYLLABUS -->
-  <div id="vRep" class="view-sec">
-    <div class="card-3d">
-      <div class="controls-row no-print">
-        <select id="repStSel" onchange="loadStudentExtras()"></select>
-        <button class="btn-3d bg" onclick="window.print()">🖨️ کارڈ پرنٹ / PDF</button>
-      </div>
-
-      <div class="report-frame" id="repCardBox">
-        <div style="text-align:center; border-bottom:2px solid var(--g); padding-bottom:6px;">
-          <h3 style="color:var(--p);">مکتب فیض ابوسفیان</h3>
-          <p style="font-size:11px; color:#555;">والدین کا ماہانہ حاضری، امتحان و تعلیمی رپورٹ کارڈ</p>
-        </div>
-        <p style="margin-top:8px; font-weight:bold; font-size:14px;">نام طالب علم: <span id="rcName" style="color:var(--p);"></span> | مہینہ: <span id="rcMonth"></span></p>
-        <div class="rep-grid">
-          <div class="rep-box" style="background:#16a34a;">کل حاضری<div id="rcP" style="font-size:18px;">0</div></div>
-          <div class="rep-box" style="background:#dc2626;">غیر حاضری<div id="rcA" style="font-size:18px;">0</div></div>
-          <div class="rep-box" style="background:#d97706;">ایامِ رخصت<div id="rcL" style="font-size:18px;">0</div></div>
-        </div>
-        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:8px; font-size:12.5px;">
-          <div><strong>📊 ماہانہ امتحان نمبرات:</strong> <span id="rcExamSum">0 / 100</span></div>
-          <div><strong>📖 جاری تعلیمی نصاب:</strong> <span id="rcSylSum">-</span></div>
-          <div><strong>📝 معلم کی کیفیت:</strong> <span id="rcNoteSum">ماشاءاللہ محنت جاری ہے</span></div>
-        </div>
-        <div style="text-align:center; margin-top:10px;" class="no-print">
-          <button class="btn-3d bgr" style="font-size:14px; padding:8px 18px;" onclick="shareReportWA()">💬 والدین کو رپورٹ کارڈ واٹس ایپ کریں</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Syllabus & Exam Form -->
-    <div class="card-3d no-print">
-      <h4 style="color:var(--p); margin-bottom:6px;">📖 تعلیمی نصاب اور ماہانہ امتحان (100 نمبرات)</h4>
-      <div class="syllabus-grid">
-        <div class="fg"><label>قرآن مجید / پارہ عم / قاعدہ:</label><input type="text" id="exQuran" placeholder="مثلاً: پارہ 30 سورۃ النباء"></div>
-        <div class="fg"><label>حدیثیں و مسنون دعائیں:</label><input type="text" id="exDua" placeholder="مثلاً: حدیث 1 تا 10"></div>
-        <div class="fg"><label>کلمے و تعلیم الاسلام:</label><input type="text" id="exKalma" placeholder="مثلاً: چھ کلمے مکمل"></div>
-        <div class="fg"><label>امتحان نمبر (100 میں سے):</label><input type="number" id="exMarks" max="100" min="0" value="85"></div>
-        <div class="fg"><label>ماہانہ کیفیت:</label><input type="text" id="exNote" value="ماشاءاللہ حاضری اور پڑھائی بہترین ہے"></div>
-      </div>
-      <button class="btn-3d bgr" onclick="saveStudentExtras()">💾 نصاب و نمبر محفوظ کریں</button>
-    </div>
-  </div>
-
-  <!-- VIEW 4: GALLERY & GPA GUIDE -->
-  <div id="vGal" class="view-sec">
-    <div class="card-3d">
-      <h3 style="color:var(--p); margin-bottom:6px;">🖼️ مکتب گیلری اور اہم تصاویر</h3>
-      <div class="controls-row">
-        <input type="text" id="galTitle" placeholder="تصویر کا عنوان لکھیں">
-        <label class="btn-3d bgr" style="cursor:pointer;">➕ تصویر شامل کریں<input type="file" accept="image/*" style="display:none" onchange="addGalleryImg(event)"></label>
-      </div>
-      <div class="gallery-grid" id="galGrid"></div>
-    </div>
-  </div>
-</div>
-
-<!-- Bottom Navigation -->
-<div class="bottom-nav no-print">
-  <button class="nav-item" onclick="swView('vReg')"><span>📅</span>حاضری</button>
-  <button class="nav-item" onclick="swView('vLate')"><span>⏰</span>لیٹ ٹائم</button>
-  <button class="nav-item" onclick="swView('vRep')"><span>📜</span>رپورٹ کارڈ</button>
-  <button class="nav-item" onclick="swView('vGal')"><span>🖼️</span>گیلری</button>
-  <button class="nav-item" onclick="expBak()"><span>💾</span>بیک اپ</button>
-  <label class="nav-item" style="cursor:pointer;"><span>📂</span>بحال<input type="file" accept=".json" style="display:none" onchange="impBak(event)"></label>
-</div>
-
-<!-- Modals -->
-<div class="modal" id="latePop"><div class="modal-box">
-  <h3>⏰ لیٹ آنے کا وقت محفوظ کریں</h3>
-  <p id="lpInfo" style="font-weight:bold; color:var(--p); margin-bottom:6px;"></p>
-  <div class="fg"><label>وقت منتخب کریں:</label><input type="time" id="lpTime" value="07:15"></div>
-  <button class="btn-3d bgr" onclick="confPopLate()">محفوظ کریں</button>
-  <button class="btn-3d bd" onclick="clsM('latePop')">بند کریں</button>
-</div></div>
-
-<div class="modal" id="holM"><div class="modal-box">
-  <h3>🕌 عید و سالانہ تعطیلات</h3>
-  <p style="font-size:11px; color:#555;">15 اگست اور 26 جنوری ہر سال خودکار چھٹی رہیں گی۔</p>
-  <div class="fg"><label>رمضان عید کی تاریخ:</label><input type="date" id="efDt"></div>
-  <div class="fg"><label>بقرعید پہلا دن (3 دن خودکار چھٹی):</label><input type="date" id="eaDt"></div>
-  <div class="fg"><label>کوئی اور خصوصی چھٹی:</label><input type="date" id="cuDt"></div>
-  <button class="btn-3d bgr" onclick="saveHols()">محفوظ کریں</button>
-  <button class="btn-3d bd" onclick="clsM('holM')">بند کریں</button>
-</div></div>
-
-<div class="modal" id="addM"><div class="modal-box">
-  <h3>➕ نیا نام جوڑیں</h3>
-  <div class="fg"><label>نام:</label><input type="text" id="nName"></div>
-  <div class="fg"><label>جنس:</label><select id="nGen"><option value="M">لڑکا</option><option value="F">لڑکی</option></select></div>
-  <div class="fg"><label>واٹس ایپ نمبر:</label><input type="text" id="nPh" placeholder="919876543210"></div>
-  <button class="btn-3d bgr" onclick="confAdd()">شامل کریں</button>
-  <button class="btn-3d bd" onclick="clsM('addM')">منسوخ</button>
-</div></div>
-
-<div class="modal" id="editM"><div class="modal-box">
-  <h3>✏️ نام درست کریں</h3>
-  <div class="fg"><label>منتخب کریں:</label><select id="eSel" onchange="fillEd()"></select></div>
-  <div class="fg"><label>درست نام:</label><input type="text" id="eName"></div>
-  <div class="fg"><label>واٹس ایپ نمبر:</label><input type="text" id="ePh"></div>
-  <button class="btn-3d bb" onclick="confEd()">محفوظ کریں</button>
-  <button class="btn-3d bd" onclick="clsM('editM')">منسوخ</button>
-</div></div>
-
-<div class="modal" id="delM"><div class="modal-box">
-  <h3>✂️ نام کٹ کریں</h3>
-  <div class="fg"><label>منتخب کریں:</label><select id="dSel"></select></div>
-  <button class="btn-3d br" onclick="confDel()">فہرست سے نکالیں</button>
-  <button class="btn-3d bd" onclick="clsM('delM')">منسوخ</button>
-</div></div>
-
-<script>
-const DEF_ST = [
-  {id:1,name:"محمد صلاح الدین اختر خان",gender:"M",phone:""},{id:2,name:"محمد عمرین اختر خان",gender:"M",phone:""},
-  {id:3,name:"رضوان بن صدام",gender:"M",phone:""},{id:4,name:"باشم بن یوسف",gender:"M",phone:""},
-  {id:5,name:"عابد بن شاکر",gender:"M",phone:""},{id:6,name:"جمعان بن رفیق",gender:"M",phone:""},
-  {id:7,name:"حسین بن آصف",gender:"M",phone:""},{id:8,name:"ایان بن ایوب",gender:"M",phone:""},
-  {id:9,name:"علی بن عبدالرحیم",gender:"M",phone:""},{id:10,name:"مزمل بن شفیق",gender:"M",phone:""},
-  {id:11,name:"عفان بن عبدالعظیم",gender:"M",phone:""},{id:12,name:"عفان بن ضمیر",gender:"M",phone:""},
-  {id:13,name:"عمرین بن عارف",gender:"M",phone:""},{id:14,name:"ریحان بن عبدالرحیم",gender:"M",phone:""},
-  {id:15,name:"معاذ بن سعید",gender:"M",phone:""},{id:16,name:"عائشہ بنت فہیم",gender:"F",phone:""},
-  {id:17,name:"حمیرہ بنت عبدالرحیم",gender:"F",phone:""},{id:18,name:"اشمیرہ بنت رفیق",gender:"F",phone:""},
-  {id:19,name:"ناہید بنت عبدالرحیم",gender:"F",phone:""},{id:20,name:"اشمیرہ بنت ایوب",gender:"F",phone:""},
-  {id:21,name:"عنایہ بنت آصف",gender:"F",phone:""},{id:22,name:"عائشہ بنت ندیم",gender:"F",phone:""},
-  {id:23,name:"مائرہ بنت سمیر",gender:"F",phone:""},{id:24,name:"عرشیہ بنت فہیم",gender:"F",phone:""},
-  {id:25,name:"علیزہ بنت یعقوب",gender:"F",phone:""},{id:26,name:"عائشہ بنت عبدالرحمٰن",gender:"F",phone:""},
-  {id:27,name:"ثناء بنت رئیس",gender:"F",phone:""},{id:28,name:"ناہید بنت فہیم",gender:"F",phone:""},
-  {id:29,name:"علینہ بنت شادوخ",gender:"F",phone:""},{id:30,name:"ذکریٰ بنت شاروخ",gender:"F",phone:""},
-  {id:31,name:"عالیہ بنت شفیق",gender:"F",phone:""},{id:32,name:"مائرہ بنت عمران",gender:"F",phone:""},
-  {id:33,name:"علیزہ بنت سمیر",gender:"F",phone:""},{id:34,name:"عفراء بنت امین",gender:"F",phone:""}
-];
-
-const M_UR = ["جنوری","فروری","مارچ","اپریل","مئی","جون","جولائی","اگست","ستمبر","اکتوبر","نومبر","دسمبر"];
-const M_HI = ["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
-const M_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-const D_UR = ["اتوار","پیر","منگل","بدھ","جمعرات","جمعہ","ہفتہ"];
-const D_HI = ["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"];
-const D_EN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-const H_UR = ["محرم الحرام","صفر المظفر","ربیع الاول","ربیع الثانی","جمادی الاولیٰ","جمادی الاخریٰ","رجب المرجب","شعبان المعظم","رمضان المبارک","شوال المکرم","ذوالقعدہ","ذوالحجہ"];
-
-let lang = localStorage.getItem('mk_lang') || 'ur';
-let students = JSON.parse(localStorage.getItem('mk_st')) || DEF_ST;
-let att = JSON.parse(localStorage.getItem('mk_att')) || {};
-let lates = JSON.parse(localStorage.getItem('mk_late')) || [];
-let extras = JSON.parse(localStorage.getItem('mk_ext')) || {};
-let gallery = JSON.parse(localStorage.getItem('mk_gal')) || [];
-let cfg = JSON.parse(localStorage.getItem('mk_cfg')) || {wOff:"5",hOff:0,ef:"",ea:"",cu:"",q:14,p:12,qa:8,logo:"",zoom:1};
-let pendLate = null;
-
-function init() {
-  const now = new Date();
-  const yS = document.getElementById('ySel');
-  for(let y=2024; y<=2030; y++){ let o=document.createElement('option'); o.value=y; o.textContent=y; if(y===now.getFullYear()) o.selected=true; yS.appendChild(o); }
-  popMonths(now.getMonth());
-  document.getElementById('wOff').value = cfg.wOff;
-  document.getElementById('cntQuran').value = cfg.q;
-  document.getElementById('cntPara').value = cfg.p;
-  document.getElementById('cntQaida').value = cfg.qa;
-  document.getElementById('efDt').value = cfg.ef;
-  document.getElementById('eaDt').value = cfg.ea;
-  document.getElementById('cuDt').value = cfg.cu;
-  document.getElementById('lateDt').value = now.toISOString().split('T')[0];
-  document.documentElement.style.setProperty('--z', cfg.zoom || 1);
-  if(cfg.logo){ document.getElementById('customLogoImg').src=cfg.logo; document.getElementById('customLogoImg').style.display='block'; document.getElementById('defSvg').style.display='none'; }
-  setLang(lang);
-  renderGal();
-}
-
-function changeZoom(d) {
-  cfg.zoom = Math.min(1.4, Math.max(0.7, (parseFloat(cfg.zoom)||1) + d));
-  document.documentElement.style.setProperty('--z', cfg.zoom);
-  saveSet();
-}
-
-function popMonths(sel) {
-  const mS = document.getElementById('mSel'); mS.innerHTML="";
-  const arr = lang==='hi'?M_HI:(lang==='en'?M_EN:M_UR);
-  arr.forEach((m,i)=>{ let o=document.createElement('option'); o.value=i; o.textContent=m; if(i===sel) o.selected=true; mS.appendChild(o); });
-}
-
-function setLang(l) {
-  lang = l; localStorage.setItem('mk_lang', l);
-  document.documentElement.dir = l==='en'?'ltr':'rtl';
-  document.body.className = l==='en'?'ltr':'';
-  popMonths(parseInt(document.getElementById('mSel').value || new Date().getMonth()));
-  renderReg(); renderLate(); syncSelects();
-}
-
-function getHijri(dt) {
-  let d = new Date(dt); d.setDate(d.getDate() + (parseInt(cfg.hOff)||0));
-  try {
-    const pts = new Intl.DateTimeFormat('en-TN-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d);
-    return { d: pts.find(p=>p.type==='day').value, m: H_UR[parseInt(pts.find(p=>p.type==='month').value)-1]||"", y: pts.find(p=>p.type==='year').value };
-  } catch(e){ return {d:"",m:"",y:""}; }
-}
-
-function isHol(y, m, d, wd) {
-  if(parseInt(cfg.wOff)===wd) return "چھٹی";
-  const iso = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-  if(m===7 && d===15) return "15 اگست";
-  if(m===0 && d===26) return "26 جنوری";
-  if(cfg.ef && iso===cfg.ef) return "رمضان عید";
-  if(cfg.cu && iso===cfg.cu) return "تعطیل";
-  if(cfg.ea) {
-    let diff = Math.round((new Date(iso) - new Date(cfg.ea))/86400000);
-    if(diff>=0 && diff<=2) return "بقرعید";
-  }
-  return null;
-}
-
-function renderReg() {
-  const y = parseInt(document.getElementById('ySel').value);
-  const m = parseInt(document.getElementById('mSel').value);
-  const dim = new Date(y, m+1, 0).getDate();
-  const hs = getHijri(new Date(y,m,1)), he = getHijri(new Date(y,m,dim));
-  document.getElementById('hijriDisp').textContent = `🌙 ${hs.m===he.m ? hs.m : hs.m+' / '+he.m} ${he.y} ھ`;
-
-  document.getElementById('boysCnt').textContent = students.filter(s=>s.gender==='M').length;
-  document.getElementById('girlsCnt').textContent = students.filter(s=>s.gender==='F').length;
-  document.getElementById('allCnt').textContent = students.length;
-
-  const dn = lang==='hi'?D_HI:(lang==='en'?D_EN:D_UR);
-  let h = `<thead><tr><th class="name-col">نام طالب علم</th>`;
-  for(let d=1; d<=dim; d++){
-    let dt=new Date(y,m,d), hj=getHijri(dt), hol=isHol(y,m,d,dt.getDay());
-    h += `<th class="${hol?'hol-hdr':''}"><div>${dn[dt.getDay()]}</div><div>${d}</div><div style="font-size:8.5px;color:#fde68a;">${hj.d}</div>${hol?`<div style="font-size:8px;">${hol}</div>`:''}</th>`;
-  }
-  h += `<th>حاضر</th><th>غیر حاضر</th><th>رخصت</th></tr></thead><tbody>`;
-
-  students.forEach((st, idx) => {
-    let p=0, a=0, l=0;
-    h += `<tr><td class="name-col"><div class="st-card ${st.gender==='F'?'girl':''}">
-      <span class="roll-b">${idx+1}</span><span class="st-txt">${st.name}</span>
-      <button class="wa-b no-print" onclick="sendWA(${st.id})">💬</button></div></td>`;
-    for(let d=1; d<=dim; d++){
-      let hol = isHol(y,m,d,new Date(y,m,d).getDay());
-      let km=`${y}-${m}-${d}-${st.id}-M`, ke=`${y}-${m}-${d}-${st.id}-E`;
-      let vm=att[km]||(hol?'H':''), ve=att[ke]||(hol?'H':'');
-      if(vm==='P'||vm==='LT') p++; if(ve==='P'||ve==='LT') p++;
-      if(vm==='A') a++; if(ve==='A') a++;
-      if(vm==='L') l++; if(ve==='L') l++;
-      let iso=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-      h += `<td class="${hol?'hol-col':''}"><div class="att-pair">
-        <button class="att-btn ${vm}" onclick="togAtt('${km}',${st.id},'${iso}','M')">${lbl(vm,'ص')}</button>
-        <button class="att-btn ${ve}" onclick="togAtt('${ke}',${st.id},'${iso}','E')">${lbl(ve,'ش')}</button>
-      </div></td>`;
+  <script>
+    function set3DTheme(c1, c2, bg) {
+      document.documentElement.style.setProperty('--c1', c1);
+      document.documentElement.style.setProperty('--c2', c2);
+      document.documentElement.style.setProperty('--bg', bg);
+      localStorage.setItem('mk_3d_theme', JSON.stringify([c1, c2, bg]));
     }
-    h += `<td style="color:#15803d;font-weight:bold;">${p}</td><td style="color:#b91c1c;font-weight:bold;">${a}</td><td style="color:#b45309;font-weight:bold;">${l}</td></tr>`;
-  });
-  document.getElementById('attTbl').innerHTML = h + `</tbody>`;
-  loadStudentExtras();
-}
 
-function lbl(v, c) { return v==='P'?'ح':v==='A'?'غ':v==='L'?'ر':v==='LT'?'ل':v==='H'?'چھٹی':c; }
-
-function togAtt(k, id, iso, sh) {
-  const ord = ['','P','A','L','LT','H'];
-  let nx = ord[(ord.indexOf(att[k]||'')+1)%ord.length];
-  att[k] = nx; localStorage.setItem('mk_att', JSON.stringify(att));
-  renderReg();
-  if(nx==='LT'){
-    let st = students.find(s=>s.id===id);
-    pendLate = {id, name:st?st.name:'', iso, sh};
-    document.getElementById('lpInfo').textContent = `${pendLate.name} (${iso} - ${sh==='M'?'صبح':'شام'})`;
-    openM('latePop');
-  }
-}
-
-function confPopLate() {
-  if(!pendLate) return;
-  lates.unshift({lid:Date.now(), name:pendLate.name, date:pendLate.iso, sh:pendLate.sh, tm:document.getElementById('lpTime').value||"07:15"});
-  localStorage.setItem('mk_late', JSON.stringify(lates));
-  clsM('latePop'); renderLate();
-}
-
-function renderLate() {
-  document.getElementById('lateBody').innerHTML = lates.map((r,i)=>`<tr><td>${i+1}</td><td style="font-weight:bold;">${r.name}</td><td>${r.date}</td><td>${r.sh==='M'?'صبح':'شام'}</td><td style="color:#1d4ed8;font-weight:bold;">${r.tm}</td><td><button class="btn-3d br" style="padding:1px 6px;" onclick="delLate(${r.lid})">✕</button></td></tr>`).join('');
-}
-function addManualLate() {
-  let id=parseInt(document.getElementById('lateStSel').value), st=students.find(s=>s.id===id);
-  if(!st) return;
-  lates.unshift({lid:Date.now(), name:st.name, date:document.getElementById('lateDt').value, sh:document.getElementById('lateSh').value, tm:document.getElementById('lateTm').value});
-  localStorage.setItem('mk_late', JSON.stringify(lates)); renderLate();
-}
-function delLate(lid){ lates=lates.filter(x=>x.lid!==lid); localStorage.setItem('mk_late',JSON.stringify(lates)); renderLate(); }
-
-function syncSelects() {
-  const opts = students.map((s,i)=>`<option value="${s.id}">${i+1}. ${s.name}</option>`).join('');
-  document.getElementById('lateStSel').innerHTML = opts;
-  document.getElementById('repStSel').innerHTML = opts;
-}
-
-function loadStudentExtras() {
-  const sel = document.getElementById('repStSel');
-  if(!sel || !sel.value) return;
-  const id = parseInt(sel.value), st = students.find(s=>s.id===id);
-  if(!st) return;
-  const y = parseInt(document.getElementById('ySel').value), m = parseInt(document.getElementById('mSel').value), dim = new Date(y,m+1,0).getDate();
-  let p=0, a=0, l=0;
-  for(let d=1; d<=dim; d++){ ['M','E'].forEach(sh=>{ let v=att[`${y}-${m}-${d}-${id}-${sh}`]; if(v==='P'||v==='LT')p++; if(v==='A')a++; if(v==='L')l++; }); }
-  document.getElementById('rcName').textContent = st.name;
-  document.getElementById('rcMonth').textContent = `${M_UR[m]} ${y}`;
-  document.getElementById('rcP').textContent = p;
-  document.getElementById('rcA').textContent = a;
-  document.getElementById('rcL').textContent = l;
-
-  const ex = extras[id] || {q:"", d:"", k:"", mk:85, nt:"ماشاءاللہ حاضری اور پڑھائی بہترین ہے"};
-  document.getElementById('exQuran').value = ex.q;
-  document.getElementById('exDua').value = ex.d;
-  document.getElementById('exKalma').value = ex.k;
-  document.getElementById('exMarks').value = ex.mk;
-  document.getElementById('exNote').value = ex.nt;
-  document.getElementById('rcExamSum').textContent = `${ex.mk} / 100`;
-  document.getElementById('rcSylSum').textContent = [ex.q, ex.d, ex.k].filter(Boolean).join(" | ") || "-";
-  document.getElementById('rcNoteSum').textContent = ex.nt;
-}
-
-function saveStudentExtras() {
-  const id = parseInt(document.getElementById('repStSel').value);
-  extras[id] = {
-    q: document.getElementById('exQuran').value,
-    d: document.getElementById('exDua').value,
-    k: document.getElementById('exKalma').value,
-    mk: document.getElementById('exMarks').value,
-    nt: document.getElementById('exNote').value
-  };
-  localStorage.setItem('mk_ext', JSON.stringify(extras));
-  loadStudentExtras();
-  alert("نصاب اور نمبرات محفوظ ہو گئے!");
-}
-
-function shareReportWA() {
-  const id = parseInt(document.getElementById('repStSel').value);
-  sendWA(id, true);
-}
-
-function sendWA(id, fullRep=false) {
-  const st = students.find(s=>s.id===id); if(!st) return;
-  if(!st.phone){
-    let ph = prompt(`"${st.name}" کے والد کا واٹس ایپ نمبر درج کریں (مثلاً 919876543210):`);
-    if(!ph) return;
-    st.phone = ph.replace(/\D/g,''); localStorage.setItem('mk_st', JSON.stringify(students));
-  }
-  const y=parseInt(document.getElementById('ySel').value), m=parseInt(document.getElementById('mSel').value), dim=new Date(y,m+1,0).getDate();
-  let p=0,a=0,l=0;
-  for(let d=1;d<=dim;d++){ ['M','E'].forEach(sh=>{ let v=att[`${y}-${m}-${d}-${id}-${sh}`]; if(v==='P'||v==='LT')p++; if(v==='A')a++; if(v==='L')l++; }); }
-  let msg = `*مکتب فیض ابوسفیان*
-زیر نگرانی: جامعہ اسلامیہ ریاض العلوم انواء
-
-طالب علم: *${st.name}*
-مہینہ: ${M_UR[m]} ${y}
-✅ کل حاضری: ${p}
-❌ غیر حاضری: ${a}
-🟡 ایامِ رخصت: ${l}`;
-  if(fullRep && extras[id]){
-    const ex = extras[id];
-    msg += `
-📊 ماہانہ امتحان: ${ex.mk}/100
-📖 نصاب: ${[ex.q,ex.d,ex.k].filter(Boolean).join(", ")}
-📝 کیفیت: ${ex.nt}`;
-  }
-  window.open(`https://wa.me/${st.phone}?text=${encodeURIComponent(msg)}`, '_blank');
-}
-
-function addGalleryImg(e) {
-  const f = e.target.files[0]; if(!f) return;
-  const r = new FileReader();
-  r.onload = ev => {
-    gallery.unshift({id:Date.now(), title:document.getElementById('galTitle').value||"مکتب یادگار", src:ev.target.result});
-    localStorage.setItem('mk_gal', JSON.stringify(gallery));
-    document.getElementById('galTitle').value=""; renderGal();
-  };
-  r.readAsDataURL(f);
-}
-function renderGal() {
-  document.getElementById('galGrid').innerHTML = gallery.map(g=>`<div class="gal-item"><img src="${g.src}"><div style="padding:4px;font-size:11px;font-weight:bold;">${g.title}</div></div>`).join('');
-}
-
-function confAdd(){
-  const nm=document.getElementById('nName').value.trim(); if(!nm) return;
-  students.push({id:Date.now(), name:nm, gender:document.getElementById('nGen').value, phone:document.getElementById('nPh').value.replace(/\D/g,'')});
-  localStorage.setItem('mk_st', JSON.stringify(students)); document.getElementById('nName').value=""; clsM('addM'); renderReg(); syncSelects();
-}
-function openEdit(){
-  document.getElementById('eSel').innerHTML = students.map((s,i)=>`<option value="${s.id}">${i+1}. ${s.name}</option>`).join('');
-  fillEd(); openM('editM');
-}
-function fillEd(){
-  const st = students.find(s=>s.id===parseInt(document.getElementById('eSel').value));
-  if(st){ document.getElementById('eName').value=st.name; document.getElementById('ePh').value=st.phone||""; }
-}
-function confEd(){
-  const st = students.find(s=>s.id===parseInt(document.getElementById('eSel').value));
-  if(st){ st.name=document.getElementById('eName').value.trim()||st.name; st.phone=document.getElementById('ePh').value.replace(/\D/g,''); localStorage.setItem('mk_st',JSON.stringify(students)); }
-  clsM('editM'); renderReg(); syncSelects();
-}
-function openDel(){
-  document.getElementById('dSel').innerHTML = students.map((s,i)=>`<option value="${s.id}">${i+1}. ${s.name}</option>`).join('');
-  openM('delM');
-}
-function confDel(){
-  const id = parseInt(document.getElementById('dSel').value);
-  students = students.filter(s=>s.id!==id); localStorage.setItem('mk_st',JSON.stringify(students));
-  clsM('delM'); renderReg(); syncSelects();
-}
-function saveHols(){ cfg.ef=document.getElementById('efDt').value; cfg.ea=document.getElementById('eaDt').value; cfg.cu=document.getElementById('cuDt').value; saveSet(); clsM('holM'); renderReg(); }
-function adjHijri(d){ cfg.hOff=(parseInt(cfg.hOff)||0)+d; saveSet(); renderReg(); }
-function saveSet(){
-  cfg.wOff=document.getElementById('wOff').value; cfg.q=document.getElementById('cntQuran').value;
-  cfg.p=document.getElementById('cntPara').value; cfg.qa=document.getElementById('cntQaida').value;
-  localStorage.setItem('mk_cfg', JSON.stringify(cfg));
-}
-function uploadLogo(e){
-  const f=e.target.files[0]; if(!f) return;
-  const r=new FileReader(); r.onload=ev=>{ cfg.logo=ev.target.result; saveSet(); document.getElementById('customLogoImg').src=cfg.logo; document.getElementById('customLogoImg').style.display='block'; document.getElementById('defSvg').style.display='none'; }; r.readAsDataURL(f);
-}
-function openM(id){ document.getElementById(id).classList.add('active'); }
-function clsM(id){ document.getElementById(id).classList.remove('active'); }
-function swView(id){ document.querySelectorAll('.view-sec').forEach(v=>v.classList.remove('active')); document.getElementById(id).classList.add('active'); if(id==='vRep') loadStudentExtras(); }
-function expBak(){
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify({students,att,lates,extras,gallery,cfg})],{type:'application/json'}));
-  a.download=`maktab-all-backup.json`; a.click();
-}
-function impBak(e){
-  const f=e.target.files[0]; if(!f) return;
-  const r=new FileReader(); r.onload=ev=>{ try{ const o=JSON.parse(ev.target.result); if(o.students)localStorage.setItem('mk_st',JSON.stringify(o.students)); if(o.att)localStorage.setItem('mk_att',JSON.stringify(o.att)); if(o.lates)localStorage.setItem('mk_late',JSON.stringify(o.lates)); if(o.extras)localStorage.setItem('mk_ext',JSON.stringify(o.extras)); if(o.gallery)localStorage.setItem('mk_gal',JSON.stringify(o.gallery)); if(o.cfg)localStorage.setItem('mk_cfg',JSON.stringify(o.cfg)); location.reload(); }catch(x){alert("غلط فائل!");} }; r.readAsText(f);
-}
-init();
-</script>
-  <style>
-  @media print {
-    .no-print-btn { display: none !important; }
-    body { padding-bottom: 0 !important; background: #fff !important; }
-  }
-</style>
-<button class="no-print-btn" onclick="window.print()" style="position:fixed;bottom:18px;left:18px;z-index:9999;background:linear-gradient(135deg,#0b4628,#146c43);color:#fff;border:2px solid #d4af37;border-radius:50px;padding:10px 18px;font-family:'Noto Nastaliq Urdu',sans-serif;font-size:14px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,0.3);cursor:pointer;">
-  🖨️ پرنٹ / PDF
-</button>
-<style>
-  @media print {
-    @page { size: A4 landscape; margin: 5mm; }
-    .no-print-btn, button, select, input, .nav, .tabs { display: none !important; }
-    body, html { width: 100% !important; margin: 0 !important; padding: 0 !important; background: #fff !important; zoom: 0.72; }
-    * { overflow: visible !important; max-height: none !important; max-width: none !important; }
-    table { width: 100% !important; border-collapse: collapse !important; font-size: 10px !important; }
-    th, td { padding: 2px 3px !important; border: 1px solid #444 !important; white-space: nowrap !important; }
-  }
-</style>
-<script src="https://cloudflare.com"></script>
-<style>
-  #royalCardBox {
-    max-width: 400px;
-    margin: 18px auto;
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.22);
-    border: 3px solid #d4af37;
-    background: #fdfaf2;
-    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', sans-serif;
-    direction: rtl;
-  }
-  .rc-top-arch {
-    background: radial-gradient(circle at top, #157347, #0b4628 80%);
-    color: #fff;
-    text-align: center;
-    padding: 20px 15px 28px;
-    border-bottom: 4px solid #d4af37;
-    border-bottom-left-radius: 50% 24px;
-    border-bottom-right-radius: 50% 24px;
-  }
-  .rc-logo-circle {
-    width: 68px;
-    height: 68px;
-    margin: 0 auto 8px;
-    border-radius: 50%;
-    background: #fff;
-    border: 3px solid #d4af37;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 30px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
-  }
-  .rc-title-gold {
-    color: #f6e08b;
-    font-size: 22px;
-    font-weight: bold;
-    margin: 2px 0;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.4);
-  }
-  .rc-subtitle {
-    color: #e2e8f0;
-    font-size: 12px;
-    margin-top: 2px;
-  }
-  .rc-body-pad {
-    padding: 16px;
-  }
-  .rc-student-banner {
-    background: #fff;
-    border: 1.5px solid #d4af37;
-    border-radius: 14px;
-    padding: 12px 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
-  }
-  .rc-grid-4 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-  .rc-stat-box {
-    background: #fff;
-    border: 1px solid #e2d5b5;
-    border-radius: 12px;
-    padding: 10px;
-    text-align: center;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-  }
-  .rc-stat-num {
-    font-size: 19px;
-    font-weight: bold;
-    margin-top: 4px;
-  }
-  .rc-perf-box {
-    background: #fff;
-    border: 1.5px solid #d4af37;
-    border-radius: 14px;
-    padding: 12px 14px;
-    margin-bottom: 14px;
-  }
-  .rc-bar-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 8px 0;
-    font-size: 12px;
-  }
-  .rc-bar-bg {
-    width: 48%;
-    height: 8px;
-    background: #e9ecef;
-    border-radius: 10px;
-    overflow: hidden;
-  }
-  .rc-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #198754, #28a745);
-    border-radius: 10px;
-  }
-  .rc-wa-img-btn {
-    width: 100%;
-    background: linear-gradient(135deg, #157347, #0b4628);
-    color: #fff;
-    border: 2px solid #d4af37;
-    border-radius: 50px;
-    padding: 11px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(11,70,40,0.3);
-  }
-</style>
-
-<script>
-  function upgradeRoyalCard() {
-    const oldCard = document.getElementById('rcName')?.closest('div[style], .card, .rep-card') || document.getElementById('rcName')?.parentElement?.parentElement;
-    if (!oldCard || document.getElementById('royalCardBox')) return;
-
-    const wrap = document.createElement('div');
-    wrap.id = 'royalCardBox';
-    wrap.innerHTML = `
-      <div id="royalCaptureArea" style="background:#fdfaf2;">
-        <div class="rc-top-arch">
-          <div class="rc-logo-circle">🕌</div>
-          <div class="rc-title-gold">مکتب فیض ابوسفیان</div>
-          <div class="rc-subtitle">والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ</div>
-          <div id="ryMonth" style="color:#f6e08b;font-size:12px;margin-top:4px;"></div>
-        </div>
-        <div class="rc-body-pad">
-          <div class="rc-student-banner">
-            <div>
-              <div style="font-size:15px;font-weight:bold;color:#0b4628;">نام: <span id="ryName">-</span></div>
-              <div style="font-size:12px;color:#666;">رول نمبر: <span id="ryRoll">1</span></div>
-            </div>
-            <div style="width:42px;height:42px;border-radius:50%;background:#f3ebd3;border:1.5px solid #d4af37;display:flex;align-items:center;justify-content:center;font-size:20px;">👤</div>
-          </div>
-          <div class="rc-grid-4">
-            <div class="rc-stat-box">
-              <div style="font-size:12px;color:#555;">✅ کل حاضری</div>
-              <div class="rc-stat-num" style="color:#157347;" id="ryP">0</div>
-            </div>
-            <div class="rc-stat-box">
-              <div style="font-size:12px;color:#555;">❌ غیر حاضری</div>
-              <div class="rc-stat-num" style="color:#dc3545;" id="ryA">0</div>
-            </div>
-            <div class="rc-stat-box">
-              <div style="font-size:12px;color:#555;">🟡 ایامِ رخصت</div>
-              <div class="rc-stat-num" style="color:#d97706;" id="ryL">0</div>
-            </div>
-            <div class="rc-stat-box">
-              <div style="font-size:12px;color:#555;">📝 ماہانہ امتحان</div>
-              <div class="rc-stat-num" style="color:#0b4628;" id="ryMk">0/100</div>
-            </div>
-          </div>
-          <div class="rc-perf-box">
-            <div style="text-align:center;font-weight:bold;color:#0b4628;font-size:14px;margin-bottom:8px;">تعلیمی نصاب و کارکردگی</div>
-            <div class="rc-bar-row">
-              <span style="color:#d4af37;letter-spacing:1px;">★★★★★</span>
-              <div class="rc-bar-bg"><div class="rc-bar-fill" id="ryBar1" style="width:90%;"></div></div>
-              <span style="font-size:11px;color:#333;">حاضری</span>
-            </div>
-            <div class="rc-bar-row">
-              <span style="color:#d4af37;letter-spacing:1px;">★★★★★</span>
-              <div class="rc-bar-bg"><div class="rc-bar-fill" id="ryBar2" style="width:85%;"></div></div>
-              <span style="font-size:11px;color:#333;">امتحان</span>
-            </div>
-            <div style="font-size:11px;color:#444;margin-top:6px;border-top:1px dashed #e2d5b5;padding-top:6px;">
-              <div>📖 <b>نصاب:</b> <span id="rySyl">-</span></div>
-              <div>💬 <b>کیفیت:</b> <span id="ryNote">-</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0 16px 16px;">
-        <button class="rc-wa-img-btn" onclick="sendRoyalImage()">📲 والدین کو رپورٹ کارڈ بھیجیں</button>
-      </div>
-    `;
-    oldCard.parentNode.insertBefore(wrap, oldCard);
-    oldCard.style.display = 'none';
-  }
-
-  function syncRoyalData() {
-    upgradeRoyalCard();
-    if (!document.getElementById('royalCardBox')) return;
-    const sel = document.getElementById('repStSel');
-    document.getElementById('ryName').textContent = document.getElementById('rcName')?.textContent || '-';
-    document.getElementById('ryRoll').textContent = sel ? (sel.selectedIndex + 1) : '1';
-    document.getElementById('ryMonth').textContent = document.getElementById('rcMonth')?.textContent || '';
-    const p = parseInt(document.getElementById('rcP')?.textContent) || 0;
-    const a = parseInt(document.getElementById('rcA')?.textContent) || 0;
-    const l = parseInt(document.getElementById('rcL')?.textContent) || 0;
-    document.getElementById('ryP').textContent = p;
-    document.getElementById('ryA').textContent = a;
-    document.getElementById('ryL').textContent = l;
-    const mkText = document.getElementById('rcExamSum')?.textContent || '0 / 100';
-    document.getElementById('ryMk').textContent = mkText;
-    document.getElementById('rySyl').textContent = document.getElementById('rcSylSum')?.textContent || '-';
-    document.getElementById('ryNote').textContent = document.getElementById('rcNoteSum')?.textContent || '-';
-    const tot = (p + a + l) || 1;
-    document.getElementById('ryBar1').style.width = Math.min(100, Math.round((p / tot) * 100)) + '%';
-    const mkNum = parseInt(mkText) || 0;
-    document.getElementById('ryBar2').style.width = Math.min(100, mkNum) + '%';
-  }
-
-  async function sendRoyalImage() {
-    const area = document.getElementById('royalCaptureArea');
-    if (!area || typeof html2canvas === 'undefined') {
-      if (typeof shareReportWA === 'function') shareReportWA();
-      return;
+    function saveStats() {
+      const data = {
+        t: document.getElementById('stTotal').value,
+        b: document.getElementById('stBoys').value,
+        g: document.getElementById('stGirls').value,
+        f: document.getElementById('stGrad').value
+      };
+      localStorage.setItem('mk_3d_stats', JSON.stringify(data));
     }
-    const canvas = await html2canvas(area, { scale: 2, useCORS: true });
-    canvas.toBlob(async (blob) => {
-      const stName = document.getElementById('ryName').textContent || 'Report';
-      const file = new File([blob], `${stName}-Report.png`, { type: 'image/png' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: 'مکتب فیض ابوسفیان - رپورٹ کارڈ' });
-      } else {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `${stName}-Report.png`;
-        a.click();
-        if (typeof shareReportWA === 'function') shareReportWA();
+
+    window.onload = function() {
+      const th = JSON.parse(localStorage.getItem('mk_3d_theme'));
+      if (th) set3DTheme(th[0], th[1], th[2]);
+      const st = JSON.parse(localStorage.getItem('mk_3d_stats'));
+      if (st) {
+        document.getElementById('stTotal').value = st.t;
+        document.getElementById('stBoys').value = st.b;
+        document.getElementById('stGirls').value = st.g;
+        document.getElementById('stGrad').value = st.f;
       }
-    });
-  }
-
-  setInterval(syncRoyalData, 600);
-</script>
-<script>
-  function printFullMonth() {
-    const tbl = document.querySelector('table');
-    if (tbl) {
-      const pageW = window.innerWidth > window.innerHeight ? 1050 : 620;
-
-      const tblW = tbl.scrollWidth || 1400;
-      tbl.style.zoom = tblW > pageW ? (pageW / tblW).toFixed(2) : 1;
-    }
-    setTimeout(() => { window.print(); }, 250);
-  }
-  const pBtn = document.querySelector('.no-print-btn');
-  if (pBtn) { pBtn.setAttribute('onclick', 'printFullMonth()'); }
-</script>
-
-
+    };
+  </script>
 </body>
 </html>
