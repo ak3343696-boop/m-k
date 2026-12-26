@@ -2141,3 +2141,39 @@ function renderFarighinTable() {
   if (selLang !== 'ur') setTimeout(() => run4LangUpdate(selLang), 180);
 })();
 </script>
+<style>
+  /* پرنٹ بٹن کو بائیں سائڈ میں خوبصورت 3D فلوٹنگ انداز میں سیٹ کرنا */
+  #btnForcePrintTop {
+    position: fixed !important;
+    left: 10px !important;
+    bottom: 92px !important;
+    z-index: 9998 !important;
+    background: linear-gradient(180deg, #fae79c, #c59b27) !important;
+    color: #08381f !important;
+    border: 2px solid #08381f !important;
+    border-radius: 50px !important;
+    padding: 8px 14px !important;
+    font-size: 12px !important;
+    font-weight: bold !important;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.35), inset 0 1.5px 2px #fff !important;
+  }
+  @media print {
+    #btnForcePrintTop { display: none !important; }
+  }
+</style>
+
+<script>
+(function placePrintOnSide() {
+  let pBtn = document.getElementById('btnForcePrintTop');
+  if (!pBtn) {
+    pBtn = document.createElement('button');
+    pBtn.id = 'btnForcePrintTop';
+    pBtn.textContent = '🖨️ پرنٹ';
+    pBtn.onclick = function(e) {
+      e.preventDefault();
+      window.print();
+    };
+    document.body.appendChild(pBtn);
+  }
+})();
+</script>
