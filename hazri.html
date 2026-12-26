@@ -1602,3 +1602,318 @@ function printFullMonthA4() {
 </script>
 </body>
 </html>
+<!-- صرف ہوم اسکرین پر نظر آنے والا 6 خانوں + تعداد کل فارغین کا پورا ڈیش بورڈ باکس -->
+<style>
+  .mk-dashboard-box {
+    width: 100%;
+    max-width: 440px;
+    margin: 10px auto 14px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 12px 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    border: 1.5px solid #e2d8be;
+    direction: rtl;
+    box-sizing: border-box;
+  }
+
+  .mk-dash-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .mk-stat-card {
+    background: #fcfaf4;
+    border: 1.8px solid #c59b27;
+    border-radius: 12px;
+    padding: 8px 4px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mk-stat-title {
+    font-size: 12.5px;
+    font-weight: bold;
+    color: #1f1f1f;
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+
+  .mk-stat-inp {
+    width: 58px;
+    height: 32px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    color: #111;
+    background: #ffffff;
+    border: 1.5px solid #b8c2cc;
+    border-radius: 8px;
+    outline: none;
+  }
+
+  .mk-stat-inp:focus {
+    border-color: #164229;
+    background: #f4fbf7;
+  }
+
+  .mk-stat-plain {
+    font-size: 16px;
+    font-weight: bold;
+    color: #111;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* نیچے فارغین کی مکمل فہرست کا خانہ */
+  .mk-farighin-drawer {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1.5px dashed #d5c59c;
+  }
+
+  .mk-fg-form {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .mk-fg-form input {
+    padding: 6px 8px;
+    border: 1px solid #c59b27;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12.5px;
+    outline: none;
+  }
+
+  .mk-fg-btn {
+    background: linear-gradient(180deg, #277349, #164229);
+    color: #fff;
+    border: 1px solid #c59b27;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+
+  .mk-fg-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    background: #fff;
+  }
+
+  .mk-fg-table th {
+    background: #164229;
+    color: #fff;
+    padding: 5px;
+    border: 1px solid #d5c59c;
+  }
+
+  .mk-fg-table td {
+    padding: 5px;
+    border: 1px solid #e0d5b5;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  @media print {
+    .mk-dashboard-box { display: none !important; }
+  }
+</style>
+
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  setTimeout(function() {
+    if (document.getElementById('mkHomeDashboard')) return;
+
+    // ہوم پیج پر موجود آئیکنز (App Tiles) کے باکس کے بالکل اوپر لگانا
+    const firstTile = document.querySelector('.app-tile-3d');
+    const homeContainer = firstTile ? firstTile.parentElement : null;
+
+    const dash = document.createElement('div');
+    dash.id = 'mkHomeDashboard';
+    dash.className = 'mk-dashboard-box';
+
+    // محفوظ شدہ ڈیٹا لوڈ کرنا
+    const quranCnt = localStorage.getItem('mk_cnt_quran') || '14';
+    const ammaCnt  = localStorage.getItem('mk_cnt_amma')  || '12';
+    const qaidaCnt = localStorage.getItem('mk_cnt_qaida') || '8';
+    const boysCnt  = localStorage.getItem('mk_cnt_boys')  || '15';
+    const girlsCnt = localStorage.getItem('mk_cnt_girls') || '19';
+    const fgList   = JSON.parse(localStorage.getItem('mk_farighin_list') || '[]');
+    const fgCnt    = localStorage.getItem('mk_total_farighin') || fgList.length || '0';
+
+    dash.innerHTML = `
+      <div class="mk-dash-grid">
+        <div class="mk-stat-card">
+          <div class="mk-stat-title">قرآن مجید کی جماعت</div>
+          <input type="number" id="inpQuranCnt" class="mk-stat-inp" value="${quranCnt}" oninput="updateMkCounts()">
+        </div>
+
+        <div class="mk-stat-card">
+          <div class="mk-stat-title">پارہ عم کی جماعت</div>
+          <input type="number" id="inpAmmaCnt" class="mk-stat-inp" value="${ammaCnt}" oninput="updateMkCounts()">
+        </div>
+
+        <div class="mk-stat-card">
+          <div class="mk-stat-title">نورانی قاعدہ کی جماعت</div>
+          <input type="number" id="inpQaidaCnt" class="mk-stat-inp" value="${qaidaCnt}" oninput="updateMkCounts()">
+        </div>
+
+        <div class="mk-stat-card">
+          <div class="mk-stat-title">کل طالبات (لڑکیاں)</div>
+          <input type="number" id="inpGirlsCnt" class="mk-stat-inp" value="${girlsCnt}" oninput="updateMkCounts()">
+        </div>
+
+        <div class="mk-stat-card">
+          <div class="mk-stat-title">کل طلبہ (لڑکے)</div>
+          <input type="number" id="inpBoysCnt" class="mk-stat-inp" value="${boysCnt}" oninput="updateMkCounts()">
+        </div>
+
+        <div class="mk-stat-card">
+          <div class="mk-stat-title">کل تعداد</div>
+          <div class="mk-stat-plain" id="dispTotalStudents">${Number(boysCnt) + Number(girlsCnt)}</div>
+        </div>
+
+        <!-- تعداد کل فارغین (پورا خانہ) -->
+        <div class="mk-stat-card" style="grid-column: 1 / -1; background:#f8f3e3;">
+          <div style="display:flex; align-items:center; justify-content:space-between; width:100%; padding:0 10px;">
+            <span class="mk-stat-title" style="margin:0; font-size:14px; color:#164229;">🎓 تعداد کل فارغین</span>
+            <input type="number" id="farighinCountInput" class="mk-stat-inp" value="${fgCnt}" oninput="localStorage.setItem('mk_total_farighin', this.value)">
+          </div>
+        </div>
+      </div>
+
+      <!-- فارغ ہونے والے طلباء کے نام درج کرنے کا پورا خانہ -->
+      <div class="mk-farighin-drawer">
+        <div style="font-weight:bold; font-size:13.5px; color:#164229; margin-bottom:6px;">📜 فارغین کی فہرست درج کریں:</div>
+        <div class="mk-fg-form">
+          <input type="text" id="fgNameInp" placeholder="طالب علم کا نام" style="flex:2; min-width:120px;">
+          <input type="text" id="fgCourseInp" placeholder="کورس (ناظرہ / حفظ)" style="flex:1.4; min-width:100px;">
+          <input type="text" id="fgYearInp" placeholder="سال" value="2026" style="width:60px; text-align:center;">
+          <button class="mk-fg-btn" onclick="addFarighStudent()">➕ شامل</button>
+        </div>
+
+        <table class="mk-fg-table">
+          <thead>
+            <tr>
+              <th style="width:35px;">نمبر</th>
+              <th>نام طالب علم</th>
+              <th>کورس</th>
+              <th style="width:55px;">سال</th>
+              <th style="width:40px;">حذف</th>
+            </tr>
+          </thead>
+          <tbody id="farighinTableBody"></tbody>
+        </table>
+      </div>
+    `;
+
+    if (homeContainer && homeContainer.parentElement) {
+      homeContainer.parentElement.insertBefore(dash, homeContainer);
+    } else {
+      document.body.insertBefore(dash, document.body.firstChild);
+    }
+
+    renderFarighinTable();
+
+    // ہوم پیج کے علاوہ کسی بھی دوسرے ٹیب پر جانے پر ڈیش بورڈ خودکار چھپانے کا نظام
+    function syncDashboardVisibility() {
+      const box = document.getElementById('mkHomeDashboard');
+      const tile = document.querySelector('.app-tile-3d');
+      if (!box || !tile) return;
+
+      // اگر ہوم پیج کے آئیکنز اسکرین پر نظر آ رہے ہیں تو ڈیش بورڈ دکھائیں، ورنہ چھپا دیں
+      const isHomeVisible = tile.offsetParent !== null;
+      box.style.display = isHomeVisible ? 'block' : 'none';
+    }
+
+    document.addEventListener('click', () => setTimeout(syncDashboardVisibility, 80));
+    syncDashboardVisibility();
+  }, 350);
+});
+
+function updateMkCounts() {
+  const q = document.getElementById('inpQuranCnt').value;
+  const a = document.getElementById('inpAmmaCnt').value;
+  const n = document.getElementById('inpQaidaCnt').value;
+  const b = document.getElementById('inpBoysCnt').value;
+  const g = document.getElementById('inpGirlsCnt').value;
+
+  localStorage.setItem('mk_cnt_quran', q);
+  localStorage.setItem('mk_cnt_amma', a);
+  localStorage.setItem('mk_cnt_qaida', n);
+  localStorage.setItem('mk_cnt_boys', b);
+  localStorage.setItem('mk_cnt_girls', g);
+
+  const tot = (parseInt(b, 10) || 0) + (parseInt(g, 10) || 0);
+  document.getElementById('dispTotalStudents').innerText = tot;
+}
+
+function addFarighStudent() {
+  const nameEl = document.getElementById('fgNameInp');
+  const courseEl = document.getElementById('fgCourseInp');
+  const yearEl = document.getElementById('fgYearInp');
+
+  const name = nameEl.value.trim();
+  if (!name) return;
+
+  const list = JSON.parse(localStorage.getItem('mk_farighin_list') || '[]');
+  list.push({
+    name: name,
+    course: courseEl.value.trim() || 'ناظرہ قرآن مجید',
+    year: yearEl.value.trim() || '2026'
+  });
+
+  localStorage.setItem('mk_farighin_list', JSON.stringify(list));
+  localStorage.setItem('mk_total_farighin', list.length);
+
+  nameEl.value = '';
+  courseEl.value = '';
+  renderFarighinTable();
+}
+
+function deleteFarighStudent(index) {
+  const list = JSON.parse(localStorage.getItem('mk_farighin_list') || '[]');
+  list.splice(index, 1);
+  localStorage.setItem('mk_farighin_list', JSON.stringify(list));
+  localStorage.setItem('mk_total_farighin', list.length);
+  renderFarighinTable();
+}
+
+function renderFarighinTable() {
+  const tbody = document.getElementById('farighinTableBody');
+  const countInp = document.getElementById('farighinCountInput');
+  if (!tbody) return;
+
+  const list = JSON.parse(localStorage.getItem('mk_farighin_list') || '[]');
+  if (countInp) countInp.value = list.length;
+
+  if (list.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" style="color:#777; padding:8px;">ابھی کوئی نام شامل نہیں ہے</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = list.map((item, idx) => `
+    <tr>
+      <td>${idx + 1}</td>
+      <td style="text-align:right; padding-right:6px;">${item.name}</td>
+      <td style="color:#164229;">${item.course}</td>
+      <td>${item.year}</td>
+      <td><button onclick="deleteFarighStudent(${idx})" style="background:#c1121f; color:#fff; border:none; border-radius:5px; padding:2px 6px; cursor:pointer;">✖</button></td>
+    </tr>
+  `).join('');
+}
+</script>
