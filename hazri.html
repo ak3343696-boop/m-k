@@ -1186,7 +1186,7 @@
   document.head.appendChild(mLink);
 })();
 </script>
-<!-- مکمل درست A4 ایک صفحہ پرنٹ (ہر کالم برابر + آخری 3 خانے مکمل) -->
+<!-- مکمل حل: 1) پرنٹ ایک صفحہ A4 + آخری 3 خانے، 2) دونوں ڈیزائنز کو ایک ہی جگہ (رپورٹ، سند، رزلٹ) میں جوڑنا -->
 <style>
   #fullMonthPrintBar {
     position: fixed;
@@ -1235,6 +1235,42 @@
     line-height: 1;
   }
 
+  .dual-design-switcher {
+    display: flex;
+    gap: 6px;
+    background: #f5efe0;
+    padding: 6px;
+    border-radius: 16px;
+    border: 1.5px solid #c59b27;
+    margin-bottom: 10px;
+  }
+
+  .dual-sw-btn {
+    flex: 1;
+    padding: 8px 6px;
+    border-radius: 12px;
+    border: 1px solid #c59b27;
+    background: #fff;
+    color: #164229;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .dual-sw-btn.active {
+    background: linear-gradient(180deg, #277349, #164229);
+    color: #fff;
+  }
+
+  .embedded-3d-frame {
+    width: 100%;
+    height: 820px;
+    border: none;
+    border-radius: 20px;
+    display: none;
+  }
+
   #printOnlyHeader, #printOnlyFooter {
     display: none;
   }
@@ -1242,10 +1278,10 @@
   @media print {
     @page {
       size: A4 landscape;
-      margin: 3mm;
+      margin: 2.5mm;
     }
 
-    #fullMonthPrintBar, .top-hdr, .color-bar-3d, .top-box, .hijri-bar, .panel, .row-actions, .bottom-nav, button, select, input, .no-print {
+    #fullMonthPrintBar, .top-hdr, .color-bar-3d, .top-box, .hijri-bar, .panel, .row-actions, .bottom-nav, .dual-design-switcher, .embedded-3d-frame, button, select, input, .no-print {
       display: none !important;
     }
 
@@ -1267,42 +1303,27 @@
       display: block !important;
       text-align: center !important;
       border-bottom: 1.5px solid #164229 !important;
-      padding-bottom: 3px !important;
-      margin-bottom: 4px !important;
+      padding-bottom: 2px !important;
+      margin-bottom: 3px !important;
       width: 100% !important;
     }
 
-    #printOnlyHeader h2 {
-      margin: 0 !important;
-      font-size: 15px !important;
-      color: #164229 !important;
-    }
-
-    #printOnlyHeader h4 {
-      margin: 1px 0 !important;
-      font-size: 10.5px !important;
-      color: #8c5e1a !important;
-    }
-
-    #printOnlyHeader p {
-      margin: 1px 0 0 !important;
-      font-size: 10px !important;
-      font-weight: bold !important;
-      color: #222 !important;
-    }
+    #printOnlyHeader h2 { margin: 0 !important; font-size: 14px !important; color: #164229 !important; }
+    #printOnlyHeader h4 { margin: 1px 0 !important; font-size: 10px !important; color: #8c5e1a !important; }
+    #printOnlyHeader p { margin: 1px 0 0 !important; font-size: 9.5px !important; font-weight: bold !important; color: #222 !important; }
 
     table.reg-tbl, table {
       width: 100% !important;
       max-width: 100% !important;
       table-layout: fixed !important;
       border-collapse: collapse !important;
-      font-size: 6.5px !important;
+      font-size: 6px !important;
     }
 
     table.reg-tbl th, table.reg-tbl td, table th, table td {
       display: table-cell !important;
       visibility: visible !important;
-      width: 2.5% !important;
+      width: 2.45% !important;
       min-width: 0 !important;
       max-width: none !important;
       padding: 1px 0px !important;
@@ -1312,21 +1333,21 @@
       background: #fff !important;
       position: static !important;
       overflow: hidden !important;
-      line-height: 1.15 !important;
+      line-height: 1.1 !important;
     }
 
     table.reg-tbl th:first-child, table.reg-tbl td:first-child {
-      width: 11% !important;
+      width: 10.5% !important;
       text-align: right !important;
-      padding-right: 3px !important;
+      padding-right: 2px !important;
       white-space: nowrap !important;
-      font-size: 7px !important;
+      font-size: 6.5px !important;
     }
 
     table.reg-tbl th:nth-last-child(-n+3), table.reg-tbl td:nth-last-child(-n+3) {
       width: 2.8% !important;
       font-weight: bold !important;
-      background: #f5f5f5 !important;
+      background: #f0f0f0 !important;
     }
 
     .name-pill, .num-badge, .day-cell, .slot {
@@ -1335,23 +1356,20 @@
       padding: 0 !important;
       margin: 0 !important;
       box-shadow: none !important;
-      font-size: 6.5px !important;
+      font-size: 6px !important;
       width: auto !important;
       height: auto !important;
     }
 
-    .hijri-day-sub {
-      font-size: 5.5px !important;
-      color: #444 !important;
-    }
+    .hijri-day-sub { font-size: 5px !important; color: #444 !important; }
 
     #printOnlyFooter {
       display: flex !important;
       justify-content: space-between !important;
-      margin-top: 8px !important;
-      padding: 4px 30px 0 !important;
+      margin-top: 6px !important;
+      padding: 3px 30px 0 !important;
       width: 100% !important;
-      font-size: 11px !important;
+      font-size: 10px !important;
       font-weight: bold !important;
       color: #164229 !important;
       page-break-inside: avoid !important;
@@ -1360,7 +1378,7 @@
     .sign-line {
       border-top: 1px solid #222 !important;
       padding-top: 2px !important;
-      min-width: 120px !important;
+      min-width: 110px !important;
       text-align: center !important;
     }
   }
@@ -1441,10 +1459,81 @@ function injectHijriDatesIntoTable() {
   });
 }
 
+function mergeBothDesignsIntoTabs() {
+  document.querySelectorAll('.app-tile-3d').forEach(tile => {
+    if (tile.innerText && tile.innerText.includes('نیا رپورٹ و سند')) {
+      tile.remove();
+    }
+  });
+
+  const sections = [
+    { tabId: 'tabReport', label1: '🖼️ گیلری فوٹو ڈیزائن', label2: '🕌 نیا 3D محرابی ڈیزائن', targetSubTab: 'secReport' },
+    { tabId: 'tabSanad',  label1: '🖼️ گیلری فوٹو سند',     label2: '🕌 نیا 3D محرابی سند',    targetSubTab: 'secSanad' },
+    { tabId: 'tabResult', label1: '🖼️ گیلری فوٹو رزلٹ',   label2: '🕌 نیا 3D محرابی رزلٹ',  targetSubTab: 'secResult' }
+  ];
+
+  sections.forEach(cfg => {
+    const container = document.getElementById(cfg.tabId);
+    if (!container || container.querySelector('.dual-design-switcher')) return;
+
+    const oldWrapper = document.createElement('div');
+    oldWrapper.className = 'old-design-wrap';
+    while (container.firstChild) {
+      oldWrapper.appendChild(container.firstChild);
+    }
+
+    const iframe = document.createElement('iframe');
+    iframe.className = 'embedded-3d-frame';
+    iframe.src = 'maktab-all-in-one.html';
+    iframe.onload = function() {
+      try {
+        const doc = iframe.contentDocument || iframe.contentWindow.document;
+        const topNav = doc.querySelector('.top-nav-bar');
+        const tabsBar = doc.querySelector('.tabs-bar');
+        if (topNav) topNav.style.display = 'none';
+        if (tabsBar) tabsBar.style.display = 'none';
+        doc.querySelectorAll('.card-section').forEach(s => s.classList.remove('active'));
+        const target = doc.getElementById(cfg.targetSubTab);
+        if (target) target.classList.add('active');
+      } catch (e) {}
+    };
+
+    const switcher = document.createElement('div');
+    switcher.className = 'dual-design-switcher';
+    switcher.innerHTML = `
+      <button class="dual-sw-btn active" onclick="toggleDualDesign(this, 'old')">${cfg.label1}</button>
+      <button class="dual-sw-btn" onclick="toggleDualDesign(this, 'new')">${cfg.label2}</button>
+    `;
+
+    container.appendChild(switcher);
+    container.appendChild(oldWrapper);
+    container.appendChild(iframe);
+  });
+}
+
+function toggleDualDesign(btn, mode) {
+  const parent = btn.closest('.dual-design-switcher').parentElement;
+  parent.querySelectorAll('.dual-sw-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const oldWrap = parent.querySelector('.old-design-wrap');
+  const newFrame = parent.querySelector('.embedded-3d-frame');
+  if (mode === 'old') {
+    oldWrap.style.display = 'block';
+    newFrame.style.display = 'none';
+  } else {
+    oldWrap.style.display = 'none';
+    newFrame.style.display = 'block';
+  }
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   const sel = document.getElementById('hijriOffsetSelect');
   if (sel) sel.value = String(hijriDayOffset);
-  setTimeout(injectHijriDatesIntoTable, 400);
+  setTimeout(() => {
+    injectHijriDatesIntoTable();
+    mergeBothDesignsIntoTabs();
+  }, 400);
   document.addEventListener('change', (e) => {
     if (e.target.id !== 'hijriOffsetSelect') setTimeout(injectHijriDatesIntoTable, 200);
   });
