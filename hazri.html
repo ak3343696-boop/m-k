@@ -1023,3 +1023,38 @@
   }
 })();
 </script>
+<script>
+(function enablePWAInstall() {
+  /* M.K آئیکن اور PWA مینی فیسٹ خودکار بنانا */
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const x = c.getContext('2d');
+  x.fillStyle = '#0c2344'; x.fillRect(0, 0, 512, 512);
+  x.strokeStyle = '#d4af37'; x.lineWidth = 18; x.strokeRect(12, 12, 488, 488);
+  x.fillStyle = '#f3d06b'; x.font = 'bold 150px Georgia, serif';
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillText('M.K', 256, 270);
+  const icon512 = c.toDataURL('image/png');
+
+  const manifestObj = {
+    name: document.title || 'مکتب فیض ابوسفیان',
+    short_name: 'M.K Maktab',
+    start_url: location.href,
+    display: 'standalone',
+    background_color: '#08381f',
+    theme_color: '#08381f',
+    icons: [{ src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
+  };
+  const mBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+  const mLink = document.createElement('link');
+  mLink.rel = 'manifest';
+  mLink.href = URL.createObjectURL(mBlob);
+  document.head.appendChild(mLink);
+
+  if ('serviceWorker' in navigator) {
+    const swCode = "self.addEventListener('fetch', function(e) {});";
+    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(function(){});
+  }
+})();
+</script>
