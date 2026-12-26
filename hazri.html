@@ -510,3 +510,188 @@
   </script>
 </body>
 </html>
+<style>
+  /* ڈبل حصے چھپانا اور حاضری رجسٹر کو سپر 3D HD بنانا */
+  .top-hdr:not(:first-of-type), .color-bar-3d:not(:first-of-type), .top-box:not(:first-of-type), .addon-3d-wrap {
+    display: none !important;
+  }
+  .table-frame {
+    background: linear-gradient(180deg, #ffffff, #efe5c8) !important;
+    border: 3.5px solid var(--c2) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 22px 44px rgba(0,0,0,0.3), inset 0 3px 5px #ffffff !important;
+  }
+  .reg-tbl th {
+    background: linear-gradient(180deg, var(--c1), var(--c2)) !important;
+    box-shadow: inset 0 2px 3px rgba(255,255,255,0.35) !important;
+  }
+  .name-pill {
+    background: linear-gradient(180deg, #ffffff, #efe5c8) !important;
+    border: 2px solid var(--c1) !important;
+    border-radius: 13px !important;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.16), inset 0 2px 2px #ffffff !important;
+  }
+  .day-cell {
+    background: linear-gradient(180deg, #f8fafc, #eef2f6) !important;
+    padding: 3px !important;
+  }
+  .slot {
+    padding: 4px 0 !important;
+    font-size: 12px !important;
+    border-radius: 9px !important;
+    margin-bottom: 3px !important;
+    box-shadow: 0 4px 7px rgba(0,0,0,0.22), inset 0 1.5px 1.5px rgba(255,255,255,0.75) !important;
+  }
+  .st-unmarked { color: #616e7c !important; background: linear-gradient(180deg, #ffffff, #dce1e7) !important; border: 1px solid #bcc6d1 !important; }
+  .st-H, .st-P { color: #ffffff !important; background: linear-gradient(180deg, #25b86a, #0c522d) !important; border: 1px solid #08381f !important; text-shadow: 0 1px 2px rgba(0,0,0,0.5) !important; }
+  .st-G, .st-A { color: #ffffff !important; background: linear-gradient(180deg, #f25262, #991623) !important; border: 1px solid #700d17 !important; text-shadow: 0 1px 2px rgba(0,0,0,0.5) !important; }
+  .st-L, .st-T { color: #ffffff !important; background: linear-gradient(180deg, #338aff, #0a3d91) !important; border: 1px solid #062863 !important; text-shadow: 0 1px 2px rgba(0,0,0,0.5) !important; }
+  .st-R { color: #111111 !important; background: linear-gradient(180deg, #ffe066, #e69100) !important; border: 1px solid #a86800 !important; }
+</style>
+
+<script>
+(function() {
+  /* 1. ایپ آئیکن (App Icon) خودکار بنانا */
+  const ic = document.createElement('canvas');
+  ic.width = 192; ic.height = 192;
+  const ictx = ic.getContext('2d');
+  ictx.fillStyle = '#08381f'; ictx.fillRect(0, 0, 192, 192);
+  ictx.strokeStyle = '#d4af37'; ictx.lineWidth = 10; ictx.strokeRect(5, 5, 182, 182);
+  ictx.font = 'bold 90px sans-serif'; ictx.textAlign = 'center'; ictx.textBaseline = 'middle';
+  ictx.fillText('🕌', 96, 102);
+  const iconData = ic.toDataURL('image/png');
+  ['icon', 'apple-touch-icon'].forEach(rel => {
+    let lk = document.querySelector(`link[rel="${rel}"]`);
+    if (!lk) { lk = document.createElement('link'); lk.rel = rel; document.head.appendChild(lk); }
+    lk.href = iconData;
+  });
+
+  /* 2. مکتب کا نام بدلنے کا بٹن شامل کرنا */
+  const topRow = document.querySelector('.ctrl-top-row');
+  if (topRow && !document.getElementById('btnMaktabCfg')) {
+    const cfgBtn = document.createElement('button');
+    cfgBtn.id = 'btnMaktabCfg';
+    cfgBtn.className = 't-pill';
+    cfgBtn.textContent = '⚙️ مکتب سیٹنگ';
+    cfgBtn.onclick = function() {
+      const hdrDivs = document.querySelectorAll('.top-hdr div');
+      const curN = hdrDivs[2] ? hdrDivs[2].textContent : 'مکتب فیض ابوسفیان';
+      const curS = hdrDivs[3] ? hdrDivs[3].textContent : '';
+      const nn = prompt('اپنے مکتب یا مدرسے کا نام لکھیں:', curN);
+      if (!nn || !nn.trim()) return;
+      const ns = prompt('ذیلی عنوان اور معلم کا نام لکھیں:', curS);
+      localStorage.setItem('mk_custom_info', JSON.stringify({ name: nn.trim(), sub: (ns && ns.trim()) ? ns.trim() : curS }));
+      applyCustomMaktab();
+    };
+    topRow.appendChild(cfgBtn);
+  }
+  function applyCustomMaktab() {
+    const info = JSON.parse(localStorage.getItem('mk_custom_info'));
+    if (!info) return;
+    document.title = info.name;
+    const hdrDivs = document.querySelectorAll('.top-hdr div');
+    if (hdrDivs[2]) hdrDivs[2].textContent = info.name;
+    if (hdrDivs[3]) hdrDivs[3].textContent = info.sub;
+    const resHead = document.querySelector('#resTopHead div');
+    if (resHead) resHead.textContent = info.name;
+  }
+  applyCustomMaktab();
+
+  /* 3. بھاشا / زبان (اردو / ہندی / انگریزی) مکمل چالو کرنا */
+  window.setAppLang = function(lang) {
+    document.documentElement.dir = (lang === 'ur') ? 'rtl' : 'ltr';
+    const tr = {
+      ur: {
+        nav: ['🏠 ہوم', '📅 حاضری', '🕌 رپورٹ', '🎓 سند', '📊 رزلٹ', '⏰ لیٹ ٹائم', '💾 بیک اپ', '📂 بحال'],
+        tiles: ['حاضری رجسٹر', 'فوٹو رپورٹ کارڈ', 'فوٹو سندِ فراغت', 'فوٹو رزلٹ کارڈ', 'لیٹ ٹائم ٹیبل', 'گیلری و فائلیں'],
+        lbls: ['قرآن مجید کی جماعت', 'پارہ عم کی جماعت', 'نورانی قاعدہ کی جماعت', 'کل طلبہ (لڑکے)', 'کل طالبات (لڑکیاں)', 'کل تعداد']
+      },
+      hi: {
+        nav: ['🏠 होम', '📅 हाज़िरी', '🕌 रिपोर्ट', '🎓 सनद', '📊 रिज़ल्ट', '⏰ लेट टाइम', '💾 बैकअप', '📂 बहाल'],
+        tiles: ['हाज़िरी रजिस्टर', 'फोटो रिपोर्ट कार्ड', 'फोटो सनद', 'फोटो रिज़ल्ट कार्ड', 'लेट टाइम टेबल', 'गैलरी व फाइलें'],
+        lbls: ['कुरआन मजीद जमात', 'पारा अम्म जमात', 'नूरानी कायदा जमात', 'कुल लड़के', 'कुल लड़कियां', 'कुल तादाद']
+      },
+      en: {
+        nav: ['🏠 Home', '📅 Attendance', '🕌 Report', '🎓 Certificate', '📊 Result', '⏰ Late Time', '💾 Backup', '📂 Restore'],
+        tiles: ['Attendance Register', 'Photo Report Card', 'Photo Certificate', 'Photo Result Card', 'Late Time Table', 'Gallery & Files'],
+        lbls: ['Quran Class', 'Para Amma Class', 'Noorani Qaida Class', 'Total Boys', 'Total Girls', 'Total Students']
+      }
+    };
+    const d = tr[lang] || tr.ur;
+    document.querySelectorAll('.bottom-nav .nav-btn').forEach((b, i) => { if (d.nav[i]) b.textContent = d.nav[i]; });
+    document.querySelectorAll('.app-tile-3d div:last-child').forEach((t, i) => { if (d.tiles[i]) t.textContent = d.tiles[i]; });
+    document.querySelectorAll('.top-box label').forEach((l, i) => { if (d.lbls[i]) l.textContent = d.lbls[i]; });
+  };
+
+  /* 4. رزلٹ کارڈ میں 5 نئے خانے (نورانی قاعدہ/پارہ عم/قرآن، حدیث، دعائیں، کلمے، تعلیم الاسلام) اور دستخط معلم */
+  const resPanel = document.querySelector('#tabResult .panel');
+  if (resPanel) {
+    const oldGrid = resPanel.querySelector('div[style*="grid-template-columns:1fr 1fr"]');
+    if (oldGrid) {
+      oldGrid.innerHTML = `
+        <input id="rName" class="inp-box" value="محمد صلاح الدین اختر خان" oninput="calcRes()">
+        <input id="rExam" class="inp-box" value="سالانہ امتحان 2026" oninput="calcRes()">
+        <select id="rBookType" class="sel-box" onchange="onBookSelect()">
+          <option value="نورانی قاعدہ">1. نورانی قاعدہ</option>
+          <option value="پارہ عم">1. پارہ عم</option>
+          <option value="قرآن مجید" selected>1. قرآن مجید</option>
+        </select>
+        <input id="rBookDet" class="inp-box" placeholder="تختیاں / سورت / پارہ و رکوع" value="پارہ 5 ، رکوع 8" oninput="calcRes()">
+        <input id="rHadith" class="inp-box" placeholder="2. حدیث کی تعداد" value="25 احادیث" oninput="calcRes()">
+        <input id="rDua" class="inp-box" placeholder="3. دعاؤں کی تعداد" value="30 دعائیں" oninput="calcRes()">
+        <input id="rKalma" class="inp-box" placeholder="4. کلموں کی تعداد" value="6 کلمے" oninput="calcRes()">
+        <input id="rTaleem" class="inp-box" placeholder="5. تعلیم الاسلام کی مقدار" value="حصہ اول مکمل" oninput="calcRes()">
+        <input id="m1" type="number" class="inp-box" value="95" oninput="calcRes()" placeholder="نمبر 1 (قرآن/قاعدہ)">
+        <input id="m2" type="number" class="inp-box" value="90" oninput="calcRes()" placeholder="نمبر 2 (حدیث)">
+        <input id="m3" type="number" class="inp-box" value="88" oninput="calcRes()" placeholder="نمبر 3 (دعائیں)">
+        <input id="m4" type="number" class="inp-box" value="92" oninput="calcRes()" placeholder="نمبر 4 (کلمے)">
+        <input id="m5" type="number" class="inp-box" value="85" oninput="calcRes()" placeholder="نمبر 5 (تعلیم الاسلام)" style="grid-column: span 2;">
+      `;
+    }
+    const tbl = resPanel.querySelector('.marks-tbl');
+    if (tbl) {
+      tbl.innerHTML = `
+        <thead><tr><th>مضمون</th><th>مقدار / تفصیل</th><th>حاصل کردہ</th></tr></thead>
+        <tbody>
+          <tr><td id="vBookLbl">قرآن مجید</td><td id="vBookDet">پارہ 5 ، رکوع 8</td><td id="vm1" style="font-family:sans-serif;">95</td></tr>
+          <tr><td>حدیث کی تعداد</td><td id="vHadith">25 احادیث</td><td id="vm2" style="font-family:sans-serif;">90</td></tr>
+          <tr><td>دعاؤں کی تعداد</td><td id="vDua">30 دعائیں</td><td id="vm3" style="font-family:sans-serif;">88</td></tr>
+          <tr><td>کلموں کی تعداد</td><td id="vKalma">6 کلمے</td><td id="vm4" style="font-family:sans-serif;">92</td></tr>
+          <tr><td>تعلیم الاسلام</td><td id="vTaleem">حصہ اول مکمل</td><td id="vm5" style="font-family:sans-serif;">85</td></tr>
+        </tbody>
+      `;
+    }
+    const signRow = resPanel.querySelector('#resLayer > div:last-child');
+    if (signRow) {
+      signRow.innerHTML = '<span>دستخط سرپرست: ____</span><span>دستخط معلم: ____</span><span>دستخط مہتمم: ____</span>';
+    }
+    window.onBookSelect = function() {
+      const b = document.getElementById('rBookType').value;
+      const d = document.getElementById('rBookDet');
+      if (b === 'نورانی قاعدہ') d.value = 'تختی نمبر 12 مکمل';
+      else if (b === 'پارہ عم') d.value = 'سورۃ النبا تا سورۃ الفجر';
+      else d.value = 'پارہ 5 ، رکوع 8';
+      calcRes();
+    };
+    window.calcRes = function() {
+      document.getElementById('vRName').textContent = document.getElementById('rName').value || '-';
+      document.getElementById('vRExam').textContent = document.getElementById('rExam').value || '-';
+      document.getElementById('vBookLbl').textContent = document.getElementById('rBookType').value;
+      document.getElementById('vBookDet').textContent = document.getElementById('rBookDet').value || '-';
+      document.getElementById('vHadith').textContent = document.getElementById('rHadith').value || '-';
+      document.getElementById('vDua').textContent = document.getElementById('rDua').value || '-';
+      document.getElementById('vKalma').textContent = document.getElementById('rKalma').value || '-';
+      document.getElementById('vTaleem').textContent = document.getElementById('rTaleem').value || '-';
+      const a = +document.getElementById('m1').value || 0, b = +document.getElementById('m2').value || 0, c = +document.getElementById('m3').value || 0, d = +document.getElementById('m4').value || 0, e = +document.getElementById('m5').value || 0;
+      document.getElementById('vm1').textContent = a; document.getElementById('vm2').textContent = b; document.getElementById('vm3').textContent = c; document.getElementById('vm4').textContent = d; document.getElementById('vm5').textContent = e;
+      const tot = a + b + c + d + e, pct = ((tot / 500) * 100).toFixed(1);
+      document.getElementById('vTotal').textContent = `${tot} / 500`;
+      document.getElementById('vPerc').textContent = `${pct}%`;
+      let gr = 'ممتاز (A+)';
+      if (pct < 85 && pct >= 70) gr = 'جید جداً (A)'; else if (pct < 70 && pct >= 50) gr = 'جید (B)'; else if (pct < 50 && pct >= 35) gr = 'مقبول (C)'; else if (pct < 35) gr = 'محنت کی ضرورت';
+      document.getElementById('vGrade').textContent = gr;
+    };
+    calcRes();
+  }
+})();
+</script>
