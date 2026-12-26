@@ -695,3 +695,156 @@
   }
 })();
 </script>
+<script>
+(function() {
+  /* 1. آپ کی بھیجی ہوئی تصویر جیسا نیلا و سنہری M.K آئیکن بنانا اور لگانا */
+  const mkC = document.createElement('canvas');
+  mkC.width = 256; mkC.height = 256;
+  const ctx = mkC.getContext('2d');
+  const bgGrad = ctx.createRadialGradient(128, 110, 20, 128, 128, 150);
+  bgGrad.addColorStop(0, '#163560');
+  bgGrad.addColorStop(1, '#0a1c38');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, 256, 256);
+
+  ctx.strokeStyle = '#d4af37';
+  ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.arc(128, 102, 68, 0, Math.PI * 2); ctx.stroke();
+  ctx.lineWidth = 2.5;
+  ctx.setLineDash([8, 6]);
+  ctx.beginPath(); ctx.arc(128, 102, 76, 0, Math.PI * 2); ctx.stroke();
+  ctx.setLineDash([]);
+
+  /* سنہری چاند ستارہ */
+  ctx.fillStyle = '#f3d06b';
+  ctx.beginPath(); ctx.arc(128, 68, 16, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#11294d';
+  ctx.beginPath(); ctx.arc(134, 64, 13, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#f3d06b';
+  ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('★', 136, 70);
+
+  /* رحل اور قرآن مجید */
+  ctx.strokeStyle = '#f3d06b'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(92, 102); ctx.quadraticCurveTo(110, 96, 128, 106); ctx.quadraticCurveTo(146, 96, 164, 102);
+  ctx.lineTo(158, 122); ctx.quadraticCurveTo(142, 116, 128, 125); ctx.quadraticCurveTo(114, 116, 98, 122); ctx.closePath(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(106, 124); ctx.lineTo(146, 144); ctx.moveTo(150, 124); ctx.lineTo(110, 144); ctx.stroke();
+
+  /* سنہری M.K تحریر */
+  const gText = ctx.createLinearGradient(0, 185, 0, 235);
+  gText.addColorStop(0, '#fff0a8'); gText.addColorStop(0.5, '#d4af37'); gText.addColorStop(1, '#9c7318');
+  ctx.fillStyle = gText;
+  ctx.font = 'bold 52px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('M.K', 128, 226);
+
+  const mkIconUrl = mkC.toDataURL('image/png');
+  ['icon', 'apple-touch-icon'].forEach(rel => {
+    let lk = document.querySelector(`link[rel="${rel}"]`);
+    if (!lk) { lk = document.createElement('link'); lk.rel = rel; document.head.appendChild(lk); }
+    lk.href = mkIconUrl;
+  });
+  const hdrImg = document.getElementById('hdrLogoImg');
+  if (hdrImg && !localStorage.getItem('mk_custom_logo')) {
+    hdrImg.src = mkIconUrl; hdrImg.style.display = 'block';
+  }
+
+  /* 2. سند کے اندر اپنی مرضی سے تحریر لکھنے کا خانہ شامل کرنا */
+  const sanPanel = document.querySelector('#tabSanad .panel');
+  if (sanPanel && !document.getElementById('snCustomBody')) {
+    const ctrlBar = sanPanel.querySelector('.ctrl-bar-sm');
+    const txtBox = document.createElement('textarea');
+    txtBox.id = 'snCustomBody';
+    txtBox.className = 'inp-box';
+    txtBox.rows = 3;
+    txtBox.style.width = '100%';
+    txtBox.style.marginBottom = '6px';
+    txtBox.placeholder = 'سند کے اندر کی تحریر یہاں اپنے حساب سے لکھیں...';
+    txtBox.value = 'تصدیق کی جاتی ہے کہ عزیزِ محترم نے اس مکتب سے مکمل کامیابی اور حسنِ اخلاق کے ساتھ اپنا نصاب مکمل کیا۔';
+    txtBox.oninput = function() {
+      const sp = document.getElementById('customSanadTextSpot');
+      if (sp) sp.textContent = this.value;
+    };
+    if (ctrlBar) sanPanel.insertBefore(txtBox, ctrlBar);
+
+    const sanBodyDiv = sanPanel.querySelector('#sanLayer > div:nth-child(2)');
+    if (sanBodyDiv) {
+      sanBodyDiv.innerHTML = `<div id="customSanadTextSpot" style="margin-bottom:4px;">${txtBox.value}</div><span id="vSnName" style="font-size:18px;border-bottom:1.5px dashed currentColor;padding:0 10px;">محمد صلاح الدین اختر خان</span><br><span id="vSnCourse" style="font-size:15px;color:#b8860b;">تکمیلِ ناظرہ قرآن مجید</span>`;
+    }
+  }
+
+  /* 3. اردو، ہندی اور انگریزی میں پورے رزلٹ، سند، رپورٹ کارڈ اور ایپ کا ترجمہ */
+  const prevLangFn = window.setAppLang;
+  window.setAppLang = function(lang) {
+    if (typeof prevLangFn === 'function') prevLangFn(lang);
+    document.documentElement.dir = (lang === 'ur') ? 'rtl' : 'ltr';
+
+    const L = {
+      ur: {
+        repTitle: '🕌 گیلری فوٹو سے رپورٹ کارڈ بنائیں',
+        repLabels: ['کل حاضری:', 'غیر حاضری:', 'ایامِ رخصت:', 'ماہانہ امتحان:'],
+        repPerf: 'تعلیمی کارکردگی و اخلاق:',
+        sanTitle: '🎓 گیلری فوٹو سے سندِ فراغت بنائیں',
+        sanBadge: 'سندِ فراغت و اعزاز',
+        sanDefault: 'تصدیق کی جاتی ہے کہ عزیزِ محترم نے اس مکتب سے مکمل کامیابی اور حسنِ اخلاق کے ساتھ اپنا نصاب مکمل کیا۔',
+        resTitle: '📊 گیلری فوٹو سے رزلٹ کارڈ بنائیں',
+        resCols: ['مضمون', 'مقدار / تفصیل', 'حاصل کردہ'],
+        resRows: ['حدیث کی تعداد', 'دعاؤں کی تعداد', 'کلموں کی تعداد', 'تعلیم الاسلام'],
+        resSum: ['کل میزان:', 'فیصد (%):', 'درجہ:'],
+        signs: ['دستخط سرپرست: ____', 'دستخط معلم: ____', 'دستخط مہتمم: ____']
+      },
+      hi: {
+        repTitle: '🕌 गैलरी फोटो से रिपोर्ट कार्ड बनाएं',
+        repLabels: ['कुल हाज़िरी:', 'गैर हाज़िरी:', 'रुख़सत के दिन:', 'मासिक परीक्षा:'],
+        repPerf: 'शैक्षणिक प्रदर्शन व अख़लाक़:',
+        sanTitle: '🎓 गैलरी फोटो से सनद (प्रमाण पत्र) बनाएं',
+        sanBadge: 'सनद-ए-फ़राग़त व सम्मान',
+        sanDefault: 'तस्दीक़ की जाती है कि अज़ीज़ छात्र/छात्रा ने इस मकतब से पूरी कामयाबी और अच्छे अख़लाक़ के साथ अपना कोर्स पूरा किया।',
+        resTitle: '📊 गैलरी फोटो से रिज़ल्ट कार्ड बनाएं',
+        resCols: ['विषय', 'मात्रा / विवरण', 'प्राप्तांक'],
+        resRows: ['हदीस की तादाद', 'दुआओं की तादाद', 'कलमों की तादाद', 'तालीमुल इस्लाम'],
+        resSum: ['कुल योग:', 'प्रतिशत (%):', 'श्रेणी:'],
+        signs: ['अभिभावक हस्ताक्षर: ____', 'मुअल्लिम हस्ताक्षर: ____', 'मोहतमिम हस्ताक्षर: ____']
+      },
+      en: {
+        repTitle: '🕌 Create Report Card from Gallery Photo',
+        repLabels: ['Total Present:', 'Total Absent:', 'Leave Days:', 'Monthly Exam:'],
+        repPerf: 'Academic Performance & Conduct:',
+        sanTitle: '🎓 Create Certificate from Gallery Photo',
+        sanBadge: 'Certificate of Completion',
+        sanDefault: 'This is to certify that the student has successfully completed the prescribed course at this Maktab with good conduct.',
+        resTitle: '📊 Create Result Card from Gallery Photo',
+        resCols: ['Subject', 'Quantity / Details', 'Marks'],
+        resRows: ['Number of Hadith', 'Number of Duas', 'Number of Kalimas', 'Taleem-ul-Islam'],
+        resSum: ['Total Marks:', 'Percentage (%):', 'Grade:'],
+        signs: ['Guardian Sign: ____', 'Teacher Sign: ____', 'Principal Sign: ____']
+      }
+    };
+
+    const t = L[lang] || L.ur;
+    const repSec = document.querySelector('#tabReport .sec-title');
+    if (repSec) repSec.textContent = t.repTitle;
+    document.querySelectorAll('#repLayer .stat-card div > div:first-child').forEach((el, i) => { if (t.repLabels[i]) el.textContent = t.repLabels[i]; });
+    const repBoxLast = document.querySelector('#repLayer > div:last-child');
+    if (repBoxLast) repBoxLast.innerHTML = `${t.repPerf} <span style="color:#d4af37;font-size:15px;">★★★★★</span>`;
+
+    const sanSec = document.querySelector('#tabSanad .sec-title');
+    if (sanSec) sanSec.textContent = t.sanTitle;
+    const sanBdg = document.querySelector('#sanTopHead div:last-child');
+    if (sanBdg) sanBdg.textContent = t.sanBadge;
+    const cb = document.getElementById('snCustomBody');
+    const sp = document.getElementById('customSanadTextSpot');
+    if (cb && sp) { cb.value = t.sanDefault; sp.textContent = t.sanDefault; }
+
+    const resSec = document.querySelector('#tabResult .sec-title');
+    if (resSec) resSec.textContent = t.resTitle;
+    document.querySelectorAll('#tabResult .marks-tbl th').forEach((th, i) => { if (t.resCols[i]) th.textContent = t.resCols[i]; });
+    const rTrs = document.querySelectorAll('#tabResult .marks-tbl tbody tr');
+    for (let i = 1; i <= 4; i++) {
+      if (rTrs[i] && rTrs[i].children[0]) rTrs[i].children[0].textContent = t.resRows[i - 1];
+    }
+    const signR = document.querySelector('#resLayer > div:last-child');
+    if (signR) signR.innerHTML = `<span>${t.signs[0]}</span><span>${t.signs[1]}</span><span>${t.signs[2]}</span>`;
+  };
+})();
+</script>
