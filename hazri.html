@@ -1185,3 +1185,153 @@
   document.head.appendChild(mLink);
 })();
 </script>
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D رپورٹ کارڈ - ستاروں کا کنٹرول</title>
+<style>
+  body {
+    margin: 0;
+    padding: 15px;
+    background: #ece6d8;
+    display: flex;
+    justify-content: center;
+    font-family: sans-serif;
+  }
+
+  /* تصویر کے اوپر کنٹرول رکھنے والا باکس */
+  .card-container {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    aspect-ratio: 3 / 4;
+    background-image: url('YOUR_3D_IMAGE.png'); /* یہاں اپنی 3D تصویر کا نام یا لنک لگائیں */
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+  }
+
+  /* نیچے کارکردگی والے خانے میں ستاروں اور پٹیوں کا حصہ */
+  .performance-overlay {
+    position: absolute;
+    bottom: 8.5%;
+    left: 12%;
+    right: 12%;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .rating-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    direction: ltr;
+  }
+
+  /* آگے پیچھے ہونے والے ستارے */
+  .stars-control {
+    display: flex;
+    gap: 3px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .star {
+    font-size: 19px;
+    color: #d1c7b1;
+    transition: color 0.15s, transform 0.15s;
+  }
+
+  .star.active {
+    color: #d4a024;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+  }
+
+  .star:hover {
+    transform: scale(1.2);
+  }
+
+  /* آگے پیچھے ہونے والی پٹی (Slider) */
+  .bar-slider {
+    width: 58%;
+    accent-color: #16325c;
+    cursor: pointer;
+    height: 7px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="card-container">
+    <div class="performance-overlay">
+      
+      <!-- پہلی لائن: حاضری -->
+      <div class="rating-row">
+        <div class="stars-control" data-rating="5">
+          <span class="star active" onclick="setStars(this, 1)">★</span>
+          <span class="star active" onclick="setStars(this, 2)">★</span>
+          <span class="star active" onclick="setStars(this, 3)">★</span>
+          <span class="star active" onclick="setStars(this, 4)">★</span>
+          <span class="star active" onclick="setStars(this, 5)">★</span>
+        </div>
+        <input type="range" class="bar-slider" min="0" max="100" value="90" oninput="syncStars(this)">
+      </div>
+
+      <!-- دوسری لائن: امتحان -->
+      <div class="rating-row">
+        <div class="stars-control" data-rating="4">
+          <span class="star active" onclick="setStars(this, 1)">★</span>
+          <span class="star active" onclick="setStars(this, 2)">★</span>
+          <span class="star active" onclick="setStars(this, 3)">★</span>
+          <span class="star active" onclick="setStars(this, 4)">★</span>
+          <span class="star" onclick="setStars(this, 5)">★</span>
+        </div>
+        <input type="range" class="bar-slider" min="0" max="100" value="80" oninput="syncStars(this)">
+      </div>
+
+      <!-- تیسری لائن: اخلاق -->
+      <div class="rating-row">
+        <div class="stars-control" data-rating="5">
+          <span class="star active" onclick="setStars(this, 1)">★</span>
+          <span class="star active" onclick="setStars(this, 2)">★</span>
+          <span class="star active" onclick="setStars(this, 3)">★</span>
+          <span class="star active" onclick="setStars(this, 4)">★</span>
+          <span class="star active" onclick="setStars(this, 5)">★</span>
+        </div>
+        <input type="range" class="bar-slider" min="0" max="100" value="95" oninput="syncStars(this)">
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  // کسی بھی ستارے پر کلک کر کے اسے کم یا زیادہ کرنے کے لیے
+  function setStars(starEl, count) {
+    const row = starEl.closest('.rating-row');
+    const stars = row.querySelectorAll('.star');
+    const slider = row.querySelector('.bar-slider');
+
+    stars.forEach((s, index) => {
+      s.classList.toggle('active', index < count);
+    });
+    slider.value = count * 20;
+  }
+
+  // پٹی کو آگے پیچھے کرنے پر ستارے خود بخود بدلنے کے لیے
+  function syncStars(slider) {
+    const row = slider.closest('.rating-row');
+    const stars = row.querySelectorAll('.star');
+    const starCount = Math.round(slider.value / 20);
+
+    stars.forEach((s, index) => {
+      s.classList.toggle('active', index < starCount);
+    });
+  }
+</script>
+
+</body>
+</html>
