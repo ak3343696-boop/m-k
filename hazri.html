@@ -1185,3 +1185,535 @@
   document.head.appendChild(mLink);
 })();
 </script>
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مکتب فیض ابوسفیان - رپورٹ کارڈ</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<script src="https://cloudflare.com"></script>
+<style>
+  :root {
+    --theme-color: #1b4d3e;
+    --theme-light: #2d6a4f;
+    --gold-color: #c59b27;
+    --bg-cream: #fcf9f2;
+  }
+
+  body {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    background-color: #f3efe6;
+    margin: 0;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* 8 رنگ بدلنے والی پٹی */
+  .color-bar {
+    background: #ffffff;
+    padding: 10px 18px;
+    border-radius: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #e0d8c3;
+  }
+
+  .color-bar span {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    margin-left: 5px;
+  }
+
+  .color-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #ccc;
+    transition: transform 0.2s;
+  }
+
+  .color-dot:hover {
+    transform: scale(1.15);
+  }
+
+  /* ایڈٹ کرنے کی ہدایت */
+  .edit-tip {
+    font-size: 12px;
+    color: #5c4b28;
+    background: #fff8e7;
+    padding: 5px 15px;
+    border-radius: 15px;
+    border: 1px dashed var(--gold-color);
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  /* مین کارڈ باکس */
+  .report-card {
+    width: 100%;
+    max-width: 380px;
+    background: var(--bg-cream);
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    border: 2px solid var(--gold-color);
+  }
+
+  /* اوپر والا محرابی ڈیزائن */
+  .arch-header {
+    background: linear-gradient(135deg, var(--theme-color), var(--theme-light));
+    color: #ffffff;
+    text-align: center;
+    padding: 25px 15px 35px;
+    border-bottom: 4px solid var(--gold-color);
+    border-radius: 0 0 50% 50% / 0 0 35px 35px;
+    position: relative;
+  }
+
+  .logo-badge {
+    width: 55px;
+    height: 55px;
+    background: var(--theme-color);
+    border: 2px solid var(--gold-color);
+    border-radius: 50%;
+    margin: 0 auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+    color: #f4d06f;
+  }
+
+  .arch-header h1 {
+    margin: 5px 0;
+    font-size: 24px;
+    color: #fff;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+  }
+
+  .arch-header p {
+    margin: 2px 0;
+    font-size: 13px;
+    color: #f0e6d2;
+  }
+
+  .month-tag {
+    color: #ffd166;
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 5px;
+    display: inline-block;
+    padding: 0 8px;
+  }
+
+  /* طالب علم کی معلومات اور فوٹو */
+  .student-box {
+    margin: 15px;
+    padding: 12px;
+    background: #fff;
+    border: 1.5px solid var(--gold-color);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .student-photo-wrapper {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    cursor: pointer;
+  }
+
+  .student-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid var(--theme-color);
+    background: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: var(--theme-color);
+    overflow: hidden;
+  }
+
+  .student-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .camera-badge {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    background: var(--gold-color);
+    color: #fff;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #fff;
+  }
+
+  .student-info {
+    text-align: center;
+    flex: 1;
+    padding-right: 10px;
+  }
+
+  .student-info h2 {
+    margin: 0;
+    font-size: 15px;
+    color: #222;
+  }
+
+  .student-info span {
+    font-size: 13px;
+    color: #555;
+  }
+
+  /* ایڈٹ ہونے والے حصوں کا اسٹائل */
+  [contenteditable="true"] {
+    outline: none;
+    border-bottom: 1px dashed transparent;
+    transition: border-color 0.2s, background 0.2s;
+    border-radius: 4px;
+    padding: 0 3px;
+  }
+
+  [contenteditable="true"]:focus {
+    border-bottom: 1px dashed var(--theme-color);
+    background: #f8f9fa;
+  }
+
+  /* حاضری اور نمبرات کے 4 خانے */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 15px;
+  }
+
+  .stat-item {
+    background: #fff;
+    border: 1px solid #d4c49a;
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .stat-text small {
+    display: block;
+    font-size: 11px;
+    color: #666;
+  }
+
+  .stat-text strong {
+    font-size: 16px;
+    color: #222;
+  }
+
+  .stat-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 14px;
+  }
+
+  /* تعلیمی نصاب و کارکردگی */
+  .performance-section {
+    padding: 15px;
+    text-align: center;
+  }
+
+  .performance-section h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: #333;
+  }
+
+  .progress-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+
+  .progress-label {
+    width: 55px;
+    text-align: right;
+    font-weight: bold;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 5px;
+    margin: 0 10px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--theme-color);
+    border-radius: 5px;
+    transition: width 0.3s ease;
+  }
+
+  .stars {
+    color: var(--gold-color);
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+
+  /* واٹس ایپ اور ڈاؤن لوڈ بٹن */
+  .action-buttons {
+    padding: 0 15px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .whatsapp-btn, .download-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    color: #fff;
+    text-align: center;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    border: 1.5px solid var(--gold-color);
+    transition: opacity 0.2s;
+  }
+
+  .whatsapp-btn {
+    background: linear-gradient(to right, var(--theme-color), var(--theme-light));
+  }
+
+  .download-btn {
+    background: linear-gradient(to right, #9c6615, #c59b27);
+  }
+
+  .whatsapp-btn:hover, .download-btn:hover {
+    opacity: 0.92;
+  }
+
+  /* نیچے والا مینیو بار */
+  .bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    background: #f5efe0;
+    padding: 10px 5px;
+    border-top: 1px solid #d4c49a;
+    font-size: 11px;
+    color: #5c4b28;
+    text-align: center;
+  }
+
+  .nav-item {
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+  <!-- رنگ بدلنے والی پٹی -->
+  <div class="color-bar">
+    <span>رنگ بدلیں:</span>
+    <div class="color-dot" style="background:#1b4d3e;" onclick="changeTheme('#1b4d3e', '#2d6a4f')"></div>
+    <div class="color-dot" style="background:#1d3557;" onclick="changeTheme('#1d3557', '#457b9d')"></div>
+    <div class="color-dot" style="background:#780000;" onclick="changeTheme('#780000', '#a4161a')"></div>
+    <div class="color-dot" style="background:#9c6615;" onclick="changeTheme('#9c6615', '#c59b27')"></div>
+    <div class="color-dot" style="background:#4a148c;" onclick="changeTheme('#4a148c', '#7b1fa2')"></div>
+    <div class="color-dot" style="background:#006d77;" onclick="changeTheme('#006d77', '#2a9d8f')"></div>
+    <div class="color-dot" style="background:#3d405b;" onclick="changeTheme('#3d405b', '#5c677d')"></div>
+    <div class="color-dot" style="background:#2b2d42;" onclick="changeTheme('#2b2d42', '#4a4e69')"></div>
+  </div>
+
+  <div class="edit-tip">💡 فوٹو بدلنے کے لیے تصویر پر کلک کریں، اور نام یا نمبر بدلنے کے لیے متن پر کلک کر کے لکھیں۔</div>
+
+  <!-- رپورٹ کارڈ (یہ حصہ تصویر بن کر ڈاؤن لوڈ ہوگا) -->
+  <div class="report-card" id="captureArea">
+    <div class="arch-header">
+      <div class="logo-badge" contenteditable="true">M.K</div>
+      <h1 contenteditable="true">مکتب فیض ابوسفیان</h1>
+      <p contenteditable="true">والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ</p>
+      <div class="month-tag" contenteditable="true">دسمبر 2026</div>
+    </div>
+
+    <div class="student-box">
+      <!-- فوٹو اپ لوڈ کرنے کا حصہ -->
+      <div class="student-photo-wrapper" onclick="document.getElementById('photoInput').click()" title="فوٹو منتخب کریں">
+        <div class="student-photo" id="photoPreview">👤</div>
+        <div class="camera-badge" data-html2canvas-ignore="true">📷</div>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" style="display: none;" onchange="loadPhoto(event)">
+
+      <div class="student-info">
+        <h2>نام: <span id="studentName" contenteditable="true">محمد صلاح الدین اختر خان</span></h2>
+        <span>رول نمبر: <strong id="studentRoll" contenteditable="true">1</strong></span>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-text">
+          <small>کل حاضری:</small>
+          <strong style="color:#2d6a4f;" contenteditable="true">26</strong>
+        </div>
+        <div class="stat-icon" style="background:#2d6a4f;">✔</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-text">
+          <small>غیر حاضری:</small>
+          <strong style="color:#c1121f;" contenteditable="true">2</strong>
+        </div>
+        <div class="stat-icon" style="background:#c1121f;">✖</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-text">
+          <small>ایام رخصت:</small>
+          <strong style="color:#d4a373;" contenteditable="true">1</strong>
+        </div>
+        <div class="stat-icon" style="background:#e9c46a; color:#333;">📅</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-text">
+          <small>ماہانہ امتحان:</small>
+          <strong contenteditable="true">92/100</strong>
+        </div>
+        <div class="stat-icon" style="background:#6c757d;">📝</div>
+      </div>
+    </div>
+
+    <div class="performance-section">
+      <h3>تعلیمی نصاب و کارکردگی</h3>
+      
+      <div class="progress-row">
+        <span class="progress-label">حاضری</span>
+        <div class="progress-bar" onclick="cycleProgress(this)"><div class="progress-fill" style="width: 90%;"></div></div>
+        <span class="stars" onclick="cycleStars(this)">★★★★★</span>
+      </div>
+
+      <div class="progress-row">
+        <span class="progress-label">امتحان</span>
+        <div class="progress-bar" onclick="cycleProgress(this)"><div class="progress-fill" style="width: 75%;"></div></div>
+        <span class="stars" onclick="cycleStars(this)">★★★★★</span>
+      </div>
+
+      <div class="progress-row">
+        <span class="progress-label">اخلاق</span>
+        <div class="progress-bar" onclick="cycleProgress(this)"><div class="progress-fill" style="width: 95%;"></div></div>
+        <span class="stars" onclick="cycleStars(this)">★★★★★</span>
+      </div>
+    </div>
+
+    <!-- یہ بٹن تصویر ڈاؤن لوڈ کرتے وقت چھپ جائیں گے تاکہ کارڈ صاف نظر آئے -->
+    <div class="action-buttons" data-html2canvas-ignore="true">
+      <button class="download-btn" onclick="downloadCardImage()">تصویر ڈاؤن لوڈ کریں (PNG) 📥</button>
+      <button class="whatsapp-btn" onclick="shareReport()">والدین کو رپورٹ بھیجیں 💬</button>
+    </div>
+
+    <div class="bottom-nav" data-html2canvas-ignore="true">
+      <div class="nav-item">📅<br>حاضری رجسٹر</div>
+      <div class="nav-item">📄<br>رپورٹ کارڈ</div>
+      <div class="nav-item">📖<br>تعلیمی نصاب</div>
+      <div class="nav-item">☁️<br>بیک اپ</div>
+      <div class="nav-item">🖼️<br>گیلری</div>
+    </div>
+  </div>
+
+<script>
+  // تھیم کا رنگ بدلنے کے لیے
+  function changeTheme(primary, light) {
+    document.documentElement.style.setProperty('--theme-color', primary);
+    document.documentElement.style.setProperty('--theme-light', light);
+  }
+
+  // گیلری سے فوٹو لگانے کے لیے
+  function loadPhoto(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('photoPreview').innerHTML = `<img src="${e.target.result}" alt="طالب علم">`;
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  // کارکردگی کی پٹی کم یا زیادہ کرنے کے لیے
+  function cycleProgress(bar) {
+    const fill = bar.querySelector('.progress-fill');
+    const current = parseInt(fill.style.width);
+    const next = current >= 100 ? 50 : current + 15;
+    fill.style.width = (next > 100 ? 100 : next) + '%';
+  }
+
+  // ستارے کم یا زیادہ کرنے کے لیے
+  function cycleStars(el) {
+    const levels = ['★★★☆☆', '★★★★☆', '★★★★★'];
+    const nextIdx = (levels.indexOf(el.textContent) + 1) % levels.length;
+    el.textContent = levels[nextIdx];
+  }
+
+  // رپورٹ کارڈ کو تصویر کے طور پر ڈاؤن لوڈ کرنے کے لیے
+  function downloadCardImage() {
+    const card = document.getElementById('captureArea');
+    const studentName = document.getElementById('studentName').innerText.trim() || 'Report-Card';
+
+    html2canvas(card, {
+      scale: 3, // بہترین کوالٹی کے لیے
+      useCORS: true,
+      backgroundColor: null
+    }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = `${studentName}-رپورٹ-کارڈ.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+  }
+
+  // واٹس ایپ پر رپورٹ شیئر کرنے کے لیے
+  function shareReport() {
+    const name = document.getElementById('studentName').innerText;
+    const roll = document.getElementById('studentRoll').innerText;
+    const text = `*مکتب فیض ابوسفیان - ماہانہ رپورٹ کارڈ*\nنام: ${name}\nرول نمبر: ${roll}`;
+    window.open(`https://wa.me{encodeURIComponent(text)}`, '_blank');
+  }
+</script>
+
+</body>
+</html>
