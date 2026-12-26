@@ -1186,6 +1186,374 @@
   document.head.appendChild(mLink);
 })();
 </script>
+<!-- پورا مہینہ + چاند ایڈجسٹ + عیسوی و ہجری تاریخیں + کل حاضری/غیر حاضری/رخصت + دستخط پرنٹ سسٹم -->
+<style>
+  #fullMonthPrintBar {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(22, 66, 41, 0.92);
+    padding: 4px 8px;
+    border-radius: 24px;
+    border: 1.5px solid #e6b83a;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+  }
+
+  .a4-print-btn {
+    background: linear-gradient(180deg, #e6b83a, #a67814);
+    color: #fff;
+    border: 1px solid #fff;
+    padding: 5px 10px;
+    border-radius: 18px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .hijri-adj-select {
+    background: #fcf9f2;
+    color: #164229;
+    border: 1px solid #e6b83a;
+    border-radius: 14px;
+    padding: 4px 6px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: bold;
+    outline: none;
+    cursor: pointer;
+  }
+
+  /* ٹیبل کے ہیڈر میں عیسوی تاریخ کے نیچے ہجری تاریخ کا اسٹائل */
+  .hijri-day-sub {
+    display: block;
+    font-size: 9px;
+    color: #c59b27;
+    font-weight: normal;
+    line-height: 1.1;
+    margin-top: 1px;
+  }
+
+  /* موبائل اسکرین پر یہ ہیڈنگ اور دستخط چھپے رہیں گے، صرف پرنٹ میں نظر آئیں گے */
+  #printOnlyHeader, #printOnlyFooter {
+    display: none;
+  }
+
+  @media print {
+    @page {
+      size: A4 landscape;
+      margin: 5mm;
+    }
+
+    /* فالتو بٹن، مینیو اور کلر بار چھپانا */
+    #fullMonthPrintBar, button, .color-bar, .bottom-nav, .nav-bar, .top-bar, .app-tile-3d, input[type="file"], .no-print {
+      display: none !important;
+    }
+
+    /* پرنٹ پیج کے سب سے اوپر مکتب، جامعہ، معلم اور عیسوی و ہجری مہینے کی ہیڈنگ */
+    #printOnlyHeader {
+      display: block !important;
+      text-align: center !important;
+      border-bottom: 2px solid #164229 !important;
+      padding-bottom: 5px !important;
+      margin-bottom: 8px !important;
+      width: 100% !important;
+    }
+
+    #printOnlyHeader h2 {
+      margin: 0 !important;
+      font-size: 19px !important;
+      color: #164229 !important;
+    }
+
+    #printOnlyHeader h4 {
+      margin: 2px 0 !important;
+      font-size: 13px !important;
+      color: #8c5e1a !important;
+      font-weight: bold !important;
+    }
+
+    #printOnlyHeader p {
+      margin: 2px 0 0 !important;
+      font-size: 12px !important;
+      font-weight: bold !important;
+      color: #222 !important;
+    }
+
+    /* پرنٹ پیج کے سب سے نیچے دستخط کی جگہ */
+    #printOnlyFooter {
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      margin-top: 20px !important;
+      padding: 10px 35px 0 !important;
+      width: 100% !important;
+      font-size: 13px !important;
+      font-weight: bold !important;
+      color: #164229 !important;
+      page-break-inside: avoid !important;
+    }
+
+    .sign-line {
+      border-top: 1.5px solid #222 !important;
+      padding-top: 4px !important;
+      min-width: 140px !important;
+      text-align: center !important;
+    }
+
+    body, html, div, section, main {
+      overflow: visible !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
+      position: static !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #fff !important;
+    }
+
+    /* پوری جدول (1 تا 31 عیسوی و ہجری تاریخ + حاضری، غیر حاضری، رخصت) ایک پیج پر فٹ کرنا */
+    table {
+      width: 100% !important;
+      max-width: 100% !important;
+      table-layout: auto !important;
+      border-collapse: collapse !important;
+      font-size: 8px !important;
+    }
+
+    th, td {
+      display: table-cell !important;
+      visibility: visible !important;
+      padding: 2px 1px !important;
+      text-align: center !important;
+      border: 1px solid #222 !important;
+      white-space: nowrap !important;
+      color: #000 !important;
+    }
+
+    .hijri-day-sub {
+      font-size: 7px !important;
+      color: #444 !important;
+    }
+
+    /* طالب علم کے نام والا کالم */
+    th:nth-child(2), td:nth-child(2) {
+      min-width: 95px !important;
+      text-align: right !important;
+      padding-right: 4px !important;
+    }
+  }
+</style>
+
+<div id="fullMonthPrintBar">
+  <button class="a4-print-btn" onclick="printFullMonthA4()">🖨️ A4 پرنٹ</button>
+  <select id="hijriOffsetSelect" class="hijri-adj-select" onchange="saveHijriOffset(this.value)" title="چاند کے مطابق ہجری تاریخ ایڈجسٹ کریں">
+    <option value="-2">🌙 -2 دن</option>
+    <option value="-1">🌙 -1 دن</option>
+    <option value="0" selected>🌙 چاند: 0</option>
+    <option value="1">🌙 +1 دن</option>
+    <option value="2">🌙 +2 دن</option>
+  </select>
+</div>
+
+<script>
+const islamicMonthsList = [
+  "محرم الحرام", "صفر المظفر", "ربیع الاول", "ربیع الثانی",
+  "جمادی الاولیٰ", "جمادی الاخریٰ", "رجب المرجب", "شعبان المعظم",
+  "رمضان المبارک", "شوال المکرم", "ذوالقعدہ", "ذوالحجہ"
+];
+
+let hijriDayOffset = parseInt(localStorage.getItem('mk_hijri_offset') || '0', 10);
+
+function saveHijriOffset(val) {
+  hijriDayOffset = parseInt(val, 10) || 0;
+  localStorage.setItem('mk_hijri_offset', hijriDayOffset);
+  injectHijriDatesIntoTable();
+}
+
+// چاند ایڈجسٹمنٹ کے ساتھ عیسوی تاریخ کی ہجری تاریخ نکالنے کا فنکشن
+function getHijriDetails(dateObj) {
+  try {
+    const adjustedDate = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate() + hijriDayOffset);
+    const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+      day: 'numeric',
+      month: 'numeric',
+      year: 'numeric'
+    }).formatToParts(adjustedDate);
+    const dPart = parts.find(p => p.type === 'day');
+    const mPart = parts.find(p => p.type === 'month');
+    const yPart = parts.find(p => p.type === 'year');
+    if (dPart && mPart && yPart) {
+      const dayNum = parseInt(dPart.value, 10);
+      const mIndex = parseInt(mPart.value, 10) - 1;
+      const yearNum = yPart.value.replace(/\D/g, '');
+      return {
+        day: dayNum,
+        monthName: islamicMonthsList[mIndex] || '',
+        year: yearNum
+      };
+    }
+  } catch (e) {}
+  return null;
+}
+
+// ایپ میں منتخب کردہ سال اور مہینہ معلوم کرنا
+function getSelectedYearMonth() {
+  const now = new Date();
+  let year = now.getFullYear();
+  let month = now.getMonth();
+
+  const monthInp = document.querySelector('input[type="month"]');
+  if (monthInp && monthInp.value) {
+    const parts = monthInp.value.split('-');
+    if (parts.length === 2) {
+      year = parseInt(parts[0], 10);
+      month = parseInt(parts[1], 10) - 1;
+      return { year, month };
+    }
+  }
+
+  const selects = Array.from(document.querySelectorAll('select:not(#hijriOffsetSelect)'));
+  selects.forEach(sel => {
+    const val = parseInt(sel.value, 10);
+    if (val >= 2020 && val <= 2050) year = val;
+    if (sel.options.length === 12 && sel.selectedIndex >= 0) month = sel.selectedIndex;
+  });
+
+  return { year, month };
+}
+
+// حاضری ٹیبل کے اوپر 1 تا 31 عیسوی تاریخوں کے نیچے ہجری تاریخ لگانا
+function injectHijriDatesIntoTable() {
+  const { year, month } = getSelectedYearMonth();
+  const headers = document.querySelectorAll('table th');
+
+  headers.forEach(th => {
+    const oldSub = th.querySelector('.hijri-day-sub');
+    if (oldSub) oldSub.remove();
+
+    const rawText = th.innerText.trim();
+    const dayNum = parseInt(rawText, 10);
+
+    if (!isNaN(dayNum) && dayNum >= 1 && dayNum <= 31 && String(dayNum) === rawText) {
+      const gDate = new Date(year, month, dayNum);
+      const hInfo = getHijriDetails(gDate);
+      if (hInfo) {
+        const subSpan = document.createElement('span');
+        subSpan.className = 'hijri-day-sub';
+        subSpan.innerText = hInfo.day === 1 ? `1 ${hInfo.monthName.split(' ')[0]}` : `${hInfo.day}`;
+        th.appendChild(subSpan);
+      }
+    }
+  });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const sel = document.getElementById('hijriOffsetSelect');
+  if (sel) sel.value = String(hijriDayOffset);
+  setTimeout(injectHijriDatesIntoTable, 400);
+  document.addEventListener('change', (e) => {
+    if (e.target.id !== 'hijriOffsetSelect') {
+      setTimeout(injectHijriDatesIntoTable, 200);
+    }
+  });
+  document.addEventListener('click', () => setTimeout(injectHijriDatesIntoTable, 250));
+});
+
+function printFullMonthA4() {
+  let maktabTitle = 'مکتب فیض ابوسفیان';
+  let subInfoText = 'زیرِ نگرانی: جامعہ اسلامیہ ریاض العلوم اتواہ | معلم: محمد اختر خان';
+
+  const allHeadings = Array.from(document.querySelectorAll('h1, h2, h3, p, div, span'));
+  const mainTitleEl = allHeadings.find(el => el.children.length === 0 && el.innerText && el.innerText.trim().includes('مکتب'));
+  if (mainTitleEl && mainTitleEl.innerText.trim().length < 50) {
+    maktabTitle = mainTitleEl.innerText.trim();
+  }
+
+  const subTitleEl = allHeadings.find(el => el.children.length === 0 && el.innerText && (el.innerText.includes('معلم') || el.innerText.includes('زیر نگرانی') || el.innerText.includes('زیرِ نگرانی')));
+  if (subTitleEl && subTitleEl.innerText.trim().length < 120) {
+    subInfoText = subTitleEl.innerText.trim();
+  }
+
+  const allTabs = Array.from(document.querySelectorAll('button, div, a'));
+  const hazriTab = allTabs.find(el => el.innerText && el.innerText.trim().includes('حاضری رجسٹر'));
+  if (hazriTab) {
+    hazriTab.click();
+  }
+
+  setTimeout(() => {
+    injectHijriDatesIntoTable();
+
+    let pHeader = document.getElementById('printOnlyHeader');
+    if (!pHeader) {
+      pHeader = document.createElement('div');
+      pHeader.id = 'printOnlyHeader';
+      document.body.insertBefore(pHeader, document.body.firstChild);
+    }
+
+    const { year, month } = getSelectedYearMonth();
+    const startH = getHijriDetails(new Date(year, month, 1));
+    const endH = getHijriDetails(new Date(year, month, 28));
+
+    let hijriRange = '';
+    if (startH && endH) {
+      hijriRange = startH.monthName === endH.monthName
+        ? `${startH.monthName} ${startH.year}ھ`
+        : `${startH.monthName} / ${endH.monthName} ${endH.year}ھ`;
+    }
+
+    const monthSelect = document.querySelector('select:not(#hijriOffsetSelect), input[type="month"]');
+    let monthText = 'ماہانہ حاضری رجسٹر';
+    if (monthSelect) {
+      if (monthSelect.tagName === 'SELECT' && monthSelect.selectedIndex >= 0) {
+        monthText = 'ماہانہ حاضری رجسٹر — ' + monthSelect.options[monthSelect.selectedIndex].text;
+      } else if (monthSelect.value) {
+        monthText = 'ماہانہ حاضری رجسٹر — ' + monthSelect.value;
+      }
+    }
+
+    const fullDateLine = hijriRange ? `${monthText}  |  مطابق: ${hijriRange}` : monthText;
+
+    pHeader.innerHTML = `
+      <h2>${maktabTitle}</h2>
+      <h4>${subInfoText}</h4>
+      <p>${fullDateLine}</p>
+    `;
+
+    let pFooter = document.getElementById('printOnlyFooter');
+    if (!pFooter) {
+      pFooter = document.createElement('div');
+      pFooter.id = 'printOnlyFooter';
+      document.body.appendChild(pFooter);
+    }
+    pFooter.innerHTML = `
+      <div class="sign-line">دستخط معلم</div>
+      <div class="sign-line">دستخط مہتمم</div>
+    `;
+
+    const hiddenCells = [];
+    document.querySelectorAll('table th, table td').forEach(cell => {
+      if (window.getComputedStyle(cell).display === 'none') {
+        hiddenCells.push(cell);
+        cell.style.setProperty('display', 'table-cell', 'important');
+      }
+    });
+
+    window.print();
+
+    setTimeout(() => {
+      hiddenCells.forEach(cell => {
+        cell.style.removeProperty('display');
+      });
+    }, 1000);
+  }, 250);
+}
+</script>
+
 </body>
 </html>
 
