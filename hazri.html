@@ -130,6 +130,7 @@
         <button class="app-tile-3d" onclick="switchTab('tabGallery')"><div class="icon-sphere-3d">🖼️</div><div>گیلری و فائلیں</div></button>
       </div>
     </div>
+<div class="app-tile-3d" onclick="window.location.href='maktab-all-in-one.html'"><div class="icon-sphere-3d">🎓</div><div>نیا رپورٹ و سند</div></div>
 
     <div id="tabHazri" class="tab-view">
       <div class="hijri-bar">
@@ -1187,116 +1188,4 @@
 </script>
 </body>
 </html>
-            
-<script>
-// تمام باقی رہ جانے والے الفاظ کا تینوں زبانوں (اردو، ہندی، انگلش) میں مکمل لغت (Dictionary)
-const fullAppTranslations = {
-  ur: {
-    pickReportPhoto: "🖼️ گیلری سے رپورٹ کارڈ کا فوٹو چنیں",
-    pickCertPhoto: "🖼️ گیلری سے سند کا فوٹو چنیں",
-    pickResultPhoto: "🖼️ گیلری سے رزلٹ کارڈ کا فوٹو چنیں",
-    rollNo: "رول نمبر:",
-    nameLabel: "نام:",
-    downloadReportBtn: "📲 رپورٹ کارڈ ڈاؤن لوڈ / واٹس ایپ پر بھیجیں",
-    hadithCount: "احادیث",
-    duasCount: "دعائیں",
-    kalimasCount: "کلمے",
-    partOneComplete: "حصہ اول مکمل",
-    paraRuku: "پارہ 5 ، رکوع 8",
-    quranMajeed: "قرآن مجید",
-    gradeMumtaz: "ممتاز (A+)"
-  },
-  hi: {
-    pickReportPhoto: "🖼️ गैलरी से रिपोर्ट कार्ड का फोटो चुनें",
-    pickCertPhoto: "🖼️ गैलरी से सनद का फोटो चुनें",
-    pickResultPhoto: "🖼️ गैलरी से रिज़ल्ट कार्ड का फोटो चुनें",
-    rollNo: "रोल नंबर:",
-    nameLabel: "नाम:",
-    downloadReportBtn: "📲 रिपोर्ट कार्ड डाउनलोड / व्हाट्सएप पर भेजें",
-    hadithCount: "हदीसें",
-    duasCount: "दुआएं",
-    kalimasCount: "कलमे",
-    partOneComplete: "हिस्सा अव्वल मुकम्मल",
-    paraRuku: "पारा 5, रुकू 8",
-    quranMajeed: "क़ुरआन मजीद",
-    gradeMumtaz: "मुमताज़ (A+)"
-  },
-  en: {
-    pickReportPhoto: "🖼️ Choose Report Card Photo from Gallery",
-    pickCertPhoto: "🖼️ Choose Certificate Photo from Gallery",
-    pickResultPhoto: "🖼️ Choose Result Card Photo from Gallery",
-    rollNo: "Roll No:",
-    nameLabel: "Name:",
-    downloadReportBtn: "📲 Download Report Card / Send on WhatsApp",
-    hadithCount: "Hadiths",
-    duasCount: "Duas",
-    kalimasCount: "Kalimas",
-    partOneComplete: "Part 1 Complete",
-    paraRuku: "Para 5, Ruku 8",
-    quranMajeed: "Quran Majeed",
-    gradeMumtaz: "Excellent (A+)"
-  }
-};
 
-// صفحے پر موجود ان تمام الفاظ کو منتخب زبان میں بدلنے کا فنکشن
-function translateRemainingItems(lang) {
-  const dict = fullAppTranslations[lang];
-  if (!dict) return;
-
-  // تمام بٹن، لیبل اور ٹیکسٹ ایلیمنٹس کو چیک کر کے تبدیل کرنا
-  const elements = document.querySelectorAll('button, label, span, div, td, th, p, h1, h2, h3');
-  elements.forEach(el => {
-    // صرف ان ایلیمنٹس کو بدلیں جن کے اندر مزید ٹیگز نہ ہوں
-    if (el.children.length === 0 && el.textContent.trim() !== '') {
-      let text = el.textContent;
-
-      if (text.includes('گیلری سے رپورٹ کارڈ') || text.includes('गैलरी से रिपोर्ट') || text.includes('Report Card Photo')) {
-        el.textContent = dict.pickReportPhoto;
-      } else if (text.includes('گیلری سے سند') || text.includes('गैलरी से सनद') || text.includes('Certificate Photo')) {
-        el.textContent = dict.pickCertPhoto;
-      } else if (text.includes('گیلری سے رزلٹ') || text.includes('गैलरी से रिज़ल्ट') || text.includes('Result Card Photo')) {
-        el.textContent = dict.pickResultPhoto;
-      } else if (text.includes('رپورٹ کارڈ ڈاؤن لوڈ') || text.includes('रिपोर्ट कार्ड डाउनलोड') || text.includes('Download Report Card')) {
-        el.textContent = dict.downloadReportBtn;
-      } else {
-        // جزوی الفاظ کا ترجمہ (جیسے رول نمبر، احادیث، دعائیں، کلمے)
-        text = text.replace(/رول نمبر:|रोल नंबर:|Roll No:/g, dict.rollNo);
-        text = text.replace(/نام:|नाम:|Name:/g, dict.nameLabel);
-        text = text.replace(/احادیث|हदीसें|Hadiths/g, dict.hadithCount);
-        text = text.replace(/دعائیں|दुआएं|Duas/g, dict.duasCount);
-        text = text.replace(/کلمے|कलमे|Kalimas/g, dict.kalimasCount);
-        text = text.replace(/حصہ اول مکمل|हिस्सा अव्वल मुकम्मल|Part 1 Complete/g, dict.partOneComplete);
-        text = text.replace(/پارہ 5 ، رکوع 8|पारा 5, रुकू 8|Para 5, Ruku 8/g, dict.paraRuku);
-        text = text.replace(/قرآن مجید|क़ुरआन मजीद|Quran Majeed/g, dict.quranMajeed);
-        text = text.replace(/ممتاز \(A\+\)|मुमताज़ \(A\+\)|Excellent \(A\+\)/g, dict.gradeMumtaz);
-        el.textContent = text;
-      }
-    }
-  });
-
-  // ان پٹ باکسز (Input fields) کے اندر لکھے ہوئے الفاظ کو بھی بدلنا
-  document.querySelectorAll('input[type="text"]').forEach(input => {
-    let val = input.value;
-    val = val.replace(/احادیث|हदीसें|Hadiths/g, dict.hadithCount);
-    val = val.replace(/دعائیں|दुआएं|Duas/g, dict.duasCount);
-    val = val.replace(/کلمے|कलमे|Kalimas/g, dict.kalimasCount);
-    val = val.replace(/حصہ اول مکمل|हिस्सा अव्वल मुकम्मल|Part 1 Complete/g, dict.partOneComplete);
-    val = val.replace(/پارہ 5 ، رکوع 8|पारा 5, रुकू 8|Para 5, Ruku 8/g, dict.paraRuku);
-    val = val.replace(/قرآن مجید|क़ुरआन मजीद|Quran Majeed/g, dict.quranMajeed);
-    val = val.replace(/ممتاز \(A\+\)|मुमताज़ \(A\+\)|Excellent \(A\+\)/g, dict.gradeMumtaz);
-    input.value = val;
-  });
-}
-
-// آپ کی ایپ کے موجودہ "اردو / हिन्दी / English" بٹنوں کے ساتھ خودکار طور پر جڑنا
-document.addEventListener('click', function(e) {
-  const btnText = e.target.innerText ? e.target.innerText.trim() : '';
-  if (btnText === 'اردو') {
-    setTimeout(() => translateRemainingItems('ur'), 50);
-  } else if (btnText === 'हिन्दी') {
-    setTimeout(() => translateRemainingItems('hi'), 50);
-  } else if (btnText === 'English') {
-    setTimeout(() => translateRemainingItems('en'), 50);
-  }
-});
-</script>
