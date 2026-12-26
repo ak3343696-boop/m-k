@@ -848,3 +848,178 @@
   };
 })();
 </script>
+<style>
+  .top-hdr:not(:first-of-type), .color-bar-3d:not(:first-of-type), .top-box:not(:first-of-type), .addon-3d-wrap {
+    display: none !important;
+  }
+</style>
+
+<script>
+(function() {
+  const UR_HI = {
+    'مکتب فیض ابوسفیان': 'मकतब फैज़ अबू सुफ़यान',
+    'زیر نگرانی: جامعہ اسلامیہ ریاض العلوم انواء | معلم: محمد اختر خان': 'ज़ेरे निगरानी: जामिया इस्लामिया रियाज़ुल उलूम अनवा | मुअल्लिम: मुहम्मद अख्तर खान',
+    'بلال مسجد، داناپور': 'बिलाल मस्जिद, दानापुर',
+    'مہتمم مکتب فیض ابوسفیان': 'मोहतमिम मकतब फैज़ अबू सुफ़यान',
+    'رنگ بدلیں:': 'रंग बदलें:',
+    'نام طالب علم': 'छात्र का नाम',
+    'حاضر': 'हाज़िर',
+    'غیر حاضر': 'गैर हाज़िर',
+    'رخصت': 'रुख़सत',
+    'چھٹی': 'छुट्टी',
+    'اتوار': 'रविवार', 'پیر': 'सोमवार', 'منگل': 'मंगलवार', 'بدھ': 'बुधवार', 'جمعرات': 'गुरुवार', 'جمعہ': 'शुक्रवार', 'ہفتہ': 'शनिवार',
+    'جنوری': 'जनवरी', 'فروری': 'फ़रवरी', 'مارچ': 'मार्च', 'اپریل': 'अप्रैल', 'مئی': 'मई', 'جون': 'जून',
+    'جولائی': 'जुलाई', 'اگست': 'अगस्त', 'ستمبر': 'सितंबर', 'اکتوبر': 'अक्टूबर', 'نومبر': 'नवंबर', 'دسمبر': 'दिसंबर',
+    'ہفتہ چھٹی': 'शनिवार छुट्टी', 'جمعہ چھٹی': 'शुक्रवार छुट्टी', 'اتوار چھٹی': 'रविवार छुट्टी',
+    '🕌 تعطیلات': '🕌 छुट्टियां',
+    '+ نیا نام جوڑیں': '+ नया नाम जोड़ें',
+    '✏️ نام درست کریں': '✏️ नाम सुधारें',
+    '🗑️ نام کٹ کریں': '🗑️ नाम हटाएं',
+    '🖨️ پرنٹ / PDF': '🖨️ प्रिंट / PDF',
+    'قرآن مجید': 'कुरआन मजीद',
+    'نورانی قاعدہ': 'नूरानी कायदा',
+    'پارہ عم': 'पारा अम्म',
+    'سالانہ امتحان 2026': 'वार्षिक परीक्षा 2026',
+    'تکمیلِ ناظرہ قرآن مجید': 'तक्मील-ए-नाज़िरा कुरआन मजीद',
+    'دسمبر 2026': 'दिसंबर 2026',
+    'ممتاز (A+)': 'मुमताज़ (A+)',
+    'جید جداً (A)': 'जय्यिद जिद्दन (A)',
+    'جید (B)': 'जय्यिद (B)',
+    'مقبول (C)': 'मक़बूल (C)',
+    'محنت کی ضرورت': 'मेहनत की ज़रूरत',
+    'کل میزان:': 'कुल योग:',
+    'فیصد (%):': 'प्रतिशत (%):',
+    'درجہ:': 'श्रेणी:',
+    'مہر مکتب': 'मोहर मकतब',
+    'نام:': 'नाम:',
+    'رول نمبر:': 'रोल नंबर:',
+    'تاریخ:': 'तारीख़:',
+    '📲 رپورٹ کارڈ ڈاؤن لوڈ / واٹس ایپ پر بھیجیں': '📲 रिपोर्ट कार्ड डाउनलोड / व्हाट्सएप पर भेजें',
+    '📲 سند ڈاؤن لوڈ / واٹس ایپ پر بھیجیں': '📲 सनद डाउनलोड / व्हाट्सएप पर भेजें',
+    '📲 رزلٹ کارڈ ڈاؤن لوڈ / واٹس ایپ پر بھیجیں': '📲 रिज़ल्ट कार्ड डाउनलोड / व्हाट्सएप पर भेजें',
+    '⏰ لیٹ آنے والے بچوں کا ٹائم ٹیبل': '⏰ लेट आने वाले बच्चों का टाइम टेबल',
+    '💾 محفوظ کریں': '💾 सुरक्षित करें',
+    '🖼️ مکتب گیلری اور اہم تصاویر / فائلیں': '🖼️ मकतब गैलरी व फ़ाइलें',
+    '+ تصویر شامل کریں': '+ फ़ोटो जोड़ें',
+    '⬆️ اوپر': '⬆️ ऊपर', '⬇️ نیچے': '⬇️ नीचे', '🔍+ بڑا': '🔍+ बड़ा', '🔍- چھوٹا': '🔍- छोटा', 'عنوان': 'शीर्षक',
+    'گھنٹی ٹیسٹ': 'घंटी टेस्ट',
+    'مکتب الارم سسٹم (صبح اور شام)': 'मकतब अलार्म सिस्टम (सुबह व शाम)',
+    'صبح': 'सुबह', 'شام': 'शाम'
+  };
+
+  const UR_EN = {
+    'مکتب فیض ابوسفیان': 'Maktab Faiz Abu Sufyan',
+    'زیر نگرانی: جامعہ اسلامیہ ریاض العلوم انواء | معلم: محمد اختر خان': 'Under: Jamia Islamia Riyazul Uloom Anwa | Teacher: Mohammad Akhtar Khan',
+    'بلال مسجد، داناپور': 'Bilal Masjid, Danapur',
+    'مہتمم مکتب فیض ابوسفیان': 'Principal, Maktab Faiz Abu Sufyan',
+    'رنگ بدلیں:': 'Theme Color:',
+    'نام طالب علم': 'Student Name',
+    'حاضر': 'Present',
+    'غیر حاضر': 'Absent',
+    'رخصت': 'Leave',
+    'چھٹی': 'Holiday',
+    'اتوار': 'Sun', 'پیر': 'Mon', 'منگل': 'Tue', 'بدھ': 'Wed', 'جمعرات': 'Thu', 'جمعہ': 'Fri', 'ہفتہ': 'Sat',
+    'جنوری': 'January', 'فروری': 'February', 'مارچ': 'March', 'اپریل': 'April', 'مئی': 'May', 'جون': 'June',
+    'جولائی': 'July', 'اگست': 'August', 'ستمبر': 'September', 'اکتوبر': 'October', 'نومبر': 'November', 'دسمبر': 'December',
+    'ہفتہ چھٹی': 'Saturday Off', 'جمعہ چھٹی': 'Friday Off', 'اتوار چھٹی': 'Sunday Off',
+    '🕌 تعطیلات': '🕌 Holidays',
+    '+ نیا نام جوڑیں': '+ Add Student',
+    '✏️ نام درست کریں': '✏️ Edit Name',
+    '🗑️ نام کٹ کریں': '🗑️ Delete Name',
+    '🖨️ پرنٹ / PDF': '🖨️ Print / PDF',
+    'قرآن مجید': 'Holy Quran',
+    'نورانی قاعدہ': 'Noorani Qaida',
+    'پارہ عم': 'Para Amma',
+    'سالانہ امتحان 2026': 'Annual Exam 2026',
+    'تکمیلِ ناظرہ قرآن مجید': 'Completion of Nazira Quran',
+    'دسمبر 2026': 'December 2026',
+    'ممتاز (A+)': 'Excellent (A+)',
+    'جید جداً (A)': 'Very Good (A)',
+    'جید (B)': 'Good (B)',
+    'مقبول (C)': 'Pass (C)',
+    'محنت کی ضرورت': 'Needs Effort',
+    'کل میزان:': 'Total Marks:',
+    'فیصد (%):': 'Percentage (%):',
+    'درجہ:': 'Grade:',
+    'مہر مکتب': 'Maktab Seal',
+    'نام:': 'Name:',
+    'رول نمبر:': 'Roll No:',
+    'تاریخ:': 'Date:',
+    '📲 رپورٹ کارڈ ڈاؤن لوڈ / واٹس ایپ پر بھیجیں': '📲 Download / Share Report Card',
+    '📲 سند ڈاؤن لوڈ / واٹس ایپ پر بھیجیں': '📲 Download / Share Certificate',
+    '📲 رزلٹ کارڈ ڈاؤن لوڈ / واٹس ایپ پر بھیجیں': '📲 Download / Share Result Card',
+    '⏰ لیٹ آنے والے بچوں کا ٹائم ٹیبل': '⏰ Late Arrival Time Table',
+    '💾 محفوظ کریں': '💾 Save Entry',
+    '🖼️ مکتب گیلری اور اہم تصاویر / فائلیں': '🖼️ Maktab Gallery & Files',
+    '+ تصویر شامل کریں': '+ Add Photo',
+    '⬆️ اوپر': '⬆️ Up', '⬇️ نیچے': '⬇️ Down', '🔍+ بڑا': '🔍+ Zoom In', '🔍- چھوٹا': '🔍- Zoom Out', 'عنوان': 'Title',
+    'گھنٹی ٹیسٹ': 'Test Bell',
+    'مکتب الارم سسٹم (صبح اور شام)': 'Maktab Alarm System (Morning & Evening)',
+    'صبح': 'Morning', 'شام': 'Evening'
+  };
+
+  function translateDOM(lang) {
+    if (lang === 'ur') return;
+    const map = (lang === 'hi') ? UR_HI : UR_EN;
+    const keys = Object.keys(map).sort((a, b) => b.length - a.length);
+
+    function swapText(str) {
+      let out = str;
+      keys.forEach(k => { if (out.includes(k)) out = out.split(k).join(map[k]); });
+      return out;
+    }
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement && (node.parentElement.tagName === 'SCRIPT' || node.parentElement.tagName === 'STYLE')) continue;
+      const val = node.nodeValue;
+      if (val && val.trim()) {
+        const replaced = swapText(val);
+        if (replaced !== val) node.nodeValue = replaced;
+      }
+    }
+
+    document.querySelectorAll('input[type="text"], input:not([type]), textarea').forEach(inp => {
+      if (inp.value) inp.value = swapText(inp.value);
+      if (inp.placeholder) inp.placeholder = swapText(inp.placeholder);
+    });
+
+    document.querySelectorAll('select option').forEach(opt => {
+      opt.textContent = swapText(opt.textContent);
+    });
+  }
+
+  let activeLang = 'ur';
+  const origSetLang = window.setAppLang;
+  window.setAppLang = function(lang) {
+    if (activeLang !== 'ur' && lang === 'ur') {
+      location.reload();
+      return;
+    }
+    activeLang = lang;
+    if (typeof origSetLang === 'function') origSetLang(lang);
+    document.documentElement.dir = (lang === 'ur') ? 'rtl' : 'ltr';
+    const topBtns = document.querySelectorAll('.ctrl-top-row .t-pill');
+    if (topBtns[0]) topBtns[0].textContent = (lang === 'hi') ? '🏠 होम' : (lang === 'en' ? '🏠 Home' : '🏠 ہوم');
+    const cfgB = document.getElementById('btnMaktabCfg');
+    if (cfgB) cfgB.textContent = (lang === 'hi') ? '⚙️ मकतब सेटिंग' : (lang === 'en' ? '⚙️ Maktab Settings' : '⚙️ مکتب سیٹنگ');
+    translateDOM(lang);
+  };
+
+  const origBuild = window.buildTable;
+  if (typeof origBuild === 'function') {
+    window.buildTable = function() {
+      origBuild();
+      if (activeLang !== 'ur') translateDOM(activeLang);
+    };
+  }
+  const origCalc = window.calcRes;
+  if (typeof origCalc === 'function') {
+    window.calcRes = function() {
+      origCalc();
+      if (activeLang !== 'ur') translateDOM(activeLang);
+    };
+  }
+})();
+</script>
