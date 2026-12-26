@@ -1058,3 +1058,90 @@
   }
 })();
 </script>
+<script>
+(function fixMKNameAndIcon() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+
+  const bg = ctx.createRadialGradient(256, 220, 40, 256, 256, 300);
+  bg.addColorStop(0, '#183b6b');
+  bg.addColorStop(1, '#091a36');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 512, 512);
+
+  ctx.strokeStyle = '#d4af37';
+  ctx.lineWidth = 10;
+  ctx.beginPath(); ctx.arc(256, 200, 132, 0, Math.PI * 2); ctx.stroke();
+  ctx.lineWidth = 5;
+  ctx.setLineDash([14, 10]);
+  ctx.beginPath(); ctx.arc(256, 200, 148, 0, Math.PI * 2); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = '#f5d471';
+  ctx.beginPath(); ctx.arc(256, 130, 32, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#112c52';
+  ctx.beginPath(); ctx.arc(268, 122, 26, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#f5d471';
+  ctx.font = 'bold 28px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('★', 274, 134);
+
+  ctx.strokeStyle = '#f5d471';
+  ctx.lineWidth = 8;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(182, 202);
+  ctx.quadraticCurveTo(219, 188, 256, 210);
+  ctx.quadraticCurveTo(293, 188, 330, 202);
+  ctx.lineTo(318, 242);
+  ctx.quadraticCurveTo(286, 230, 256, 248);
+  ctx.quadraticCurveTo(226, 230, 194, 242);
+  ctx.closePath();
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(210, 246); ctx.lineTo(294, 286);
+  ctx.moveTo(302, 246); ctx.lineTo(218, 286);
+  ctx.stroke();
+
+  const gTxt = ctx.createLinearGradient(0, 370, 0, 465);
+  gTxt.addColorStop(0, '#fff3b0');
+  gTxt.addColorStop(0.5, '#d4af37');
+  gTxt.addColorStop(1, '#9c7318');
+  ctx.fillStyle = gTxt;
+  ctx.font = 'bold 104px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('M.K', 256, 448);
+
+  const fullIconUrl = c.toDataURL('image/png');
+  document.title = 'M.K';
+
+  document.querySelectorAll('link[rel="manifest"], link[rel="icon"], link[rel="apple-touch-icon"], meta[name="application-name"], meta[name="apple-mobile-web-app-title"]').forEach(el => el.remove());
+
+  ['icon', 'apple-touch-icon'].forEach(rel => {
+    const lk = document.createElement('link');
+    lk.rel = rel;
+    lk.href = fullIconUrl;
+    document.head.appendChild(lk);
+  });
+
+  const m1 = document.createElement('meta'); m1.name = 'application-name'; m1.content = 'M.K'; document.head.appendChild(m1);
+  const m2 = document.createElement('meta'); m2.name = 'apple-mobile-web-app-title'; m2.content = 'M.K'; document.head.appendChild(m2);
+
+  const manifestData = {
+    name: 'M.K',
+    short_name: 'M.K',
+    start_url: location.href,
+    display: 'standalone',
+    background_color: '#091a36',
+    theme_color: '#091a36',
+    icons: [{ src: fullIconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
+  };
+  const mBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+  const mLink = document.createElement('link');
+  mLink.rel = 'manifest';
+  mLink.href = URL.createObjectURL(mBlob);
+  document.head.appendChild(mLink);
+})();
+</script>
