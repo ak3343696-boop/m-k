@@ -1549,4 +1549,22 @@
     }
   </script>
 </div>
+<script>
+  window.addEventListener('DOMContentLoaded', function() {
+    const newCard = document.getElementById('reportCardPage');
+    // تمام بٹنوں یا باکسز میں سے "رپورٹ کارڈ ڈاؤن لوڈ" والے بٹن کو ڈھونڈنا
+    const allButtons = Array.from(document.querySelectorAll('button, a, div'));
+    const downloadBtn = allButtons.find(el => el.innerText && el.innerText.includes('رپورٹ کارڈ ڈاؤن لوڈ'));
+
+    if (newCard && downloadBtn) {
+      // ڈاؤن لوڈ بٹن کے اوپر موجود خالی باکس کے اندر کارڈ کو منتقل کرنا
+      const targetBox = downloadBtn.previousElementSibling;
+      if (targetBox) {
+        targetBox.innerHTML = ''; // پرانا خالی ڈھانچہ صاف کریں
+        targetBox.appendChild(newCard); // نیا 3D کارڈ یہاں فٹ کریں
+        newCard.style.margin = '0 auto';
+      }
+    }
+  });
+</script>
 
