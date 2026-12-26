@@ -1185,153 +1185,368 @@
   document.head.appendChild(mLink);
 })();
 </script>
-<!DOCTYPE html>
-<html lang="ur" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>3D رپورٹ کارڈ - ستاروں کا کنٹرول</title>
-<style>
-  body {
-    margin: 0;
-    padding: 15px;
-    background: #ece6d8;
-    display: flex;
-    justify-content: center;
-    font-family: sans-serif;
-  }
+</body>
+<div id="reportCardPage" class="report-card-container" dir="rtl">
+  <style>
+    .report-card-container {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      width: 100%;
+      max-width: 390px;
+      margin: 10px auto;
+      background: linear-gradient(145deg, #fcf9f2, #f2ebd9);
+      border-radius: 26px;
+      border: 2.5px solid #c69c3a;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22), inset 0 1px 2px #fff;
+      overflow: hidden;
+      position: relative;
+    }
 
-  /* تصویر کے اوپر کنٹرول رکھنے والا باکس */
-  .card-container {
-    position: relative;
-    width: 100%;
-    max-width: 390px;
-    aspect-ratio: 3 / 4;
-    background-image: url('YOUR_3D_IMAGE.png'); /* یہاں اپنی 3D تصویر کا نام یا لنک لگائیں */
-    background-size: cover;
-    background-position: center;
-    border-radius: 20px;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.2);
-  }
+    /* 3D محرابی گنبد */
+    .rc-arch-header {
+      background: linear-gradient(180deg, #16325c 0%, #244b85 100%);
+      color: #fff;
+      text-align: center;
+      padding: 18px 15px 38px;
+      border-bottom: 4px solid #c69c3a;
+      border-radius: 0 0 50% 50% / 0 0 42px 42px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+      position: relative;
+    }
 
-  /* نیچے کارکردگی والے خانے میں ستاروں اور پٹیوں کا حصہ */
-  .performance-overlay {
-    position: absolute;
-    bottom: 8.5%;
-    left: 12%;
-    right: 12%;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-  }
+    .rc-logo {
+      width: 54px;
+      height: 54px;
+      background: radial-gradient(circle, #1e4278, #0f2342);
+      border: 2.5px solid #e5c365;
+      border-radius: 50%;
+      margin: 0 auto 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #e5c365;
+      font-size: 11px;
+      font-weight: bold;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
 
-  .rating-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    direction: ltr;
-  }
+    .rc-input-title {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-family: inherit;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      width: 100%;
+      text-shadow: 1px 2px 3px rgba(0,0,0,0.4);
+      outline: none;
+    }
 
-  /* آگے پیچھے ہونے والے ستارے */
-  .stars-control {
-    display: flex;
-    gap: 3px;
-    cursor: pointer;
-    user-select: none;
-  }
+    .rc-input-sub {
+      background: transparent;
+      border: none;
+      color: #ffd166;
+      font-family: inherit;
+      font-size: 13px;
+      text-align: center;
+      width: 100%;
+      outline: none;
+    }
 
-  .star {
-    font-size: 19px;
-    color: #d1c7b1;
-    transition: color 0.15s, transform 0.15s;
-  }
+    /* طالب علم کا 3D باکس */
+    .rc-student-box {
+      margin: 14px 14px 10px;
+      padding: 10px 12px;
+      background: linear-gradient(180deg, #ffffff, #f7f3e8);
+      border: 1.5px solid #c69c3a;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-  .star.active {
-    color: #d4a024;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.25);
-  }
+    .rc-photo-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid #c69c3a;
+      background: #e9e4d5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      cursor: pointer;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
 
-  .star:hover {
-    transform: scale(1.2);
-  }
+    .rc-photo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-  /* آگے پیچھے ہونے والی پٹی (Slider) */
-  .bar-slider {
-    width: 58%;
-    accent-color: #16325c;
-    cursor: pointer;
-    height: 7px;
-  }
-</style>
-</head>
-<body>
+    .rc-fields {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
 
-  <div class="card-container">
-    <div class="performance-overlay">
-      
-      <!-- پہلی لائن: حاضری -->
-      <div class="rating-row">
-        <div class="stars-control" data-rating="5">
-          <span class="star active" onclick="setStars(this, 1)">★</span>
-          <span class="star active" onclick="setStars(this, 2)">★</span>
-          <span class="star active" onclick="setStars(this, 3)">★</span>
-          <span class="star active" onclick="setStars(this, 4)">★</span>
-          <span class="star active" onclick="setStars(this, 5)">★</span>
-        </div>
-        <input type="range" class="bar-slider" min="0" max="100" value="90" oninput="syncStars(this)">
+    .rc-field-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    .rc-field-row input {
+      width: 100%;
+      border: 1px solid #dfd5bc;
+      background: #fff;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      outline: none;
+    }
+
+    /* 4 چھوٹے 3D خانے */
+    .rc-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      padding: 0 14px;
+    }
+
+    .rc-stat-card {
+      background: linear-gradient(180deg, #ffffff, #f7f3e8);
+      border: 1.5px solid #d5c59c;
+      border-radius: 13px;
+      padding: 8px 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .rc-stat-card label {
+      display: block;
+      font-size: 11px;
+      color: #555;
+    }
+
+    .rc-stat-card input {
+      width: 65px;
+      border: 1px solid #e2d8be;
+      background: #fff;
+      border-radius: 6px;
+      padding: 2px 4px;
+      font-size: 15px;
+      font-weight: bold;
+      text-align: center;
+      outline: none;
+    }
+
+    .rc-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    /* تعلیمی نصاب و کارکردگی باکس */
+    .rc-perf-box {
+      margin: 12px 14px 16px;
+      padding: 12px;
+      background: linear-gradient(180deg, #ffffff, #f7f3e8);
+      border: 1.5px solid #d5c59c;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.07);
+    }
+
+    .rc-perf-title {
+      text-align: center;
+      font-size: 15px;
+      font-weight: bold;
+      color: #222;
+      margin: 0 0 10px;
+    }
+
+    .rc-rating-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 6px;
+    }
+
+    .rc-rating-label {
+      width: 48px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .rc-slider {
+      flex: 1;
+      accent-color: #16325c;
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .rc-stars {
+      display: flex;
+      direction: ltr;
+      gap: 2px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .rc-star {
+      font-size: 16px;
+      color: #d1c7b1;
+    }
+
+    .rc-star.active {
+      color: #d4a024;
+    }
+  </style>
+
+  <!-- محرابی ہیڈر -->
+  <div class="rc-arch-header">
+    <div class="rc-logo">🕌<br>M.K</div>
+    <input type="text" class="rc-input-title" value="مکتب فیض ابوسفیان">
+    <input type="text" class="rc-input-sub" value="والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ • دسمبر 2026">
+  </div>
+
+  <!-- طالب علم کا نام اور فوٹو -->
+  <div class="rc-student-box">
+    <div class="rc-photo-circle" onclick="document.getElementById('rcPhotoInput').click()">
+      <span id="rcPhotoPreview">👤</span>
+    </div>
+    <input type="file" id="rcPhotoInput" accept="image/*" style="display:none" onchange="rcLoadPhoto(event)">
+    
+    <div class="rc-fields">
+      <div class="rc-field-row">
+        <span>نام:</span>
+        <input type="text" value="محمد صلاح الدین اختر خان">
       </div>
-
-      <!-- دوسری لائن: امتحان -->
-      <div class="rating-row">
-        <div class="stars-control" data-rating="4">
-          <span class="star active" onclick="setStars(this, 1)">★</span>
-          <span class="star active" onclick="setStars(this, 2)">★</span>
-          <span class="star active" onclick="setStars(this, 3)">★</span>
-          <span class="star active" onclick="setStars(this, 4)">★</span>
-          <span class="star" onclick="setStars(this, 5)">★</span>
-        </div>
-        <input type="range" class="bar-slider" min="0" max="100" value="80" oninput="syncStars(this)">
+      <div class="rc-field-row">
+        <span>رول نمبر:</span>
+        <input type="text" value="1">
       </div>
-
-      <!-- تیسری لائن: اخلاق -->
-      <div class="rating-row">
-        <div class="stars-control" data-rating="5">
-          <span class="star active" onclick="setStars(this, 1)">★</span>
-          <span class="star active" onclick="setStars(this, 2)">★</span>
-          <span class="star active" onclick="setStars(this, 3)">★</span>
-          <span class="star active" onclick="setStars(this, 4)">★</span>
-          <span class="star active" onclick="setStars(this, 5)">★</span>
-        </div>
-        <input type="range" class="bar-slider" min="0" max="100" value="95" oninput="syncStars(this)">
-      </div>
-
     </div>
   </div>
 
-<script>
-  // کسی بھی ستارے پر کلک کر کے اسے کم یا زیادہ کرنے کے لیے
-  function setStars(starEl, count) {
-    const row = starEl.closest('.rating-row');
-    const stars = row.querySelectorAll('.star');
-    const slider = row.querySelector('.bar-slider');
+  <!-- 4 نمبرات کے خانے -->
+  <div class="rc-stats-grid">
+    <div class="rc-stat-card">
+      <div>
+        <label>کل حاضری:</label>
+        <input type="text" value="26" style="color:#266341;">
+      </div>
+      <div class="rc-icon" style="background:#266341;">✔</div>
+    </div>
 
-    stars.forEach((s, index) => {
-      s.classList.toggle('active', index < count);
-    });
-    slider.value = count * 20;
-  }
+    <div class="rc-stat-card">
+      <div>
+        <label>غیر حاضری:</label>
+        <input type="text" value="2" style="color:#c1121f;">
+      </div>
+      <div class="rc-icon" style="background:#c1121f;">✖</div>
+    </div>
 
-  // پٹی کو آگے پیچھے کرنے پر ستارے خود بخود بدلنے کے لیے
-  function syncStars(slider) {
-    const row = slider.closest('.rating-row');
-    const stars = row.querySelectorAll('.star');
-    const starCount = Math.round(slider.value / 20);
+    <div class="rc-stat-card">
+      <div>
+        <label>ایام رخصت:</label>
+        <input type="text" value="1" style="color:#b88228;">
+      </div>
+      <div class="rc-icon" style="background:#e9c46a; color:#333;">📅</div>
+    </div>
 
-    stars.forEach((s, index) => {
-      s.classList.toggle('active', index < starCount);
-    });
-  }
-</script>
+    <div class="rc-stat-card">
+      <div>
+        <label>ماہانہ امتحان:</label>
+        <input type="text" value="92/100">
+      </div>
+      <div class="rc-icon" style="background:#6c757d;">📝</div>
+    </div>
+  </div>
 
-</body>
-</html>
+  <!-- کارکردگی اور آگے پیچھے ہونے والے ستارے -->
+  <div class="rc-perf-box">
+    <div class="rc-perf-title">تعلیمی نصاب و کارکردگی</div>
+
+    <div class="rc-rating-row">
+      <span class="rc-rating-label">حاضری</span>
+      <input type="range" class="rc-slider" min="0" max="100" value="90" oninput="rcSyncStars(this)">
+      <div class="rc-stars">
+        <span class="rc-star active" onclick="rcSetStars(this,1)">★</span>
+        <span class="rc-star active" onclick="rcSetStars(this,2)">★</span>
+        <span class="rc-star active" onclick="rcSetStars(this,3)">★</span>
+        <span class="rc-star active" onclick="rcSetStars(this,4)">★</span>
+        <span class="rc-star active" onclick="rcSetStars(this,5)">★</span>
+      </div>
+    </div>
+
+    <div class="rc-rating-row">
+      <span class="rc-rating-label">امتحان</span>
+      <input type="range" class="rc-slider" min="0" max="100" value="80" oninput="rcSyncStars(this)">
+      <div class="rc-stars">
+        <span class="rc-star active" onclick="rcSetStars(this,1)">★</span>
+        <span class="rc-star active" onclick="rcSetStars(this,2)">★</span>
+        <span class="rc-star active" onclick="rcSetStars(this,3)">★</span>
+        <span class="rc-star active" onclick="rcSetStars(this,4)">★</span>
+        <span class="rc-star" onclick="rcSetStars(this,5)">★</span>
+      </div>
+    </div>
+
+    <div class="rc-rating-row">
+      <span class="rc-rating-label">اخلاق</span>
+      <input type="range" class="rc-slider" min="0" max="100" value="95" oninput="rcSyncStars(this)">
+      <div class="rc-stars">
+        <span class="rc-star active" onclick="rcSetStars(this,1)">★</span>
+        <span class="rc-star active" onclick="rcSetStars(this,2)">★</span>
+        <span class="rc-star active" onclick="rcSetStars(this,3)">★</span>
+        <span class="rc-star active" onclick="rcSetStars(this,4)">★</span>
+        <span class="rc-star active" onclick="rcSetStars(this,5)">★</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function rcLoadPhoto(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          document.getElementById('rcPhotoPreview').innerHTML = `<img src="${ev.target.result}">`;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+    function rcSetStars(el, count) {
+      const row = el.closest('.rc-rating-row');
+      row.querySelectorAll('.rc-star').forEach((s, i) => s.classList.toggle('active', i < count));
+      row.querySelector('.rc-slider').value = count * 20;
+    }
+    function rcSyncStars(slider) {
+      const row = slider.closest('.rc-rating-row');
+      const count = Math.round(slider.value / 20);
+      row.querySelectorAll('.rc-star').forEach((s, i) => s.classList.toggle('active', i < count));
+    }
+  </script>
+</div>
+
