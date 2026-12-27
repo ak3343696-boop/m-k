@@ -2097,3 +2097,37 @@ setInterval(function() {
   });
 }, 250);
 </script>
+<script>
+(function() {
+  const modalCard = document.querySelector('#mkVisualSettingsModal .mk-set-card');
+  if (modalCard) {
+    modalCard.innerHTML = `
+      <div style="font-size:19px;font-weight:bold;color:#08381f;margin-bottom:12px;">⚙️ مکتب سیٹنگ</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <button type="button" class="mk-set-btn" style="margin:0;padding:10px 4px;font-size:12.5px;" onclick="stepChandDirect(-1)">🌙 -1 چاند</button>
+        <button type="button" class="mk-set-btn" style="margin:0;padding:10px 4px;font-size:12.5px;" onclick="stepChandDirect(1)">🌙 +1 چاند</button>
+      </div>
+      <button type="button" class="mk-set-btn gold" onclick="mkSetAction('name')">✏️ مکتب کا نام چینج کریں</button>
+      <button type="button" class="mk-set-btn" onclick="mkSetAction('logo')">🖼️ لوگو تبدیل کریں</button>
+      <button type="button" class="mk-set-btn red" onclick="document.getElementById('mkVisualSettingsModal').style.display='none'">✕ بند کریں</button>
+    `;
+  }
+
+  window.stepChandDirect = function(step) {
+    let chandSel = null;
+    document.querySelectorAll('select').forEach(s => {
+      if (s.innerHTML && s.innerHTML.indexOf('چاند') !== -1) chandSel = s;
+    });
+    if (chandSel) {
+      let cur = parseInt(chandSel.value, 10) || 0;
+      let nxt = Math.max(-3, Math.min(3, cur + step));
+      chandSel.value = String(nxt);
+      chandSel.dispatchEvent(new Event('change'));
+    } else if (typeof adjHijri === 'function') {
+      adjHijri(step);
+    }
+    const ht = document.getElementById('hijriText');
+    if (ht) alert('چاند کی تاریخ اپڈیٹ ہو گئی: ' + ht.textContent);
+  };
+})();
+</script>
