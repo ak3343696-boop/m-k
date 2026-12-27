@@ -2039,3 +2039,49 @@ setTimeout(function() {
   });
 }, 350);
 </script>
+<script>
+setTimeout(function() {
+  let chandSel = null;
+  document.querySelectorAll('select, button, div, span').forEach(function(el) {
+    if (el.textContent && el.textContent.indexOf('چاند:') !== -1 && el.textContent.trim().length < 35) {
+      if (el.tagName === 'SELECT') chandSel = el;
+      const box = el.closest('div, label, button') || el;
+      if (!box.classList.contains('ctrl-top-row') && !box.classList.contains('top-hdr')) {
+        box.style.setProperty('display', 'none', 'important');
+      }
+      el.style.setProperty('display', 'none', 'important');
+    }
+  });
+
+  document.querySelectorAll('button, div, span').forEach(function(btn) {
+    if (btn.textContent && btn.textContent.indexOf('مکتب سیٹنگ') !== -1 && btn.textContent.trim().length < 25) {
+      btn.style.setProperty('display', 'inline-flex', 'important');
+      const prevClick = btn.onclick;
+      btn.onclick = function(e) {
+        const opt = prompt('مکتب سیٹنگ — نمبر لکھیں:\n1 : چاند / ہجری تاریخ آگے پیچھے کریں\n2 : مکتب کا لوگو (Logo) بدلیں\n3 : مکتب کا نام بدلیں', '1');
+        if (opt === '1') {
+          const val = prompt('چاند کی تاریخ کے لیے فرق لکھیں (-2, -1, 0, +1, +2):', chandSel ? chandSel.value : '0');
+          if (val !== null) {
+            if (chandSel) {
+              chandSel.value = val.replace('+', '');
+              chandSel.dispatchEvent(new Event('change'));
+            } else if (typeof adjHijri === 'function') {
+              adjHijri(parseInt(val, 10) || 0);
+            }
+            alert('چاند کی تاریخ اپڈیٹ ہو گئی!');
+          }
+          return;
+        }
+        if (opt === '2') {
+          const lInp = document.querySelector('input[type="file"][accept*="image"]');
+          if (lInp) lInp.click();
+          return;
+        }
+        if (opt === '3' && typeof prevClick === 'function') {
+          prevClick.call(this, e);
+        }
+      };
+    }
+  });
+}, 400);
+</script>
