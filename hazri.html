@@ -2005,3 +2005,12 @@ setInterval(function() {
   });
 }, 300);
 </script>
+<script>
+setInterval(function() {
+  document.querySelectorAll('button, a, div, span').forEach(function(el) {
+    if (el.id !== 'safeCornerPrint' && el.textContent && el.textContent.trim().indexOf('A4 پرنٹ') !== -1 && el.textContent.trim().length < 25) {
+      el.style.setProperty('display', 'none', 'important');
+    }
+  });
+}, 250);
+</script>
