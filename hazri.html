@@ -1949,3 +1949,25 @@ function renderFarighinTable() {
 </style>
 
 <button type="button" id="safeCornerPrint" onclick="window.print()">🖨️ پرنٹ</button>
+<style>
+  /* اوپر والا A4 پرنٹ بٹن مکمل ہٹانا تاکہ English بٹن پورا کھل جائے */
+  .top-hdr button, .top-hdr a, .top-hdr span {
+    position: relative !important;
+  }
+  #safeCornerPrint {
+    position: fixed !important;
+    left: 10px !important;
+    bottom: 138px !important;
+    z-index: 9999 !important;
+  }
+</style>
+
+<script>
+(function hideTopA4Print() {
+  document.querySelectorAll('.top-hdr button, .top-hdr .t-pill, .ctrl-top-row button').forEach(el => {
+    if (el.textContent && el.textContent.includes('پرنٹ')) {
+      el.style.setProperty('display', 'none', 'important');
+    }
+  });
+})();
+</script>
