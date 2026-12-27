@@ -1918,3 +1918,34 @@ function renderFarighinTable() {
   `).join('');
 }
 </script>
+<style>
+  /* اوپر سے A4 پرنٹ بٹن ہٹانا تاکہ اوپر کے کوئی بھی بٹن نہ دبیں */
+  .top-hdr button[onclick*="print"], #btnForcePrintTop, #sidePrintBtn {
+    display: none !important;
+  }
+  /* صرف ایک ہی پرنٹ بٹن کو بالکل بائیں سائڈ میں نیچے الگ جگہ سیٹ کرنا */
+  #safeCornerPrint {
+    position: fixed !important;
+    left: 10px !important;
+    bottom: 94px !important;
+    z-index: 9998 !important;
+    background: linear-gradient(180deg, #fae79c, #c59b27) !important;
+    color: #08381f !important;
+    border: 2px solid #08381f !important;
+    border-radius: 50px !important;
+    padding: 6px 12px !important;
+    font-family: inherit !important;
+    font-size: 11px !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3) !important;
+  }
+  @media print {
+    #safeCornerPrint, .top-hdr, .color-bar-3d, .bottom-nav, .panel, .row-actions, .ctrl-bar-sm {
+      display: none !important;
+    }
+    body { padding: 0 !important; background: #fff !important; }
+  }
+</style>
+
+<button type="button" id="safeCornerPrint" onclick="window.print()">🖨️ پرنٹ</button>
