@@ -2221,3 +2221,61 @@ setInterval(function() {
     visibility: hidden !important;
   }
 </style>
+<script>
+(function fixHijriButtonsNow() {
+  let hShift = Number(localStorage.getItem('mk_hijri_off')) || 0;
+  const H_MONTHS = ['محرم الحرام','صفر المظفر','ربیع الاول','ربیع الثانی','جمادی الاولیٰ','جمادی الاخریٰ','رجب المرجب','شعبان المعظم','رمضان المبارک','شوال المکرم','ذوالقعدہ','ذوالحجہ'];
+
+  function updateHijriBarAndTable() {
+    localStorage.setItem('mk_hijri_off', hShift);
+    const mSel = document.getElementById('selMonth');
+    const ySel = document.getElementById('selYear');
+    const m = mSel ? Number(mSel.value) : 11;
+    const y = ySel ? Number(ySel.value) : 2026;
+
+    const hTitle = document.getElementById('hijriText') || document.querySelector('.hijri-bar div');
+    if (hTitle) {
+      try {
+        const p1 = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { month: 'numeric', year: 'numeric' }).formatToParts(new Date(y, m, 1 + hShift));
+        const p2 = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { month: 'numeric', year: 'numeric' }).formatToParts(new Date(y, m, 28 + hShift));
+        const m1 = H_MONTHS[Number(p1.find(x => x.type === 'month').value) - 1];
+        const m2 = H_MONTHS[Number(p2.find(x => x.type === 'month').value) - 1];
+        const hy = p2.find(x => x.type === 'year').value;
+        hTitle.textContent = (m1 === m2) ? `🌙 ${m1} ${hy}ھ` : `🌙 ${m1} / ${m2} ${hy}ھ`;
+      } catch (e) {}
+    }
+
+    document.querySelectorAll('#attTable th').forEach((th, i) => {
+      if (i === 0) return;
+      const lines = th.innerHTML.split('<br>');
+      if (lines.length >= 3 && !isNaN(parseInt(lines[1], 10))) {
+        const dayNum = parseInt(lines[1], 10);
+        try {
+          const hd = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric' }).formatToParts(new Date(y, m, dayNum + hShift)).find(x => x.type === 'day').value;
+          lines[2] = hd;
+          th.innerHTML = lines.join('<br>');
+        } catch (e) {}
+      }
+    });
+  }
+
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button, .h-adj');
+    if (!btn) return;
+    const txt = btn.textContent.replace(/\s+/g, ' ').trim();
+    if (txt.includes('ہجری') && (txt.includes('-1') || txt.includes('1-'))) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      hShift -= 1;
+      updateHijriBarAndTable();
+    } else if (txt.includes('ہجری') && (txt.includes('+1') || txt.includes('1+'))) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      hShift += 1;
+      updateHijriBarAndTable();
+    }
+  }, true);
+
+  setTimeout(updateHijriBarAndTable, 300);
+})();
+</script>
