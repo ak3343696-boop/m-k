@@ -1971,3 +1971,28 @@ function renderFarighinTable() {
   });
 })();
 </script>
+<style>
+  /* نیچے والے پرنٹ بٹن کو بالکل نیچے سبز مینو بار کے اوپر دائیں کونے میں خالی جگہ پر سیٹ کرنا */
+  #safeCornerPrint {
+    position: fixed !important;
+    left: auto !important;
+    right: 8px !important;
+    bottom: 84px !important;
+    padding: 4px 10px !important;
+    font-size: 10.5px !important;
+    opacity: 0.92 !important;
+  }
+</style>
+
+<script>
+setInterval(function() {
+  document.querySelectorAll('.top-hdr *').forEach(function(el) {
+    if (el.children.length === 0 && el.textContent && el.textContent.indexOf('A4 پرنٹ') !== -1) {
+      if (el.parentElement && el.parentElement.className.indexOf('ctrl') === -1) {
+        el.parentElement.style.setProperty('display', 'none', 'important');
+      }
+      el.style.setProperty('display', 'none', 'important');
+    }
+  });
+}, 400);
+</script>
