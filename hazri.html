@@ -2131,3 +2131,87 @@ setInterval(function() {
   };
 })();
 </script>
+<style>
+  #mkSettingsPanelOverlay {
+    display: none; position: fixed; inset: 0; z-index: 9999999;
+    background: rgba(0,0,0,0.75); align-items: center; justify-content: center; padding: 15px;
+  }
+  .mk-sp-box {
+    background: linear-gradient(160deg, #ffffff, #f8f0d8);
+    border: 3.5px solid #d4af37; border-radius: 26px; padding: 20px 16px;
+    max-width: 340px; width: 100%; text-align: center;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.5), inset 0 2px 4px #ffffff;
+  }
+  .mk-sp-btn {
+    display: block; width: 100%; margin: 9px 0; padding: 11px 14px;
+    background: linear-gradient(180deg, #16794a, #08381f); color: #fce38a;
+    border: 2px solid #f6e08b; border-radius: 50px;
+    font-family: inherit; font-size: 13.5px; font-weight: bold; cursor: pointer;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+  }
+  .mk-sp-btn.gold { background: linear-gradient(180deg, #fae79c, #c59b27); color: #08381f; border-color: #8c6812; }
+  .mk-sp-btn.red { background: linear-gradient(180deg, #e03e4d, #8f1824); color: #ffffff; border-color: #ffb3ba; }
+</style>
+
+<div id="mkSettingsPanelOverlay">
+  <div class="mk-sp-box">
+    <div style="font-size:19px;font-weight:bold;color:#08381f;margin-bottom:12px;">⚙️ مکتب سیٹنگ</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+      <button type="button" class="mk-sp-btn" style="margin:0;padding:10px 4px;font-size:12.5px;" onclick="mkRunChand(-1)">🌙 -1 چاند</button>
+      <button type="button" class="mk-sp-btn" style="margin:0;padding:10px 4px;font-size:12.5px;" onclick="mkRunChand(1)">🌙 +1 چاند</button>
+    </div>
+    <button type="button" class="mk-sp-btn gold" onclick="mkRunNameChange()">✏️ مکتب کا نام چینج کریں</button>
+    <button type="button" class="mk-sp-btn" onclick="mkRunLogoChange()">🖼️ لوگو تبدیل کریں</button>
+    <button type="button" class="mk-sp-btn red" onclick="document.getElementById('mkSettingsPanelOverlay').style.display='none'">✕ بند کریں</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  window.mkRunChand = function(step) {
+    let chandSel = null;
+    document.querySelectorAll('select').forEach(s => {
+      if (s.innerHTML && s.innerHTML.indexOf('چاند') !== -1) chandSel = s;
+    });
+    if (chandSel) {
+      let cur = parseInt(chandSel.value, 10) || 0;
+      let nxt = Math.max(-3, Math.min(3, cur + step));
+      chandSel.value = String(nxt);
+      chandSel.dispatchEvent(new Event('change'));
+    } else if (typeof adjHijri === 'function') {
+      adjHijri(step);
+    }
+    const ht = document.getElementById('hijriText');
+    if (ht) alert('چاند کی تاریخ اپڈیٹ ہو گئی: ' + ht.textContent);
+  };
+
+  window.mkRunNameChange = function() {
+    document.getElementById('mkSettingsPanelOverlay').style.display = 'none';
+    const nameEl = document.getElementById('hdrMaktabName') || document.getElementById('mNameHdr') || document.querySelectorAll('.top-hdr div')[2];
+    const subEl = document.getElementById('hdrMaktabSub') || document.getElementById('mSubHdr') || document.querySelectorAll('.top-hdr div')[3];
+    const nn = prompt('مکتب کا نیا نام لکھیں:', nameEl ? nameEl.textContent : 'مکتب فیض ابوسفیان');
+    if (nn && nn.trim()) {
+      if (nameEl) nameEl.textContent = nn.trim();
+      const ns = prompt('ذیلی عنوان اور معلم کا نام لکھیں:', subEl ? subEl.textContent : '');
+      if (ns && ns.trim() && subEl) subEl.textContent = ns.trim();
+      localStorage.setItem('mk_custom_info', JSON.stringify({ name: nn.trim(), sub: ns ? ns.trim() : '' }));
+      alert('مکتب کا نام محفوظ ہو گیا!');
+    }
+  };
+
+  window.mkRunLogoChange = function() {
+    document.getElementById('mkSettingsPanelOverlay').style.display = 'none';
+    const lInp = document.querySelector('input[type="file"][accept*="image"]');
+    if (lInp) lInp.click();
+  };
+
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button, div, span');
+    if (btn && btn.textContent && btn.textContent.indexOf('مکتب سیٹنگ') !== -1 && btn.textContent.trim().length < 25 && !btn.closest('#mkSettingsPanelOverlay')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      document.getElementById('mkSettingsPanelOverlay').style.display = 'flex';
+    }
+  }, true);
+})();
+</script>
