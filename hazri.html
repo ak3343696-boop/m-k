@@ -2014,3 +2014,28 @@ setInterval(function() {
   });
 }, 250);
 </script>
+<script>
+setTimeout(function() {
+  let logoInp = null;
+  document.querySelectorAll('button, label, div, span').forEach(function(el) {
+    if (el.textContent && el.textContent.trim().indexOf('لوگو') !== -1 && el.textContent.trim().length < 15) {
+      const inp = el.querySelector('input[type="file"]');
+      if (inp) logoInp = inp;
+      el.style.setProperty('display', 'none', 'important');
+    }
+  });
+
+  document.querySelectorAll('button, div, span').forEach(function(btn) {
+    if (btn.textContent && btn.textContent.trim().indexOf('مکتب سیٹنگ') !== -1 && btn.textContent.trim().length < 25) {
+      const oldClick = btn.onclick;
+      btn.onclick = function(e) {
+        if (logoInp && confirm('کیا آپ مکتب کا لوگو (Logo) تبدیل کرنا چاہتے ہیں؟\n(مکتب کا نام بدلنے کے لیے Cancel دبائیں)')) {
+          logoInp.click();
+          return;
+        }
+        if (typeof oldClick === 'function') oldClick.call(this, e);
+      };
+    }
+  });
+}, 350);
+</script>
