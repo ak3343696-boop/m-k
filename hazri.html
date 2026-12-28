@@ -2856,3 +2856,128 @@ setInterval(function() {
   buildMudTable();
 })();
 </script>
+<script>
+(function addHalfDayLeaveOption() {
+  /* مرضی کی چھٹی والے بار میں وقت چننے کا خانہ (پورا دن / صرف صبح / صرف شام) جوڑنا */
+  function upgradeLeaveBar() {
+    const bar = document.getElementById('mudCustomControls');
+    const daySel = document.getElementById('selCustomLeaveDay');
+    if (!bar || !daySel || document.getElementById('selLeaveShift')) return;
+
+    const shiftSel = document.createElement('select');
+    shiftSel.id = 'selLeaveShift';
+    shiftSel.className = 'sel-box';
+    shiftSel.style.width = '82px';
+    shiftSel.innerHTML = `
+      <option value="all">پورا دن</option>
+      <option value="morn">صرف صبح</option>
+      <option value="eve">صرف شام</option>
+    `;
+    daySel.parentNode.insertBefore(shiftSel, daySel.nextSibling);
+  }
+
+  window.toggleCustomLeaveDay = function() {
+    const m = Number(document.getElementById('mudMonth').value);
+    const y = Number(document.getElementById('mudYear').value);
+    const d = Number(document.getElementById('selCustomLeaveDay').value);
+    const sh = document.getElementById('selLeaveShift') ? document.getElementById('selLeaveShift').value : 'all';
+
+    const leaves = JSON.parse(localStorage.getItem('mk_mud_custom_leaves')) || {};
+    const lk = `${y}-${m}-${d}`;
+
+    if (leaves[lk] === sh) {
+      delete leaves[lk];
+    } else {
+      leaves[lk] = sh;
+    }
+    localStorage.setItem('mk_mud_custom_leaves', JSON.stringify(leaves));
+    buildMudTable();
+  };
+
+  const prevBuildMud = window.buildMudTable;
+  const UR_DAYS_4 = ['اتوار','پیر','منگل','بدھ','جمعرات','جمعہ','ہفتہ'];
+  const HIJ_M_4 = ['محرم الحرام','صفر المظفر','ربیع الاول','ربیع الثانی','جمادی الاولیٰ','جمادی الاخریٰ','رجب المرجب','شعبان المعظم','رمضان المبارک','شوال المکرم','ذوالقعدہ','ذوالحجہ'];
+
+  window.buildMudTable = function() {
+    if (typeof prevBuildMud === 'function') prevBuildMud();
+    upgradeLeaveBar();
+
+    const mSel = document.getElementById('mudMonth');
+    const ySel = document.getElementById('mudYear');
+    if (!mSel || !ySel) return;
+
+    const m = Number(mSel.value);
+    const y = Number(ySel.value);
+    const daysInM = new Date(y, m + 1, 0).getDate();
+    const hShift = Number(localStorage.getItem('mk_mud_h_shift')) || 0;
+    const savedRows = JSON.parse(localStorage.getItem('mk_mud_rows')) || {};
+    const clickedSigns = JSON.parse(localStorage.getItem('mk_mud_clicked_signs')) || {};
+    const customLeaves = JSON.parse(localStorage.getItem('mk_mud_custom_leaves')) || {};
+    const teacherName = localStorage.getItem('mk_mud_teacher_sign_name') || 'محمد اختر خان';
+
+    const svg = `<svg xmlns="http://w3.org" width="220" height="110" viewBox="0 0 220 110">
+      <path d="M98,6 L98,62 M110,4 L110,60 M122,8 L122,62" fill="none" stroke="#0a2472" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M98,32 C55,22 38,58 76,72 C102,80 128,68 142,54" fill="none" stroke="#0a2472" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M92,42 C68,36 58,56 80,65 C98,71 116,63 128,53" fill="none" stroke="#0a2472" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M110,42 C136,42 152,68 198,74" fill="none" stroke="#0a2472" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M122,48 C144,48 158,74 204,80" fill="none" stroke="#0a2472" stroke-width="2.2" stroke-linecap="round"/>
+      <text x="112" y="96" font-family="'Noto Nastaliq Urdu', serif" font-size="19" font-weight="bold" fill="#0a2472" text-anchor="middle">${teacherName}</text>
+    </svg>`;
+    const sigUrl = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+
+    let html = '';
+    for (let d = 1; d <= 31; d++) {
+      if (d > daysInM) {
+        html += `<tr style="background:#f1f1f1;color:#999;"><td>${d}</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>`;
+        continue;
+      }
+      const dt = new Date(y, m, d);
+      const isFri = dt.getDay() === 5;
+      const k = `${y}-${m}-${d}`;
+      const lv = customLeaves[k];
+      let hDay = d;
+      try {
+        hDay = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric' }).formatToParts(new Date(y, m, d + hShift)).find(x => x.type === 'day').value;
+      } catch (e) {}
+
+      if (isFri || lv === 'all' || lv === true) {
+        const lbl = isFri ? 'جمعہ' : 'چھٹی';
+        html += `<tr class="mud-fri-row">
+          <td>${d}</td><td style="color:#08381f;">${hDay}</td><td>${UR_DAYS_4[dt.getDay()]}</td>
+          <td style="color:#a71d2a;">${lbl}</td><td style="color:#a71d2a;">${lbl}</td>
+          <td style="color:#a71d2a;">${lbl}</td><td style="color:#a71d2a;">${lbl}</td>
+        </tr>`;
+        continue;
+      }
+
+      const isMornLeave = (lv === 'morn');
+      const isEveLeave  = (lv === 'eve');
+
+      const defMornTime = savedRows[k+'_tm'] !== undefined ? savedRows[k+'_tm'] : '7:00 تا 9:00';
+      const defEveTime  = savedRows[k+'_te'] !== undefined ? savedRows[k+'_te'] : '5:00 تا 6:00';
+
+      const mornSignHtml = clickedSigns[k+'_sm']
+        ? `<img src="${sigUrl}" alt="${teacherName}" style="height:22px;width:auto;vertical-align:middle;">`
+        : `<span style="color:#999;font-size:9px;">دستخط</span>`;
+
+      const eveSignHtml = clickedSigns[k+'_se']
+        ? `<img src="${sigUrl}" alt="${teacherName}" style="height:22px;width:auto;vertical-align:middle;">`
+        : `<span style="color:#999;font-size:9px;">دستخط</span>`;
+
+      const mornCells = isMornLeave
+        ? `<td style="background:#ffe8ea;color:#a71d2a;">چھٹی</td><td style="background:#ffe8ea;color:#a71d2a;">چھٹی</td>`
+        : `<td><input value="${defMornTime}" oninput="saveMudCell('${k}_tm', this.value)"></td><td style="cursor:pointer;min-width:52px;" onclick="toggleSingleCellSign('${k}_sm')">${mornSignHtml}</td>`;
+
+      const eveCells = isEveLeave
+        ? `<td style="background:#ffe8ea;color:#a71d2a;">چھٹی</td><td style="background:#ffe8ea;color:#a71d2a;">چھٹی</td>`
+        : `<td><input value="${defEveTime}" oninput="saveMudCell('${k}_te', this.value)"></td><td style="cursor:pointer;min-width:52px;" onclick="toggleSingleCellSign('${k}_se')">${eveSignHtml}</td>`;
+
+      html += `<tr><td>${d}</td><td style="color:#08381f;">${hDay}</td><td>${UR_DAYS_4[dt.getDay()]}</td>${mornCells}${eveCells}</tr>`;
+    }
+    const tb = document.getElementById('mudTableBody');
+    if (tb) tb.innerHTML = html;
+  };
+
+  setTimeout(buildMudTable, 400);
+})();
+</script>
