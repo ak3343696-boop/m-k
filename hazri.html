@@ -2981,3 +2981,66 @@ setInterval(function() {
   setTimeout(buildMudTable, 400);
 })();
 </script>
+<script>
+(function combinedMudarrisinUpgrade() {
+  /* 1. معلم کا نام سیو کرنے اور مرضی کی چھٹی (پورا دن / صرف صبح / صرف شام) کا باکس لگانا */
+  function mountMudBar() {
+    const printArea = document.getElementById('mudPrintArea');
+    if (!printArea || document.getElementById('mudCustomControls')) return;
+
+    const savedName = localStorage.getItem('mk_mud_teacher_sign_name') || 'محمد اختر خان';
+    const bar = document.createElement('div');
+    bar.id = 'mudCustomControls';
+    bar.style.cssText = 'background:#fffdf5;border:2px solid #d4af37;border-radius:14px;padding:8px;margin-bottom:8px;box-shadow:0 4px 10px rgba(0,0,0,0.1);';
+    bar.innerHTML = `
+      <div style="display:flex;gap:5px;margin-bottom:7px;align-items:center;">
+        <input id="inpCustomMuallim" class="inp-box" style="flex:1;" value="${savedName}" placeholder="معلم کا نام لکھیں">
+        <button type="button" class="btn-green" style="padding:6px 10px;font-size:11px;" onclick="saveCustomMuallimName()">💾 نام سیو</button>
+      </div>
+      <div style="display:flex;gap:4px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+        <select id="selCustomLeaveDay" class="sel-box" style="width:78px;">
+          ${Array.from({length:31}, (_,i)=>`<option value="${i+1}">تاریخ ${i+1}</option>`).join('')}
+        </select>
+        <select id="selLeaveShift" class="sel-box" style="width:82px;">
+          <option value="all">پورا دن</option>
+          <option value="morn">صرف صبح</option>
+          <option value="eve">صرف شام</option>
+        </select>
+        <button type="button" class="act-btn" style="background:#dc3545;padding:6px 10px;flex:1;" onclick="toggleCustomLeaveDay()">📅 چھٹی لگائیں / ہٹائیں</button>
+      </div>
+    `;
+    printArea.parentNode.insertBefore(bar, printArea);
+  }
+
+  /* 2. خالص نیلی روشنائی والا شاہی طغریٰ دستخط بنانا (بغیر سنہری نقش کے) */
+  function createRoyalBlueTughraSvg(name) {
+    const label = (name && name.trim()) ? name.trim() : 'محمد اختر خان';
+    const svg = `<svg xmlns="http://w3.org" width="240" height="160" viewBox="0 0 240 160">
+      <path d="M108,8 L108,86 M120,4 L120,84 M132,10 L132,86" fill="none" stroke="#082567" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M108,44 C48,30 22,78 72,102 C106,116 142,100 158,80" fill="none" stroke="#082567" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M108,56 C66,46 48,76 82,92 C106,102 130,90 144,76" fill="none" stroke="#082567" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M120,58 C154,58 172,96 226,104" fill="none" stroke="#082567" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M132,66 C162,66 178,104 232,112" fill="none" stroke="#082567" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M108,32 C122,42 136,54 146,72 M120,28 C134,38 148,50 158,68" fill="none" stroke="#082567" stroke-width="2.4" stroke-linecap="round"/>
+      <text x="118" y="138" font-family="'Noto Nastaliq Urdu', serif" font-size="24" font-weight="bold" fill="#082567" text-anchor="middle">${label}</text>
+    </svg>`;
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+  }
+
+  /* 3. مسلسل چیک کر کے کنٹرول بار اور نیلی روشنائی والا طغریٰ اپڈیٹ رکھنا */
+  setInterval(function() {
+    mountMudBar();
+    const tName = localStorage.getItem('mk_mud_teacher_sign_name') || 'محمد اختر خان';
+    const newUrl = createRoyalBlueTughraSvg(tName);
+    document.querySelectorAll('#mudTableBody img').forEach(im => {
+      if (im.src !== newUrl) {
+        im.src = newUrl;
+        im.style.height = '28px';
+        im.style.width = 'auto';
+      }
+    });
+  }, 400);
+
+  mountMudBar();
+})();
+</script>
