@@ -3044,3 +3044,239 @@ setInterval(function() {
   mountMudBar();
 })();
 </script>
+<style>
+  /* آج کی چل رہی تاریخ کی پوری قطار کو سنہری چمکدار رنگ میں سب سے الگ نمایاں کرنا */
+  #mudTableBody tr.mud-today-row {
+    background: linear-gradient(90deg, #fffbe6, #fae596, #fffbe6) !important;
+    outline: 2.5px solid #d4af37 !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.7) !important;
+  }
+  #mudTableBody tr.mud-today-row td:first-child {
+    background: #08381f !important;
+    color: #fce38a !important;
+    font-weight: bold !important;
+  }
+</style>
+
+<script>
+(function completeMudarrisinFix() {
+  const UR_DAYS_ALL = ['اتوار','پیر','منگل','بدھ','جمعرات','جمعہ','ہفتہ'];
+  const HIJ_M_ALL = ['محرم الحرام','صفر المظفر','ربیع الاول','ربیع الثانی','جمادی الاولیٰ','جمادی الاخریٰ','رجب المرجب','شعبان المعظم','رمضان المبارک','شوال المکرم','ذوالقعدہ','ذوالحجہ'];
+
+  /* 1. ہفتہ واری چھٹی کے تمام دنوں کا ڈراپ ڈاؤن (سنیچر / ہفتہ ڈیفالٹ) */
+  function ensureMudControls() {
+    const printArea = document.getElementById('mudPrintArea');
+    if (!printArea) return;
+
+    const topBar = document.getElementById('mudMonth') ? document.getElementById('mudMonth').parentElement : null;
+    if (topBar && !document.getElementById('mudWeeklyOff')) {
+      const savedOff = localStorage.getItem('mk_mud_weekly_off') !== null ? localStorage.getItem('mk_mud_weekly_off') : '6';
+      const wSel = document.createElement('select');
+      wSel.id = 'mudWeeklyOff';
+      wSel.className = 'sel-box';
+      wSel.innerHTML = `
+        <option value="6" ${savedOff==='6'?'selected':''}>ہفتہ (سنیچر) چھٹی</option>
+        <option value="5" ${savedOff==='5'?'selected':''}>جمعہ چھٹی</option>
+        <option value="0" ${savedOff==='0'?'selected':''}>اتوار چھٹی</option>
+        <option value="1" ${savedOff==='1'?'selected':''}>پیر چھٹی</option>
+        <option value="2" ${savedOff==='2'?'selected':''}>منگل چھٹی</option>
+        <option value="3" ${savedOff==='3'?'selected':''}>بدھ چھٹی</option>
+        <option value="4" ${savedOff==='4'?'selected':''}>جمعرات چھٹی</option>
+        <option value="-1" ${savedOff==='-1'?'selected':''}>کوئی ہفتہ وار چھٹی نہیں</option>
+      `;
+      wSel.onchange = function() {
+        localStorage.setItem('mk_mud_weekly_off', this.value);
+        window.buildMudTable();
+      };
+      topBar.appendChild(wSel);
+    }
+
+    if (!document.getElementById('mudCustomControls')) {
+      const savedName = localStorage.getItem('mk_mud_teacher_sign_name') || 'محمد اختر خان';
+      const bar = document.createElement('div');
+      bar.id = 'mudCustomControls';
+      bar.style.cssText = 'background:#fffdf5;border:2px solid #d4af37;border-radius:14px;padding:8px;margin-bottom:8px;box-shadow:0 4px 10px rgba(0,0,0,0.1);';
+      bar.innerHTML = `
+        <div style="display:flex;gap:5px;margin-bottom:7px;align-items:center;">
+          <input id="inpCustomMuallim" class="inp-box" style="flex:1;" value="${savedName}" placeholder="معلم کا نام لکھیں">
+          <button type="button" class="btn-green" style="padding:6px 10px;font-size:11px;" onclick="saveCustomMuallimName()">💾 نام سیو</button>
+        </div>
+        <div style="display:flex;gap:4px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+          <select id="selCustomLeaveDay" class="sel-box" style="width:78px;">
+            ${Array.from({length:31}, (_,i)=>`<option value="${i+1}">تاریخ ${i+1}</option>`).join('')}
+          </select>
+          <select id="selLeaveShift" class="sel-box" style="width:82px;">
+            <option value="all">پورا دن</option>
+            <option value="morn">صرف صبح</option>
+            <option value="eve">صرف شام</option>
+          </select>
+          <button type="button" class="act-btn" style="background:#dc3545;padding:6px 10px;flex:1;" onclick="toggleCustomLeaveDay()">📅 چھٹی لگائیں / ہٹائیں</button>
+        </div>
+      `;
+      printArea.parentNode.insertBefore(bar, printArea);
+    }
+  }
+
+  /* 2. خالص نیلی روشنائی والا شاہی طغریٰ SVG (درست XML نیم اسپیس کے ساتھ) */
+  function getBlueTughraDataUri(name) {
+    const label = (name && name.trim()) ? name.trim() : 'محمد اختر خان';
+    const svg = `<svg xmlns="http://w3.org" width="240" height="160" viewBox="0 0 240 160">
+      <path d="M108,8 L108,86 M120,4 L120,84 M132,10 L132,86" fill="none" stroke="#082567" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M108,44 C48,30 22,78 72,102 C106,116 142,100 158,80" fill="none" stroke="#082567" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M108,56 C66,46 48,76 82,92 C106,102 130,90 144,76" fill="none" stroke="#082567" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M120,58 C154,58 172,96 226,104" fill="none" stroke="#082567" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M132,66 C162,66 178,104 232,112" fill="none" stroke="#082567" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M108,32 C122,42 136,54 146,72 M120,28 C134,38 148,50 158,68" fill="none" stroke="#082567" stroke-width="2.4" stroke-linecap="round"/>
+      <text x="118" y="138" font-family="'Noto Nastaliq Urdu', serif" font-size="24" font-weight="bold" fill="#082567" text-anchor="middle">${label}</text>
+    </svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  /* 3. تمام بٹنوں اور دستخط کے کلک کو 100% فعال بنانا */
+  window.saveCustomMuallimName = function() {
+    const inp = document.getElementById('inpCustomMuallim');
+    if (!inp || !inp.value.trim()) return;
+    const nm = inp.value.trim();
+    localStorage.setItem('mk_mud_teacher_sign_name', nm);
+    const mdM = document.getElementById('mdMuallim');
+    if (mdM) {
+      mdM.value = nm;
+      if (typeof saveMudMeta === 'function') saveMudMeta();
+    }
+    window.buildMudTable();
+    alert('معلم کا نام "' + nm + '" محفوظ ہو گیا ہے!');
+  };
+
+  window.toggleCustomLeaveDay = function() {
+    const m = Number(document.getElementById('mudMonth').value);
+    const y = Number(document.getElementById('mudYear').value);
+    const d = Number(document.getElementById('selCustomLeaveDay').value);
+    const sh = document.getElementById('selLeaveShift') ? document.getElementById('selLeaveShift').value : 'all';
+    const leaves = JSON.parse(localStorage.getItem('mk_mud_custom_leaves')) || {};
+    const lk = `${y}-${m}-${d}`;
+    if (leaves[lk] === sh) delete leaves[lk];
+    else leaves[lk] = sh;
+    localStorage.setItem('mk_mud_custom_leaves', JSON.stringify(leaves));
+    window.buildMudTable();
+  };
+
+  window.toggleSingleCellSign = function(cellKey) {
+    const signs = JSON.parse(localStorage.getItem('mk_mud_clicked_signs')) || {};
+    if (signs[cellKey]) delete signs[cellKey];
+    else signs[cellKey] = true;
+    localStorage.setItem('mk_mud_clicked_signs', JSON.stringify(signs));
+    window.buildMudTable();
+  };
+
+  window.saveMudCell = function(key, val) {
+    const rows = JSON.parse(localStorage.getItem('mk_mud_rows')) || {};
+    rows[key] = val;
+    localStorage.setItem('mk_mud_rows', JSON.stringify(rows));
+  };
+
+  /* 4. مکمل حاضری جدول بنانا (سنیچر/مرضی کی ہفتہ وار چھٹی + آج کی نمایاں تاریخ + کلک دستخط) */
+  window.buildMudTable = function() {
+    ensureMudControls();
+    const mSel = document.getElementById('mudMonth');
+    const ySel = document.getElementById('mudYear');
+    const tb = document.getElementById('mudTableBody');
+    if (!mSel || !ySel || !tb) return;
+
+    const m = Number(mSel.value);
+    const y = Number(ySel.value);
+    const weeklyOffDay = Number(localStorage.getItem('mk_mud_weekly_off') !== null ? localStorage.getItem('mk_mud_weekly_off') : 6);
+    const daysInM = new Date(y, m + 1, 0).getDate();
+    const hShift = Number(localStorage.getItem('mk_mud_h_shift')) || 0;
+    const savedRows = JSON.parse(localStorage.getItem('mk_mud_rows')) || {};
+    const clickedSigns = JSON.parse(localStorage.getItem('mk_mud_clicked_signs')) || {};
+    const customLeaves = JSON.parse(localStorage.getItem('mk_mud_custom_leaves')) || {};
+    const teacherName = localStorage.getItem('mk_mud_teacher_sign_name') || 'محمد اختر خان';
+    const sigUri = getBlueTughraDataUri(teacherName);
+
+    const mdM = document.getElementById('mdMuallim');
+    if (mdM && localStorage.getItem('mk_mud_teacher_sign_name')) mdM.value = teacherName;
+
+    const now = new Date();
+    const todayD = now.getDate(), todayM = now.getMonth(), todayY = now.getFullYear();
+
+    try {
+      const p1 = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { month: 'numeric', year: 'numeric' }).formatToParts(new Date(y, m, 1 + hShift));
+      const p2 = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { month: 'numeric', year: 'numeric' }).formatToParts(new Date(y, m, 28 + hShift));
+      const m1 = HIJ_M_ALL[Number(p1.find(x => x.type === 'month').value) - 1];
+      const m2 = HIJ_M_ALL[Number(p2.find(x => x.type === 'month').value) - 1];
+      const hy = p2.find(x => x.type === 'year').value;
+      const hb = document.getElementById('mudHijriBanner');
+      if (hb) hb.textContent = (m1 === m2) ? `🌙 ${m1} ${hy}ھ` : `🌙 ${m1} / ${m2} ${hy}ھ`;
+    } catch (e) {}
+
+    let html = '';
+    for (let d = 1; d <= 31; d++) {
+      if (d > daysInM) {
+        html += `<tr style="background:#f1f1f1;color:#999;"><td>${d}</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>`;
+        continue;
+      }
+      const dt = new Date(y, m, d);
+      const dayOfWeek = dt.getDay();
+      const isWeeklyOff = (weeklyOffDay >= 0 && dayOfWeek === weeklyOffDay);
+      const isToday = (d === todayD && m === todayM && y === todayY);
+      const k = `${y}-${m}-${d}`;
+      const lv = customLeaves[k];
+
+      let hDay = d;
+      try {
+        hDay = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric' }).formatToParts(new Date(y, m, d + hShift)).find(x => x.type === 'day').value;
+      } catch (e) {}
+
+      const dateBadge = isToday ? `${d} <span style="background:#d4af37;color:#08381f;padding:0 3px;border-radius:4px;font-size:8.5px;">آج</span>` : `${d}`;
+
+      if (isWeeklyOff || lv === 'all' || lv === true) {
+        const lbl = isWeeklyOff ? UR_DAYS_ALL[dayOfWeek] : 'چھٹی';
+        html += `<tr class="mud-fri-row ${isToday ? 'mud-today-row' : ''}">
+          <td>${dateBadge}</td>
+          <td style="color:#08381f;">${hDay}</td>
+          <td>${UR_DAYS_ALL[dayOfWeek]}</td>
+          <td style="color:#a71d2a;">${lbl}</td>
+          <td style="color:#a71d2a;">${lbl}</td>
+          <td style="color:#a71d2a;">${lbl}</td>
+          <td style="color:#a71d2a;">${lbl}</td>
+        </tr>`;
+        continue;
+      }
+
+      const defMornTime = savedRows[k+'_tm'] !== undefined ? savedRows[k+'_tm'] : '7:00 تا 9:00';
+      const defEveTime  = savedRows[k+'_te'] !== undefined ? savedRows[k+'_te'] : '5:00 تا 6:00';
+
+      const mornSignHtml = clickedSigns[k+'_sm']
+        ? `<img src="${sigUri}" alt="${teacherName}" style="height:28px;width:auto;vertical-align:middle;pointer-events:none;">`
+        : `<span style="color:#888;font-size:9px;pointer-events:none;">دستخط</span>`;
+
+      const eveSignHtml = clickedSigns[k+'_se']
+        ? `<img src="${sigUri}" alt="${teacherName}" style="height:28px;width:auto;vertical-align:middle;pointer-events:none;">`
+        : `<span style="color:#888;font-size:9px;pointer-events:none;">دستخط</span>`;
+
+      const mornCells = (lv === 'morn')
+        ? `<td style="background:#ffe8ea;color:#a71d2a;">چھٹی</td><td style="background:#ffe8ea;color:#a71d2a;">چھٹی</td>`
+        : `<td><input value="${defMornTime}" oninput="saveMudCell('${k}_tm', this.value)"></td><td data-signkey="${k}_sm" style="cursor:pointer;min-width:54px;height:30px;">${mornSignHtml}</td>`;
+
+      const eveCells = (lv === 'eve')
+        ? `<td style="background:#ffe8ea;color:#a71d2a;">چھٹی</td><td style="background:#ffe8ea;color:#a71d2a;">چھٹی</td>`
+        : `<td><input value="${defEveTime}" oninput="saveMudCell('${k}_te', this.value)"></td><td data-signkey="${k}_se" style="cursor:pointer;min-width:54px;height:30px;">${eveSignHtml}</td>`;
+
+      html += `<tr class="${isToday ? 'mud-today-row' : ''}"><td>${dateBadge}</td><td style="color:#08381f;">${hDay}</td><td>${UR_DAYS_ALL[dayOfWeek]}</td>${mornCells}${eveCells}</tr>`;
+    }
+    tb.innerHTML = html;
+  };
+
+  /* 5. جدول کے کسی بھی دستخط خانے پر کلک پکڑنے کا پکا طریقہ */
+  document.addEventListener('click', function(e) {
+    const td = e.target.closest('td[data-signkey]');
+    if (td) {
+      e.preventDefault();
+      e.stopPropagation();
+      window.toggleSingleCellSign(td.getAttribute('data-signkey'));
+    }
+  }, true);
+
+  setTimeout(window.buildMudTable, 300);
+})();
+</script>
