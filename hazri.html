@@ -3670,3 +3670,69 @@ setInterval(function() {
   }, 400);
 })();
 </script>
+<style>
+  @media print {
+    html, body {
+      height: auto !important;
+      overflow: visible !important;
+      background: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      zoom: 1 !important;
+    }
+    /* پچھلی visibility: hidden پابندی توڑ کر معلم فارم کو واضح دکھانا */
+    body.printing-mudarrisin,
+    body.printing-mudarrisin * {
+      visibility: visible !important;
+    }
+    body.printing-mudarrisin .top-hdr,
+    body.printing-mudarrisin .color-bar-3d,
+    body.printing-mudarrisin .top-box,
+    body.printing-mudarrisin .bottom-nav,
+    body.printing-mudarrisin .side-float,
+    body.printing-mudarrisin .sec-title,
+    body.printing-mudarrisin #mudCustomControls,
+    body.printing-mudarrisin #btnPrintMudDirect,
+    body.printing-mudarrisin .h-adj,
+    body.printing-mudarrisin .sel-box,
+    body.printing-mudarrisin .btn-green,
+    body.printing-mudarrisin .upload-gold-btn {
+      display: none !important;
+    }
+    body.printing-mudarrisin .wrap,
+    body.printing-mudarrisin #tabMudarrisin,
+    body.printing-mudarrisin #tabMudarrisin .panel {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      background: #ffffff !important;
+    }
+    body.printing-mudarrisin #mudPrintArea {
+      position: static !important;
+      display: block !important;
+      width: 100% !important;
+      margin: 0 auto !important;
+      padding: 6px !important;
+      border: 2px solid #000000 !important;
+      box-shadow: none !important;
+      background: #ffffff !important;
+    }
+    body.printing-mudarrisin .mud-main-split {
+      display: grid !important;
+      grid-template-columns: 1.48fr 1fr !important;
+      gap: 6px !important;
+    }
+    body.printing-mudarrisin .mud-tbl th,
+    body.printing-mudarrisin .mud-tbl td {
+      padding: 1.5px 1px !important;
+      font-size: 9px !important;
+    }
+    body.printing-mudarrisin .mud-tbl svg {
+      height: 18px !important;
+    }
+  }
+</style>
