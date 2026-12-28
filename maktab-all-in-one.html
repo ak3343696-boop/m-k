@@ -923,3 +923,227 @@
 
 </body>
 </html>
+<script>
+(function setUrduWordsInHindiAndEnglishScript() {
+  /* [اصل اردو, ہندی رسم الخط میں اردو الفاظ, انگریزی رسم الخط میں اردو الفاظ] */
+  const DICT_URDU_SCRIPT = [
+    ['مکتب فیض ابوسفیان بلال مسجد داناپور', 'मकतब फैज़ अबू सुफ़यान बिलाल मस्जिद दानापुर', 'Maktab Faiz Abu Sufyan Bilal Masjid Danapur'],
+    ['مکتب فیض ابوسفیان', 'मकतब फैज़ अबू सुफ़यान', 'Maktab Faiz Abu Sufyan'],
+    ['زیر نگرانی: جامعہ اسلامیہ ریاض العلوم انواء | معلم: محمد اختر خان', 'ज़ेरे निगरानी: जामिया इस्लामिया रियाज़ुल उलूम अनवा | मुअल्लिम: मुहम्मद अख्तर खान', 'Zere Nigrani: Jamia Islamia Riyazul Uloom Anwa | Muallim: Mohammad Akhtar Khan'],
+    ['بلال مسجد، داناپور', 'बिलाल मस्जिद, दानापुर', 'Bilal Masjid, Danapur'],
+    ['مہتمم مکتب فیض ابوسفیان', 'मोहतमिम मकतब फैज़ अबू सुफ़यान', 'Mohtamim Maktab Faiz Abu Sufyan'],
+    ['قرآن مجید کی جماعت', 'कुरआन मजीद की जमात', 'Quran Majeed ki Jamaat'],
+    ['پارہ عم کی جماعت', 'पारा अम्म की जमात', 'Para Amma ki Jamaat'],
+    ['نورانی قاعدہ کی جماعت', 'नूरानी कायदा की जमात', 'Noorani Qaida ki Jamaat'],
+    ['کل طالبات (لڑکیاں)', 'कुल तालिबात (लड़कियां)', 'Kul Talibaat (Ladkiyan)'],
+    ['کل طلبہ (لڑکے)', 'कुल तलबा (लड़के)', 'Kul Talaba (Ladke)'],
+    ['کل تعداد', 'कुल तादाद', 'Kul Tadaad'],
+    ['تعداد کل فارغین', 'तादाद कुल फ़ारिग़ीन', 'Tadaad Kul Farigheen'],
+    ['فارغین کی فہرست درج کریں:', 'फ़ारिग़ीन की फ़हरिस्त दर्ज करें:', 'Farigheen ki Fehrist Darj Karein:'],
+    ['کورس (ناظرہ / حفظ)', 'कोर्स (नाज़िरा / हिफ़्ज़)', 'Course (Nazira / Hifz)'],
+    ['طالب علم کا نام', 'तालिब-ए-इल्म का नाम', 'Talib-e-Ilm ka Naam'],
+    ['نام طالب علم', 'नाम तालिब-ए-इल्म', 'Naam Talib-e-Ilm'],
+    ['ابھی کوئی نام شامل نہیں ہے', 'अभी कोई नाम शामिल नहीं है', 'Abhi koi naam shamil nahi hai'],
+    ['کلک ترتیب: ح (حاضر) ← غ (غیر حاضر) ← ل (لیٹ + خودکار وقت) ← ر (رخصت)', 'क्लिक तरतीब: ح (हाज़िर) ← غ (गैर हाज़िर) ← ل (लेट + ख़ुदकार वक़्त) ← ر (रुख़सत)', 'Click Tarteeb: ح (Hazir) ← غ (Ghair Hazir) ← ل (Late + Khudkar Waqt) ← ر (Rukhsat)'],
+    ['گیلری فوٹو سے رپورٹ کارڈ بنائیں', 'गैलरी फोटो से रिपोर्ट कार्ड बनाएं', 'Gallery Photo se Report Card Banayein'],
+    ['گیلری فوٹو سے سندِ فراغت بنائیں', 'गैलरी फोटो से सनद-ए-फ़राग़त बनाएं', 'Gallery Photo se Sanad-e-Faraghat Banayein'],
+    ['گیلری فوٹو سے رزلٹ کارڈ بنائیں', 'गैलरी फोटो से रिज़ल्ट कार्ड बनाएं', 'Gallery Photo se Result Card Banayein'],
+    ['گیلری سے رپورٹ کارڈ کا فوٹو چنیں', 'गैलरी से रिपोर्ट कार्ड का फोटो चुनें', 'Gallery se Report Card ka Photo Chunein'],
+    ['گیلری سے سند کا فوٹو چنیں', 'गैलरी से सनद का फोटो चुनें', 'Gallery se Sanad ka Photo Chunein'],
+    ['گیلری سے رزلٹ کارڈ کا فوٹو چنیں', 'गैलरी से रिज़ल्ट कार्ड का फोटो चुनें', 'Gallery se Result Card ka Photo Chunein'],
+    ['رپورٹ کارڈ ڈاؤن لوڈ / واٹس ایپ پر بھیجیں', 'रिपोर्ट कार्ड डाउनलोड / व्हाट्सएप पर भेजें', 'Report Card Download / WhatsApp par Bhejein'],
+    ['سند ڈاؤن لوڈ / واٹس ایپ پر بھیجیں', 'सनद डाउनलोड / व्हाट्सएप पर भेजें', 'Sanad Download / WhatsApp par Bhejein'],
+    ['رزلٹ کارڈ ڈاؤن لوڈ / واٹس ایپ پر بھیجیں', 'रिज़ल्ट कार्ड डाउनलोड / व्हाट्सएप पर भेजें', 'Result Card Download / WhatsApp par Bhejein'],
+    ['لیٹ آنے والے بچوں کا ٹائم ٹیبل', 'लेट आने वाले बच्चों का टाइम टेबल', 'Late Aane Wale Bachon ka Time Table'],
+    ['مکتب گیلری اور اہم تصاویر / فائلیں', 'मकतब गैलरी और अहम तसावीर / फ़ाइलें', 'Maktab Gallery aur Aham Tasaveer / Files'],
+    ['تصویر یا فائل کا عنوان لکھیں', 'तस्वीर या फ़ाइल का उनवान लिखें', 'Tasveer ya File ka Unwan Likhein'],
+    ['تصویر شامل کریں', 'तस्वीर शामिल करें', 'Tasveer Shamil Karein'],
+    ['تعلیمی کارکردگی و اخلاق:', 'तालीमी कारकर्दगी व अख़लाक़:', 'Taleemi Karkardagi wa Akhlaq:'],
+    ['سندِ فراغت و اعزاز', 'सनद-ए-फ़राग़त व ऐज़ाज़', 'Sanad-e-Faraghat wa Aizaz'],
+    ['تکمیلِ ناظرہ قرآن مجید', 'तक्मील-ए-नाज़िरा कुरआन मजीद', 'Takmeel-e-Nazira Quran Majeed'],
+    ['سالانہ امتحان 2026', 'सालाना इम्तिहान 2026', 'Salana Imtihan 2026'],
+    ['حدیث کی تعداد', 'हदीस की तादाद', 'Hadith ki Tadaad'],
+    ['دعاؤں کی تعداد', 'दुआओं की तादाद', 'Duaon ki Tadaad'],
+    ['کلموں کی تعداد', 'कलमों की तादाद', 'Kalmon ki Tadaad'],
+    ['تعلیم الاسلام کی مقدار', 'तालीमुल इस्लाम की मिक़दार', 'Taleem-ul-Islam ki Miqdar'],
+    ['تعلیم الاسلام', 'तालीमुल इस्लाम', 'Taleem-ul-Islam'],
+    ['حصہ اول مکمل', 'हिस्सा अव्वल मुकम्मल', 'Hissa Awwal Mukammal'],
+    ['تختی نمبر 12 مکمل', 'तख़्ती नंबर 12 मुकम्मल', 'Takhti No. 12 Mukammal'],
+    ['سورۃ النبا تا سورۃ الفجر', 'सूरह नबा ता सूरह फ़ज्र', 'Surah Naba ta Surah Fajr'],
+    ['نورانی قاعدہ', 'नूरानी कायदा', 'Noorani Qaida'],
+    ['پارہ عم', 'पारा अम्म', 'Para Amma'],
+    ['قرآن مجید', 'कुरआन मजीद', 'Quran Majeed'],
+    ['مقدار / تفصیل', 'मिक़दार / तफ़सील', 'Miqdar / Tafseel'],
+    ['حاصل کردہ', 'हासिल कर्दा', 'Hasil Karda'],
+    ['کل میزان:', 'कुल मीज़ान:', 'Kul Meezan:'],
+    ['فیصد (%):', 'फ़ीसद (%):', 'Feesad (%):'],
+    ['درجہ:', 'दर्जा:', 'Darja:'],
+    ['ممتاز (A+)', 'मुमताज़ (A+)', 'Mumtaz (A+)'],
+    ['جید جداً (A)', 'जय्यिद जिद्दन (A)', 'Jayyid Jiddan (A)'],
+    ['جید (B)', 'जय्यिद (B)', 'Jayyid (B)'],
+    ['مقبول (C)', 'मक़बूल (C)', 'Maqbool (C)'],
+    ['محنت کی ضرورت', 'मेहनत की ज़रूरत', 'Mehnat ki Zaroorat'],
+    ['دستخط سرپرست:', 'दस्तखत सरपरस्त:', 'Dastkhat Sarparast:'],
+    ['دستخط معلم:', 'दस्तखत मुअल्लिम:', 'Dastkhat Muallim:'],
+    ['دستخط مہتمم:', 'दस्तखत मोहतमिम:', 'Dastkhat Mohtamim:'],
+    ['مہر مکتب', 'मोहर मकतब', 'Mohar Maktab'],
+    ['کل حاضری:', 'कुल हाज़िरी:', 'Kul Hazri:'],
+    ['غیر حاضری:', 'गैर हाज़िरी:', 'Ghair Hazri:'],
+    ['ایامِ رخصت:', 'अय्याम-ए-रुख़सत:', 'Ayyam-e-Rukhsat:'],
+    ['ماہانہ امتحان:', 'माहाना इम्तिहान:', 'Mahana Imtihan:'],
+    ['رول نمبر:', 'रोल नंबर:', 'Roll Number:'],
+    ['نیا نام جوڑیں', 'नया नाम जोड़ें', 'Naya Naam Jodein'],
+    ['نام درست کریں', 'नाम दुरुस्त करें', 'Naam Durust Karein'],
+    ['نام کٹ کریں', 'नाम कट करें', 'Naam Cut Karein'],
+    ['پرنٹ / PDF', 'प्रिंट / PDF', 'Print / PDF'],
+    ['مکتب سیٹنگ', 'मकतब सेटिंग', 'Maktab Setting'],
+    ['رنگ بدلیں:', 'रंग बदलें:', 'Rang Badlein:'],
+    ['حاضری رجسٹر', 'हाज़िरी रजिस्टर', 'Hazri Register'],
+    ['فوٹو رپورٹ کارڈ', 'फोटो रिपोर्ट कार्ड', 'Photo Report Card'],
+    ['فوٹو سندِ فراغت', 'फोटो सनद-ए-फ़राग़त', 'Photo Sanad-e-Faraghat'],
+    ['فوٹو رزلٹ کارڈ', 'फोटो रिज़ल्ट कार्ड', 'Photo Result Card'],
+    ['لیٹ ٹائم ٹیبل', 'लेट टाइम टेबल', 'Late Time Table'],
+    ['گیلری و فائلیں', 'गैलरी व फ़ाइलें', 'Gallery wa Files'],
+    ['لیٹ ٹائم', 'लेट टाइम', 'Late Time'],
+    ['محفوظ کریں', 'महफ़ूज़ करें', 'Mahfooz Karein'],
+    ['آمد کا وقت', 'आमद का वक़्त', 'Aamad ka Waqt'],
+    ['غیر حاضر', 'गैर हाज़िर', 'Ghair Hazir'],
+    ['حاضر', 'हाज़िर', 'Hazir'],
+    ['رخصت', 'रुख़सत', 'Rukhsat'],
+    ['چھٹی', 'छुट्टी', 'Chutti'],
+    ['تعطیلات', 'तातीलात', 'Tateelat'],
+    ['ہفتہ چھٹی', 'हफ़्ता छुट्टी', 'Hafta Chutti'],
+    ['جمعہ چھٹی', 'जुमा छुट्टी', 'Juma Chutti'],
+    ['اتوار چھٹی', 'इतवार छुट्टी', 'Itwar Chutti'],
+    ['ہجری', 'हिजरी', 'Hijri'],
+    ['آج', 'आज', 'Aaj'],
+    ['محرم الحرام', 'मुहर्रम उल हराम', 'Muharram-ul-Haram'],
+    ['صفر المظفر', 'सफ़र उल मुज़फ़्फ़र', 'Safar-ul-Muzaffar'],
+    ['ربیع الاول', 'रबी उल अव्वल', 'Rabi-ul-Awwal'],
+    ['ربیع الثانی', 'रबी उस सानी', 'Rabi-us-Sani'],
+    ['جمادی الاولیٰ', 'जुमादा अल-ऊला', 'Jumada-ul-Ula'],
+    ['جمادی الاخریٰ', 'जुमादा अल-आख़िरा', 'Jumada-ul-Akhira'],
+    ['رجب المرجب', 'रजब उल मुरज्जब', 'Rajab-ul-Murajjab'],
+    ['شعبان المعظم', 'शाबान उल मुअज़्ज़म', 'Shaban-ul-Muazzam'],
+    ['رمضان المبارک', 'रमज़ान उल मुबारक', 'Ramadan-ul-Mubarak'],
+    ['شوال المکرم', 'शव्वाल उल मुकर्रम', 'Shawwal-ul-Mukarram'],
+    ['ذوالقعدہ', 'ज़ुल क़ादा', 'Zil-Qadah'],
+    ['ذوالحجہ', 'ज़ुल हिज्जा', 'Zil-Hijjah'],
+    ['جنوری', 'जनवरी', 'January'], ['فروری', 'फ़रवरी', 'February'], ['مارچ', 'मार्च', 'March'],
+    ['اپریل', 'अप्रैल', 'April'], ['مئی', 'मई', 'May'], ['جون', 'जून', 'June'],
+    ['جولائی', 'जुलाई', 'July'], ['اگست', 'अगस्त', 'August'], ['ستمبر', 'सितंबर', 'September'],
+    ['اکتوبر', 'अक्टूबर', 'October'], ['نومبر', 'नवंबर', 'November'], ['دسمبر', 'दिसंबर', 'December'],
+    ['اتوار', 'इतवार', 'Itwar'], ['پیر', 'पीर', 'Peer'], ['منگل', 'मंगल', 'Mangal'],
+    ['بدھ', 'बुध', 'Budh'], ['جمعرات', 'जुमेरात', 'Jumerat'], ['جمعہ', 'जुमा', 'Juma'], ['ہفتہ', 'हफ़्ता', 'Hafta'],
+    ['صبح', 'सुबह', 'Subah'], ['شام', 'शाम', 'Shaam'],
+    ['اوپر', 'ऊपर', 'Upar'], ['نیچے', 'नीचे', 'Neeche'], ['بڑا', 'बड़ा', 'Bada'], ['چھوٹا', 'छोटा', 'Chota'],
+    ['عنوان', 'उनवान', 'Unwan'], ['مضمون', 'मज़मून', 'Mazmoon'], ['کل', 'कुल', 'Kul'],
+    ['نام:', 'नाम:', 'Naam:'], ['نام', 'नाम', 'Naam'], ['تاریخ:', 'तारीख़:', 'Tareekh:'], ['تاریخ', 'तारीख़', 'Tareekh'],
+    ['وقت', 'वक़्त', 'Waqt'], ['کورس', 'कोर्स', 'Course'], ['سال', 'साल', 'Saal'], ['نمبر', 'नंबर', 'Number'],
+    ['حذف', 'हज़्फ़', 'Hazf'], ['شامل', 'शामिल', 'Shamil'],
+    ['ہوم', 'होम', 'Home'], ['حاضری', 'हाज़िरी', 'Hazri'], ['رپورٹ', 'रिपोर्ट', 'Report'],
+    ['سند', 'सनद', 'Sanad'], ['رزلٹ', 'रिज़ल्ट', 'Result'], ['بیک اپ', 'बैकअप', 'Backup'], ['بحال', 'बहाल', 'Bahaal']
+  ];
+
+  const H_CH = {'ا':'अ','آ':'आ','أ':'अ','إ':'इ','ب':'ब','پ':'प','ت':'त','ٹ':'ट','ث':'स','ج':'ज','چ':'च','ح':'ह','خ':'ख़','د':'द','ڈ':'ड','ذ':'ज़','ر':'र','ڑ':'ड़','ز':'ज़','ژ':'झ़','س':'स','ش':'श','ص':'स','ض':'ज़','ط':'त','ظ':'ज़','ع':'अ','غ':'ग़','ف':'फ़','ق':'क़','ک':'क','گ':'ग','ل':'ल','م':'म','ن':'न','ں':'ं','و':'व','ہ':'ह','ھ':'ह','ء':'','ی':'य','ے':'े','ئ':'ई','ۃ':'ह','َ':'','ِ':'ि','ُ':'ु','ً':'ं','ّ':'','ْ':'','ٰ':'ा'};
+  const E_CH = {'ا':'a','آ':'aa','أ':'a','إ':'i','ب':'b','پ':'p','ت':'t','ٹ':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ڈ':'d','ذ':'z','ر':'r','ڑ':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ک':'k','گ':'g','ل':'l','م':'m','ن':'n','ں':'n','و':'o','ہ':'h','ھ':'h','ء':'','ی':'i','ے':'e','ئ':'i','ۃ':'h','َ':'a','ِ':'i','ُ':'u','ً':'an','ّ':'','ْ':'','ٰ':'a'};
+
+  function scriptTransliterate(word, lang) {
+    if (!/[\u0600-\u06FF]/.test(word)) return word;
+    if (lang === 'hi') {
+      let s = word.replace(/بن/g,'बिन').replace(/بنت/g,'बिन्त').replace(/محمد/g,'मुहम्मद').replace(/عبدال/g,'अब्दुल ').replace(/ال/g,'अल');
+      let o = '';
+      for (let i = 0; i < s.length; i++) {
+        const c = s[i];
+        if (i === 0 && c === 'ا') o += 'अ';
+        else if (c === 'ا') o += 'ा';
+        else if (c === 'ی' && i > 0) o += 'ी';
+        else if (c === 'و' && i > 0) o += 'ू';
+        else o += (H_CH[c] !== undefined ? H_CH[c] : c);
+      }
+      return o;
+    } else {
+      let s = word.replace(/بن/g,'Bin').replace(/بنت/g,'Bint').replace(/محمد/g,'Mohammad').replace(/عبدال/g,'Abdul ').replace(/ال/g,'Al-');
+      let o = '';
+      for (let i = 0; i < s.length; i++) o += (E_CH[s[i]] !== undefined ? E_CH[s[i]] : s[i]);
+      return o.charAt(0).toUpperCase() + o.slice(1);
+    }
+  }
+
+  function translateToUrduScript(str, lang) {
+    if (!str || lang === 'ur') return str;
+    const col = (lang === 'hi') ? 1 : 2;
+    let res = str;
+    DICT_URDU_SCRIPT.forEach(pair => {
+      if (res.includes(pair[0])) res = res.split(pair[0]).join(pair[col]);
+    });
+    if (/[\u0600-\u06FF]/.test(res)) {
+      res = res.split(/(\s+)/).map(p => /[\u0600-\u06FF]/.test(p) ? scriptTransliterate(p, lang) : p).join('');
+    }
+    return res;
+  }
+
+  let activeScript = localStorage.getItem('mk_selected_lang') || 'ur';
+
+  function applyScriptNow(lang) {
+    if (lang === 'ur') return;
+    document.documentElement.dir = 'ltr';
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let nd;
+    while ((nd = w.nextNode())) {
+      const p = nd.parentElement;
+      if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.classList.contains('slot')) continue;
+      if (nd.nodeValue && nd.nodeValue.trim()) {
+        const nv = translateToUrduScript(nd.nodeValue, lang);
+        if (nv !== nd.nodeValue) nd.nodeValue = nv;
+      }
+    }
+    document.querySelectorAll('input, textarea').forEach(el => {
+      if (el.placeholder) el.placeholder = translateToUrduScript(el.placeholder, lang);
+      if (el.type !== 'number' && el.type !== 'date' && el.type !== 'time' && el.type !== 'file' && el.type !== 'color' && el.value) {
+        el.value = translateToUrduScript(el.value, lang);
+      }
+    });
+    document.querySelectorAll('select option').forEach(op => {
+      op.textContent = translateToUrduScript(op.textContent, lang);
+    });
+  }
+
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button, .t-pill');
+    if (!btn) return;
+    const txt = btn.textContent.trim();
+    if (txt === 'اردو') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      localStorage.setItem('mk_selected_lang', 'ur');
+      location.reload();
+    } else if (txt === 'हिन्दी') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (activeScript === 'en') { localStorage.setItem('mk_selected_lang', 'hi'); location.reload(); return; }
+      activeScript = 'hi';
+      localStorage.setItem('mk_selected_lang', 'hi');
+      applyScriptNow('hi');
+    } else if (txt === 'English') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (activeScript === 'hi') { localStorage.setItem('mk_selected_lang', 'en'); location.reload(); return; }
+      activeScript = 'en';
+      localStorage.setItem('mk_selected_lang', 'en');
+      applyScriptNow('en');
+    }
+  }, true);
+
+  /* جدول یا رزلٹ اپڈیٹ ہونے پر بھی منتخب رسم الخط برقرار رکھنا */
+  const obs = new MutationObserver(() => {
+    if (activeScript !== 'ur') applyScriptNow(activeScript);
+  });
+  const tbl = document.getElementById('attTable');
+  if (tbl) obs.observe(tbl, { childList: true });
+
+  if (activeScript !== 'ur') {
+    setTimeout(() => applyScriptNow(activeScript), 250);
+  }
+})();
+</script>
