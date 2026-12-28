@@ -2279,3 +2279,80 @@ setInterval(function() {
   setTimeout(updateHijriBarAndTable, 300);
 })();
 </script>
+<style>
+  /* آج کی تاریخ کے ہیڈر اور خانوں کو سنہری چمکدار رنگ میں سب سے الگ نمایاں کرنا */
+  .reg-tbl th.today-col-hdr {
+    background: linear-gradient(180deg, #ffd700, #b8860b) !important;
+    color: #08381f !important;
+    border-left: 3px solid #08381f !important;
+    border-right: 3px solid #08381f !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.9), inset 0 2px 4px #ffffff !important;
+  }
+  .reg-tbl td.today-col-cell {
+    background: linear-gradient(180deg, #fffdf0, #f7e8b4) !important;
+    border-left: 3px solid #d4af37 !important;
+    border-right: 3px solid #d4af37 !important;
+    box-shadow: inset 0 0 8px rgba(212, 175, 55, 0.35) !important;
+  }
+</style>
+
+<script>
+(function highlightTodayColumn() {
+  function markToday() {
+    const tbl = document.getElementById('attTable');
+    if (!tbl) return;
+
+    const now = new Date();
+    const tDay = now.getDate();
+    const tMonth = now.getMonth();
+    const tYear = now.getFullYear();
+
+    const mSel = document.getElementById('selMonth');
+    const ySel = document.getElementById('selYear');
+    if (!mSel || !ySel) return;
+
+    const selM = Number(mSel.value);
+    const selY = Number(ySel.value);
+
+    tbl.querySelectorAll('.today-col-hdr').forEach(el => el.classList.remove('today-col-hdr'));
+    tbl.querySelectorAll('.today-col-cell').forEach(el => el.classList.remove('today-col-cell'));
+
+    if (selM !== tMonth || selY !== tYear) return;
+
+    let todayIdx = -1;
+    const ths = tbl.querySelectorAll('thead th');
+    ths.forEach((th, idx) => {
+      if (idx === 0) return;
+      const lines = th.innerHTML.split('<br>');
+      if (lines.length >= 2 && parseInt(lines[1], 10) === tDay) {
+        todayIdx = idx;
+        th.classList.add('today-col-hdr');
+        if (!th.innerHTML.includes('آج')) {
+          th.innerHTML += '<br><span style="background:#08381f;color:#fce38a;padding:1px 4px;border-radius:5px;font-size:9px;">آج</span>';
+        }
+      }
+    });
+
+    if (todayIdx > 0) {
+      tbl.querySelectorAll('tbody tr').forEach(tr => {
+        const td = tr.children[todayIdx];
+        if (td) td.classList.add('today-col-cell');
+      });
+
+      const frame = tbl.closest('.table-frame');
+      const targetTh = ths[todayIdx];
+      if (frame && targetTh) {
+        setTimeout(() => {
+          targetTh.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }, 200);
+      }
+    }
+  }
+
+  /* صفحہ کھلنے، مہینہ بدلنے یا حاضری لگانے پر آج کی تاریخ کو ہمیشہ نمایاں رکھنا */
+  const obs = new MutationObserver(markToday);
+  const tblEl = document.getElementById('attTable');
+  if (tblEl) obs.observe(tblEl, { childList: true });
+  setTimeout(markToday, 300);
+})();
+</script>
