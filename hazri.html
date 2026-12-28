@@ -2580,3 +2580,30 @@ setInterval(function() {
   }
 })();
 </script>
+<script>
+(function protectLangButtons() {
+  function restoreLangLabels() {
+    document.querySelectorAll('.ctrl-top-row .t-pill, .ctrl-top-row button').forEach(function(btn) {
+      const oc = btn.getAttribute('onclick') || '';
+      const tx = btn.textContent.trim();
+      if (oc.indexOf("'ur'") !== -1 || tx === 'उर्दू' || tx === 'Ardo' || tx === 'Urdu') {
+        btn.textContent = 'اردو';
+        btn.onclick = function(e) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          localStorage.setItem('mk_selected_lang', 'ur');
+          localStorage.setItem('mk_lang', 'ur');
+          location.reload();
+        };
+      } else if (oc.indexOf("'hi'") !== -1 || tx === 'हिन्दी') {
+        btn.textContent = 'हिन्दी';
+      } else if (oc.indexOf("'en'") !== -1 || tx === 'English') {
+        btn.textContent = 'English';
+      }
+    });
+  }
+
+  setInterval(restoreLangLabels, 200);
+  restoreLangLabels();
+})();
+</script>
