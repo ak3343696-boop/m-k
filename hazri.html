@@ -3398,3 +3398,113 @@ setInterval(function() {
   setTimeout(function() { refreshMudHijriDirect(0); }, 350);
 })();
 </script>
+<script>
+(function universalHijriFix() {
+  const HIJ_NAMES = ['محرم الحرام','صفر المظفر','ربیع الاول','ربیع الثانی','جمادی الاولیٰ','جمادی الاخریٰ','رجب المرجب','شعبان المعظم','رمضان المبارک','شوال المکرم','ذوالقعدہ','ذوالحجہ'];
+
+  function calcHijriParts(dateObj) {
+    try {
+      const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(dateObj);
+      return {
+        d: Number(parts.find(x => x.type === 'day').value),
+        m: Number(parts.find(x => x.type === 'month').value) - 1,
+        y: parts.find(x => x.type === 'year').value
+      };
+    } catch (e) {
+      return { d: dateObj.getDate(), m: 5, y: '1448' };
+    }
+  }
+
+  /* 1. طلبہ حاضری رجسٹر کی ہجری تاریخ اپڈیٹ کرنا */
+  function updateMainHijri(step) {
+    let off = Number(localStorage.getItem('mk_hijri_off')) || 0;
+    off += step;
+    localStorage.setItem('mk_hijri_off', off);
+
+    const mSel = document.getElementById('selMonth');
+    const ySel = document.getElementById('selYear');
+    const m = mSel ? Number(mSel.value) : new Date().getMonth();
+    const y = ySel ? Number(ySel.value) : new Date().getFullYear();
+
+    const hTitle = document.getElementById('hijriText') || document.querySelector('#tabHazri .hijri-bar div');
+    if (hTitle) {
+      const p1 = calcHijriParts(new Date(y, m, 1 + off));
+      const p2 = calcHijriParts(new Date(y, m, 28 + off));
+      const m1 = HIJ_NAMES[p1.m] || '';
+      const m2 = HIJ_NAMES[p2.m] || '';
+      hTitle.textContent = (m1 === m2) ? `🌙 ${m1} ${p2.y}ھ` : `🌙 ${m1} / ${m2} ${p2.y}ھ`;
+    }
+
+    document.querySelectorAll('#attTable thead th').forEach((th, idx) => {
+      if (idx === 0) return;
+      const lines = th.innerHTML.split('<br>');
+      if (lines.length >= 2 && !isNaN(parseInt(lines[1], 10))) {
+        const dayNum = parseInt(lines[1], 10);
+        const hd = calcHijriParts(new Date(y, m, dayNum + off)).d;
+        if (lines.length >= 3 && !lines[2].includes('<span')) {
+          lines[2] = String(hd);
+        } else {
+          lines.splice(2, 0, String(hd));
+        }
+        th.innerHTML = lines.join('<br>');
+      }
+    });
+  }
+
+  /* 2. مدرسین حاضری فارم کی ہجری تاریخ اپڈیٹ کرنا */
+  function updateMudHijri(step) {
+    let shift = Number(localStorage.getItem('mk_mud_h_shift')) || 0;
+    shift += step;
+    localStorage.setItem('mk_mud_h_shift', shift);
+
+    const mSel = document.getElementById('mudMonth');
+    const ySel = document.getElementById('mudYear');
+    const m = mSel ? Number(mSel.value) : new Date().getMonth();
+    const y = ySel ? Number(ySel.value) : new Date().getFullYear();
+
+    const banner = document.getElementById('mudHijriBanner');
+    if (banner) {
+      const p1 = calcHijriParts(new Date(y, m, 1 + shift));
+      const p2 = calcHijriParts(new Date(y, m, 28 + shift));
+      const m1 = HIJ_NAMES[p1.m] || '';
+      const m2 = HIJ_NAMES[p2.m] || '';
+      banner.textContent = (m1 === m2) ? `🌙 ${m1} ${p2.y}ھ` : `🌙 ${m1} / ${m2} ${p2.y}ھ`;
+    }
+
+    const daysInM = new Date(y, m + 1, 0).getDate();
+    document.querySelectorAll('#mudTableBody tr').forEach((tr, idx) => {
+      const d = idx + 1;
+      if (d > daysInM) return;
+      if (tr.children[1]) {
+        tr.children[1].textContent = calcHijriParts(new Date(y, m, d + shift)).d;
+      }
+    });
+  }
+
+  /* 3. تمام -1 اور +1 ہجری یا چاند کے بٹنوں پر براہِ راست کلک سننا */
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button, .h-adj, .mk-sp-btn');
+    if (!btn) return;
+    const txt = btn.textContent.replace(/\s+/g, ' ').trim();
+    const oc = btn.getAttribute('onclick') || '';
+
+    const isMinus = txt.includes('-1') || txt.includes('1-') || oc.includes('-1');
+    const isPlus  = txt.includes('+1') || txt.includes('1+') || oc.includes('(1)') || oc.includes('+1');
+    const isHijriBtn = txt.includes('ہجری') || txt.includes('چاند') || txt.includes('Hijri') || txt.includes('हिजरी') || btn.classList.contains('h-adj') || oc.includes('Hijri') || oc.includes('Chand');
+
+    if (isHijriBtn && (isMinus || isPlus)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const step = isMinus ? -1 : 1;
+      if (btn.closest('#tabMudarrisin') || oc.includes('Mud')) {
+        updateMudHijri(step);
+      } else {
+        updateMainHijri(step);
+        updateMudHijri(step);
+      }
+    }
+  }, true);
+
+  setTimeout(() => { updateMainHijri(0); updateMudHijri(0); }, 400);
+})();
+</script>
