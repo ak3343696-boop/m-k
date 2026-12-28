@@ -3614,3 +3614,59 @@ setInterval(function() {
   setTimeout(function() { window.runDirectHijriStep(0); }, 400);
 })();
 </script>
+<style>
+  @media print {
+    body.printing-mudarrisin * {
+      visibility: hidden !important;
+    }
+    body.printing-mudarrisin #mudPrintArea,
+    body.printing-mudarrisin #mudPrintArea * {
+      visibility: visible !important;
+    }
+    body.printing-mudarrisin #mudPrintArea {
+      position: fixed !important;
+      left: 0 !important;
+      top: 0 !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 8px !important;
+      border: 2px solid #000 !important;
+      box-shadow: none !important;
+      background: #fff !important;
+      z-index: 99999999 !important;
+    }
+    body.printing-mudarrisin .mud-main-split {
+      display: grid !important;
+      grid-template-columns: 1.45fr 1fr !important;
+      gap: 8px !important;
+    }
+  }
+</style>
+
+<script>
+(function addMudarrisinPrintButton() {
+  window.printMudarrisinFormNow = function() {
+    document.body.classList.add('printing-mudarrisin');
+    setTimeout(function() {
+      window.print();
+      setTimeout(function() {
+        document.body.classList.remove('printing-mudarrisin');
+      }, 1000);
+    }, 150);
+  };
+
+  setInterval(function() {
+    const printArea = document.getElementById('mudPrintArea');
+    if (printArea && !document.getElementById('btnPrintMudDirect')) {
+      const btn = document.createElement('button');
+      btn.id = 'btnPrintMudDirect';
+      btn.type = 'button';
+      btn.className = 'btn-green';
+      btn.style.cssText = 'width:100%;margin-bottom:8px;padding:9px;font-size:13px;background:linear-gradient(180deg,#16794a,#08381f);border:2px solid #f6e08b;';
+      btn.textContent = '🖨️ معلم حاضری فارم پرنٹ کریں (A4 / PDF)';
+      btn.onclick = window.printMudarrisinFormNow;
+      printArea.parentNode.insertBefore(btn, printArea);
+    }
+  }, 400);
+})();
+</script>
