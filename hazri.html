@@ -3335,3 +3335,66 @@ setInterval(function() {
   }, 150);
 })();
 </script>
+<script>
+(function fixMudarrisinHijriButtons() {
+  const HIJ_M_LIST = ['محرم الحرام','صفر المظفر','ربیع الاول','ربیع الثانی','جمادی الاولیٰ','جمادی الاخریٰ','رجب المرجب','شعبان المعظم','رمضان المبارک','شوال المکرم','ذوالقعدہ','ذوالحجہ'];
+
+  function refreshMudHijriDirect(step) {
+    let shift = Number(localStorage.getItem('mk_mud_h_shift')) || 0;
+    shift += step;
+    localStorage.setItem('mk_mud_h_shift', shift);
+
+    const mSel = document.getElementById('mudMonth');
+    const ySel = document.getElementById('mudYear');
+    const m = mSel ? Number(mSel.value) : 11;
+    const y = ySel ? Number(ySel.value) : 2026;
+
+    /* 1. اوپر بینر کی ہجری تاریخ اپڈیٹ کرنا */
+    const banner = document.getElementById('mudHijriBanner');
+    if (banner) {
+      try {
+        const p1 = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { month: 'numeric', year: 'numeric' }).formatToParts(new Date(y, m, 1 + shift));
+        const p2 = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { month: 'numeric', year: 'numeric' }).formatToParts(new Date(y, m, 28 + shift));
+        const m1 = HIJ_M_LIST[Number(p1.find(x => x.type === 'month').value) - 1];
+        const m2 = HIJ_M_LIST[Number(p2.find(x => x.type === 'month').value) - 1];
+        const hy = p2.find(x => x.type === 'year').value;
+        banner.textContent = (m1 === m2) ? `🌙 ${m1} ${hy}ھ` : `🌙 ${m1} / ${m2} ${hy}ھ`;
+      } catch (e) {}
+    }
+
+    /* 2. جدول کے دوسرے کالم (ہجری تاریخ) کی تمام 1 تا 31 تاریخیں فوراً بدلنا */
+    const daysInM = new Date(y, m + 1, 0).getDate();
+    document.querySelectorAll('#mudTableBody tr').forEach(function(tr, idx) {
+      const d = idx + 1;
+      if (d > daysInM) return;
+      const hCell = tr.children[1];
+      if (hCell) {
+        try {
+          const hd = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric' }).formatToParts(new Date(y, m, d + shift)).find(x => x.type === 'day').value;
+          hCell.textContent = hd;
+        } catch (e) {}
+      }
+    });
+  }
+
+  /* 3. مدرسین فارم کے -1 اور +1 ہجری بٹنوں پر براہِ راست کلک جوڑنا */
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const oc = btn.getAttribute('onclick') || '';
+    const tx = btn.textContent.replace(/\s+/g, ' ').trim();
+
+    if (oc.indexOf('adjMudHijri(-1)') !== -1 || (btn.closest('#tabMudarrisin') && tx.indexOf('-1') !== -1 && tx.indexOf('ہجری') !== -1)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      refreshMudHijriDirect(-1);
+    } else if (oc.indexOf('adjMudHijri(1)') !== -1 || (btn.closest('#tabMudarrisin') && tx.indexOf('+1') !== -1 && tx.indexOf('ہجری') !== -1)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      refreshMudHijriDirect(1);
+    }
+  }, true);
+
+  setTimeout(function() { refreshMudHijriDirect(0); }, 350);
+})();
+</script>
