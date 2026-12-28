@@ -3310,3 +3310,28 @@ setInterval(function() {
   }, 200);
 })();
 </script>
+<script>
+(function fixEveryBrokenSigIconNow() {
+  function makeBlueTughraSvg(name) {
+    const label = (name && name.trim()) ? name.trim() : 'محمد اختر خان';
+    return '<svg viewBox="0 0 240 165" style="height:28px;width:auto;display:inline-block;vertical-align:middle;pointer-events:none;">' +
+      '<path d="M108,8 L108,86 M120,4 L120,84 M132,10 L132,86" fill="none" stroke="#082567" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M108,44 C48,30 22,78 72,102 C106,116 142,100 158,80" fill="none" stroke="#082567" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<path d="M108,56 C66,46 48,76 82,92 C106,102 130,90 144,76" fill="none" stroke="#082567" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M120,58 C154,58 172,96 226,104" fill="none" stroke="#082567" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<path d="M132,66 C162,66 178,104 232,112" fill="none" stroke="#082567" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<path d="M108,32 C122,42 136,54 146,72 M120,28 C134,38 148,50 158,68" fill="none" stroke="#082567" stroke-width="3" stroke-linecap="round"/>' +
+      '<text x="118" y="148" font-family="Noto Nastaliq Urdu, serif" font-size="28" font-weight="bold" fill="#082567" text-anchor="middle">' + label + '</text>' +
+    '</svg>';
+  }
+
+  setInterval(function() {
+    const tName = localStorage.getItem('mk_mud_teacher_sign_name') || 'محمد اختر خان';
+    const svgHtml = makeBlueTughraSvg(tName);
+    document.querySelectorAll('#mudTableBody img').forEach(function(im) {
+      const box = im.parentElement;
+      if (box) box.innerHTML = svgHtml;
+    });
+  }, 150);
+})();
+</script>
