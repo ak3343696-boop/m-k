@@ -3508,3 +3508,109 @@ setInterval(function() {
   setTimeout(() => { updateMainHijri(0); updateMudHijri(0); }, 400);
 })();
 </script>
+<script>
+(function directHijriEngine() {
+  const HIJ_M = ['محرم الحرام','صفر المظفر','ربیع الاول','ربیع الثانی','جمادی الاولیٰ','جمادی الاخریٰ','رجب المرجب','شعبان المعظم','رمضان المبارک','شوال المکرم','ذوالقعدہ','ذوالحجہ'];
+
+  /* ہر موبائل پر 100% چلنے والا خالص حسابی ہجری فارمولا */
+  function gregorianToHijri(gYear, gMonth, gDay, offsetDays) {
+    const dt = new Date(gYear, gMonth, gDay + offsetDays);
+    let d = dt.getDate(), m = dt.getMonth() + 1, y = dt.getFullYear();
+    if (m < 3) { y -= 1; m += 12; }
+    const a = Math.floor(y / 100);
+    const b = 2 - a + Math.floor(a / 4);
+    const jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + b - 1524;
+    let l = jd - 1948440 + 10632;
+    const n = Math.floor((l - 1) / 10631);
+    l = l - 10631 * n + 354;
+    const j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719)) + (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
+    l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50)) - (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
+    const hMonth = Math.floor((24 * l) / 709);
+    const hDay = l - Math.floor((709 * hMonth) / 24);
+    const hYear = 30 * n + j - 30;
+    return { day: hDay, month: hMonth - 1, year: hYear };
+  }
+
+  window.runDirectHijriStep = function(step) {
+    let off = Number(localStorage.getItem('mk_hijri_off')) || 0;
+    off += step;
+    localStorage.setItem('mk_hijri_off', off);
+    localStorage.setItem('mk_mud_h_shift', off);
+
+    /* 1. طلبہ حاضری رجسٹر اپڈیٹ کرنا */
+    const m1Sel = document.getElementById('selMonth');
+    const y1Sel = document.getElementById('selYear');
+    const m1 = m1Sel ? Number(m1Sel.value) : new Date().getMonth();
+    const y1 = y1Sel ? Number(y1Sel.value) : new Date().getFullYear();
+
+    const h1Start = gregorianToHijri(y1, m1, 1, off);
+    const h1End   = gregorianToHijri(y1, m1, 28, off);
+    const hTitle = document.getElementById('hijriText') || document.querySelector('#tabHazri .hijri-bar div');
+    if (hTitle) {
+      const mn1 = HIJ_M[h1Start.month] || '';
+      const mn2 = HIJ_M[h1End.month] || '';
+      hTitle.textContent = (mn1 === mn2) ? `🌙 ${mn1} ${h1End.year}ھ` : `🌙 ${mn1} / ${mn2} ${h1End.year}ھ`;
+    }
+
+    document.querySelectorAll('#attTable thead th').forEach((th, idx) => {
+      if (idx === 0) return;
+      const parts = th.innerHTML.split('<br>');
+      const dNum = parseInt(parts[1], 10);
+      if (!isNaN(dNum)) {
+        const hd = gregorianToHijri(y1, m1, dNum, off).day;
+        if (parts.length >= 3 && !parts[2].includes('<span')) {
+          parts[2] = `<span style="color:#fae79c;">${hd}</span>`;
+        } else {
+          parts.splice(2, 0, `<span style="color:#fae79c;">${hd}</span>`);
+        }
+        th.innerHTML = parts.join('<br>');
+      }
+    });
+
+    /* 2. مدرسین حاضری فارم اپڈیٹ کرنا */
+    const m2Sel = document.getElementById('mudMonth');
+    const y2Sel = document.getElementById('mudYear');
+    const m2 = m2Sel ? Number(m2Sel.value) : new Date().getMonth();
+    const y2 = y2Sel ? Number(y2Sel.value) : new Date().getFullYear();
+
+    const h2Start = gregorianToHijri(y2, m2, 1, off);
+    const h2End   = gregorianToHijri(y2, m2, 28, off);
+    const banner = document.getElementById('mudHijriBanner');
+    if (banner) {
+      const mn1 = HIJ_M[h2Start.month] || '';
+      const mn2 = HIJ_M[h2End.month] || '';
+      banner.textContent = (mn1 === mn2) ? `🌙 ${mn1} ${h2End.year}ھ` : `🌙 ${mn1} / ${mn2} ${h2End.year}ھ`;
+    }
+
+    const daysInM2 = new Date(y2, m2 + 1, 0).getDate();
+    document.querySelectorAll('#mudTableBody tr').forEach((tr, idx) => {
+      const d = idx + 1;
+      if (d <= daysInM2 && tr.children[1]) {
+        tr.children[1].textContent = gregorianToHijri(y2, m2, d, off).day;
+      }
+    });
+  };
+
+  /* ہر ہجری / چاند بٹن پر براہِ راست کلک باندھنا */
+  setInterval(function() {
+    document.querySelectorAll('button').forEach(function(b) {
+      if (b.getAttribute('data-hijri-wired')) return;
+      const t = b.textContent.replace(/\s+/g, ' ').trim();
+      const oc = b.getAttribute('onclick') || '';
+      if ((t.includes('ہجری') || t.includes('چاند') || b.classList.contains('h-adj') || oc.includes('Hijri') || oc.includes('Chand')) &&
+          (t.includes('-1') || t.includes('1-') || t.includes('+1') || t.includes('1+') || oc.includes('-1') || oc.includes('1)'))) {
+        const step = (t.includes('-1') || t.includes('1-') || oc.includes('-1')) ? -1 : 1;
+        b.setAttribute('data-hijri-wired', '1');
+        b.removeAttribute('onclick');
+        b.addEventListener('click', function(ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          window.runDirectHijriStep(step);
+        });
+      }
+    });
+  }, 300);
+
+  setTimeout(function() { window.runDirectHijriStep(0); }, 400);
+})();
+</script>
