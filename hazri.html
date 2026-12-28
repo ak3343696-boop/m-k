@@ -2607,3 +2607,252 @@ setInterval(function() {
   restoreLangLabels();
 })();
 </script>
+<style>
+  .mud-sheet {
+    background: #ffffff;
+    border: 2.5px solid #222;
+    border-radius: 12px;
+    padding: 12px 10px;
+    color: #111;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+  }
+  .mud-hdr { text-align: center; border-bottom: 2px solid #222; padding-bottom: 6px; margin-bottom: 8px; }
+  .mud-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; font-size: 11px; font-weight: bold; margin-bottom: 8px; border-bottom: 1.5px solid #444; padding-bottom: 8px; }
+  .mud-line-inp { border: none; border-bottom: 1px dotted #333; background: transparent; font-family: inherit; font-size: 11px; font-weight: bold; color: #08381f; width: 65%; padding: 1px 3px; }
+  .mud-main-split { display: grid; grid-template-columns: 1.45fr 1fr; gap: 8px; align-items: start; }
+  @media (max-width: 420px) { .mud-main-split { grid-template-columns: 1fr; } }
+  .mud-tbl { width: 100%; border-collapse: collapse; font-size: 10px; }
+  .mud-tbl th { background: #e6e6e6; color: #111; border: 1px solid #333; padding: 4px 2px; font-weight: bold; }
+  .mud-tbl td { border: 1px solid #444; padding: 2px 1px; text-align: center; font-weight: bold; }
+  .mud-tbl td input { width: 100%; border: none; background: transparent; text-align: center; font-size: 10px; font-family: inherit; font-weight: bold; color: #08381f; padding: 2px 0; }
+  .mud-fri-row { background: #ffe8ea !important; color: #a71d2a; }
+  .mud-side-box { border: 1.5px solid #333; border-radius: 8px; padding: 7px; background: #fcfcfc; font-size: 10.5px; margin-bottom: 7px; }
+  .mud-side-title { background: #222; color: #fff; text-align: center; padding: 3px; border-radius: 5px; font-weight: bold; font-size: 11px; margin-bottom: 6px; }
+  .mud-info-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-weight: bold; }
+  .mud-info-row input { width: 55%; border: none; border-bottom: 1px dotted #333; background: transparent; font-family: inherit; font-size: 10.5px; font-weight: bold; color: #08381f; text-align: right; }
+  @media print {
+    body * { visibility: hidden; }
+    #mudPrintArea, #mudPrintArea * { visibility: visible; }
+    #mudPrintArea { position: absolute; left: 0; top: 0; width: 100%; border: none !important; box-shadow: none !important; }
+  }
+</style>
+
+<div id="tabMudarrisin" class="tab-view">
+  <div class="panel">
+    <div class="sec-title">👨‍🏫 حاضری فارم برائے مدرسین (مع ہجری تاریخ)</div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:space-between;margin-bottom:8px;">
+      <select id="mudMonth" class="sel-box" onchange="buildMudTable()">
+        <option value="0">جنوری</option><option value="1">فروری</option><option value="2">مارچ</option>
+        <option value="3">اپریل</option><option value="4">مئی</option><option value="5">جون</option>
+        <option value="6">جولائی</option><option value="7">اگست</option><option value="8">ستمبر</option>
+        <option value="9">اکتوبر</option><option value="10">نومبر</option><option value="11" selected>دسمبر</option>
+      </select>
+      <select id="mudYear" class="sel-box" onchange="buildMudTable()">
+        <option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option>
+      </select>
+      <button type="button" class="h-adj" onclick="adjMudHijri(-1)">🌙 -1 ہجری</button>
+      <button type="button" class="h-adj" onclick="adjMudHijri(1)">🌙 +1 ہجری</button>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:8px;">
+      <button type="button" class="btn-green" style="flex:1;padding:7px;" onclick="window.print()">🖨️ A4 پرنٹ / PDF</button>
+      <button type="button" class="upload-gold-btn" style="flex:1;margin:0;padding:7px;" onclick="exportMudImg()">📲 تصویر ڈاؤن لوڈ</button>
+    </div>
+
+    <div id="mudPrintArea" class="mud-sheet">
+      <div class="mud-hdr">
+        <div style="font-size:13.5px;font-weight:bold;">شعبہ مکاتب جامعہ اسلامیہ اشاعت العلوم اکل کوا، ضلع نندوربار، مہاراشٹر</div>
+        <div style="font-size:12px;font-weight:bold;margin-top:2px;">حاضری فارم برائے مدرسین</div>
+        <div id="mudHijriBanner" style="font-size:11px;font-weight:bold;color:#08381f;margin-top:2px;">🌙 جمادی الاخریٰ / رجب المرجب 1448ھ</div>
+      </div>
+
+      <div class="mud-meta-grid">
+        <div>مدرسہ کا نام: <input id="mdMadrasa" class="mud-line-inp" value="مکتب فیض ابوسفیان" oninput="saveMudMeta()"></div>
+        <div>گاؤں: <input id="mdGaon" class="mud-line-inp" value="داناپور" oninput="saveMudMeta()"></div>
+        <div>تعلقہ: <input id="mdTaluka" class="mud-line-inp" oninput="saveMudMeta()"></div>
+        <div>ضلع: <input id="mdZila" class="mud-line-inp" oninput="saveMudMeta()"></div>
+        <div>معلم کا نام: <input id="mdMuallim" class="mud-line-inp" value="محمد اختر خان" oninput="saveMudMeta()"></div>
+        <div>صوبہ: <input id="mdSuba" class="mud-line-inp" value="مہاراشٹر" oninput="saveMudMeta()"></div>
+      </div>
+
+      <div class="mud-main-split">
+        <!-- بائیں جانب 1 تا 31 حاضری جدول مع ہجری تاریخ -->
+        <div>
+          <table class="mud-tbl">
+            <thead>
+              <tr>
+                <th>تاریخ</th>
+                <th>ہجری</th>
+                <th>دن</th>
+                <th>وقت صبح</th>
+                <th>دستخط</th>
+                <th>وقت شام</th>
+                <th>دستخط</th>
+              </tr>
+            </thead>
+            <tbody id="mudTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- دائیں جانب معلومات مرکز و معلم، ہدایات اور تعطیلات -->
+        <div>
+          <div class="mud-side-box">
+            <div class="mud-side-title">معلومات مرکز و معلم</div>
+            <div class="mud-info-row"><span>مرکز کا نام:</span><input id="mdMarkaz" oninput="saveMudMeta()"></div>
+            <div class="mud-info-row"><span>معلم کا موبائل نمبر:</span><input id="mdMobile" oninput="saveMudMeta()"></div>
+            <div class="mud-info-row"><span>کل آبادی:</span><input id="mdAbadi" oninput="saveMudMeta()"></div>
+            <div class="mud-info-row"><span>مسلم مکانات:</span><input id="mdMakan" oninput="saveMudMeta()"></div>
+            <div class="mud-info-row"><span>معلم کی قابلیت:</span><input id="mdQabliyat" oninput="saveMudMeta()"></div>
+            <div class="mud-info-row"><span>جامعہ مشاہرہ:</span><input id="mdJamiaPay" oninput="saveMudMeta()"></div>
+            <div class="mud-info-row"><span>مقامی مشاہرہ:</span><input id="mdLocalPay" oninput="saveMudMeta()"></div>
+          </div>
+
+          <div class="mud-side-box">
+            <div class="mud-side-title">ضروری ہدایات</div>
+            <ol style="margin:0;padding-right:16px;font-size:9.5px;line-height:1.65;font-weight:bold;">
+              <li>دستخط روزانہ کریں۔</li>
+              <li>آمد و رفت کا وقت دیانتداری سے تحریر کریں۔</li>
+              <li>دو وقت مدرسہ لازمی ہوگا۔</li>
+              <li>مندرجہ ذیل تعطیلات کے علاوہ غیر حاضری کی تنخواہ وضع ہوگی۔</li>
+              <li>بار بار تعلیمی کمزوری پر بھی تنخواہ موقوف ہو سکتی ہے۔</li>
+            </ol>
+            <div style="border:1px dashed #444;padding:3px 5px;margin-top:5px;font-size:9.5px;font-weight:bold;text-align:center;">
+              نوٹ: وزٹ تعلیمی اوقات ہی میں کروائیں۔
+            </div>
+          </div>
+
+          <div class="mud-side-box">
+            <div class="mud-side-title">تعطیلات (چھٹیاں)</div>
+            <ul style="margin:0;padding-right:15px;font-size:9.5px;line-height:1.65;font-weight:bold;">
+              <li>یوم الجمعہ</li>
+              <li>ہر ماہ ایک کیجول</li>
+              <li>یوم جمہوریہ / یوم آزادی</li>
+              <li>29 رمضان المبارک تا 13 شوال المکرم</li>
+              <li>9، 10، 11، 12 ذی الحجہ</li>
+            </ul>
+          </div>
+
+          <div style="border:1.5px solid #222;border-radius:6px;padding:5px;font-size:9.5px;font-weight:bold;text-align:center;background:#f9f9f9;">
+            نوٹ: اس فارم کی زیروکس کر کے اپنے پاس رکھیں اور پابندی سے ہر ماہ دفتر مکاتب میں جمع کریں۔
+            <div style="margin-top:6px;font-size:11px;">شعبہ مکاتب جامعہ اکل کوا</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function initMudarrisinForm() {
+  /* 1. ہوم اسکرین اور نیچے والے بار میں بٹن جوڑنا */
+  const homeGrid = document.querySelector('.apps-grid-3d');
+  if (homeGrid && !document.getElementById('tileMudarrisin')) {
+    const tile = document.createElement('button');
+    tile.id = 'tileMudarrisin';
+    tile.type = 'button';
+    tile.className = 'app-tile-3d';
+    tile.innerHTML = '<div class="icon-sphere-3d">👨‍🏫</div><div>حاضری مدرسین</div>';
+    tile.onclick = function() {
+      if (typeof switchTab === 'function') switchTab('tabMudarrisin');
+      buildMudTable();
+    };
+    homeGrid.appendChild(tile);
+  }
+
+  const bNav = document.querySelector('.bottom-nav');
+  if (bNav && !document.getElementById('navMudarrisin')) {
+    const nb = document.createElement('button');
+    nb.id = 'navMudarrisin';
+    nb.type = 'button';
+    nb.className = 'nav-btn';
+    nb.textContent = '👨‍🏫 مدرسین';
+    nb.onclick = function() {
+      if (typeof switchTab === 'function') switchTab('tabMudarrisin', nb);
+      buildMudTable();
+    };
+    bNav.insertBefore(nb, bNav.children[2] || null);
+  }
+
+  /* 2. معلومات محفوظ کرنا اور لوڈ کرنا */
+  const META_IDS = ['mdMadrasa','mdGaon','mdTaluka','mdZila','mdMuallim','mdSuba','mdMarkaz','mdMobile','mdAbadi','mdMakan','mdQabliyat','mdJamiaPay','mdLocalPay'];
+  window.saveMudMeta = function() {
+    const obj = {};
+    META_IDS.forEach(id => { const el = document.getElementById(id); if (el) obj[id] = el.value; });
+    localStorage.setItem('mk_mud_meta', JSON.stringify(obj));
+  };
+  const savedMeta = JSON.parse(localStorage.getItem('mk_mud_meta'));
+  if (savedMeta) {
+    META_IDS.forEach(id => { const el = document.getElementById(id); if (el && savedMeta[id] !== undefined) el.value = savedMeta[id]; });
+  }
+
+  let mudHijriShift = Number(localStorage.getItem('mk_mud_h_shift')) || 0;
+  let mudRowsData = JSON.parse(localStorage.getItem('mk_mud_rows')) || {};
+  const UR_DAYS = ['اتوار','پیر','منگل','بدھ','جمعرات','جمعہ','ہفتہ'];
+  const HIJ_M = ['محرم الحرام','صفر المظفر','ربیع الاول','ربیع الثانی','جمادی الاولیٰ','جمادی الاخریٰ','رجب المرجب','شعبان المعظم','رمضان المبارک','شوال المکرم','ذوالقعدہ','ذوالحجہ'];
+
+  window.adjMudHijri = function(step) {
+    mudHijriShift += step;
+    localStorage.setItem('mk_mud_h_shift', mudHijriShift);
+    buildMudTable();
+  };
+
+  window.saveMudCell = function(key, val) {
+    mudRowsData[key] = val;
+    localStorage.setItem('mk_mud_rows', JSON.stringify(mudRowsData));
+  };
+
+  window.buildMudTable = function() {
+    const m = Number(document.getElementById('mudMonth').value);
+    const y = Number(document.getElementById('mudYear').value);
+    const daysInM = new Date(y, m + 1, 0).getDate();
+
+    try {
+      const p1 = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { month: 'numeric', year: 'numeric' }).formatToParts(new Date(y, m, 1 + mudHijriShift));
+      const p2 = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { month: 'numeric', year: 'numeric' }).formatToParts(new Date(y, m, 28 + mudHijriShift));
+      const m1 = HIJ_M[Number(p1.find(x => x.type === 'month').value) - 1];
+      const m2 = HIJ_M[Number(p2.find(x => x.type === 'month').value) - 1];
+      const hy = p2.find(x => x.type === 'year').value;
+      document.getElementById('mudHijriBanner').textContent = (m1 === m2) ? `🌙 ${m1} ${hy}ھ` : `🌙 ${m1} / ${m2} ${hy}ھ`;
+    } catch (e) {}
+
+    let html = '';
+    for (let d = 1; d <= 31; d++) {
+      if (d > daysInM) {
+        html += `<tr style="background:#f1f1f1;color:#999;"><td>${d}</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>`;
+        continue;
+      }
+      const dt = new Date(y, m, d);
+      const isFri = dt.getDay() === 5;
+      let hDay = d;
+      try {
+        hDay = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric' }).formatToParts(new Date(y, m, d + mudHijriShift)).find(x => x.type === 'day').value;
+      } catch (e) {}
+
+      const k = `${y}-${m}-${d}`;
+      const defText = isFri ? 'جمعہ' : '';
+      html += `<tr class="${isFri ? 'mud-fri-row' : ''}">
+        <td>${d}</td>
+        <td style="color:#08381f;">${hDay}</td>
+        <td>${UR_DAYS[dt.getDay()]}</td>
+        <td><input value="${mudRowsData[k+'_tm'] || defText}" oninput="saveMudCell('${k}_tm', this.value)" placeholder="06:45"></td>
+        <td><input value="${mudRowsData[k+'_sm'] || defText}" oninput="saveMudCell('${k}_sm', this.value)"></td>
+        <td><input value="${mudRowsData[k+'_te'] || defText}" oninput="saveMudCell('${k}_te', this.value)" placeholder="04:30"></td>
+        <td><input value="${mudRowsData[k+'_se'] || defText}" oninput="saveMudCell('${k}_se', this.value)"></td>
+      </tr>`;
+    }
+    document.getElementById('mudTableBody').innerHTML = html;
+  };
+
+  window.exportMudImg = async function() {
+    if (typeof html2canvas === 'undefined') { alert('انٹرنیٹ چیک کریں'); return; }
+    const canvas = await html2canvas(document.getElementById('mudPrintArea'), { scale: 2 });
+    canvas.toBlob(b => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(b);
+      a.download = 'Hazri-Form-Mudarrisin.png';
+      a.click();
+    });
+  };
+
+  buildMudTable();
+})();
+</script>
