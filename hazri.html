@@ -5507,3 +5507,53 @@ document.addEventListener('click', function(e) {
   initDualShahadat();
 })();
 </script>
+<script>
+(function cleanShahadatTabOverlap() {
+  function syncCleanTabs() {
+    const shWrap = document.getElementById('shahadatNaziraWrap');
+    const tabSanad = document.getElementById('tabSanad');
+    const btn3 = document.getElementById('btnTabShahadat3');
+    if (!shWrap || !tabSanad) return;
+
+    /* 1. جب شہادتِ ناظرہ کھلی ہو تو نیچے والے پرانے پینل مکمل چھپا کر رکھنا */
+    if (shWrap.style.display === 'block') {
+      tabSanad.querySelectorAll('.panel').forEach(p => {
+        p.style.setProperty('display', 'none', 'important');
+      });
+      if (btn3) {
+        btn3.style.background = 'linear-gradient(180deg, #16794a, #08381f)';
+        btn3.style.color = '#fce38a';
+      }
+    }
+
+    /* 2. ڈیزائن 2 میں جب تک فوٹو نہ لگا ہو، تب تک اوپر چڑھنے والے الفاظ چھپانا */
+    const bgImg = document.getElementById('shBgImg');
+    const stage = document.getElementById('shPhotoCanvasStage');
+    if (bgImg && stage) {
+      const hasPhoto = bgImg.getAttribute('src') && bgImg.getAttribute('src').startsWith('data:image');
+      stage.style.display = hasPhoto ? 'block' : 'none';
+    }
+  }
+
+  /* پرانے دونوں بٹنوں (گیلری فوٹو سند / نیا 3D محرابی سند) دبانے پر شہادتِ ناظرہ صاف چھپانا */
+  document.addEventListener('click', function(e) {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const tx = b.textContent || '';
+    const shWrap = document.getElementById('shahadatNaziraWrap');
+    const tabSanad = document.getElementById('tabSanad');
+    if (!shWrap || !tabSanad) return;
+
+    if (b.id === 'btnTabShahadat3' || tx.includes('شہادتِ ناظرہ')) {
+      shWrap.style.display = 'block';
+      syncCleanTabs();
+    } else if (tx.includes('گیلری فوٹو سند') || tx.includes('محرابی سند')) {
+      shWrap.style.display = 'none';
+      tabSanad.querySelectorAll('.panel').forEach(p => p.style.removeProperty('display'));
+    }
+  }, true);
+
+  setInterval(syncCleanTabs, 250);
+  syncCleanTabs();
+})();
+</script>
