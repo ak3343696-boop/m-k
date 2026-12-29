@@ -5066,3 +5066,293 @@ document.addEventListener('click', function(e) {
   }
 }, true);
 </script>
+<style>
+  #shahadatNaziraWrap { display: none; margin-top: 8px; }
+  .sh-toolbar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px; }
+  .sh-tbtn {
+    background: linear-gradient(180deg, #0b462b, #052616); color: #fef08a;
+    border: 1.5px solid #d4af37; border-radius: 10px; padding: 6px 2px;
+    font-family: inherit; font-size: 11px; font-weight: bold; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .sh-tbtn.gold { background: linear-gradient(135deg, #facc15, #b45309); color: #06130d; border-color: #fef08a; }
+  .sh-frame { background: #fbf8ef; padding: 6px; border-radius: 12px; border: 2px solid #d4af37; box-shadow: 0 10px 25px rgba(0,0,0,0.25); }
+  .sh-inner {
+    position: relative; width: 100%; border: 2.5px solid #8c6218; border-radius: 8px;
+    background: radial-gradient(circle at center, #fffef9 0%, #f7f1e1 100%);
+    box-shadow: inset 0 0 0 2.5px #fbf8ef, inset 0 0 0 4.5px #c59b27; overflow: hidden;
+  }
+  .sh-arch {
+    background: radial-gradient(circle at 50% 25%, #115e38 0%, #063b21 65%, #032213 100%);
+    border-bottom: 3.5px solid #d4af37; border-radius: 0 0 48% 48% / 0 0 28px 28px;
+    padding: 10px 10px 18px; text-align: center; color: #fff;
+  }
+  .sh-mk-badge {
+    width: 38px; height: 38px; margin: 0 auto 3px; border-radius: 50%;
+    background: radial-gradient(circle, #0d5230, #032213); border: 1.8px solid #facc15;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #fef08a; font-size: 9px; font-weight: bold; line-height: 1.1;
+  }
+  .sh-banner {
+    display: inline-block; border: 1.5px solid #facc15; border-radius: 22px;
+    padding: 2px 16px; background: rgba(2,24,13,0.45); font-size: 19px; font-weight: bold; color: #fff; margin: 2px 0;
+  }
+  .sh-pill {
+    display: inline-block; border: 1.5px solid #b45309; border-radius: 20px;
+    padding: 2px 14px; background: linear-gradient(180deg, #fffbeb, #fef3c7);
+    color: #064e3b; font-size: 13px; font-weight: bold; margin: 7px 0 3px;
+  }
+  .sh-body { padding: 4px 12px 6px; text-align: center; color: #111827; font-size: 11.5px; line-height: 2; }
+  .sh-line {
+    display: inline-block; min-width: 75px; border-bottom: 1.5px dotted #111827;
+    font-weight: bold; color: #064e3b; padding: 0 5px; cursor: pointer;
+  }
+  .sh-footer {
+    display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px 10px 12px;
+    text-align: center; align-items: end; color: #111827; font-size: 11px; font-weight: bold;
+  }
+  .sh-sig-box {
+    height: 44px; display: flex; align-items: flex-end; justify-content: center;
+    border-bottom: 1.5px solid #4b5563; margin: 0 6px 3px; cursor: pointer;
+  }
+  .sh-seal {
+    width: 42px; height: 42px; border-radius: 50%; margin: 0 auto;
+    background: radial-gradient(circle at 30% 25%, #fef08a, #eab308, #854d0e);
+    border: 1.8px dashed #fef08a; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; color: #3b1904; font-size: 6.5px; font-weight: bold; line-height: 1.15;
+  }
+  .sh-modal {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82);
+    z-index: 999999; align-items: flex-end; justify-content: center;
+  }
+  .sh-modal.open { display: flex; }
+  .sh-mcard {
+    background: #0b291a; border-top: 3px solid #d4af37; border-radius: 18px 18px 0 0;
+    width: 100%; max-width: 480px; padding: 14px; display: flex; flex-direction: column; gap: 8px; color: #fff;
+  }
+  .sh-inp { width: 100%; padding: 8px 10px; border-radius: 9px; border: 1.5px solid #d4af37; background: #04140c; color: #fff; font-family: inherit; }
+  .sh-chip { background: #04140c; color: #fef08a; border: 1px solid #d4af37; padding: 5px 9px; border-radius: 8px; font-size: 11px; cursor: pointer; }
+  .sh-chip.active { background: #eab308; color: #04140c; font-weight: bold; }
+</style>
+
+<div id="shahadatNaziraWrap">
+  <div class="sh-toolbar">
+    <button type="button" class="sh-tbtn" onclick="openShM('shMName')"><span>✍️</span><span>نام لکھیں</span></button>
+    <button type="button" class="sh-tbtn" onclick="openShM('shMDate')"><span>📅</span><span>تاریخ لکھیں</span></button>
+    <button type="button" class="sh-tbtn" onclick="openShM('shMSig')"><span>🖋️</span><span>استاد دستخط</span></button>
+    <button type="button" class="sh-tbtn gold" onclick="printShahadatOnly()"><span>🖨️</span><span>پرنٹ / PDF</span></button>
+  </div>
+
+  <div id="shPrintTarget" class="sh-frame">
+    <div class="sh-inner">
+      <div class="sh-arch">
+        <div class="sh-mk-badge">🕌<br>M.K</div>
+        <div style="font-size:13px;color:#fef08a;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <div style="font-size:11.5px;color:#fde68a;margin-bottom:3px;">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</div>
+        <div class="sh-banner">مکتب فیض ابوسفیان</div>
+        <div style="font-size:11px;color:#fef9c3;margin-top:2px;">بلال مسجد، داناپور تعلقہ بھوکردن ضلع جالنہ</div>
+      </div>
+
+      <div style="text-align:center;"><div class="sh-pill">✦ کی فیض یافتہ شہادتِ تکمیلِ ناظرہ ✦</div></div>
+
+      <div class="sh-body">
+        <div style="font-size:10px;color:#1f2937;line-height:1.55;margin-bottom:4px;">
+          اَلْحَمْدُ لِلَّهِ الَّذِي أَنْزَلَ الْقُرْآنَ وَشَرَّفَنَا بِتَعَلُّمِهِ وَتَعْلِيمِهِ نَاظِرَةً فَطُوبَى لِمَنْ يَتْلُو الْقُرْآنَ آنَاءَ اللَّيْلِ وَأَطْرَافَ النَّهَارِ وَصَلَّى اللَّهُ عَلَى رَسُولِهِ وَعَلَى آلِهِ وَأَصْحَابِهِ الَّذِينَ عَمِلُوا بِهِ - اَمَّا بَعْدُ -
+        </div>
+        یہ عظیم تحریر مکتب فیض ابوسفیان، بلال مسجد، داناپور تعلقہ بھوکردن کی جانب سے<br>
+        <span id="shG1">موصوف</span>
+        <span class="sh-line" id="shOutName" onclick="openShM('shMName')">محمد صلاح الدین اختر خان</span>
+        متوطن داناپور تعلقہ بھوکردن<br>
+        کو تکمیل ناظرہ قرآن بطور شہادت سند دی جا رہی ہے۔ <span id="shG2">موصوف</span> مکتب فیض ابوسفیان، بلال مسجد سے<br>
+        بتاریخ <span class="sh-line" id="shOutHijri" onclick="openShM('shMDate')">۱۰ رجب المرجب ۱۴۴۸</span> ھ بمطابق
+        <span class="sh-line" id="shOutGreg" onclick="openShM('shMDate')">۲۹ دسمبر ۲۰۲۶</span> ء میں ناظرہ قرآن سے فراغت حاصل کی۔<br>
+        موصوف / موصوفہ نے بڑی محنت وجدوجہد کے ساتھ اپنے مقصد میں مصروف رہ کر امتحانات میں<br>
+        درجہ <span class="sh-line" id="shOutGrade" onclick="openShM('shMName')">اول</span> سے کامیابی حاصل کی۔ ہم توقع کامل رکھتے ہیں کہ تلاوت قرآن اور<br>
+        عمل بالقرآن کو ہمیشہ اپنا مشغلہ بنائے رکھیں گے۔ آمین۔
+      </div>
+
+      <div style="text-align:center;color:#c59b27;font-size:11px;letter-spacing:3px;margin:2px 0;">✦ ★ ★ ★ ★ ★ ✦</div>
+
+      <div class="sh-footer">
+        <div onclick="openShM('shMSig')"><div class="sh-sig-box" id="shTeacherSig"></div><div>دستخط معلم</div></div>
+        <div onclick="openShM('shMSig')"><div class="sh-sig-box" id="shPresSig"></div><div>دستخط صدر</div></div>
+        <div onclick="this.querySelector('.sh-seal').style.opacity=(this.querySelector('.sh-seal').style.opacity==='0'?'1':'0')">
+          <div class="sh-sig-box" style="border:none;"><div class="sh-seal"><span>مکتب فیض</span><span>ابوسفیان</span><span>M.K</span></div></div>
+          <div>مہر مدرسہ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- موڈلز -->
+<div class="sh-modal" id="shMName"><div class="sh-mcard">
+  <div style="display:flex;justify-content:space-between;font-weight:bold;color:#fef08a;"><span>✍️ طالب علم / طالبہ کا نام</span><button type="button" onclick="closeShM('shMName')" style="background:#1e4d35;color:#fff;border:none;border-radius:50%;width:26px;height:26px;">✕</button></div>
+  <div style="display:flex;gap:6px;"><button type="button" class="sh-chip active" id="shCMale" onclick="setShG('موصوف')">موصوف (لڑکا)</button><button type="button" class="sh-chip" id="shCFemale" onclick="setShG('موصوفہ')">موصوفہ (لڑکی)</button></div>
+  <input class="sh-inp" id="shInName" placeholder="پورا نام لکھیں...">
+  <input class="sh-inp" id="shInGrade" value="اول" placeholder="درجہ (اول / ممتاز)">
+  <button type="button" class="btn-green" onclick="saveShName()">✅ نام لگائیں</button>
+</div></div>
+
+<div class="sh-modal" id="shMDate"><div class="sh-mcard">
+  <div style="display:flex;justify-content:space-between;font-weight:bold;color:#fef08a;"><span>📅 ہجری اور عیسوی تاریخ</span><button type="button" onclick="closeShM('shMDate')" style="background:#1e4d35;color:#fff;border:none;border-radius:50%;width:26px;height:26px;">✕</button></div>
+  <button type="button" class="sh-chip" onclick="fillShToday()">📅 آج کی صحیح تاریخ بھریں</button>
+  <input class="sh-inp" id="shInHijri" placeholder="ہجری تاریخ (مثلاً: ۱۰ رجب المرجب ۱۴۴۸)">
+  <input class="sh-inp" id="shInGreg" placeholder="عیسوی تاریخ (مثلاً: ۲۹ دسمبر ۲۰۲۶)">
+  <button type="button" class="btn-green" onclick="saveShDate()">✅ تاریخ لگائیں</button>
+</div></div>
+
+<div class="sh-modal" id="shMSig"><div class="sh-mcard">
+  <div style="display:flex;justify-content:space-between;font-weight:bold;color:#fef08a;"><span>🖋️ دستخط معلم یا صدر</span><button type="button" onclick="closeShM('shMSig')" style="background:#1e4d35;color:#fff;border:none;border-radius:50%;width:26px;height:26px;">✕</button></div>
+  <div style="display:flex;gap:5px;flex-wrap:wrap;">
+    <button type="button" class="sh-chip active" id="shRT" onclick="setShRole('t')">✍️ معلم</button>
+    <button type="button" class="sh-chip" id="shRP" onclick="setShRole('p')">🖋️ صدر</button>
+    <button type="button" class="sh-chip" onclick="clearShPad()">🧹 صاف</button>
+    <label class="sh-chip" style="background:#16794a;color:#fff;cursor:pointer;">🖼️ گیلری سگنیچر<input type="file" accept="image/*" style="display:none;" onchange="uploadShCleanSig(event)"></label>
+  </div>
+  <canvas id="shSigPad" width="380" height="95" style="background:#fff;border:2px dashed #d4af37;border-radius:8px;width:100%;touch-action:none;"></canvas>
+  <input class="sh-inp" id="shInSigTxt" placeholder="یا نام ٹائپ کریں...">
+  <button type="button" class="btn-green" onclick="saveShSig()">✅ دستخط لگائیں</button>
+</div></div>
+
+<script>
+(function integrateShahadatNaziraTab() {
+  let shRole = 't', shDraw = false, shHasLine = false;
+  const HIJ_M = ['محرم الحرام','صفر المظفر','ربیع الاول','ربیع الثانی','جمادی الاولیٰ','جمادی الاخریٰ','رجب المرجب','شعبان المعظم','رمضان المبارک','شوال المکرم','ذوالقعدہ','ذوالحجہ'];
+  const GRG_M = ['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
+
+  window.openShM = id => document.getElementById(id).classList.add('open');
+  window.closeShM = id => document.getElementById(id).classList.remove('open');
+
+  window.setShG = g => {
+    document.getElementById('shG1').textContent = g;
+    document.getElementById('shG2').textContent = g;
+    document.getElementById('shCMale').classList.toggle('active', g === 'موصوف');
+    document.getElementById('shCFemale').classList.toggle('active', g === 'موصوفہ');
+  };
+  window.saveShName = () => {
+    document.getElementById('shOutName').textContent = document.getElementById('shInName').value.trim() || '........................';
+    document.getElementById('shOutGrade').textContent = document.getElementById('shInGrade').value.trim() || 'اول';
+    closeShM('shMName');
+  };
+  window.fillShToday = () => {
+    const now = new Date();
+    let y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+    document.getElementById('shInGreg').value = `${d} ${GRG_M[m - 1]} ${y}`;
+    if (m < 3) { y -= 1; m += 12; }
+    const a = Math.floor(y / 100), b = 2 - a + Math.floor(a / 4);
+    const jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + b - 1524;
+    let l = jd - 1948440 + 10632;
+    const n = Math.floor((l - 1) / 10631);
+    l = l - 10631 * n + 354;
+    const j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719)) + (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
+    l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50)) - (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
+    const hm = Math.floor((24 * l) / 709);
+    const hd = l - Math.floor((709 * hm) / 24);
+    const hy = 30 * n + j - 30;
+    document.getElementById('shInHijri').value = `${hd} ${HIJ_M[hm - 1]} ${hy}`;
+  };
+  window.saveShDate = () => {
+    document.getElementById('shOutHijri').textContent = document.getElementById('shInHijri').value.trim() || '................';
+    document.getElementById('shOutGreg').textContent = document.getElementById('shInGreg').value.trim() || '................';
+    closeShM('shMDate');
+  };
+  window.setShRole = r => {
+    shRole = r;
+    document.getElementById('shRT').classList.toggle('active', r === 't');
+    document.getElementById('shRP').classList.toggle('active', r === 'p');
+  };
+
+  const pad = document.getElementById('shSigPad');
+  const ctx = pad.getContext('2d');
+  ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+  const getPos = e => {
+    const r = pad.getBoundingClientRect();
+    const cx = e.touches ? e.touches[0].clientX : e.clientX;
+    const cy = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: (cx - r.left) * (pad.width / r.width), y: (cy - r.top) * (pad.height / r.height) };
+  };
+  pad.addEventListener('touchstart', e => { e.preventDefault(); shDraw = true; shHasLine = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+  pad.addEventListener('touchmove', e => { e.preventDefault(); if (!shDraw) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
+  window.addEventListener('touchend', () => shDraw = false);
+  pad.addEventListener('mousedown', e => { shDraw = true; shHasLine = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+  pad.addEventListener('mousemove', e => { if (!shDraw) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+  window.addEventListener('mouseup', () => shDraw = false);
+
+  window.clearShPad = () => { ctx.clearRect(0, 0, pad.width, pad.height); shHasLine = false; document.getElementById('shInSigTxt').value = ''; };
+  window.uploadShCleanSig = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas'), cropH = Math.floor(img.height * 0.94);
+        c.width = img.width; c.height = cropH;
+        const cx = c.getContext('2d');
+        cx.drawImage(img, 0, 0, img.width, cropH, 0, 0, img.width, cropH);
+        const idata = cx.getImageData(0, 0, c.width, c.height), d = idata.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const br = (d[i] + d[i+1] + d[i+2]) / 3, sat = Math.max(d[i], d[i+1], d[i+2]) - Math.min(d[i], d[i+1], d[i+2]);
+          if ((br > 155 && sat < 45) || (br > 125 && sat < 28)) d[i+3] = 0;
+        }
+        cx.putImageData(idata, 0, 0);
+        document.getElementById(shRole === 't' ? 'shTeacherSig' : 'shPresSig').innerHTML = `<img src="${c.toDataURL('image/png')}" style="max-height:42px;max-width:100%;">`;
+        closeShM('shMSig');
+      };
+      img.src = ev.target.result;
+    };
+    r.readAsDataURL(f);
+  };
+  window.saveShSig = () => {
+    const slot = document.getElementById(shRole === 't' ? 'shTeacherSig' : 'shPresSig');
+    const txt = document.getElementById('shInSigTxt').value.trim();
+    if (shHasLine) slot.innerHTML = `<img src="${pad.toDataURL('image/png')}" style="max-height:42px;max-width:100%;">`;
+    else if (txt) slot.innerHTML = `<span style="color:#1e3a8a;font-size:12px;">${txt}</span>`;
+    closeShM('shMSig');
+  };
+
+  window.printShahadatOnly = () => {
+    const el = document.getElementById('shPrintTarget');
+    const w = window.open('', '_blank');
+    if (!w) { window.print(); return; }
+    w.document.write(`<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="UTF-8"><style>@page{size:A4 portrait;margin:6mm;}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{margin:0;font-family:Tahoma,serif;direction:rtl;}.sh-frame{border:2px solid #d4af37;padding:8px;background:#fbf8ef;}.sh-inner{border:3px solid #8c6218;padding-bottom:10px;background:#fffef9;}.sh-arch{background:#063b21;color:#fff;text-align:center;padding:14px;border-bottom:4px solid #d4af37;border-radius:0 0 48% 48%/0 0 30px 30px;}.sh-banner{border:1.5px solid #facc15;border-radius:22px;padding:2px 18px;display:inline-block;font-size:22px;font-weight:bold;}.sh-pill{border:1.5px solid #b45309;border-radius:20px;padding:2px 16px;background:#fef3c7;color:#064e3b;font-weight:bold;margin:8px 0;}.sh-body{padding:6px 18px;text-align:center;font-size:13px;line-height:2.1;}.sh-line{border-bottom:1.5px dotted #000;font-weight:bold;color:#064e3b;padding:0 6px;}.sh-footer{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:8px 16px;font-weight:bold;font-size:12px;}.sh-sig-box{height:46px;border-bottom:1.5px solid #444;margin:0 10px 4px;display:flex;align-items:flex-end;justify-content:center;}.sh-seal{width:44px;height:44px;border-radius:50%;background:#eab308;border:2px dashed #fef08a;margin:0 auto;font-size:7px;display:flex;flex-direction:column;justify-content:center;}</style></head><body>${el.outerHTML}<script>setTimeout(()=>window.print(),400);<\/script></body></html>`);
+    w.document.close();
+  };
+
+  /* 3. "گیلری فوٹو سند" اور "نیا 3D محرابی سند" کے ساتھ تیسرا بٹن "🕌 شہادتِ ناظرہ" جوڑنا */
+  setInterval(function() {
+    const tabSanad = document.getElementById('tabSanad');
+    if (!tabSanad || document.getElementById('btnTabShahadat3')) return;
+
+    const topSwitchBar = Array.from(tabSanad.querySelectorAll('div')).find(d =>
+      d.textContent && d.textContent.includes('گیلری فوٹو سند') && d.textContent.includes('محرابی سند')
+    );
+    const wrap = document.getElementById('shahadatNaziraWrap');
+    if (topSwitchBar && wrap) {
+      topSwitchBar.style.gridTemplateColumns = 'repeat(3, 1fr)';
+      const b3 = document.createElement('button');
+      b3.id = 'btnTabShahadat3';
+      b3.type = 'button';
+      b3.className = topSwitchBar.children[1] ? topSwitchBar.children[1].className : 't-pill';
+      b3.style.fontSize = '11px';
+      b3.textContent = '🕌 شہادتِ ناظرہ';
+      b3.onclick = function() {
+        Array.from(tabSanad.querySelectorAll('.panel')).forEach(p => p.style.display = 'none');
+        wrap.style.display = 'block';
+      };
+      topSwitchBar.appendChild(b3);
+
+      /* پرانے دونوں بٹن دبانے پر شہادتِ ناظرہ چھپا کر پرانا پینل دکھانا */
+      Array.from(topSwitchBar.children).slice(0, 2).forEach(oldB => {
+        const prevClick = oldB.onclick;
+        oldB.onclick = function(e) {
+          wrap.style.display = 'none';
+          if (typeof prevClick === 'function') prevClick.call(this, e);
+        };
+      });
+
+      topSwitchBar.parentNode.insertBefore(wrap, topSwitchBar.nextSibling);
+    }
+  }, 300);
+})();
+</script>
