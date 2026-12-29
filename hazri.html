@@ -4906,3 +4906,103 @@ setInterval(function() {
   }, 300);
 })();
 </script>
+<script>
+(function offlineSafeCardShare() {
+  /* اگر html2canvas لوڈ نہ ہوا ہو تو خودکار طریقے سے لوڈ کرنے کی کوشش کرنا */
+  function loadHtml2CanvasIfMissing() {
+    return new Promise((resolve) => {
+      if (typeof html2canvas !== 'undefined') return resolve(true);
+      const s = document.createElement('script');
+      s.src = 'https://cloudflare.com';
+      s.onload = () => resolve(true);
+      s.onerror = () => resolve(false);
+      document.head.appendChild(s);
+    });
+  }
+
+  /* بغیر لائبریری کے بھی کارڈ کو صاف تصویر (Canvas PNG) میں تبدیل کرنے کا متبادل طریقہ */
+  function fallbackDomToPng(stageEl, fileName) {
+    const w = stageEl.offsetWidth || 360;
+    const h = stageEl.offsetHeight || 500;
+    const xml = new XMLSerializer().serializeToString(stageEl);
+    const svgData = `<svg xmlns="http://w3.org" width="${w * 2}" height="${h * 2}">
+      <foreignObject width="100%" height="100%" transform="scale(2)">
+        <div xmlns="http://w3.org">${xml}</div>
+      </foreignObject>
+    </svg>`;
+
+    const img = new Image();
+    img.onload = function() {
+      const c = document.createElement('canvas');
+      c.width = w * 2;
+      c.height = h * 2;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0);
+      c.toBlob(async function(blob) {
+        if (!blob) { window.print(); return; }
+        const file = new File([blob], fileName, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try { await navigator.share({ files: [file], title: 'مکتب فیض ابوسفیان' }); return; } catch (e) {}
+        }
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = fileName;
+        a.click();
+      }, 'image/png');
+    };
+    img.onerror = function() { window.print(); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgData);
+  }
+
+  document.addEventListener('click', async function(e) {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const tx = btn.textContent || '';
+
+    if (tx.includes('واٹس ایپ پر بھیجیں') || tx.includes('سند ڈاؤن لوڈ') || tx.includes('رزلٹ کارڈ ڈاؤن لوڈ') || tx.includes('رپورٹ کارڈ ڈاؤن لوڈ')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      const panel = btn.closest('.panel') || btn.parentElement;
+      const stage = panel
+        ? (panel.querySelector('.photo-stage') || document.getElementById('sanBox') || document.getElementById('resBox') || document.getElementById('repBox'))
+        : null;
+      if (!stage) return;
+
+      let fname = 'Maktab-Card.png';
+      if (tx.includes('سند')) fname = 'Sanad-e-Faraghat.png';
+      else if (tx.includes('رزلٹ')) fname = 'Result-Card.png';
+      else if (tx.includes('رپورٹ')) fname = 'Report-Card.png';
+
+      const ok = await loadHtml2CanvasIfMissing();
+      if (ok && typeof html2canvas !== 'undefined') {
+        try {
+          const canvas = await html2canvas(stage, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+          canvas.toBlob(async function(blob) {
+            if (!blob) return fallbackDomToPng(stage, fname);
+            const file = new File([blob], fname, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              try {
+                await navigator.share({ files: [file], title: 'مکتب فیض ابوسفیان', text: 'مکتب فیض ابوسفیان' });
+                return;
+              } catch (err) {
+                if (err && err.name === 'AbortError') return;
+              }
+            }
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = fname;
+            a.click();
+          }, 'image/png');
+        } catch (err) {
+          fallbackDomToPng(stage, fname);
+        }
+      } else {
+        fallbackDomToPng(stage, fname);
+      }
+    }
+  }, true);
+})();
+</script>
