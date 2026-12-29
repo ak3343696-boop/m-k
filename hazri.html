@@ -3840,3 +3840,75 @@ setInterval(function() {
   }, 300);
 })();
 </script>
+<script>
+(function fillMarkazAndTeacherDetails() {
+  const DEFAULTS = {
+    mdMarkaz:   'جامعہ اسلامیہ ریاض العلوم انواء',
+    mdMobile:   '9766903066',
+    mdAbadi:    '356',
+    mdMakan:    '58',
+    mdJamiaPay: '1300',
+    mdLocalPay: '9000'
+  };
+
+  const STEP_CONFIG = {
+    mdAbadi:    1,
+    mdMakan:    1,
+    mdJamiaPay: 100,
+    mdLocalPay: 500
+  };
+
+  function setupMarkazFields() {
+    Object.keys(DEFAULTS).forEach(function(id) {
+      const inp = document.getElementById(id);
+      if (!inp) return;
+
+      /* اگر خانہ خالی ہو تو طے شدہ تفصیلات درج کرنا */
+      if (!inp.value.trim()) {
+        inp.value = DEFAULTS[id];
+      }
+
+      /* نمبروں والے خانوں کے ساتھ کم (-) اور زیادہ (+) کرنے کے بٹن لگانا */
+      if (STEP_CONFIG[id] && !inp.parentElement.querySelector('.num-adj-wrap')) {
+        const step = STEP_CONFIG[id];
+        inp.style.width = '42%';
+        inp.style.textAlign = 'center';
+
+        const wrap = document.createElement('span');
+        wrap.className = 'num-adj-wrap';
+        wrap.style.cssText = 'display:inline-flex;align-items:center;gap:3px;width:58%;justify-content:flex-end;';
+
+        const btnMinus = document.createElement('button');
+        btnMinus.type = 'button';
+        btnMinus.textContent = '−';
+        btnMinus.style.cssText = 'background:#dc3545;color:#fff;border:none;border-radius:6px;width:22px;height:22px;font-weight:bold;cursor:pointer;font-size:13px;line-height:1;';
+        btnMinus.onclick = function() {
+          const cur = parseInt(inp.value, 10) || 0;
+          inp.value = Math.max(0, cur - step);
+          if (typeof saveMudMeta === 'function') saveMudMeta();
+        };
+
+        const btnPlus = document.createElement('button');
+        btnPlus.type = 'button';
+        btnPlus.textContent = '+';
+        btnPlus.style.cssText = 'background:#16794a;color:#fff;border:none;border-radius:6px;width:22px;height:22px;font-weight:bold;cursor:pointer;font-size:13px;line-height:1;';
+        btnPlus.onclick = function() {
+          const cur = parseInt(inp.value, 10) || 0;
+          inp.value = cur + step;
+          if (typeof saveMudMeta === 'function') saveMudMeta();
+        };
+
+        inp.parentElement.insertBefore(wrap, inp);
+        wrap.appendChild(btnMinus);
+        wrap.appendChild(inp);
+        wrap.appendChild(btnPlus);
+      }
+    });
+
+    if (typeof saveMudMeta === 'function') saveMudMeta();
+  }
+
+  setupMarkazFields();
+  setTimeout(setupMarkazFields, 450);
+})();
+</script>
