@@ -1,1 +1,750 @@
 
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>مکتب فیض ابوسفیان - M.K ایپ</title>
+<style>
+  @import url('https://googleapis.com');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', Tahoma, serif;
+    background: #f2ede0;
+    color: #111;
+    padding-bottom: 72px;
+    overflow-x: hidden;
+  }
+
+  .top-hdr {
+    background: radial-gradient(circle at 50% 20%, #146c43, #063b21 80%);
+    color: #fff; text-align: center; padding: 10px 10px 14px;
+    border-bottom: 3.5px solid #d4af37; box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+  .mk-logo-badge {
+    width: 44px; height: 44px; margin: 0 auto 4px;
+    border-radius: 50%; border: 2px solid #facc15;
+    background: #042414; color: #fef08a;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: bold; line-height: 1.1;
+  }
+  .maktab-title { font-size: 20px; font-weight: bold; color: #fef08a; }
+  .maktab-sub { font-size: 11px; color: #e2e8f0; margin-top: 2px; }
+
+  .lang-strip {
+    display: flex; justify-content: center; gap: 6px;
+    padding: 7px; background: #e8dfc8; border-bottom: 1.5px solid #d4af37;
+  }
+  .pill-btn {
+    background: #08381f; color: #fce38a; border: 1.5px solid #d4af37;
+    border-radius: 20px; padding: 4px 12px; font-family: inherit;
+    font-size: 11.5px; font-weight: bold; cursor: pointer;
+  }
+  .pill-btn.active { background: linear-gradient(180deg, #fae79c, #c59b27); color: #08381f; border-color: #08381f; }
+
+  .wrap { max-width: 540px; margin: 0 auto; padding: 8px; }
+  .tab-view { display: none; }
+  .tab-view.active { display: block; }
+
+  .panel {
+    background: #ffffff; border: 2px solid #d4af37; border-radius: 16px;
+    padding: 10px; margin-bottom: 10px; box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  }
+  .sec-title {
+    text-align: center; font-size: 15px; font-weight: bold; color: #08381f;
+    background: linear-gradient(90deg, transparent, #f8f0d8, transparent);
+    padding: 4px; margin-bottom: 8px; border-bottom: 1.5px solid #d4af37;
+  }
+
+  .btn-green {
+    background: linear-gradient(180deg, #16794a, #08381f); color: #fce38a;
+    border: 1.5px solid #f6e08b; border-radius: 12px; padding: 8px 10px;
+    font-family: inherit; font-size: 11.5px; font-weight: bold; cursor: pointer;
+  }
+  .btn-gold {
+    background: linear-gradient(180deg, #fae79c, #c59b27); color: #08381f;
+    border: 1.5px solid #08381f; border-radius: 12px; padding: 8px 10px;
+    font-family: inherit; font-size: 11.5px; font-weight: bold; cursor: pointer;
+  }
+  .btn-red {
+    background: #dc3545; color: #fff; border: none; border-radius: 12px;
+    padding: 8px 10px; font-family: inherit; font-size: 11.5px; font-weight: bold; cursor: pointer;
+  }
+  .inp-box, .sel-box {
+    border: 1.5px solid #c59b27; border-radius: 10px; padding: 6px 8px;
+    font-family: inherit; font-size: 12px; font-weight: bold; color: #08381f; background: #fffdf7;
+  }
+
+  .home-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 6px; }
+  .home-tile {
+    background: linear-gradient(160deg, #ffffff, #f8f0d8);
+    border: 2.5px solid #d4af37; border-radius: 18px; padding: 16px 10px;
+    text-align: center; font-family: inherit; font-size: 14px; font-weight: bold;
+    color: #08381f; cursor: pointer; box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+  }
+  .home-icon { font-size: 28px; margin-bottom: 4px; }
+
+  /* طلبہ حاضری */
+  .hijri-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #08381f; color: #fce38a; padding: 6px 10px; border-radius: 10px;
+    margin-bottom: 8px; font-size: 12px; font-weight: bold;
+  }
+  .table-frame { overflow-x: auto; border: 1.5px solid #08381f; border-radius: 10px; }
+  .reg-tbl { width: 100%; border-collapse: collapse; font-size: 11px; text-align: center; }
+  .reg-tbl th { background: #08381f; color: #fce38a; border: 1px solid #d4af37; padding: 4px 3px; white-space: nowrap; }
+  .reg-tbl td { border: 1px solid #cbd5e1; padding: 4px 3px; font-weight: bold; white-space: nowrap; }
+  .reg-tbl td:first-child, .reg-tbl th:first-child {
+    position: sticky; right: 0; background: #f8f0d8; color: #08381f; z-index: 2; min-width: 115px; text-align: right; padding-right: 6px;
+  }
+  .reg-tbl th:first-child { background: #062b17; color: #fce38a; z-index: 3; }
+  .today-col { background: #fef08a !important; color: #08381f !important; border-left: 2px solid #b45309 !important; border-right: 2px solid #b45309 !important; }
+  .slot-btn { display: inline-block; width: 24px; height: 24px; line-height: 24px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 11px; }
+  .st-H { background: #dcfce7; color: #166534; }
+  .st-G { background: #fee2e2; color: #991b1b; }
+  .st-L { background: #fef3c7; color: #92400e; }
+  .st-R { background: #e0f2fe; color: #075985; }
+
+  /* مدرسین حاضری */
+  .mud-sheet { background: #fff; border: 2px solid #000; padding: 8px; border-radius: 8px; }
+  .mud-hdr { text-align: center; border-bottom: 2px solid #000; padding-bottom: 4px; margin-bottom: 6px; }
+  .mud-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; font-size: 10.5px; font-weight: bold; margin-bottom: 6px; border-bottom: 1.5px solid #000; padding-bottom: 6px; }
+  .mud-meta input { border: none; border-bottom: 1px dotted #333; width: 62%; font-family: inherit; font-size: 10.5px; font-weight: bold; color: #08381f; background: transparent; }
+  .mud-split { display: grid; grid-template-columns: 1.5fr 1fr; gap: 6px; align-items: start; }
+  @media (max-width: 430px) { .mud-split { grid-template-columns: 1fr; } }
+  .mud-tbl { width: 100%; border-collapse: collapse; font-size: 9.5px; text-align: center; }
+  .mud-tbl th { background: #e5e7eb; border: 1px solid #000; padding: 3px 1px; }
+  .mud-tbl td { border: 1px solid #000; padding: 2px 1px; font-weight: bold; height: 26px; }
+  .mud-tbl input { width: 100%; border: none; text-align: center; font-size: 9px; font-family: inherit; font-weight: bold; color: #08381f; background: transparent; }
+  .mud-off-row { background: #ffe4e6 !important; color: #9f1239; }
+  .mud-today-row { background: #fef9c3 !important; outline: 2px solid #d4af37; }
+  .mud-side { border: 1.5px solid #000; border-radius: 6px; padding: 6px; font-size: 10px; margin-bottom: 6px; }
+  .mud-side-h { background: #111; color: #fff; text-align: center; padding: 2px; border-radius: 4px; font-weight: bold; margin-bottom: 5px; }
+  .mud-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dotted #666; padding: 2px 0; font-weight: bold; }
+
+  /* تینوں سندوں کے ڈیزائنز */
+  .sanad-switch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 8px; }
+  .s-tab-btn {
+    background: #fff; color: #08381f; border: 2px solid #d4af37; border-radius: 10px;
+    padding: 6px 3px; font-family: inherit; font-size: 10.5px; font-weight: bold; cursor: pointer;
+  }
+  .s-tab-btn.active { background: linear-gradient(180deg, #16794a, #08381f); color: #fce38a; border-color: #f6e08b; }
+
+  .sh-frame { background: #fbf8ef; padding: 7px; border-radius: 12px; border: 2px solid #d4af37; }
+  .sh-inner {
+    position: relative; border: 3px solid #8c6218; border-radius: 8px;
+    background: radial-gradient(circle, #fffef9, #f7f1e1);
+    box-shadow: inset 0 0 0 3px #fbf8ef, inset 0 0 0 5px #c59b27; overflow: hidden;
+  }
+  .sh-arch {
+    background: radial-gradient(circle at 50% 25%, #115e38, #063b21 70%);
+    border-bottom: 4px solid #d4af37; border-radius: 0 0 48% 48% / 0 0 30px 30px;
+    padding: 12px 10px 20px; text-align: center; color: #fff;
+  }
+  .sh-banner { display: inline-block; border: 1.5px solid #facc15; border-radius: 24px; padding: 2px 18px; background: rgba(0,0,0,0.35); font-size: 20px; font-weight: bold; margin: 3px 0; }
+  .sh-pill { display: inline-block; border: 1.5px solid #b45309; border-radius: 20px; padding: 2px 16px; background: #fef3c7; color: #064e3b; font-size: 13px; font-weight: bold; margin: 8px 0 4px; }
+  .sh-body { padding: 4px 14px 8px; text-align: center; font-size: 12px; line-height: 2.1; color: #111; }
+  .sh-line { display: inline-block; min-width: 80px; border-bottom: 1.5px dotted #111; font-weight: bold; color: #064e3b; padding: 0 6px; }
+  .sh-footer { display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px 12px 14px; text-align: center; align-items: end; font-size: 11.5px; font-weight: bold; }
+  .sh-sig-slot { height: 48px; border-bottom: 1.5px solid #444; margin: 0 8px 3px; display: flex; align-items: flex-end; justify-content: center; }
+  .sh-seal { width: 44px; height: 44px; border-radius: 50%; margin: 0 auto; background: radial-gradient(circle, #fef08a, #eab308, #854d0e); border: 2px dashed #fef08a; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 6.5px; color: #3b1904; line-height: 1.15; }
+
+  /* ڈیزائن 2: نستعلیق ڈیجیٹل سند میکر (تصویر 1 کے مطابق) */
+  .nast-hdr {
+    background: linear-gradient(180deg, #0b462b, #052616); color: #fef08a;
+    text-align: center; padding: 8px; font-size: 15px; font-weight: bold;
+    border-bottom: 3px solid #d4af37;
+  }
+  .nast-pill {
+    display: inline-block; border: 2px solid #8c6218; border-radius: 30px;
+    padding: 3px 20px; background: #fffef9; color: #111; font-size: 14px;
+    font-weight: bold; margin: 10px 0 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  .nast-highlight {
+    background: #e5dec9; border-bottom: 1.5px dotted #111; padding: 0 8px;
+    border-radius: 4px; font-weight: bold; color: #064e3b; display: inline-block;
+  }
+
+  /* ڈیزائن 3: شاہی بیل بوٹوں والی فوٹو سند (تصویر 2 کے مطابق) */
+  .ov-field { position: absolute; font-weight: bold; color: #064e3b; text-align: center; pointer-events: none; line-height: 1.1; }
+  #ov3Name  { top: 58.6%; left: 34%; width: 44%; font-size: 11px; white-space: nowrap; }
+  #ov3Hijri { top: 66.2%; left: 60%; width: 24%; font-size: 9px; white-space: nowrap; }
+  #ov3Greg  { top: 66.2%; left: 35%; width: 21%; font-size: 9.5px; white-space: nowrap; }
+  #ov3Grade { top: 73.6%; left: 67.5%; width: 11%; font-size: 10.5px; }
+  #ov3TSig  { bottom: 7.5%; right: 13%; width: 20%; height: 36px; display: flex; align-items: flex-end; justify-content: center; }
+  #ov3PSig  { bottom: 7.5%; left: 40%; width: 20%; height: 36px; display: flex; align-items: flex-end; justify-content: center; }
+
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
+    background: #063b21; border-top: 2.5px solid #d4af37;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; padding: 5px;
+  }
+  .nav-btn {
+    background: #0b4d2c; color: #fce38a; border: 1px solid #d4af37;
+    border-radius: 10px; padding: 6px 2px; font-family: inherit;
+    font-size: 11px; font-weight: bold; cursor: pointer;
+  }
+  .nav-btn.active { background: linear-gradient(180deg, #fae79c, #c59b27); color: #08381f; }
+</style>
+</head>
+<body>
+
+<div class="top-hdr">
+  <div class="mk-logo-badge">🕌<br>M.K</div>
+  <div class="maktab-title">مکتب فیض ابوسفیان</div>
+  <div class="maktab-sub">بلال مسجد، داناپور تعلقہ بھوکردن ضلع جالنہ | معلم: محمد اختر خان</div>
+</div>
+
+<div class="lang-strip">
+  <button type="button" class="pill-btn active" onclick="setAppScript('ur', this)">اردو</button>
+  <button type="button" class="pill-btn" onclick="setAppScript('hi', this)">हिन्दी (اردو الفاظ)</button>
+  <button type="button" class="pill-btn" onclick="setAppScript('en', this)">English (Urdu)</button>
+</div>
+
+<div class="wrap">
+  <!-- 1. ہوم -->
+  <div id="tabHome" class="tab-view active">
+    <div class="home-grid">
+      <button type="button" class="home-tile" onclick="openTab('tabHazri')"><div class="home-icon">📅</div><div>حاضری رجسٹر</div></button>
+      <button type="button" class="home-tile" onclick="openTab('tabMudarrisin')"><div class="home-icon">👨‍🏫</div><div>حاضری مدرسین</div></button>
+      <button type="button" class="home-tile" onclick="openTab('tabSanad')"><div class="home-icon">🕌</div><div>شہادتِ ناظرہ (3 ڈیزائن)</div></button>
+      <button type="button" class="home-tile" onclick="openTab('tabBackup')"><div class="home-icon">💾</div><div>بیک اپ / بحال</div></button>
+    </div>
+  </div>
+
+  <!-- 2. طلبہ حاضری -->
+  <div id="tabHazri" class="tab-view">
+    <div class="panel">
+      <div class="sec-title">📅 طلبہ حاضری رجسٹر</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">
+        <select id="selMonth" class="sel-box" onchange="renderStudentTable()">
+          <option value="0">جنوری</option><option value="1">فروری</option><option value="2">مارچ</option>
+          <option value="3">اپریل</option><option value="4">مئی</option><option value="5">جون</option>
+          <option value="6">جولائی</option><option value="7">اگست</option><option value="8">ستمبر</option>
+          <option value="9">اکتوبر</option><option value="10">نومبر</option><option value="11">دسمبر</option>
+        </select>
+        <select id="selYear" class="sel-box" onchange="renderStudentTable()">
+          <option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option>
+        </select>
+        <button type="button" class="btn-green" onclick="shiftHijri(-1)">🌙 -1 ہجری</button>
+        <button type="button" class="btn-green" onclick="shiftHijri(1)">🌙 +1 ہجری</button>
+      </div>
+
+      <div class="hijri-bar">
+        <span id="mainHijriLabel">🌙 رجب المرجب 1448ھ</span>
+        <span>کل طلبہ: <b id="totalStdCount">0</b></span>
+      </div>
+
+      <div style="display:flex;gap:5px;margin-bottom:8px;">
+        <input id="newStdName" class="inp-box" style="flex:1;" placeholder="نیا طالب علم کا نام لکھیں...">
+        <button type="button" class="btn-gold" onclick="addStudent()">➕ شامل کریں</button>
+      </div>
+
+      <div class="table-frame">
+        <table class="reg-tbl" id="attTable"></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. مدرسین حاضری -->
+  <div id="tabMudarrisin" class="tab-view">
+    <div class="panel">
+      <div class="sec-title">👨‍🏫 حاضری فارم برائے مدرسین</div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;">
+        <select id="mudMonth" class="sel-box" onchange="renderMudTable()">
+          <option value="0">جنوری</option><option value="1">فروری</option><option value="2">مارچ</option>
+          <option value="3">اپریل</option><option value="4">مئی</option><option value="5">جون</option>
+          <option value="6">جولائی</option><option value="7">اگست</option><option value="8">ستمبر</option>
+          <option value="9">اکتوبر</option><option value="10">نومبر</option><option value="11" selected>دسمبر</option>
+        </select>
+        <select id="mudYear" class="sel-box" onchange="renderMudTable()">
+          <option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option>
+        </select>
+        <select id="mudWeeklyOff" class="sel-box" onchange="saveMudSettings()">
+          <option value="6" selected>ہفتہ (سنیچر) چھٹی</option>
+          <option value="5">جمعہ چھٹی</option>
+          <option value="0">اتوار چھٹی</option>
+          <option value="1">پیر چھٹی</option>
+          <option value="2">منگل چھٹی</option>
+          <option value="3">بدھ چھٹی</option>
+          <option value="4">جمعرات چھٹی</option>
+          <option value="-1">کوئی ہفتہ وار چھٹی نہیں</option>
+        </select>
+        <button type="button" class="btn-green" onclick="shiftHijri(-1)">🌙 -1 ہجری</button>
+        <button type="button" class="btn-green" onclick="shiftHijri(1)">🌙 +1 ہجری</button>
+      </div>
+
+      <div style="background:#fffdf5;border:1.5px solid #d4af37;border-radius:10px;padding:7px;margin-bottom:7px;">
+        <div style="display:flex;gap:5px;margin-bottom:6px;">
+          <input id="inpSignTeacherName" class="inp-box" style="flex:1;" value="محمد اختر خان" placeholder="معلم کا نام لکھیں">
+          <button type="button" class="btn-green" onclick="saveTeacherSignName()">💾 نام سیو</button>
+        </div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+          <select id="selLeaveDate" class="sel-box"></select>
+          <select id="selLeaveType" class="sel-box">
+            <option value="all">پورا دن چھٹی</option>
+            <option value="morn">صرف صبح چھٹی</option>
+            <option value="eve">صرف شام چھٹی</option>
+          </select>
+          <button type="button" class="btn-red" style="flex:1;" onclick="toggleMudLeave()">📅 چھٹی لگائیں / ہٹائیں</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-gold" style="width:100%;margin-bottom:8px;" onclick="printMudSingleA4()">🖨️ معلم حاضری فارم پرنٹ کریں (ایک صفحہ A4)</button>
+
+      <div id="mudPrintArea" class="mud-sheet">
+        <div class="mud-hdr">
+          <div style="font-size:12px;font-weight:bold;">شعبہ مکاتب جامعہ اسلامیہ اشاعت العلوم اکل کوا، ضلع نندوربار، مہاراشٹر</div>
+          <div style="font-size:11px;font-weight:bold;">حاضری فارم برائے مدرسین</div>
+          <div id="mudHijriHdr" style="font-size:10.5px;font-weight:bold;color:#08381f;">🌙 رجب المرجب 1448ھ</div>
+        </div>
+
+        <div class="mud-meta">
+          <div>مدرسہ کا نام: <input id="mdMadrasa" value="مکتب فیض ابوسفیان" oninput="saveMudMeta()"></div>
+          <div>گاؤں: <input id="mdGaon" value="داناپور" oninput="saveMudMeta()"></div>
+          <div>تعلقہ: <input id="mdTaluka" value="بھوکردن" oninput="saveMudMeta()"></div>
+          <div>ضلع: <input id="mdZila" value="جالنہ" oninput="saveMudMeta()"></div>
+          <div>معلم کا نام: <input id="mdMuallim" value="محمد اختر خان" oninput="saveMudMeta()"></div>
+          <div>صوبہ: <input id="mdSuba" value="مہاراشٹر" oninput="saveMudMeta()"></div>
+        </div>
+
+        <div class="mud-split">
+          <div>
+            <table class="mud-tbl">
+              <thead>
+                <tr><th>تاریخ</th><th>ہجری</th><th>دن</th><th>وقت صبح</th><th>دستخط</th><th>وقت شام</th><th>دستخط</th></tr>
+              </thead>
+              <tbody id="mudTableBody"></tbody>
+            </table>
+          </div>
+
+          <div>
+            <div class="mud-side">
+              <div class="mud-side-h">معلومات مرکز و معلم</div>
+              <div class="mud-row"><span>مرکز:</span><input id="mdMarkaz" value="جامعہ اسلامیہ ریاض العلوم انواء" style="width:65%;border:none;border-bottom:1px dotted #333;font-size:9.5px;font-weight:bold;text-align:right;" oninput="saveMudMeta()"></div>
+              <div class="mud-row"><span>موبائل:</span><input id="mdMobile" value="9766903066" style="width:60%;border:none;border-bottom:1px dotted #333;font-size:10px;font-weight:bold;text-align:right;" oninput="saveMudMeta()"></div>
+              <div class="mud-row">
+                <span>کل آبادی:</span>
+                <span>
+                  <button type="button" class="no-print" onclick="adjNum('mdAbadi',-1)" style="background:#dc3545;color:#fff;border:none;border-radius:4px;width:18px;">−</button>
+                  <input id="mdAbadi" value="356" style="width:36px;border:none;text-align:center;font-weight:bold;" oninput="saveMudMeta()">
+                  <button type="button" class="no-print" onclick="adjNum('mdAbadi',1)" style="background:#16794a;color:#fff;border:none;border-radius:4px;width:18px;">+</button>
+                </span>
+              </div>
+              <div class="mud-row">
+                <span>مسلم مکانات:</span>
+                <span>
+                  <button type="button" class="no-print" onclick="adjNum('mdMakan',-1)" style="background:#dc3545;color:#fff;border:none;border-radius:4px;width:18px;">−</button>
+                  <input id="mdMakan" value="58" style="width:36px;border:none;text-align:center;font-weight:bold;" oninput="saveMudMeta()">
+                  <button type="button" class="no-print" onclick="adjNum('mdMakan',1)" style="background:#16794a;color:#fff;border:none;border-radius:4px;width:18px;">+</button>
+                </span>
+              </div>
+              <div class="mud-row">
+                <span>قابلیت:</span>
+                <select id="mdQabliyat" onchange="saveMudMeta()" style="border:none;border-bottom:1px dotted #333;font-family:inherit;font-size:10px;font-weight:bold;background:transparent;">
+                  <option value="عالم">عالم</option><option value="حافظ">حافظ</option><option value="قاری">قاری</option>
+                  <option value="مفتی">مفتی</option><option value="عالم حافظ">عالم حافظ</option><option value="حافظ مفتی">حافظ مفتی</option>
+                  <option value="عالم قاری">عالم قاری</option><option value="عالم مفتی">عالم مفتی</option>
+                </select>
+              </div>
+              <div class="mud-row">
+                <span>جامعہ مشاہرہ:</span>
+                <span>
+                  <button type="button" class="no-print" onclick="adjNum('mdJamiaPay',-100)" style="background:#dc3545;color:#fff;border:none;border-radius:4px;width:18px;">−</button>
+                  <input id="mdJamiaPay" value="1300" style="width:42px;border:none;text-align:center;font-weight:bold;" oninput="saveMudMeta()">
+                  <button type="button" class="no-print" onclick="adjNum('mdJamiaPay',100)" style="background:#16794a;color:#fff;border:none;border-radius:4px;width:18px;">+</button>
+                </span>
+              </div>
+              <div class="mud-row">
+                <span>مقامی مشاہرہ:</span>
+                <span>
+                  <button type="button" class="no-print" onclick="adjNum('mdLocalPay',-500)" style="background:#dc3545;color:#fff;border:none;border-radius:4px;width:18px;">−</button>
+                  <input id="mdLocalPay" value="9000" style="width:42px;border:none;text-align:center;font-weight:bold;" oninput="saveMudMeta()">
+                  <button type="button" class="no-print" onclick="adjNum('mdLocalPay',500)" style="background:#16794a;color:#fff;border:none;border-radius:4px;width:18px;">+</button>
+                </span>
+              </div>
+            </div>
+
+            <div class="mud-side">
+              <div class="mud-side-h">ضروری ہدایات</div>
+              <ol style="padding-right:15px;font-size:9px;line-height:1.55;font-weight:bold;">
+                <li>دستخط روزانہ کریں۔</li>
+                <li>آمد و رفت کا وقت دیانتداری سے تحریر کریں۔</li>
+                <li>دو وقت مدرسہ لازمی ہوگا۔</li>
+                <li>تعطیلات کے علاوہ غیر حاضری کی تنخواہ وضع ہوگی۔</li>
+              </ol>
+            </div>
+
+            <div class="mud-side">
+              <div class="mud-side-h">تعطیلات (چھٹیاں)</div>
+              <ul style="padding-right:15px;font-size:9px;line-height:1.55;font-weight:bold;">
+                <li>ہفتہ وار تعطیل</li>
+                <li>ہر ماہ ایک کیجول</li>
+                <li>یوم جمہوریہ / یوم آزادی</li>
+                <li>29 رمضان المبارک تا 13 شوال المکرم</li>
+                <li>9، 10، 11، 12 ذی الحجہ</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. شہادتِ تکمیلِ ناظرہ (3 ڈیزائنز ایک ساتھ) -->
+  <div id="tabSanad" class="tab-view">
+    <div class="panel">
+      <div class="sec-title">🕌 شہادتِ تکمیلِ ناظرہ (تین ڈیزائنز میں سے چنیں)</div>
+
+      <div class="sanad-switch-grid">
+        <button type="button" class="s-tab-btn active" onclick="switchSanadDesign(1, this)">1. محرابی سند</button>
+        <button type="button" class="s-tab-btn" onclick="switchSanadDesign(2, this)">2. نستعلیق سند</button>
+        <button type="button" class="s-tab-btn" onclick="switchSanadDesign(3, this)">3. شاہی فوٹو سند</button>
+      </div>
+
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+        <select id="shStudentSel" class="sel-box" style="flex:1;" onchange="pickStudentForSanad(this.value)"></select>
+        <select id="shGenderSel" class="sel-box" onchange="updateSanadView()">
+          <option value="موصوف">موصوف (لڑکا)</option>
+          <option value="موصوفہ">موصوفہ (لڑکی)</option>
+        </select>
+      </div>
+
+      <div style="display:flex;gap:5px;margin-bottom:6px;">
+        <input id="shNameInp" class="inp-box" style="flex:2;" placeholder="طالب علم کا نام" oninput="updateSanadView()">
+        <input id="shGradeInp" class="inp-box" style="flex:1;" value="اول" placeholder="درجہ" oninput="updateSanadView()">
+      </div>
+
+      <div style="display:flex;gap:5px;margin-bottom:8px;">
+        <input id="shHijriInp" class="inp-box" style="flex:1;" placeholder="ہجری تاریخ" oninput="updateSanadView()">
+        <input id="shGregInp" class="inp-box" style="flex:1;" placeholder="عیسوی تاریخ" oninput="updateSanadView()">
+      </div>
+
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">
+        <label class="btn-gold" style="flex:1;text-align:center;cursor:pointer;">
+          ✍️ گیلری سگنیچر (معلم)
+          <input type="file" accept="image/*" style="display:none;" onchange="loadCleanSigToAll(event, 't')">
+        </label>
+        <label class="btn-green" style="flex:1;text-align:center;cursor:pointer;">
+          🖋️ گیلری سگنیچر (صدر)
+          <input type="file" accept="image/*" style="display:none;" onchange="loadCleanSigToAll(event, 'p')">
+        </label>
+        <button type="button" class="btn-gold" style="width:100%;" onclick="printActiveSanad()">🖨️ منتخب سند پرنٹ / PDF کریں</button>
+      </div>
+
+      <!-- ڈیزائن 1: محرابی سند -->
+      <div id="sanadDesign1" class="sh-frame">
+        <div class="sh-inner">
+          <div class="sh-arch">
+            <div class="mk-logo-badge">🕌<br>M.K</div>
+            <div style="font-family:'Amiri',serif;font-size:14px;color:#fef08a;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+            <div style="font-family:'Amiri',serif;font-size:12px;color:#fde68a;">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</div>
+            <div class="sh-banner">مکتب فیض ابوسفیان</div>
+            <div style="font-size:11px;color:#fef9c3;">بلال مسجد، داناپور تعلقہ بھوکردن ضلع جالنہ</div>
+          </div>
+
+          <div style="text-align:center;"><div class="sh-pill">✦ کی فیض یافتہ شہادتِ تکمیلِ ناظرہ ✦</div></div>
+
+          <div class="sh-body">
+            <div style="font-family:'Amiri',serif;font-size:11px;color:#1f2937;line-height:1.6;margin-bottom:4px;">
+              اَلْحَمْدُ لِلَّهِ الَّذِي أَنْزَلَ الْقُرْآنَ وَشَرَّفَنَا بِتَعَلُّمِهِ وَتَعْلِيمِهِ نَاظِرَةً فَطُوبَى لِمَنْ يَتْلُو الْقُرْآنَ آنَاءَ اللَّيْلِ وَأَطْرَافَ النَّهَارِ وَصَلَّى اللَّهُ عَلَى رَسُولِهِ وَعَلَى آلِهِ وَأَصْحَابِهِ الَّذِينَ عَمِلُوا بِهِ - اَمَّا بَعْدُ -
+            </div>
+            یہ عظیم تحریر مکتب فیض ابوسفیان، بلال مسجد، داناپور تعلقہ بھوکردن کی جانب سے<br>
+            <span class="g-lbl">موصوف</span>
+            <span class="sh-line nm-out">محمد صلاح الدین اختر خان</span>
+            متوطن داناپور تعلقہ بھوکردن<br>
+            کو تکمیل ناظرہ قرآن بطور شہادت سند دی جا رہی ہے۔ <span class="g-lbl">موصوف</span> مکتب فیض ابوسفیان، بلال مسجد سے<br>
+            بتاریخ <span class="sh-line hj-out">۱۰ رجب المرجب ۱۴۴۸</span> ھ بمطابق
+            <span class="sh-line gr-out">۲۹ دسمبر ۲۰۲۶</span> ء میں ناظرہ قرآن سے فراغت حاصل کی۔<br>
+            موصوف / موصوفہ نے بڑی محنت وجدوجہد کے ساتھ اپنے مقصد میں مصروف رہ کر امتحانات میں<br>
+            درجہ <span class="sh-line gd-out">اول</span> سے کامیابی حاصل کی۔ ہم توقع کامل رکھتے ہیں کہ تلاوت قرآن اور<br>
+            عمل بالقرآن کو ہمیشہ اپنا مشغلہ بنائے رکھیں گے۔ آمین۔
+          </div>
+
+          <div style="text-align:center;color:#c59b27;font-size:11px;letter-spacing:3px;margin:2px 0;">✦ ★ ★ ★ ★ ★ ✦</div>
+
+          <div class="sh-footer">
+            <div><div class="sh-sig-slot t-sig-out"></div><div>دستخط معلم</div></div>
+            <div><div class="sh-sig-slot p-sig-out"></div><div>دستخط صدر</div></div>
+            <div><div class="sh-sig-slot" style="border:none;"><div class="sh-seal"><span>مکتب فیض</span><span>ابوسفیان</span><span>M.K</span></div></div><div>مہر مدرسہ</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ڈیزائن 2: نستعلیق ڈیجیٹل سند میکر (تصویر 1 کے مطابق) -->
+      <div id="sanadDesign2" class="sh-frame" style="display:none;">
+        <div class="sh-inner">
+          <div class="nast-hdr">📜 مکتب فیض ابوسفیان — ڈیجیٹل سند میکر</div>
+          <div style="text-align:center;"><div class="nast-pill">کی فیض یافتہ شہادت تکمیل ناظرہ</div></div>
+
+          <div class="sh-body" style="font-size:12.5px;line-height:2.2;">
+            <div style="font-family:'Amiri',serif;font-size:11px;color:#1f2937;border:1px solid #d4af37;border-radius:8px;padding:4px;margin-bottom:6px;background:#fffdf7;">
+              اَلْحَمْدُ لِلَّهِ الَّذِي أَنْزَلَ الْقُرْآنَ وَشَرَّفَنَا بِتَعَلُّمِهِ وَتَعْلِيمِهِ نَاظِرَةً فَطُوبَى لِمَنْ يَتْلُو الْقُرْآنَ آنَاءَ اللَّيْلِ وَأَطْرَافَ النَّهَارِ وَصَلَّى اللَّهُ عَلَى رَسُولِهِ وَعَلَى آلِهِ وَأَصْحَابِهِ الَّذِينَ عَمِلُوا بِهِ - اَمَّا بَعْدُ -
+            </div>
+            یہ عظیم تحریر مکتب فیض ابوسفیان، بلال مسجد، داناپور تعلقہ بھوکردن کی جانب سے<br>
+            <span class="g-lbl">موصوف</span>
+            <span class="nast-highlight nm-out">محمد صلاح الدین اختر خان</span><br>
+            متوطن <span class="nast-highlight">داناپور تعلقہ بھوکردن</span> کو تکمیل ناظرہ قرآن بطور شہادت سند دی جا رہی ہے۔<br>
+            <span class="g-lbl">موصوف</span> مکتب فیض ابوسفیان، بلال مسجد سے بتاریخ
+            <span class="nast-highlight hj-out">۱۰ رجب المرجب ۱۴۴۸</span> ھ بمطابق<br>
+            <span class="nast-highlight gr-out">۲۹ دسمبر ۲۰۲۶</span> ء میں ناظرہ قرآن سے فراغت حاصل کی۔<br>
+            موصوف / موصوفہ نے بڑی محنت وجدوجہد کے ساتھ اپنے مقصد میں مصروف رہ کر امتحانات میں<br>
+            درجہ <span class="nast-highlight gd-out">اول</span> سے کامیابی حاصل کی۔ ہم توقع کامل رکھتے ہیں کہ تلاوت قرآن اور<br>
+            عمل بالقرآن کو ہمیشہ اپنا مشغلہ بنائے رکھیں گے۔ آمین۔
+          </div>
+
+          <div style="text-align:center;color:#c59b27;font-size:11px;letter-spacing:4px;margin:2px 0;">✦ ★ ★ ★ ★ ★ ✦</div>
+
+          <div class="sh-footer">
+            <div><div class="sh-sig-slot t-sig-out"></div><div>دستخط معلم</div></div>
+            <div><div class="sh-sig-slot p-sig-out"></div><div>دستخط صدر</div></div>
+            <div><div class="sh-sig-slot" style="border:none;"><div class="sh-seal" style="background:#ecfccb;border:2px solid #3f6212;color:#1a2e05;"><span>مکتب فیض</span><span>ابوسفیان</span><span>بلال مسجد</span></div></div><div>مہر مدرسہ</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ڈیزائن 3: شاہی بیل بوٹوں والی فوٹو سند (تصویر 2 کے مطابق) -->
+      <div id="sanadDesign3" class="sh-frame" style="display:none;">
+        <div id="sh3UploadBox" style="padding:12px;text-align:center;background:#fffdf5;border-bottom:1.5px dashed #d4af37;">
+          <label class="btn-gold" style="display:inline-block;cursor:pointer;">
+            🖼️ گیلری سے سنہری بیل بوٹوں والی سند کا فوٹو چنیں
+            <input type="file" accept="image/*" style="display:none;" onchange="loadRoyalBgPhoto(event)">
+          </label>
+        </div>
+        <div id="sh3PhotoStage" style="position:relative;width:100%;display:none;">
+          <img id="sh3BgImg" src="" style="width:100%;display:block;border-radius:8px;">
+          <div id="ov3Name" class="ov-field nm-out">محمد صلاح الدین اختر خان</div>
+          <div id="ov3Hijri" class="ov-field hj-out">۱۰ رجب المرجب ۱۴۴۸</div>
+          <div id="ov3Greg" class="ov-field gr-out">۲۹ دسمبر ۲۰۲۶</div>
+          <div id="ov3Grade" class="ov-field gd-out">اول</div>
+          <div id="ov3TSig" class="ov-field t-sig-out"></div>
+          <div id="ov3PSig" class="ov-field p-sig-out"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. بیک اپ -->
+  <div id="tabBackup" class="tab-view">
+    <div class="panel">
+      <div class="sec-title">💾 مکمل ڈیٹا بیک اپ اور بحال</div>
+      <button type="button" class="btn-green" style="width:100%;margin-bottom:8px;" onclick="downloadFullBackup()">⬇️ بیک اپ فائل ڈاؤن لوڈ کریں</button>
+      <label class="btn-gold" style="display:block;width:100%;text-align:center;cursor:pointer;">
+        📂 بیک اپ فائل سے بحال کریں
+        <input type="file" accept=".json" style="display:none;" onchange="restoreFullBackup(event)">
+      </label>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <button type="button" class="nav-btn active" onclick="openTab('tabHome', this)">🏠 ہوم</button>
+  <button type="button" class="nav-btn" onclick="openTab('tabHazri', this)">📅 حاضری</button>
+  <button type="button" class="nav-btn" onclick="openTab('tabMudarrisin', this)">👨‍🏫 مدرسین</button>
+  <button type="button" class="nav-btn" onclick="openTab('tabSanad', this)">🕌 سند</button>
+  <button type="button" class="nav-btn" onclick="openTab('tabBackup', this)">💾 بیک اپ</button>
+</div>
+
+<script>
+const HIJ_MONTHS = ['محرم الحرام','صفر المظفر','ربیع الاول','ربیع الثانی','جمادی الاولیٰ','جمادی الاخریٰ','رجب المرجب','شعبان المعظم','رمضان المبارک','شوال المکرم','ذوالقعدہ','ذوالحجہ'];
+const GREG_MONTHS = ['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
+const UR_DAYS = ['اتوار','پیر','منگل','بدھ','جمعرات','جمعہ','ہفتہ'];
+let activeSanadNum = 1;
+
+function getHijriDate(y, mZero, d, offset) {
+  const dt = new Date(y, mZero, d + (offset || 0));
+  let gy = dt.getFullYear(), gm = dt.getMonth() + 1, gd = dt.getDate();
+  if (gm < 3) { gy -= 1; gm += 12; }
+  const a = Math.floor(gy / 100), b = 2 - a + Math.floor(a / 4);
+  const jd = Math.floor(365.25 * (gy + 4716)) + Math.floor(30.6001 * (gm + 1)) + gd + b - 1524;
+  let l = jd - 1948440 + 10632;
+  const n = Math.floor((l - 1) / 10631);
+  l = l - 10631 * n + 354;
+  const j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719)) + (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
+  l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50)) - (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
+  const hm = Math.floor((24 * l) / 709);
+  const hd = l - Math.floor((709 * hm) / 24);
+  const hy = 30 * n + j - 30;
+  return { d: hd, mName: HIJ_MONTHS[hm - 1] || '', y: hy };
+}
+
+function shiftHijri(step) {
+  let off = Number(localStorage.getItem('mk_hijri_off')) || 0;
+  off += step;
+  localStorage.setItem('mk_hijri_off', off);
+  renderStudentTable();
+  renderMudTable();
+}
+
+function openTab(tabId, btnEl) {
+  document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  if (tabId === 'tabHazri') renderStudentTable();
+  if (tabId === 'tabMudarrisin') renderMudTable();
+  if (tabId === 'tabSanad') initSanadTab();
+}
+
+/* طلبہ حاضری */
+let students = JSON.parse(localStorage.getItem('mk_students_v1')) || [{ id: 1, name: 'محمد صلاح الدین اختر خان' }];
+let attData = JSON.parse(localStorage.getItem('mk_att_v1')) || {};
+
+function addStudent() {
+  const inp = document.getElementById('newStdName');
+  const nm = inp.value.trim();
+  if (!nm) return;
+  students.push({ id: Date.now(), name: nm });
+  localStorage.setItem('mk_students_v1', JSON.stringify(students));
+  inp.value = '';
+  renderStudentTable();
+}
+
+function cycleAtt(stdId, key) {
+  const order = ['H', 'G', 'L', 'R', ''];
+  const cur = attData[key] || '';
+  const nxt = order[(order.indexOf(cur) + 1) % order.length];
+  if (nxt) attData[key] = nxt; else delete attData[key];
+  localStorage.setItem('mk_att_v1', JSON.stringify(attData));
+  renderStudentTable();
+}
+
+function renderStudentTable() {
+  const m = Number(document.getElementById('selMonth').value);
+  const y = Number(document.getElementById('selYear').value);
+  const off = Number(localStorage.getItem('mk_hijri_off')) || 0;
+  const days = new Date(y, m + 1, 0).getDate();
+  const now = new Date();
+
+  const h1 = getHijriDate(y, m, 1, off), h2 = getHijriDate(y, m, 28, off);
+  document.getElementById('mainHijriLabel').textContent = (h1.mName === h2.mName) ? `🌙 ${h1.mName} ${h2.y}ھ` : `🌙 ${h1.mName} / ${h2.mName} ${h2.y}ھ`;
+  document.getElementById('totalStdCount').textContent = students.length;
+
+  let head = '<tr><th>طالب علم کا نام</th>';
+  for (let d = 1; d <= days; d++) {
+    const dt = new Date(y, m, d);
+    const isToday = (d === now.getDate() && m === now.getMonth() && y === now.getFullYear());
+    const hd = getHijriDate(y, m, d, off).d;
+    head += `<th class="${isToday ? 'today-col' : ''}">${UR_DAYS[dt.getDay()].slice(0,3)}<br>${d}<br><span style="color:#fde047;">${hd}</span>${isToday ? '<br>آج' : ''}</th>`;
+  }
+  head += '</tr>';
+
+  let body = '';
+  students.forEach((s, idx) => {
+    const nm = (typeof s === 'string') ? s : s.name;
+    const sid = (typeof s === 'string') ? idx : s.id;
+    body += `<tr><td>${idx + 1}. ${nm}</td>`;
+    for (let d = 1; d <= days; d++) {
+      const isToday = (d === now.getDate() && m === now.getMonth() && y === now.getFullYear());
+      const k = `${sid}_${y}_${m}_${d}`;
+      const st = attData[k] || '';
+      const lbl = st === 'H' ? 'ح' : st === 'G' ? 'غ' : st === 'L' ? 'ل' : st === 'R' ? 'ر' : '·';
+      body += `<td class="${isToday ? 'today-col' : ''}"><span class="slot-btn ${st ? 'st-'+st : ''}" onclick="cycleAtt('${sid}','${k}')">${lbl}</span></td>`;
+    }
+    body += '</tr>';
+  });
+  document.getElementById('attTable').innerHTML = head + body;
+}
+
+/* مدرسین حاضری */
+const MUD_META_IDS = ['mdMadrasa','mdGaon','mdTaluka','mdZila','mdMuallim','mdSuba','mdMarkaz','mdMobile','mdAbadi','mdMakan','mdQabliyat','mdJamiaPay','mdLocalPay'];
+function saveMudMeta() {
+  const obj = {};
+  MUD_META_IDS.forEach(id => { const el = document.getElementById(id); if (el) obj[id] = el.value; });
+  localStorage.setItem('mk_mud_meta', JSON.stringify(obj));
+}
+function loadMudMeta() {
+  const saved = JSON.parse(localStorage.getItem('mk_mud_meta'));
+  if (saved) MUD_META_IDS.forEach(id => { const el = document.getElementById(id); if (el && saved[id] !== undefined) el.value = saved[id]; });
+  const off = localStorage.getItem('mk_mud_weekly_off');
+  if (off !== null) document.getElementById('mudWeeklyOff').value = off;
+  const tName = localStorage.getItem('mk_mud_teacher_sign_name');
+  if (tName) document.getElementById('inpSignTeacherName').value = tName;
+}
+function saveMudSettings() {
+  localStorage.setItem('mk_mud_weekly_off', document.getElementById('mudWeeklyOff').value);
+  renderMudTable();
+}
+function adjNum(id, delta) {
+  const el = document.getElementById(id);
+  el.value = Math.max(0, (parseInt(el.value, 10) || 0) + delta);
+  saveMudMeta();
+}
+function saveTeacherSignName() {
+  const nm = document.getElementById('inpSignTeacherName').value.trim();
+  if (!nm) return;
+  localStorage.setItem('mk_mud_teacher_sign_name', nm);
+  document.getElementById('mdMuallim').value = nm;
+  saveMudMeta();
+  renderMudTable();
+}
+function toggleMudLeave() {
+  const m = document.getElementById('mudMonth').value;
+  const y = document.getElementById('mudYear').value;
+  const d = document.getElementById('selLeaveDate').value;
+  const tp = document.getElementById('selLeaveType').value;
+  const lvs = JSON.parse(localStorage.getItem('mk_mud_custom_leaves')) || {};
+  const k = `${y}-${m}-${d}`;
+  if (lvs[k] === tp) delete lvs[k]; else lvs[k] = tp;
+  localStorage.setItem('mk_mud_custom_leaves', JSON.stringify(lvs));
+  renderMudTable();
+}
+function toggleMudCellSign(key) {
+  const signs = JSON.parse(localStorage.getItem('mk_mud_clicked_signs')) || {};
+  if (signs[key]) delete signs[key]; else signs[key] = true;
+  localStorage.setItem('mk_mud_clicked_signs', JSON.stringify(signs));
+  renderMudTable();
+}
+function getBlueTughraInlineSvg(name) {
+  return `<svg viewBox="0 0 240 165" style="height:26px;width:auto;vertical-align:middle;pointer-events:none;">
+    <path d="M108,8 L108,86 M120,4 L120,84 M132,10 L132,86" fill="none" stroke="#082567" stroke-width="5" stroke-linecap="round"/>
+    <path d="M108,44 C48,30 22,78 72,102 C106,116 142,100 158,80" fill="none" stroke="#082567" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M120,58 C154,58 172,96 226,104" fill="none" stroke="#082567" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="118" y="148" font-family="Noto Nastaliq Urdu, serif" font-size="28" font-weight="bold" fill="#082567" text-anchor="middle">${name}</text>
+  </svg>`;
+}
+function renderMudTable() {
+  const m = Number(document.getElementById('mudMonth').value);
+  const y = Number(document.getElementById('mudYear').value);
+  const wOff = Number(document.getElementById('mudWeeklyOff').value);
+  const off = Number(localStorage.getItem('mk_hijri_off')) || 0;
+  const days = new Date(y, m + 1, 0).getDate();
+  const now = new Date();
+  const rows = JSON.parse(localStorage.getItem('mk_mud_rows')) || {};
+  const signs = JSON.parse(localStorage.getItem('mk_mud_clicked_signs')) || {};
+  const lvs = JSON.parse(localStorage.getItem('mk_mud_custom_leaves')) || {};
+  const tName = localStorage.getItem('mk_mud_teacher_sign_name') || 'محمد اختر خان';
+  const sigSvg = getBlueTughraInlineSvg(tName);
+
+  const h1 = getHijriDate(y, m, 1, off), h2 = getHijriDate(y, m, 28, off);
+  document.getElementById('mudHijriHdr').textContent = (h1.mName === h2.mName) ? `🌙 ${h1.mName} ${h2.y}ھ` : `🌙 ${h1.mName} / ${h2.mName} ${h2.y}ھ`;
+
+  let html = '';
+  for (let d = 1; d <= 31; d++) {
+    if (d > days) { html += `<tr style="background:#f3f4f6;color:#999;"><td>${d}</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>`; continue; }
+    const dt = new Date(y, m, d);
+    const dow = dt.getDay();
+    const isOff = (wOff >= 0 && dow === wOff);
+    const isToday = (d === now.getDate() && m === now.getMonth() && y === now.getFullYear());
+    const k = `${y}-${m}-${d}`;
+    const lv = lvs[k];
+    const hd = getHijriDate(y, m, d, off).d;
+
+    if (isOff || lv === 'all') {
+      const lbl = isOff ? UR_DAYS[dow] : 'چھٹی';
+      html += `<tr class="mud-off-row ${isToday ? 'mud-today-row' : ''}"><td>${d}</td><td>${hd}</td><td>${UR_DAYS[dow]}</td><td>${lbl}</td><td>${lbl}</td><td>${lbl}</td><td>${lbl}</td></tr>`;
+      continue;
+    }
+
+    const tm = rows[k+'_tm'] !== undefined ? rows[k+'_tm'] : '7:00 تا 9:00';
+    const te = rows[k+'_te'] !== undefined ? rows[k+'_te'] : '5:00 تا 6:00';
+    const smHtml = signs[k+'_sm'] ? sigSvg : '<span style="color:#999;font-size:8.5px;">دستخط</span>';
+    const seHtml = signs[k+'_se'] ? sigSvg : '<span style="color:#999;font-size:8.5px;">دستخط</span>';
+
+    const mCells = (lv === 'morn') ? '<td class="mud-off-row">چھٹی</td><td class="mud-off-row">چھٹی</td>'
+      : `<td><input value="${tm}" oninput="saveMudRow('${k}_tm',this.value)"></td><td style="cursor:pointer;" onclick="toggleMudCellSign('${k}_sm')">${smHtml}</td>`;
+    const eCells = (lv === 'eve') ? '<td class="mud-off-row">چھٹی</td><td class="mud-off-row">چھٹی</td>'
+      : `<td><input value="${te}" oninput="saveMudRow('${k}_te',this.value)"></td><td style="cursor:pointer;" onclick="toggleMudCellSign('${k}_se')">${seHtml}</td>`;
+
+    html += `<tr class="${isToday ? 'mud-today-row' : ''}"><td>${d}${isToday ? ' آج' : ''}</td><td>${hd}</td><td>${UR_DAYS[dow]}</td>${mCells}${eCells}</tr>
