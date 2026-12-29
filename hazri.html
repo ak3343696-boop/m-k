@@ -3936,3 +3936,34 @@ setInterval(function() {
   }, 300);
 })();
 </script>
+<script>
+(function addHafizMuftiOption() {
+  function updateQabliyatList() {
+    const sel = document.getElementById('selQabliyatOptions');
+    const inp = document.getElementById('mdQabliyat');
+    if (!sel) return;
+
+    const currentVal = (inp && inp.value.trim()) ? inp.value.trim() : sel.value;
+    const ALL_OPTIONS = [
+      'عالم',
+      'حافظ',
+      'قاری',
+      'مفتی',
+      'عالم حافظ',
+      'حافظ مفتی',
+      'عالم قاری',
+      'عالم مفتی',
+      'عالم حافظ مفتی'
+    ];
+
+    if (sel.options.length !== ALL_OPTIONS.length) {
+      sel.innerHTML = ALL_OPTIONS.map(opt =>
+        `<option value="${opt}" ${opt === currentVal ? 'selected' : ''}>${opt}</option>`
+      ).join('');
+    }
+  }
+
+  updateQabliyatList();
+  setInterval(updateQabliyatList, 400);
+})();
+</script>
