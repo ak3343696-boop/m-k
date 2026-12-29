@@ -5419,3 +5419,27 @@ setInterval(function() {
   keepOnlyGallerySanad();
 })();
 </script>
+<style>
+  #tabSanad.active {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  #tabSanad.active #cleanFinalSanadWrap {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+</style>
+
+<script>
+(function revealCleanSanadNow() {
+  setInterval(function() {
+    const tab = document.getElementById('tabSanad');
+    const wrap = document.getElementById('cleanFinalSanadWrap');
+    if (tab && tab.classList.contains('active') && wrap) {
+      wrap.style.setProperty('display', 'block', 'important');
+    }
+  }, 200);
+})();
+</script>
