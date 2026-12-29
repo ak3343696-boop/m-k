@@ -4713,3 +4713,80 @@ setInterval(function() {
     object-fit: contain !important;
   }
 </style>
+<script>
+(function fixWhatsAppShareButtonsNow() {
+  async function shareOrDownloadStage(stageEl, fileName) {
+    if (!stageEl) return;
+    if (typeof html2canvas === 'undefined') {
+      alert('انٹرنیٹ کنکشن چیک کریں اور صفحہ دوبارہ ریفریش کریں۔');
+      return;
+    }
+
+    try {
+      const canvas = await html2canvas(stageEl, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#ffffff'
+      });
+
+      canvas.toBlob(async function(blob) {
+        if (!blob) return;
+        const file = new File([blob], fileName, { type: 'image/png' });
+
+        /* 1. موبائل پر براہِ راست واٹس ایپ شیئر مینو کھولنا */
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'مکتب فیض ابوسفیان',
+              text: 'مکتب فیض ابوسفیان کی جانب سے سند / رپورٹ کارڈ'
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        /* 2. اگر شیئر مینو دستیاب نہ ہو تو فوٹو گیلری میں ڈاؤن لوڈ کر کے واٹس ایپ کھولنا */
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        setTimeout(function() {
+          window.open('https://whatsapp.com' + encodeURIComponent('مکتب فیض ابوسفیان کی جانب سے کارڈ (تصویر گیلری میں محفوظ ہو گئی ہے)'), '_blank');
+        }, 600);
+      }, 'image/png');
+    } catch (e) {
+      alert('تصویر بنانے میں دقت پیش آئی، دوبارہ کوشش کریں۔');
+    }
+  }
+
+  /* سند، رزلٹ کارڈ اور رپورٹ کارڈ کے تمام ڈاؤن لوڈ / واٹس ایپ بٹنوں پر براہِ راست کلک باندھنا */
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const tx = btn.textContent || '';
+
+    if (tx.includes('واٹس ایپ پر بھیجیں') || tx.includes('سند ڈاؤن لوڈ') || tx.includes('رزلٹ کارڈ ڈاؤن لوڈ') || tx.includes('رپورٹ کارڈ ڈاؤن لوڈ')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      const panel = btn.closest('.panel') || btn.parentElement;
+      const stage = panel
+        ? (panel.querySelector('.photo-stage') || document.getElementById('sanBox') || document.getElementById('resBox') || document.getElementById('repBox'))
+        : null;
+
+      let fname = 'Maktab-Card.png';
+      if (tx.includes('سند')) fname = 'Sanad-e-Faraghat.png';
+      else if (tx.includes('رزلٹ')) fname = 'Result-Card.png';
+      else if (tx.includes('رپورٹ')) fname = 'Report-Card.png';
+
+      shareOrDownloadStage(stage, fname);
+    }
+  }, true);
+})();
+</script>
