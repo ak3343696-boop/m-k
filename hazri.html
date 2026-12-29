@@ -5055,3 +5055,14 @@ setInterval(function() {
   }, 300);
 })();
 </script>
+<script>
+window.alert = function() {};
+document.addEventListener('click', function(e) {
+  const b = e.target.closest('button');
+  if (b && (b.textContent.includes('واٹس ایپ') || b.textContent.includes('ڈاؤن لوڈ'))) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    window.print();
+  }
+}, true);
+</script>
