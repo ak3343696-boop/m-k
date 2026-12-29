@@ -5356,3 +5356,154 @@ document.addEventListener('click', function(e) {
   }, 300);
 })();
 </script>
+<style>
+  .sh-mode-bar {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px;
+  }
+  .sh-mode-btn {
+    background: #ffffff; color: #08381f; border: 2px solid #d4af37;
+    border-radius: 12px; padding: 7px 4px; font-family: inherit;
+    font-size: 11.5px; font-weight: bold; cursor: pointer;
+  }
+  .sh-mode-btn.active {
+    background: linear-gradient(180deg, #16794a, #08381f); color: #fce38a; border-color: #f6e08b;
+  }
+  #shPhotoOverlayWrap {
+    display: none; position: relative; width: 100%; border: 2.5px solid #d4af37;
+    border-radius: 12px; overflow: hidden; background: #fbf8ef;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  }
+  #shBgImg { width: 100%; height: auto; display: block; }
+  .sh-ov-field {
+    position: absolute; font-weight: bold; color: #064e3b;
+    text-align: center; pointer-events: none; line-height: 1.2;
+  }
+  /* آپ کی بھیجی ہوئی سند تصویر کے عین خالی خانوں کے مطابق پوزیشن */
+  #ovShName  { top: 53.2%; left: 36%; width: 41%; font-size: 12px; }
+  #ovShHijri { top: 61.5%; left: 61.5%; width: 22%; font-size: 10.5px; }
+  #ovShGreg  { top: 61.5%; left: 37.5%; width: 20%; font-size: 10.5px; }
+  #ovShGrade { top: 69.8%; left: 67.5%; width: 12%; font-size: 11px; }
+  #ovShTSig  { bottom: 7.5%; right: 13%; width: 20%; height: 34px; display: flex; align-items: flex-end; justify-content: center; }
+  #ovShPSig  { bottom: 7.5%; left: 40%; width: 20%; height: 34px; display: flex; align-items: flex-end; justify-content: center; }
+  #ovShSeal  { bottom: 7.5%; left: 13%; width: 18%; height: 38px; display: flex; align-items: center; justify-content: center; }
+</style>
+
+<script>
+(function addDualShahadatDesigns() {
+  function initDualShahadat() {
+    const wrap = document.getElementById('shahadatNaziraWrap');
+    const toolbar = wrap ? wrap.querySelector('.sh-toolbar') : null;
+    const digitalCard = document.getElementById('shPrintTarget');
+    if (!wrap || !toolbar || !digitalCard || document.getElementById('shDualModeBar')) return;
+
+    /* 1. دونوں سندوں میں سے ایک چننے کا بار لگانا */
+    const bar = document.createElement('div');
+    bar.id = 'shDualModeBar';
+    bar.className = 'sh-mode-bar';
+    bar.innerHTML = `
+      <button type="button" class="sh-mode-btn active" id="btnShMode1">🕌 ڈیزائن 1: محرابی سند</button>
+      <button type="button" class="sh-mode-btn" id="btnShMode2">🖼️ ڈیزائن 2: شاہی فوٹو سند</button>
+    `;
+    wrap.insertBefore(bar, toolbar);
+
+    /* 2. ڈیزائن 2 (شاہی بیل بوٹوں والی فوٹو سند) کا ڈبہ بنانا */
+    const photoWrap = document.createElement('div');
+    photoWrap.id = 'shPhotoOverlayWrap';
+    const savedBg = localStorage.getItem('mk_shahadat_bg_photo') || '';
+    photoWrap.innerHTML = `
+      <div id="shPhotoUploadPrompt" style="padding:14px;text-align:center;background:#fffdf5;border-bottom:1.5px dashed #d4af37;${savedBg ? 'display:none;' : ''}">
+        <div style="font-size:12px;font-weight:bold;color:#08381f;margin-bottom:6px;">اپنی سنہری بیل بوٹوں والی سند کا فوٹو ایک بار چنیں (ہمیشہ محفوظ رہے گا):</div>
+        <label class="upload-gold-btn" style="margin:0;padding:8px;font-size:12px;cursor:pointer;">
+          🖼️ گیلری سے شاہی سند فوٹو لگائیں
+          <input type="file" id="inpShBgFile" accept="image/*" style="display:none;">
+        </label>
+      </div>
+      <div id="shPhotoCanvasStage" style="position:relative;width:100%;">
+        <img id="shBgImg" src="${savedBg}" alt="شاہی سند">
+        <div id="ovShName" class="sh-ov-field">محمد صلاح الدین اختر خان</div>
+        <div id="ovShHijri" class="sh-ov-field">۱۰ رجب المرجب ۱۴۴۸</div>
+        <div id="ovShGreg" class="sh-ov-field">۲۹ دسمبر ۲۰۲۶</div>
+        <div id="ovShGrade" class="sh-ov-field">اول</div>
+        <div id="ovShTSig" class="sh-ov-field"></div>
+        <div id="ovShPSig" class="sh-ov-field"></div>
+        <div id="ovShSeal" class="sh-ov-field"></div>
+      </div>
+      <div style="padding:6px;text-align:center;background:#f8f0d8;">
+        <label style="font-size:11px;font-weight:bold;color:#08381f;cursor:pointer;text-decoration:underline;">
+          🔄 سند کا فوٹو تبدیل کریں
+          <input type="file" id="inpShBgChange" accept="image/*" style="display:none;">
+        </label>
+      </div>
+    `;
+    wrap.appendChild(photoWrap);
+
+    function handleBgUpload(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = function(ev) {
+        try { localStorage.setItem('mk_shahadat_bg_photo', ev.target.result); } catch (err) {}
+        document.getElementById('shBgImg').src = ev.target.result;
+        document.getElementById('shPhotoUploadPrompt').style.display = 'none';
+      };
+      r.readAsDataURL(f);
+    }
+    document.getElementById('inpShBgFile').onchange = handleBgUpload;
+    document.getElementById('inpShBgChange').onchange = handleBgUpload;
+
+    /* 3. دونوں ڈیزائنز کے درمیان سوئچ کرنا */
+    const b1 = document.getElementById('btnShMode1');
+    const b2 = document.getElementById('btnShMode2');
+    b1.onclick = function() {
+      b1.classList.add('active'); b2.classList.remove('active');
+      digitalCard.style.display = 'block';
+      photoWrap.style.display = 'none';
+    };
+    b2.onclick = function() {
+      b2.classList.add('active'); b1.classList.remove('active');
+      digitalCard.style.display = 'none';
+      photoWrap.style.display = 'block';
+      syncValuesToPhotoOverlay();
+    };
+
+    /* 4. نام، تاریخ، درجہ اور دستخط دونوں سندوں میں ہمیشہ ایک ساتھ اپڈیٹ رکھنا */
+    function syncValuesToPhotoOverlay() {
+      const nm = document.getElementById('shOutName');
+      const hj = document.getElementById('shOutHijri');
+      const gr = document.getElementById('shOutGreg');
+      const gd = document.getElementById('shOutGrade');
+      const ts = document.getElementById('shTeacherSig');
+      const ps = document.getElementById('shPresSig');
+      const sl = document.querySelector('#shPrintTarget .sh-seal');
+
+      if (nm) document.getElementById('ovShName').textContent = nm.textContent;
+      if (hj) document.getElementById('ovShHijri').textContent = hj.textContent;
+      if (gr) document.getElementById('ovShGreg').textContent = gr.textContent;
+      if (gd) document.getElementById('ovShGrade').textContent = gd.textContent;
+      if (ts) document.getElementById('ovShTSig').innerHTML = ts.innerHTML;
+      if (ps) document.getElementById('ovShPSig').innerHTML = ps.innerHTML;
+      if (sl) {
+        document.getElementById('ovShSeal').innerHTML = (sl.style.opacity === '0')
+          ? ''
+          : '<div class="sh-seal" style="width:36px;height:36px;font-size:5.5px;"><span>مکتب فیض</span><span>ابوسفیان</span><span>M.K</span></div>';
+      }
+    }
+
+    setInterval(syncValuesToPhotoOverlay, 400);
+
+    /* 5. پرنٹ بٹن دبانے پر جو ڈیزائن کھلا ہو اسی کو پرنٹ کرنا */
+    window.printShahadatOnly = function() {
+      const targetEl = (photoWrap.style.display === 'block')
+        ? document.getElementById('shPhotoCanvasStage')
+        : document.getElementById('shPrintTarget');
+      const w = window.open('', '_blank');
+      if (!w) { window.print(); return; }
+      w.document.write(`<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="UTF-8"><style>@page{size:A4 portrait;margin:5mm;}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{margin:0;font-family:Tahoma,serif;direction:rtl;}#shPhotoCanvasStage{position:relative;width:100%;}#shBgImg{width:100%;display:block;}.sh-ov-field{position:absolute;font-weight:bold;color:#064e3b;text-align:center;}#ovShName{top:53.2%;left:36%;width:41%;font-size:15px;}#ovShHijri{top:61.5%;left:61.5%;width:22%;font-size:13px;}#ovShGreg{top:61.5%;left:37.5%;width:20%;font-size:13px;}#ovShGrade{top:69.8%;left:67.5%;width:12%;font-size:14px;}#ovShTSig{bottom:7.5%;right:13%;width:20%;height:44px;display:flex;align-items:flex-end;justify-content:center;}#ovShPSig{bottom:7.5%;left:40%;width:20%;height:44px;display:flex;align-items:flex-end;justify-content:center;}#ovShSeal{bottom:7.5%;left:13%;width:18%;height:46px;display:flex;align-items:center;justify-content:center;}.sh-seal{width:44px;height:44px;border-radius:50%;background:#eab308;border:2px dashed #fef08a;font-size:6.5px;font-weight:bold;display:flex;flex-direction:column;justify-content:center;text-align:center;}.sh-frame{border:2px solid #d4af37;padding:8px;background:#fbf8ef;}.sh-inner{border:3px solid #8c6218;padding-bottom:10px;background:#fffef9;}.sh-arch{background:#063b21;color:#fff;text-align:center;padding:14px;border-bottom:4px solid #d4af37;border-radius:0 0 48% 48%/0 0 30px 30px;}.sh-banner{border:1.5px solid #facc15;border-radius:22px;padding:2px 18px;display:inline-block;font-size:22px;font-weight:bold;}.sh-pill{border:1.5px solid #b45309;border-radius:20px;padding:2px 16px;background:#fef3c7;color:#064e3b;font-weight:bold;margin:8px 0;}.sh-body{padding:6px 18px;text-align:center;font-size:13px;line-height:2.1;}.sh-line{border-bottom:1.5px dotted #000;font-weight:bold;color:#064e3b;padding:0 6px;}.sh-footer{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:8px 16px;font-weight:bold;font-size:12px;}.sh-sig-box{height:46px;border-bottom:1.5px solid #444;margin:0 10px 4px;display:flex;align-items:flex-end;justify-content:center;}</style></head><body>${targetEl.outerHTML}<script>setTimeout(()=>window.print(),450);<\/script></body></html>`);
+      w.document.close();
+    };
+  }
+
+  setInterval(initDualShahadat, 350);
+  initDualShahadat();
+})();
+</script>
