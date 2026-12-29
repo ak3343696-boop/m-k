@@ -3736,3 +3736,107 @@ setInterval(function() {
     }
   }
 </style>
+<script>
+(function singleA4AndBhokardanJalna() {
+  /* 1. تعلقہ "بھوکردن" اور ضلع "جالنہ" خودکار درج و محفوظ کرنا */
+  function fillBhokardanJalna() {
+    const talukaInp = document.getElementById('mdTaluka');
+    const zilaInp   = document.getElementById('mdZila');
+    if (talukaInp && !talukaInp.value.trim()) talukaInp.value = 'بھوکردن';
+    if (zilaInp && !zilaInp.value.trim()) zilaInp.value = 'جالنہ';
+    if (typeof saveMudMeta === 'function') saveMudMeta();
+  }
+  fillBhokardanJalna();
+  setTimeout(fillBhokardanJalna, 400);
+
+  /* 2. معلم حاضری فارم کو 100% ایک ہی A4 صفحے پر فٹ پرنٹ کرنا */
+  window.printMudarrisinFormNow = function() {
+    fillBhokardanJalna();
+    const area = document.getElementById('mudPrintArea');
+    if (!area) return;
+
+    const clone = area.cloneNode(true);
+    const origInputs = area.querySelectorAll('input');
+    const cloneInputs = clone.querySelectorAll('input');
+    origInputs.forEach(function(inp, idx) {
+      if (cloneInputs[idx]) {
+        const span = document.createElement('span');
+        span.textContent = inp.value || '';
+        span.style.fontWeight = 'bold';
+        span.style.color = '#000';
+        cloneInputs[idx].parentNode.replaceChild(span, cloneInputs[idx]);
+      }
+    });
+
+    const w = window.open('', '_blank');
+    if (!w) {
+      alert('براہِ کرم براؤزر میں Pop-up کی اجازت دیں۔');
+      return;
+    }
+
+    w.document.write(`
+      <!DOCTYPE html>
+      <html lang="ur" dir="rtl">
+      <head>
+        <meta charset="UTF-8">
+        <title>حاضری فارم برائے مدرسین - بھوکردن، جالنہ</title>
+        <link href="https://googleapis.com" rel="stylesheet">
+        <style>
+          @page { size: A4 portrait; margin: 4mm; }
+          * { box-sizing: border-box; }
+          html, body {
+            font-family: 'Noto Nastaliq Urdu', sans-serif;
+            margin: 0; padding: 0; background: #fff; color: #000; direction: rtl;
+            line-height: 1.25;
+          }
+          .mud-sheet {
+            border: 1.5px solid #000; padding: 5px 6px; border-radius: 4px;
+            page-break-inside: avoid; break-inside: avoid;
+          }
+          .mud-hdr { text-align: center; border-bottom: 1.5px solid #000; padding-bottom: 2px; margin-bottom: 4px; }
+          .mud-hdr div:nth-child(1) { font-size: 11.5px !important; }
+          .mud-hdr div:nth-child(2) { font-size: 10.5px !important; }
+          .mud-hdr div:nth-child(3) { font-size: 9.5px !important; }
+          .mud-meta-grid {
+            display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px 8px;
+            font-size: 9.5px; font-weight: bold; margin-bottom: 4px;
+            border-bottom: 1px solid #000; padding-bottom: 3px;
+          }
+          .mud-main-split { display: grid; grid-template-columns: 1.55fr 1fr; gap: 6px; align-items: start; }
+          .mud-tbl { width: 100%; border-collapse: collapse; font-size: 8.5px; }
+          .mud-tbl th {
+            background: #e6e6e6 !important; -webkit-print-color-adjust: exact;
+            border: 1px solid #000; padding: 2px 1px; font-weight: bold;
+          }
+          .mud-tbl td {
+            border: 1px solid #000; padding: 0.5px 1px; text-align: center;
+            font-weight: bold; height: 18px; line-height: 1.1;
+          }
+          .mud-tbl svg { height: 15px !important; width: auto !important; vertical-align: middle; }
+          .mud-fri-row { background: #f2f2f2 !important; -webkit-print-color-adjust: exact; }
+          .mud-side-box { border: 1px solid #000; border-radius: 4px; padding: 4px 5px; font-size: 8.8px; margin-bottom: 4px; }
+          .mud-side-title {
+            background: #222 !important; color: #fff !important; -webkit-print-color-adjust: exact;
+            text-align: center; padding: 1.5px; border-radius: 3px; font-weight: bold; font-size: 9.5px; margin-bottom: 3px;
+          }
+          .mud-info-row { display: flex; justify-content: space-between; border-bottom: 1px dotted #666; padding: 1px 0; font-weight: bold; }
+          ol, ul { margin: 0 !important; padding-right: 14px !important; font-size: 8.3px !important; line-height: 1.4 !important; }
+        </style>
+      </head>
+      <body>
+        ${clone.outerHTML}
+        <script>
+          setTimeout(function() { window.print(); }, 500);
+        <\/script>
+      </body>
+      </html>
+    `);
+    w.document.close();
+  };
+
+  setInterval(function() {
+    const btn = document.getElementById('btnPrintMudDirect');
+    if (btn) btn.onclick = window.printMudarrisinFormNow;
+  }, 300);
+})();
+</script>
