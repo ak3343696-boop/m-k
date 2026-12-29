@@ -5557,3 +5557,74 @@ document.addEventListener('click', function(e) {
   syncCleanTabs();
 })();
 </script>
+<script>
+(function autoFillShahadatFromRegister() {
+  function populateStudentDropdown() {
+    const modalCard = document.querySelector('#shMName .sh-mcard');
+    const nameInp = document.getElementById('shInName');
+    if (!modalCard || !nameInp) return;
+
+    /* 1. حاضری رجسٹر کے تمام محفوظ بچوں کے نام نکالنا */
+    let studentNames = [];
+    try {
+      const regStudents = JSON.parse(localStorage.getItem('mk_students_v1')) || JSON.parse(localStorage.getItem('students')) || [];
+      if (Array.isArray(regStudents)) {
+        regStudents.forEach(s => {
+          const nm = (typeof s === 'string') ? s : (s && s.name ? s.name : '');
+          if (nm && !studentNames.includes(nm)) studentNames.push(nm);
+        });
+      }
+    } catch (e) {}
+
+    /* اگر رجسٹر سے نام نہ ملیں تو جدول کی پہلی قطاروں سے نام پڑھنا */
+    if (studentNames.length === 0) {
+      document.querySelectorAll('#attTable tbody tr td:first-child').forEach(td => {
+        const clean = td.textContent.replace(/^\d+[\.\-\)\s]*/, '').trim();
+        if (clean && !studentNames.includes(clean)) studentNames.push(clean);
+      });
+    }
+
+    let sel = document.getElementById('shAutoStudentSel');
+    if (!sel) {
+      sel = document.createElement('select');
+      sel.id = 'shAutoStudentSel';
+      sel.className = 'sh-inp';
+      sel.style.marginBottom = '4px';
+      nameInp.parentNode.insertBefore(sel, nameInp);
+
+      sel.onchange = function() {
+        if (!this.value) return;
+        nameInp.value = this.value;
+        /* لڑکی کے نام کی پہچان کر کے خودکار موصوفہ یا موصوف سیٹ کرنا */
+        const isGirl = /(بنت|فاطمہ|عائشہ|خدیجہ|زینب|مریم|سمیہ|حفصہ|رقیہ|کلثوم|آمنہ|اسماء|صفیہ|جویریہ|میمونہ|سارہ|ہاجرہ|اقراء|عالیہ|ثانیہ|نازیہ|شازیہ|فوزیہ|بشریٰ|عظمیٰ|سدرہ|نور|الفیہ|ارم|انعم|مائرہ|حور|زہرہ|بتول|صدیقہ|طیبہ|رابعہ|حلیمہ|سلمیٰ|نسرین|پروین|شبینہ|فرزانہ|رضوانہ|کہکشاں|گلشن|ترنم|تبسم|شگفتہ|یاسمین|نیلوفر|مہک|پلک|سنبل|اریبہ|لائبہ|عنایہ|حمنہ|ایمان|تسنیم|کلثوم)/.test(this.value);
+        if (typeof window.setShG === 'function') {
+          window.setShG(isGirl ? 'موصوفہ' : 'موصوف');
+        }
+        /* ساتھ ہی آج کی ہجری و عیسوی تاریخ بھی خود بخود بھر دینا */
+        if (typeof window.fillShToday === 'function') {
+          window.fillShToday();
+          if (typeof window.saveShDate === 'function') window.saveShDate();
+        }
+      };
+    }
+
+    sel.innerHTML = `<option value="">📋 رجسٹر سے طالب علم چنیں (خودکار بھرے گا)...</option>` +
+      studentNames.map(n => `<option value="${n}">${n}</option>`).join('');
+  }
+
+  /* "نام لکھیں" بٹن دباتے ہی فہرست تازہ کرنا */
+  const origOpenShM = window.openShM;
+  window.openShM = function(id) {
+    if (id === 'shMName') populateStudentDropdown();
+    if (typeof origOpenShM === 'function') origOpenShM(id);
+  };
+
+  /* صفحہ کھلتے ہی آج کی صحیح ہجری اور عیسوی تاریخ خودکار لگا دینا */
+  setTimeout(function() {
+    if (typeof window.fillShToday === 'function' && typeof window.saveShDate === 'function') {
+      window.fillShToday();
+      window.saveShDate();
+    }
+  }, 500);
+})();
+</script>
