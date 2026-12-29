@@ -1493,3 +1493,220 @@
   };
 })();
 </script>
+<style>
+  .sanad-lang-bar {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .sanad-lang-pill {
+    background: linear-gradient(180deg, #16794a, #08381f);
+    color: #fce38a;
+    border: 1.5px solid #d4af37;
+    border-radius: 20px;
+    padding: 5px 11px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+  }
+  .sanad-lang-pill.active-pill {
+    background: linear-gradient(180deg, #fae79c, #c59b27);
+    color: #08381f;
+    border-color: #08381f;
+  }
+  .sanad-sig-spot {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 14px 2px;
+    margin-top: 4px;
+    margin-bottom: -4px;
+    background: transparent !important;
+  }
+  .sanad-sig-spot img {
+    height: 76px;
+    width: auto;
+    max-width: 145px;
+    object-fit: contain;
+    background: transparent !important;
+  }
+</style>
+
+<script>
+(function addSigAndThreeScriptsToSanadView() {
+  /* الفاظ اور ناموں کو ہندی و انگریزی رسم الخط میں اردو الفاظ کے ساتھ بدلنے کی لغت */
+  const PHRASE_MAP = [
+    ['مکتب فیض ابوسفیان', 'मकतब फैज़ अबू सुफ़यान', 'Maktab Faiz Abu Sufyan'],
+    ['والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ', 'वालिदैन का माहाना हाज़िरी व कैफ़ियत रिपोर्ट कार्ड', 'Walidain ka Mahana Hazri wa Kaifiyat Report Card'],
+    ['سندِ فراغت و اعزاز', 'सनद-ए-फ़राग़त व ऐज़ाज़', 'Sanad-e-Faraghat wa Aizaz'],
+    ['تصدیق کی جاتی ہے کہ عزیز طالب علم', 'तस्दीक़ की जाती है कि अज़ीज़ तालिब-ए-इल्म', 'Tasdeeq ki jati hai ke Azeez Talib-e-Ilm'],
+    ['نے اس مکتب سے درج ذیل نصاب مکمل کر لیا ہے:', 'ने इस मकतब से दर्ज ज़ैल निसाब मुकम्मल कर लिया है:', 'ne is Maktab se darj zail nisab mukammal kar liya hai:'],
+    ['تکمیل ناظرہ قرآن مجید و بنیادی دینیات', 'तक्मील नाज़िरा कुरआन मजीद व बुनियादी दीनियात', 'Takmeel Nazira Quran Majeed wa Bunyadi Deeniyat'],
+    ['دستخط معلم', 'दस्तख़त मुअल्लिम', 'Dastkhat Muallim'],
+    ['تاریخ:', 'तारीख़:', 'Tareekh:'],
+    ['جنوری', 'जनवरी', 'January'], ['فروری', 'फ़रवरी', 'February'], ['مارچ', 'मार्च', 'March'],
+    ['اپریل', 'अप्रैल', 'April'], ['مئی', 'मई', 'May'], ['جون', 'जून', 'June'],
+    ['جولائی', 'जुलाई', 'July'], ['اگست', 'अगस्त', 'August'], ['ستمبر', 'सितंबर', 'September'],
+    ['اکتوبر', 'अक्टूबर', 'October'], ['نومبر', 'नवंबर', 'November'], ['دسمبر', 'दिसंबर', 'December'],
+    ['محمد', 'मुहम्मद', 'Mohammad'], ['صلاح الدین', 'सलाहुद्दीन', 'Salahuddin'], ['اختر', 'अख़्तर', 'Akhtar'], ['خان', 'ख़ान', 'Khan']
+  ];
+
+  const H_MAP = {'ا':'अ','آ':'आ','أ':'अ','إ':'इ','ب':'ब','پ':'प','ت':'त','ٹ':'ट','ث':'स','ج':'ज','چ':'च','ح':'ह','خ':'ख़','د':'द','ڈ':'ड','ذ':'ज़','ر':'र','ڑ':'ड़','ز':'ज़','ژ':'झ़','س':'स','ش':'श','ص':'स','ض':'ज़','ط':'त','ظ':'ज़','ع':'अ','غ':'ग़','ف':'फ़','ق':'क़','ک':'क','گ':'ग','ل':'ल','م':'म','ن':'न','ں':'ं','و':'व','ہ':'ह','ھ':'ह','ء':'','ی':'य','ے':'े','ئ':'ई','ۃ':'ह','َ':'','ِ':'ि','ُ':'ु','ً':'ं','ّ':'','ْ':'','ٰ':'ा'};
+  const E_MAP = {'ا':'a','آ':'aa','أ':'a','إ':'i','ب':'b','پ':'p','ت':'t','ٹ':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ڈ':'d','ذ':'z','ر':'r','ڑ':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ک':'k','گ':'g','ل':'l','م':'m','ن':'n','ں':'n','و':'o','ہ':'h','ھ':'h','ء':'','ی':'i','ے':'e','ئ':'i','ۃ':'h','َ':'a','ِ':'i','ُ':'u','ً':'an','ّ':'','ْ':'','ٰ':'a'};
+
+  function convertUrduTextToScript(str, mode) {
+    if (!str || mode === 'ur') return str;
+    const col = (mode === 'hi') ? 1 : 2;
+    let out = str;
+    PHRASE_MAP.forEach(p => {
+      if (out.includes(p[0])) out = out.split(p[0]).join(p[col]);
+    });
+    if (/[\u0600-\u06FF]/.test(out)) {
+      out = out.split(/(\s+)/).map(tok => {
+        if (!/[\u0600-\u06FF]/.test(tok)) return tok;
+        let res = '';
+        for (let i = 0; i < tok.length; i++) {
+          const c = tok[i];
+          if (mode === 'hi') {
+            if (i === 0 && c === 'ا') res += 'अ';
+            else if (c === 'ا') res += 'ा';
+            else if (c === 'ی' && i > 0) res += 'ी';
+            else if (c === 'و' && i > 0) res += 'ू';
+            else res += (H_MAP[c] !== undefined ? H_MAP[c] : c);
+          } else {
+            res += (E_MAP[c] !== undefined ? E_MAP[c] : c);
+          }
+        }
+        return mode === 'en' ? (res.charAt(0).toUpperCase() + res.slice(1)) : res;
+      }).join('');
+    }
+    return out;
+  }
+
+  function applyCardLanguage(container, mode) {
+    /* پہلی بار اصل اردو تحریر محفوظ کرنا تاکہ واپس اردو پر کلک کرنے سے 100% اصل متن آئے */
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null, false);
+    let node;
+    while ((node = walker.nextNode())) {
+      const p = node.parentElement;
+      if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.closest('.sanad-lang-bar') || p.closest('.sanad-sig-controls')) continue;
+      if (!node._origUrduText) {
+        node._origUrduText = node.nodeValue;
+      }
+      node.nodeValue = (mode === 'ur') ? node._origUrduText : convertUrduTextToScript(node._origUrduText, mode);
+    }
+
+    container.querySelectorAll('input').forEach(inp => {
+      if (inp.type === 'file') return;
+      if (!inp.getAttribute('data-orig-ur')) inp.setAttribute('data-orig-ur', inp.value);
+      const baseVal = inp.getAttribute('data-orig-ur');
+      inp.value = (mode === 'ur') ? baseVal : convertUrduTextToScript(baseVal, mode);
+    });
+
+    const cardBox = container.querySelector('div[style*="border"]') || container;
+    cardBox.style.direction = (mode === 'ur') ? 'rtl' : 'ltr';
+  }
+
+  /* "والدین کو رپورٹ بھیجیں" والے کارڈ میں زبانوں کے بٹن اور سگنیچر آپشن لگانا */
+  function attachControlsToSanadCard() {
+    document.querySelectorAll('button').forEach(btn => {
+      const txt = btn.textContent || '';
+      if (!txt.includes('والدین کو رپورٹ بھیجیں')) return;
+
+      const wrapper = btn.closest('div[style*="border-radius"]') || btn.parentElement;
+      if (!wrapper || wrapper.getAttribute('data-sanad-enhanced')) return;
+      wrapper.setAttribute('data-sanad-enhanced', '1');
+
+      /* 1. کارڈ کے بالکل اوپر 3 زبانوں کے بٹن لگانا */
+      const langBar = document.createElement('div');
+      langBar.className = 'sanad-lang-bar';
+      langBar.innerHTML = `
+        <button type="button" class="sanad-lang-pill active-pill" data-m="ur">اردو</button>
+        <button type="button" class="sanad-lang-pill" data-m="hi">हिन्दी (اردو الفاظ)</button>
+        <button type="button" class="sanad-lang-pill" data-m="en">English (Urdu)</button>
+      `;
+      langBar.querySelectorAll('button').forEach(pb => {
+        pb.onclick = function() {
+          langBar.querySelectorAll('button').forEach(x => x.classList.remove('active-pill'));
+          pb.classList.add('active-pill');
+          applyCardLanguage(wrapper, pb.getAttribute('data-m'));
+        };
+      });
+      wrapper.insertBefore(langBar, wrapper.firstChild);
+
+      /* 2. "والدین کو رپورٹ بھیجیں" بٹن کے ٹھیک اوپر سگنیچر لگانے و ہٹانے کے بٹن لگانا */
+      const sigCtrl = document.createElement('div');
+      sigCtrl.className = 'sanad-sig-controls';
+      sigCtrl.style.cssText = 'display:flex;gap:6px;margin-bottom:8px;width:100%;';
+      sigCtrl.innerHTML = `
+        <label class="upload-gold-btn" style="flex:1;margin:0;padding:8px 6px;font-size:12px;text-align:center;cursor:pointer;">
+          ✍️ گیلری سے سگنیچر لگائیں
+          <input type="file" accept="image/*" style="display:none;">
+        </label>
+        <button type="button" class="act-btn" style="background:#dc3545;padding:8px 10px;border-radius:14px;font-size:11.5px;">🗑️ ہٹائیں</button>
+      `;
+
+      const fileInp = sigCtrl.querySelector('input[type="file"]');
+      const delBtn = sigCtrl.querySelector('button');
+
+      fileInp.onchange = function(e) {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = function(ev) {
+          const img = new Image();
+          img.onload = function() {
+            const c = document.createElement('canvas');
+            const cropH = Math.floor(img.height * 0.94);
+            c.width = img.width;
+            c.height = cropH;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, img.width, cropH, 0, 0, img.width, cropH);
+
+            const idata = ctx.getImageData(0, 0, c.width, c.height);
+            const d = idata.data;
+            for (let i = 0; i < d.length; i += 4) {
+              const rv = d[i], gv = d[i + 1], bv = d[i + 2];
+              const br = (rv + gv + bv) / 3;
+              const sat = Math.max(rv, gv, bv) - Math.min(rv, gv, bv);
+              if ((br > 155 && sat < 45) || (br > 125 && sat < 28)) d[i + 3] = 0;
+            }
+            ctx.putImageData(idata, 0, 0);
+
+            wrapper.querySelectorAll('.sanad-sig-spot').forEach(el => el.remove());
+            const spot = document.createElement('div');
+            spot.className = 'sanad-sig-spot';
+            spot.innerHTML = `<img src="${c.toDataURL('image/png')}" alt="Signature">`;
+
+            const dastkhatEl = Array.from(wrapper.querySelectorAll('div, span, p')).find(el =>
+              el.children.length === 0 && el.textContent &&
+              (el.textContent.includes('دستخط معلم') || el.textContent.includes('दस्तख़त मुअल्लिम') || el.textContent.includes('Dastkhat Muallim'))
+            );
+
+            if (dastkhatEl && dastkhatEl.parentElement) {
+              dastkhatEl.parentElement.parentElement.insertBefore(spot, dastkhatEl.parentElement);
+            } else {
+              btn.parentNode.insertBefore(spot, sigCtrl);
+            }
+          };
+          img.src = ev.target.result;
+        };
+        r.readAsDataURL(f);
+      };
+
+      delBtn.onclick = function() {
+        wrapper.querySelectorAll('.sanad-sig-spot').forEach(el => el.remove());
+      };
+
+      btn.parentNode.insertBefore(sigCtrl, btn);
+    });
+  }
+
+  setInterval(attachControlsToSanadCard, 400);
+  attachControlsToSanadCard();
+})();
+</script>
