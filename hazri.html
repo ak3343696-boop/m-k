@@ -4825,3 +4825,84 @@ setInterval(function() {
     max-width: 105px !important;
   }
 </style>
+<style>
+  .sig-nudge-bar {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 6px 0;
+  }
+  .sig-nudge-btn {
+    background: linear-gradient(180deg, #16794a, #08381f);
+    color: #fce38a;
+    border: 1.5px solid #d4af37;
+    border-radius: 10px;
+    padding: 5px 9px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+  .sig-nudge-btn:active { transform: scale(0.94); }
+</style>
+
+<script>
+(function addSignatureMoverControls() {
+  let sigX = Number(localStorage.getItem('mk_sig_x')) || 18;
+  let sigY = Number(localStorage.getItem('mk_sig_y')) || 62;
+  let sigH = Number(localStorage.getItem('mk_sig_h')) || 60;
+
+  function applySigCoords() {
+    localStorage.setItem('mk_sig_x', sigX);
+    localStorage.setItem('mk_sig_y', sigY);
+    localStorage.setItem('mk_sig_h', sigH);
+
+    document.querySelectorAll('.mk-placed-sig').forEach(function(box) {
+      box.style.setProperty('position', 'absolute', 'important');
+      box.style.setProperty('left', sigX + 'px', 'important');
+      box.style.setProperty('right', 'auto', 'important');
+      box.style.setProperty('bottom', sigY + 'px', 'important');
+      box.style.setProperty('width', 'auto', 'important');
+      box.style.setProperty('margin', '0', 'important');
+      box.style.setProperty('padding', '0', 'important');
+      box.style.setProperty('z-index', '35', 'important');
+
+      const im = box.querySelector('img');
+      if (im) {
+        im.style.setProperty('height', sigH + 'px', 'important');
+        im.style.setProperty('max-width', 'none', 'important');
+        im.style.setProperty('width', 'auto', 'important');
+      }
+    });
+  }
+
+  window.moveMkSig = function(dx, dy, dh) {
+    sigX += dx;
+    sigY += dy;
+    sigH = Math.max(25, Math.min(160, sigH + dh));
+    applySigCoords();
+  };
+
+  setInterval(function() {
+    applySigCoords();
+    document.querySelectorAll('button').forEach(function(btn) {
+      const tx = btn.textContent || '';
+      if (tx.includes('اصل خطاطی سگنیچر لگائیں') && btn.parentNode && !btn.parentNode.querySelector('.sig-nudge-bar')) {
+        const bar = document.createElement('div');
+        bar.className = 'sig-nudge-bar';
+        bar.innerHTML = `
+          <button type="button" class="sig-nudge-btn" onclick="moveMkSig(0, 6, 0)">⬆️ اوپر</button>
+          <button type="button" class="sig-nudge-btn" onclick="moveMkSig(0, -6, 0)">⬇️ نیچے</button>
+          <button type="button" class="sig-nudge-btn" onclick="moveMkSig(-6, 0, 0)">⬅️ بائیں</button>
+          <button type="button" class="sig-nudge-btn" onclick="moveMkSig(6, 0, 0)">➡️ دائیں</button>
+          <button type="button" class="sig-nudge-btn" onclick="moveMkSig(0, 0, 6)">🔍+ بڑا</button>
+          <button type="button" class="sig-nudge-btn" onclick="moveMkSig(0, 0, -6)">🔍- چھوٹا</button>
+        `;
+        btn.parentNode.insertBefore(bar, btn.nextSibling);
+      }
+    });
+  }, 300);
+})();
+</script>
