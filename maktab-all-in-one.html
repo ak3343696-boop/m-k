@@ -1308,3 +1308,188 @@
   syncMuallimAndAlignSig();
 })();
 </script>
+<script>
+(function tenCalligraphySignaturesForCards() {
+  /* آپ کی بھیجی ہوئی تمام 10 تصاویر کے مطابق خالص قلمی سگنیچر ڈیزائنز (بغیر فوٹو باکس کے) */
+  function getTenSignatureDesigns(name) {
+    const label = (name && name.trim()) ? name.trim() : 'اختر خان';
+    const fullLabel = label.includes('محمد') ? label : ('محمد ' + label);
+    return [
+      {
+        title: '1. شاہی طغریٰ (نیلا و سنہری)',
+        svg: `<svg viewBox="0 0 260 210" style="height:76px;width:auto;background:transparent;">
+          <path d="M115,82 C42,60 8,118 62,148 C102,168 150,150 170,124" fill="none" stroke="#082567" stroke-width="5.2" stroke-linecap="round"/>
+          <path d="M115,96 C62,80 38,118 76,138 C106,152 138,138 154,118" fill="none" stroke="#b8860b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M115,18 L115,126 M132,12 L132,122 M149,6 L149,126" fill="none" stroke="#082567" stroke-width="5.2" stroke-linecap="round"/>
+          <path d="M132,92 C170,92 192,144 246,152 M149,102 C182,102 202,152 252,160" fill="none" stroke="#082567" stroke-width="4.2" stroke-linecap="round"/>
+          <text x="130" y="192" font-family="Noto Nastaliq Urdu, serif" font-size="29" font-weight="bold" fill="#082567" text-anchor="middle">${fullLabel}</text>
+        </svg>`
+      },
+      {
+        title: '2. بادبانی سفینہ خطاطی',
+        svg: `<svg viewBox="0 0 260 205" style="height:76px;width:auto;background:transparent;">
+          <path d="M35,142 Q130,172 225,142 L200,168 Q130,186 60,168 Z" fill="none" stroke="#082567" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M130,18 L130,150 M82,42 L82,145 M178,42 L178,145" fill="none" stroke="#b8860b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M82,46 Q106,82 82,130 M130,24 Q165,72 130,136 M178,46 Q202,82 178,130" fill="none" stroke="#082567" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M30,188 Q80,178 130,188 T230,188" fill="none" stroke="#082567" stroke-width="3" stroke-linecap="round"/>
+          <text x="130" y="118" font-family="Noto Nastaliq Urdu, serif" font-size="27" font-weight="bold" fill="#082567" text-anchor="middle">${fullLabel}</text>
+        </svg>`
+      },
+      {
+        title: '3. پرواز فاختہ خطاطی',
+        svg: `<svg viewBox="0 0 260 205" style="height:76px;width:auto;background:transparent;">
+          <path d="M125,92 C95,42 55,18 35,32 C55,58 75,82 105,105" fill="none" stroke="#082567" stroke-width="4" stroke-linecap="round"/>
+          <path d="M140,85 C125,38 105,12 88,22 C100,50 112,72 128,92" fill="none" stroke="#b8860b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M105,108 C75,140 45,170 30,188 C60,178 88,158 118,130" fill="none" stroke="#082567" stroke-width="4" stroke-linecap="round"/>
+          <path d="M105,105 C145,80 195,82 215,98 C190,124 155,138 118,130" fill="none" stroke="#082567" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="148" y="118" font-family="Noto Nastaliq Urdu, serif" font-size="25" font-weight="bold" fill="#082567" text-anchor="middle">${fullLabel}</text>
+        </svg>`
+      },
+      {
+        title: '4. سنہری بیل بوٹے و نیلی خطاطی',
+        svg: `<svg viewBox="0 0 260 205" style="height:76px;width:auto;background:transparent;">
+          <path d="M55,45 C95,15 165,15 205,45 M75,30 Q130,60 185,30" fill="none" stroke="#b8860b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M55,155 C95,185 165,185 205,155 M75,170 Q130,140 185,170" fill="none" stroke="#b8860b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M68,142 Q130,165 192,142" fill="none" stroke="#082567" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="130" y="115" font-family="Noto Nastaliq Urdu, serif" font-size="36" font-weight="bold" fill="#082567" text-anchor="middle">${label}</text>
+        </svg>`
+      },
+      {
+        title: '5. بادل نما نیلی لہر (اختر خان)',
+        svg: `<svg viewBox="0 0 260 200" style="height:76px;width:auto;background:transparent;">
+          <path d="M55,80 C30,80 25,115 48,125 C28,145 52,175 82,165 C105,185 155,180 175,155 C215,165 235,125 210,95 C225,65 185,35 155,55 C135,30 85,35 72,65 Z" fill="none" stroke="#0b3b9c" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="130" y="122" font-family="Noto Nastaliq Urdu, serif" font-size="33" font-weight="bold" fill="#0b3b9c" text-anchor="middle">${label}</text>
+        </svg>`
+      },
+      {
+        title: '6. بیضوی ہالہ و دوہری لکیر',
+        svg: `<svg viewBox="0 0 260 200" style="height:76px;width:auto;background:transparent;">
+          <ellipse cx="110" cy="68" rx="68" ry="26" transform="rotate(-14 110 68)" fill="none" stroke="#0b3b9c" stroke-width="2.6"/>
+          <path d="M42,148 C90,175 170,170 218,142 C185,182 85,188 42,148 Z" fill="none" stroke="#0b3b9c" stroke-width="3.8" stroke-linecap="round"/>
+          <text x="132" y="124" font-family="Noto Nastaliq Urdu, serif" font-size="36" font-weight="bold" fill="#0b3b9c" text-anchor="middle">${label}</text>
+        </svg>`
+      },
+      {
+        title: '7. سنہری دائرہ و سفینہ طغریٰ',
+        svg: `<svg viewBox="0 0 260 210" style="height:76px;width:auto;background:transparent;">
+          <circle cx="130" cy="105" r="92" fill="none" stroke="#b8860b" stroke-width="3.8"/>
+          <circle cx="130" cy="105" r="85" fill="none" stroke="#082567" stroke-width="2" stroke-dasharray="6,4"/>
+          <path d="M62,135 Q130,165 198,135 L178,160 Q130,178 82,160 Z" fill="none" stroke="#b8860b" stroke-width="3"/>
+          <path d="M130,22 L130,145 M95,45 L95,138 M165,45 L165,138" fill="none" stroke="#082567" stroke-width="2.6"/>
+          <text x="130" y="118" font-family="Noto Nastaliq Urdu, serif" font-size="27" font-weight="bold" fill="#082567" stroke="#b8860b" stroke-width="0.4" text-anchor="middle">${fullLabel}</text>
+        </svg>`
+      },
+      {
+        title: '8. نیچے گول گرہ دار قوس',
+        svg: `<svg viewBox="0 0 260 200" style="height:76px;width:auto;background:transparent;">
+          <path d="M55,125 C25,145 65,175 135,145 C195,120 225,155 175,175 C125,192 85,155 125,135" fill="none" stroke="#0b3b9c" stroke-width="3.8" stroke-linecap="round"/>
+          <text x="132" y="108" font-family="Noto Nastaliq Urdu, serif" font-size="37" font-weight="bold" fill="#0b3b9c" text-anchor="middle">${label}</text>
+        </svg>`
+      },
+      {
+        title: '9. شاہی جلی و پیچدار خطاطی',
+        svg: `<svg viewBox="0 0 260 205" style="height:76px;width:auto;background:transparent;">
+          <path d="M45,70 C85,20 175,20 215,70 C235,100 205,140 155,140" fill="none" stroke="#0b3b9c" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M35,155 C95,185 165,125 225,155 C185,185 75,185 35,155 Z" fill="none" stroke="#0b3b9c" stroke-width="3.6" stroke-linecap="round"/>
+          <text x="130" y="118" font-family="Noto Nastaliq Urdu, serif" font-size="36" font-weight="bold" fill="#0b3b9c" text-anchor="middle">${label}</text>
+        </svg>`
+      },
+      {
+        title: '10. سادہ رواں قلمی دستخط',
+        svg: `<svg viewBox="0 0 260 190" style="height:76px;width:auto;background:transparent;">
+          <path d="M48,132 C42,162 115,172 212,136 C165,162 85,168 48,132 Z" fill="none" stroke="#0b3b9c" stroke-width="4.5" stroke-linecap="round"/>
+          <text x="132" y="112" font-family="Noto Nastaliq Urdu, serif" font-size="38" font-weight="bold" fill="#0b3b9c" text-anchor="middle">${label}</text>
+        </svg>`
+      }
+    ];
+  }
+
+  /* موڈل کو 10 ڈیزائنز اور گیلری سے سفید بیک گراؤنڈ صاف کرنے والے آپشن کے ساتھ اپڈیٹ کرنا */
+  setInterval(function() {
+    ['btnCalSanad', 'btnCalResult', 'btnCalReport'].forEach(function(id) {
+      const b = document.getElementById(id);
+      if (b && b.textContent.indexOf('10') === -1) {
+        b.textContent = '✍️ شاہی قلمی سگنیچر لگائیں (10 ڈیزائن)';
+      }
+    });
+  }, 350);
+
+  window.openCalligraphyPicker = function(boxId) {
+    const modal = document.getElementById('calligraphyPickerModal');
+    if (!modal) return;
+    const tName = localStorage.getItem('mk_mud_teacher_sign_name') || 'اختر خان';
+    const sigs = getTenSignatureDesigns(tName);
+    const grid = document.getElementById('calDesignsGrid');
+    const hdr = modal.querySelector('div div');
+    if (hdr) hdr.textContent = '✍️ 10 شاہی قلمی سگنیچر ڈیزائنز چنیں';
+
+    /* گیلری سے اصلی تصویر چن کر اس کا سفید پس منظر خودکار شفاف (Transparent) کرنے کا بٹن */
+    let galWrap = document.getElementById('transparentGalSigWrap');
+    if (!galWrap && grid) {
+      galWrap = document.createElement('label');
+      galWrap.id = 'transparentGalSigWrap';
+      galWrap.className = 'upload-gold-btn';
+      galWrap.style.cssText = 'display:block;margin-bottom:8px;font-size:11.5px;padding:7px;';
+      galWrap.innerHTML = '🖼️ گیلری سے سگنیچر فوٹو چنیں (سفید بیک گراؤنڈ خودکار صاف ہوگا)<input type="file" accept="image/*" style="display:none;">';
+      grid.parentNode.insertBefore(galWrap, grid);
+    }
+    if (galWrap) {
+      const inp = galWrap.querySelector('input');
+      inp.onchange = function(e) {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = function(ev) {
+          const img = new Image();
+          img.onload = function() {
+            const c = document.createElement('canvas');
+            c.width = img.width; c.height = img.height;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            const imgData = ctx.getImageData(0, 0, c.width, c.height);
+            const d = imgData.data;
+            for (let i = 0; i < d.length; i += 4) {
+              if (d[i] > 210 && d[i+1] > 210 && d[i+2] > 210) d[i+3] = 0;
+            }
+            ctx.putImageData(imgData, 0, 0);
+            placePureSignatureHtml(boxId, `<img src="${c.toDataURL('image/png')}" style="height:88px;width:auto;background:transparent;" alt="Signature">`);
+          };
+          img.src = ev.target.result;
+        };
+        r.readAsDataURL(f);
+      };
+    }
+
+    if (grid) {
+      grid.innerHTML = sigs.map((s, i) => `
+        <div class="cal-card" style="background:transparent;border:1.5px dashed #c59b27;" onclick="applyOneOfTenSigs(${i}, '${boxId}')">
+          <div>${s.svg}</div>
+          <div class="cal-card-title">${s.title}</div>
+        </div>
+      `).join('');
+    }
+    modal.style.display = 'flex';
+  };
+
+  function placePureSignatureHtml(boxId, htmlStr) {
+    const box = document.getElementById(boxId);
+    if (!box) return;
+    let holder = box.querySelector('.card-stamp-holder');
+    if (!holder) {
+      holder = document.createElement('div');
+      holder.className = 'card-stamp-holder';
+      holder.style.cssText = 'margin-top:4px;display:flex;justify-content:flex-start;padding:0 12px;background:transparent;';
+      const inner = box.firstElementChild || box;
+      inner.appendChild(holder);
+    }
+    holder.innerHTML = htmlStr;
+    document.getElementById('calligraphyPickerModal').style.display = 'none';
+  }
+
+  window.applyOneOfTenSigs = function(idx, boxId) {
+    const tName = localStorage.getItem('mk_mud_teacher_sign_name') || 'اختر خان';
+    const sigs = getTenSignatureDesigns(tName);
+    placePureSignatureHtml(boxId, sigs[idx].svg.replace('height:76px', 'height:88px'));
+  };
+})();
+</script>
