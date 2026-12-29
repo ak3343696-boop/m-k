@@ -1928,3 +1928,72 @@
   scanAndInjectSanadCard();
 })();
 </script>
+<style>
+  .sanad-sig-controls label {
+    background: linear-gradient(180deg, #fae79c, #c59b27) !important;
+    color: #08381f !important;
+    border: 2px solid #08381f !important;
+    border-radius: 14px !important;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2) !important;
+  }
+  .sanad-sig-spot {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    padding: 0 12px 0 !important;
+    margin-top: 2px !important;
+    margin-bottom: -6px !important;
+    background: transparent !important;
+  }
+  .sanad-sig-spot img {
+    height: 76px !important;
+    width: auto !important;
+    max-width: 145px !important;
+    object-fit: contain !important;
+    background: transparent !important;
+  }
+</style>
+
+<script>
+(function cleanDuplicatesAndAlignSanadSig() {
+  function fixSanadLayoutNow() {
+    /* 1. اگر زبانوں والے بٹن دو بار آ گئے ہیں تو فالتو والے ہٹا کر صرف ایک کو کارڈ کے سب سے اوپر رکھنا */
+    const langBars = document.querySelectorAll('.sanad-lang-bar');
+    if (langBars.length > 1) {
+      for (let i = 1; i < langBars.length; i++) langBars[i].remove();
+    }
+    const singleLangBar = document.querySelector('.sanad-lang-bar');
+    if (singleLangBar) {
+      const maktabCard = singleLangBar.closest('div[style*="border-radius"]');
+      if (maktabCard && maktabCard.parentNode && maktabCard.previousElementSibling !== singleLangBar) {
+        maktabCard.parentNode.insertBefore(singleLangBar, maktabCard);
+      }
+    }
+
+    /* 2. اگر سگنیچر لگانے و ہٹانے کے بٹن دو بار آ گئے ہیں تو فالتو والے ہٹانا */
+    const sigCtrls = document.querySelectorAll('.sanad-sig-controls');
+    if (sigCtrls.length > 1) {
+      for (let i = 1; i < sigCtrls.length; i++) sigCtrls[i].remove();
+    }
+
+    /* 3. سگنیچر تصویر کو اندرونی سند باکس میں "دستخط معلم" کے ٹھیک اوپر منتقل کرنا */
+    const sigSpot = document.querySelector('.sanad-sig-spot');
+    if (sigSpot) {
+      const dastkhatEl = Array.from(document.querySelectorAll('div, span, p')).find(el =>
+        el.children.length === 0 && el.textContent &&
+        (el.textContent.includes('دستخط معلم') || el.textContent.includes('दस्तख़त मुअल्लिम') || el.textContent.includes('Dastkhat Muallim'))
+      );
+
+      if (dastkhatEl && dastkhatEl.parentElement) {
+        const bottomRow = dastkhatEl.parentElement;
+        if (bottomRow.previousElementSibling !== sigSpot) {
+          bottomRow.parentElement.insertBefore(sigSpot, bottomRow);
+        }
+      }
+    }
+  }
+
+  setInterval(fixSanadLayoutNow, 250);
+  fixSanadLayoutNow();
+})();
+</script>
