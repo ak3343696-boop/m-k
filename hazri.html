@@ -3912,3 +3912,27 @@ setInterval(function() {
   setTimeout(setupMarkazFields, 450);
 })();
 </script>
+<script>
+(function hidePlusMinusButtonsInPrint() {
+  const prevPrintMud = window.printMudarrisinFormNow;
+  window.printMudarrisinFormNow = function() {
+    /* پرنٹ سے عین پہلے تمام + اور - بٹن عارضی طور پر چھپانا */
+    const adjBtns = document.querySelectorAll('.num-adj-wrap button');
+    adjBtns.forEach(b => b.style.display = 'none');
+
+    if (typeof prevPrintMud === 'function') {
+      prevPrintMud();
+    }
+
+    /* پرنٹ ونڈو کھلنے کے بعد واپس اسکرین پر + اور - بٹن دکھانا */
+    setTimeout(function() {
+      adjBtns.forEach(b => b.style.display = 'inline-block');
+    }, 300);
+  };
+
+  setInterval(function() {
+    const btn = document.getElementById('btnPrintMudDirect');
+    if (btn) btn.onclick = window.printMudarrisinFormNow;
+  }, 300);
+})();
+</script>
