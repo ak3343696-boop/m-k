@@ -4469,3 +4469,164 @@ setInterval(function() {
   };
 })();
 </script>
+<style>
+  /* 1. تمام نقلی اور سادہ SVG ڈیزائنز کو مکمل غائب کرنا */
+  #mkSig15Grid, #calDesignsGrid, #masjidCalligraphyCard {
+    display: none !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* 2. پاپ اپ باکس اور کارڈ کو اسکرین کے بالکل درمیان سیدھا رکھنا */
+  html, body { overflow-x: hidden !important; width: 100% !important; }
+  #mkSig15Modal .mk-s15-box {
+    max-width: 330px !important;
+    margin: 0 auto !important;
+  }
+  .photo-stage {
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 3. اصل خطاطی سگنیچر کو بالکل "معلم مکتب" کے ٹھیک اوپر صاف اور واضح رکھنا */
+  .mk-placed-sig {
+    position: relative !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    padding: 0 22px 0 !important;
+    margin-top: 6px !important;
+    margin-bottom: -4px !important;
+    background: transparent !important;
+    z-index: 20 !important;
+  }
+  .mk-placed-sig img {
+    height: 105px !important;
+    width: auto !important;
+    max-width: 185px !important;
+    object-fit: contain !important;
+    background: transparent !important;
+    pointer-events: none !important;
+  }
+</style>
+
+<script>
+(function combinedCleanMuallimAndOriginalSig() {
+  /* 1. موڈل کھلتے ہی نقلی SVG کارڈز صاف کرنا */
+  window.openMk15SigPicker = function(stageEl) {
+    window._targetCleanStage = stageEl;
+    const modal = document.getElementById('mkSig15Modal');
+    const grid = document.getElementById('mkSig15Grid');
+    if (grid) {
+      grid.innerHTML = '';
+      grid.style.display = 'none';
+    }
+    const hdr = modal ? modal.querySelector('.mk-s15-box > div') : null;
+    if (hdr) hdr.textContent = '✍️ گیلری سے اصل خطاطی سگنیچر چنیں';
+    if (modal) modal.style.display = 'flex';
+  };
+
+  /* 2. گیلری تصویر کا کاغذی بیک گراؤنڈ اور نیچے کونے کا ستارہ 100% صاف کر کے لگانا */
+  function bindGalleryCleanUpload() {
+    const galInp = document.getElementById('mkGalTransparentSigInp');
+    if (!galInp || galInp.getAttribute('data-clean-bound')) return;
+    galInp.setAttribute('data-clean-bound', '1');
+
+    galInp.onchange = function(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const c = document.createElement('canvas');
+          const cropH = Math.floor(img.height * 0.94);
+          c.width = img.width;
+          c.height = cropH;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, img.width, cropH, 0, 0, img.width, cropH);
+
+          const idata = ctx.getImageData(0, 0, c.width, c.height);
+          const d = idata.data;
+          for (let i = 0; i < d.length; i += 4) {
+            const rv = d[i], gv = d[i + 1], bv = d[i + 2];
+            const br = (rv + gv + bv) / 3;
+            const sat = Math.max(rv, gv, bv) - Math.min(rv, gv, bv);
+            if ((br > 155 && sat < 45) || (br > 125 && sat < 28)) {
+              d[i + 3] = 0;
+            }
+          }
+          ctx.putImageData(idata, 0, 0);
+
+          const activeTab = document.querySelector('.tab-view.active') || document;
+          const stage = window._targetCleanStage || activeTab.querySelector('.photo-stage') || document.getElementById('sanBox') || document.getElementById('resBox') || document.getElementById('repBox');
+          if (stage) {
+            stage.querySelectorAll('.mk-placed-sig').forEach(el => el.remove());
+            const spot = document.createElement('div');
+            spot.className = 'mk-placed-sig';
+            spot.innerHTML = `<img src="${c.toDataURL('image/png')}" alt="Signature">`;
+            (stage.firstElementChild || stage).appendChild(spot);
+            syncMuallimAndAlignSig();
+          }
+          const modal = document.getElementById('mkSig15Modal');
+          if (modal) modal.style.display = 'none';
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+    };
+  }
+
+  /* 3. "مہتمم" کو "معلم" کرنا، بٹن کا نام سیدھا رکھنا، اور سگنیچر کو "معلم مکتب" کے ٹھیک اوپر رکھنا */
+  function syncMuallimAndAlignSig() {
+    bindGalleryCleanUpload();
+
+    document.querySelectorAll('input').forEach(inp => {
+      if (inp.value && inp.value.includes('مہتمم')) {
+        inp.value = inp.value.replace(/مہتمم/g, 'معلم');
+      }
+    });
+
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let n;
+    while ((n = w.nextNode())) {
+      const p = n.parentElement;
+      if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE') continue;
+      if (n.nodeValue && n.nodeValue.includes('مہتمم')) {
+        n.nodeValue = n.nodeValue.replace(/مہتمم/g, 'معلم');
+      }
+    }
+
+    document.querySelectorAll('button').forEach(b => {
+      if (b.textContent && (b.textContent.includes('15 ڈیزائن') || b.textContent.includes('سگنیچر لگائیں'))) {
+        b.textContent = '✍️ گیلری سے اصل خطاطی سگنیچر لگائیں';
+      }
+    });
+
+    document.querySelectorAll('.photo-stage').forEach(stage => {
+      const sigSpot = stage.querySelector('.mk-placed-sig');
+      if (!sigSpot) return;
+      const muallimEl = Array.from(stage.querySelectorAll('div, span, p')).find(el =>
+        el.children.length === 0 && el.textContent &&
+        (el.textContent.includes('معلم مکتب') || el.textContent.includes('دستخط معلم'))
+      );
+      if (muallimEl) {
+        const footerRow = muallimEl.parentElement;
+        if (footerRow && footerRow !== stage && footerRow.parentElement) {
+          if (footerRow.previousElementSibling !== sigSpot) {
+            footerRow.parentElement.insertBefore(sigSpot, footerRow);
+          }
+        } else if (muallimEl.previousElementSibling !== sigSpot) {
+          muallimEl.parentNode.insertBefore(sigSpot, muallimEl);
+        }
+      }
+    });
+  }
+
+  setInterval(syncMuallimAndAlignSig, 300);
+  syncMuallimAndAlignSig();
+})();
+</script>
