@@ -5006,3 +5006,52 @@ setInterval(function() {
   }, true);
 })();
 </script>
+<script>
+(function forceOfflinePrintAndShare() {
+  /* پرانا "انٹرنیٹ کنکشن چیک کریں" والا alert مکمل بند کرنا */
+  const origAlert = window.alert;
+  window.alert = function(msg) {
+    if (msg && String(msg).includes('انٹرنیٹ کنکشن')) return;
+    return origAlert.apply(this, arguments);
+  };
+
+  /* بٹن دباتے ہی بغیر انٹرنیٹ صاف PDF / شیئر ونڈو کھولنا */
+  setInterval(function() {
+    document.querySelectorAll('button').forEach(function(btn) {
+      const tx = btn.textContent || '';
+      if ((tx.includes('واٹس ایپ پر بھیجیں') || tx.includes('سند ڈاؤن لوڈ') || tx.includes('رزلٹ کارڈ ڈاؤن لوڈ') || tx.includes('رپورٹ کارڈ ڈاؤن لوڈ')) && !btn.getAttribute('data-offline-ready')) {
+        btn.setAttribute('data-offline-ready', '1');
+        btn.onclick = function(e) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          const panel = btn.closest('.panel') || btn.parentElement;
+          const stage = panel ? panel.querySelector('.photo-stage') : null;
+          if (!stage) { window.print(); return; }
+
+          const w = window.open('', '_blank');
+          if (!w) { window.print(); return; }
+          w.document.write(`
+            <!DOCTYPE html>
+            <html lang="ur" dir="rtl">
+            <head>
+              <meta charset="UTF-8">
+              <title>مکتب فیض ابوسفیان</title>
+              <style>
+                @page { size: A4 portrait; margin: 10mm; }
+                body { margin: 0; padding: 10px; display: flex; justify-content: center; background: #fff; font-family: sans-serif; }
+                .photo-stage { width: 100%; max-width: 480px; }
+              </style>
+            </head>
+            <body>
+              ${stage.outerHTML}
+              <script>setTimeout(function(){ window.print(); }, 400);<\/script>
+            </body>
+            </html>
+          `);
+          w.document.close();
+        };
+      }
+    });
+  }, 300);
+})();
+</script>
