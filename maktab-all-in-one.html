@@ -7,517 +7,447 @@
 <style>
   @import url('https://googleapis.com');
 
-  :root {
-    --c1: #16794a;
-    --c2: #08381f;
-    --bg: #ece5d3;
-    --gold: #d4af37;
-  }
-
+  :root { --c1: #16794a; --c2: #08381f; --bg: #ece5d3; --gold: #d4af37; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
 
   body {
     font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', Tahoma, serif;
     background: radial-gradient(circle at top, #fdfbf7, var(--bg));
     color: #111;
-    padding-bottom: 85px;
+    padding-bottom: 60px;
     overflow-x: hidden;
   }
 
-  .wrap { max-width: 480px; margin: 0 auto; padding: 8px; }
+  .wrap { max-width: 470px; margin: 0 auto; padding: 8px; }
 
-  /* اوپری 3D شاہی ہیڈر */
   .top-hdr {
     background: linear-gradient(160deg, var(--c1), var(--c2));
-    color: #fce38a;
-    text-align: center;
-    padding: 12px 10px 20px;
-    border-bottom: 4px solid #f6e08b;
-    border-radius: 0 0 38px 38px;
-    box-shadow: 0 12px 26px rgba(0,0,0,0.35), inset 0 2px 5px rgba(255,255,255,0.35);
-    margin-bottom: 10px;
+    color: #fce38a; text-align: center; padding: 10px 10px 18px;
+    border-bottom: 4px solid #f6e08b; border-radius: 0 0 36px 36px;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.3); margin-bottom: 10px;
   }
   .mk-badge {
-    width: 52px; height: 52px; margin: 0 auto 4px;
-    border-radius: 50%; background: #042213; border: 2.5px solid #facc15;
+    width: 48px; height: 48px; margin: 0 auto 3px; border-radius: 50%;
+    background: #042213; border: 2px solid #facc15;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    color: #fef08a; font-size: 10px; font-weight: bold; line-height: 1.1;
-    box-shadow: 0 6px 14px rgba(0,0,0,0.45);
+    color: #fef08a; font-size: 9.5px; font-weight: bold; line-height: 1.1;
   }
-  .hdr-title { font-size: 21px; font-weight: bold; text-shadow: 0 2px 5px rgba(0,0,0,0.55); }
-  .hdr-sub { font-size: 11px; color: #f8fafc; margin-top: 2px; }
 
-  /* رنگ بدلنے کی 3D پٹی */
-  .theme-strip {
-    background: linear-gradient(180deg, #fff, #f4ebd3);
-    border: 2px solid var(--gold); border-radius: 50px;
-    padding: 6px 14px; margin-bottom: 10px;
-    display: flex; justify-content: space-between; align-items: center;
-    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
-  }
-  .t-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--gold); cursor: pointer; }
-
-  /* تین بڑے کارڈز چننے کے ٹیبز */
-  .main-tabs {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px;
-  }
+  .main-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
   .m-tab {
-    background: linear-gradient(180deg, #fff, #f5ecd5);
-    color: var(--c2); border: 2px solid var(--gold); border-radius: 16px;
-    padding: 9px 4px; font-family: inherit; font-size: 12px; font-weight: bold;
-    cursor: pointer; box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+    background: #fff; color: var(--c2); border: 2px solid var(--gold);
+    border-radius: 14px; padding: 8px 4px; font-family: inherit;
+    font-size: 12px; font-weight: bold; cursor: pointer;
   }
-  .m-tab.active {
-    background: linear-gradient(180deg, var(--c1), var(--c2));
-    color: #fce38a; border-color: #f6e08b;
-  }
+  .m-tab.active { background: linear-gradient(180deg, var(--c1), var(--c2)); color: #fce38a; border-color: #f6e08b; }
 
-  /* پینل اور بٹن */
   .panel {
     background: linear-gradient(155deg, #fff, #f8f0da);
-    border: 2.5px solid var(--gold); border-radius: 22px;
-    padding: 10px; margin-bottom: 12px;
-    box-shadow: 0 12px 24px rgba(0,0,0,0.14);
+    border: 2.5px solid var(--gold); border-radius: 20px;
+    padding: 10px; margin-bottom: 12px; box-shadow: 0 10px 20px rgba(0,0,0,0.12);
   }
 
   .inp-box, .sel-box {
-    width: 100%; padding: 7px 9px; border: 1.5px solid var(--gold);
-    border-radius: 11px; font-family: inherit; font-size: 12px;
+    width: 100%; padding: 6px 8px; border: 1.5px solid var(--gold);
+    border-radius: 10px; font-family: inherit; font-size: 12px;
     font-weight: bold; background: #fffdf8; color: #111;
   }
 
-  /* زبانوں کے گول بٹن (تصویر 1 کے مطابق) */
-  .lang-pills-row {
-    display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin: 8px 0;
-  }
-  .l-pill {
-    background: linear-gradient(180deg, var(--c1), var(--c2));
-    color: #fce38a; border: 2px solid var(--gold); border-radius: 50px;
-    padding: 5px 13px; font-family: inherit; font-size: 11.5px; font-weight: bold;
-    cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-  }
-  .l-pill.active {
-    background: linear-gradient(180deg, #fae79c, #c59b27);
-    color: #08381f; border-color: #08381f;
+  /* ناموں کی فہرست باکس */
+  .student-bar {
+    background: #fffdf2; border: 2px solid #c59b27; border-radius: 14px;
+    padding: 7px; margin-bottom: 8px;
   }
 
-  /* سگنیچر لگانے و ہٹانے کے بٹن (تصویر 1 کے مطابق) */
-  .sig-btn-row {
-    display: flex; gap: 7px; margin: 8px 0; align-items: stretch;
+  /* الگ عنصر ہلانے کی پٹی */
+  .mover-strip {
+    display: flex; justify-content: center; align-items: center; gap: 4px;
+    flex-wrap: wrap; background: #fcf8ee; border: 1.5px solid var(--gold);
+    border-radius: 12px; padding: 5px; margin-bottom: 8px;
   }
-  .btn-gold-sig {
-    flex: 1; background: linear-gradient(180deg, #fae79c, #c59b27);
-    color: #08381f; border: 2px solid #08381f; border-radius: 16px;
-    padding: 9px 8px; font-family: inherit; font-size: 12.5px; font-weight: bold;
-    text-align: center; cursor: pointer; box-shadow: 0 5px 12px rgba(0,0,0,0.18);
+  .mv-btn {
+    background: #fff; color: #08381f; border: 1.5px solid #c59b27;
+    border-radius: 8px; padding: 4px 7px; font-family: inherit;
+    font-size: 11px; font-weight: bold; cursor: pointer;
   }
-  .btn-red-del {
-    background: linear-gradient(180deg, #f87171, #dc2626);
-    color: #fff; border: 2px solid #7f1d1d; border-radius: 16px;
-    padding: 9px 12px; font-family: inherit; font-size: 12px; font-weight: bold;
-    cursor: pointer; box-shadow: 0 5px 12px rgba(0,0,0,0.18);
-  }
+  .mv-btn:active { background: #fae79c; }
 
-  /* واٹس ایپ اور پرنٹ کے بڑے بٹن */
-  .btn-wa-big {
-    width: 100%; background: linear-gradient(180deg, #16794a, #08381f);
-    color: #fff; border: 2px solid #f6e08b; border-radius: 50px;
-    padding: 10px; font-family: inherit; font-size: 13.5px; font-weight: bold;
-    cursor: pointer; margin-bottom: 7px; box-shadow: 0 7px 15px rgba(0,0,0,0.25);
-  }
-  .btn-print-big {
-    width: 100%; background: linear-gradient(180deg, #fae79c, #c59b27);
-    color: #08381f; border: 2px solid #8c6812; border-radius: 50px;
-    padding: 9px; font-family: inherit; font-size: 13px; font-weight: bold;
-    cursor: pointer; box-shadow: 0 6px 12px rgba(0,0,0,0.18);
-  }
-
-  /* ڈیزائن 1 بمقابلہ ڈیزائن 2 سوئچ (تصویر 2 کے مطابق) */
-  .sub-design-row {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px;
-  }
-  .sd-btn {
-    background: #fff; color: var(--c2); border: 2px solid var(--gold);
-    border-radius: 14px; padding: 7px 4px; font-family: inherit;
-    font-size: 11.5px; font-weight: bold; cursor: pointer;
-  }
-  .sd-btn.active {
-    background: linear-gradient(180deg, var(--c1), var(--c2));
-    color: #fce38a; border-color: #f6e08b;
-  }
-
-  /* شاہی کارڈ فریم */
+  /* کارڈ فریم */
   .card-outer {
-    background: #fbf8ef; padding: 7px; border-radius: 16px;
-    border: 2.5px solid var(--gold); box-shadow: 0 12px 26px rgba(0,0,0,0.22);
-    margin-bottom: 8px;
+    background: #fbf8ef; padding: 6px; border-radius: 15px;
+    border: 2.5px solid var(--gold); margin-bottom: 8px;
   }
   .card-inner {
-    position: relative; border: 3px solid #8c6218; border-radius: 11px;
-    background: radial-gradient(circle at center, #fffef9 0%, #f6efdd 100%);
-    box-shadow: inset 0 0 0 3px #fbf8ef, inset 0 0 0 5px #c59b27;
+    position: relative; border: 3px solid #8c6218; border-radius: 10px;
+    background: radial-gradient(circle, #fffef9, #f6efdd);
+    box-shadow: inset 0 0 0 2.5px #fbf8ef, inset 0 0 0 4.5px #c59b27;
     overflow: hidden;
   }
   .card-arch {
-    background: radial-gradient(circle at 50% 25%, var(--c1) 0%, var(--c2) 75%);
-    border-bottom: 4px solid var(--gold);
-    border-radius: 0 0 48% 48% / 0 0 30px 30px;
-    padding: 12px 10px 20px; text-align: center; color: #fff;
+    background: radial-gradient(circle at 50% 25%, var(--c1), var(--c2) 75%);
+    border-bottom: 3.5px solid var(--gold);
+    border-radius: 0 0 48% 48% / 0 0 28px 28px;
+    padding: 10px 8px 18px; text-align: center; color: #fff;
   }
   .banner-pill {
-    display: inline-block; border: 1.5px solid #facc15; border-radius: 26px;
-    padding: 2px 18px; background: rgba(0,0,0,0.35);
-    font-size: 19px; font-weight: bold; color: #fff; margin: 3px 0;
+    display: inline-block; border: 1.5px solid #facc15; border-radius: 24px;
+    padding: 2px 16px; background: rgba(0,0,0,0.35); font-size: 18px; font-weight: bold;
   }
   .sub-pill {
-    display: inline-block; border: 1.5px solid #b45309; border-radius: 22px;
-    padding: 2px 16px; background: linear-gradient(180deg, #fffbeb, #fef3c7);
-    color: var(--c2); font-size: 13px; font-weight: bold; margin: 8px 0 4px;
+    display: inline-block; border: 1.5px solid #b45309; border-radius: 20px;
+    padding: 2px 14px; background: #fef3c7; color: var(--c2);
+    font-size: 12.5px; font-weight: bold; margin: 7px 0 3px;
   }
-  .card-body {
-    padding: 6px 14px 8px; text-align: center; color: #111827;
-    font-size: 12px; line-height: 2.05; font-weight: bold;
-  }
-  .dot-val {
-    display: inline-block; min-width: 85px; border-bottom: 1.5px dotted #111;
-    color: var(--c2); padding: 0 6px; font-weight: bold;
-  }
+  .card-body { padding: 5px 12px 6px; text-align: center; font-size: 12px; line-height: 2; font-weight: bold; }
+  .dot-val { display: inline-block; min-width: 80px; border-bottom: 1.5px dotted #111; color: var(--c2); padding: 0 5px; }
+
   .card-footer {
     display: grid; grid-template-columns: repeat(3, 1fr);
-    padding: 4px 12px 14px; text-align: center; align-items: end;
-    font-size: 11.5px; font-weight: bold; color: #111;
+    padding: 4px 10px 12px; text-align: center; align-items: end;
+    font-size: 11px; font-weight: bold;
   }
   .sig-box {
-    height: 52px; border-bottom: 1.5px solid #4b5563; margin: 0 8px 3px;
+    height: 48px; border-bottom: 1.5px solid #444; margin: 0 6px 3px;
     display: flex; align-items: flex-end; justify-content: center;
   }
-  .sig-box img { max-height: 50px; width: auto; max-width: 100%; object-fit: contain; }
+  .sig-box img { max-height: 46px; width: auto; object-fit: contain; }
   .gold-seal {
-    width: 46px; height: 46px; border-radius: 50%; margin: 0 auto;
-    background: radial-gradient(circle at 30% 25%, #fef08a, #eab308, #854d0e);
+    width: 44px; height: 44px; border-radius: 50%; margin: 0 auto;
+    background: radial-gradient(circle, #fef08a, #eab308, #854d0e);
     border: 2px dashed #fef08a; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; color: #3b1904;
-    font-size: 6.5px; font-weight: bold; line-height: 1.15;
+    align-items: center; justify-content: center; color: #3b1904; font-size: 6px; line-height: 1.15;
   }
 
-  /* ڈیزائن 2: شاہی فوٹو اوورلے سند (تصویر 2 کے مطابق) */
-  .photo-stage-wrap {
-    position: relative; width: 100%; border-radius: 10px; overflow: hidden;
-  }
-  .photo-stage-wrap img.bg-img { width: 100%; height: auto; display: block; }
-  .ov-item {
+  /* شاہی فوٹو سند اوورلے */
+  .photo-stage { position: relative; width: 100%; border-radius: 8px; overflow: hidden; }
+  .photo-stage img.bg-img { width: 100%; display: block; }
+  .ov-el {
     position: absolute; font-weight: bold; color: #064e3b;
     text-align: center; pointer-events: none; line-height: 1.1;
   }
-  #ovSName  { top: 58.6%; left: 34%; width: 44%; font-size: 11px; white-space: nowrap; }
-  #ovSHijri { top: 66.2%; left: 60%; width: 24%; font-size: 9px; white-space: nowrap; }
-  #ovSGreg  { top: 66.2%; left: 35%; width: 21%; font-size: 9.5px; white-space: nowrap; }
-  #ovSGrade { top: 73.6%; left: 67.5%; width: 11%; font-size: 10.5px; }
-  #ovSTSig  { bottom: 7.4%; right: 13%; width: 20%; height: 38px; display: flex; align-items: flex-end; justify-content: center; }
-  #ovSPSig  { bottom: 7.4%; left: 40%; width: 20%; height: 38px; display: flex; align-items: flex-end; justify-content: center; }
-  #ovSTSig img, #ovSPSig img { max-height: 38px; width: auto; }
+  #ov2Name  { top: 58.6%; left: 34%; width: 44%; font-size: 11px; white-space: nowrap; }
+  #ov2Hijri { top: 66.2%; left: 60%; width: 24%; font-size: 9px; white-space: nowrap; }
+  #ov2Greg  { top: 66.2%; left: 35%; width: 21%; font-size: 9.5px; white-space: nowrap; }
+  #ov2Grade { top: 73.6%; left: 67.5%; width: 11%; font-size: 10.5px; }
+  #ov2TSig  { bottom: 7.4%; right: 13%; width: 20%; height: 38px; display: flex; align-items: flex-end; justify-content: center; }
+  #ov2PSig  { bottom: 7.4%; left: 40%; width: 20%; height: 38px; display: flex; align-items: flex-end; justify-content: center; }
+  #ov2TSig img, #ov2PSig img { max-height: 38px; }
 
-  /* رزلٹ اور رپورٹ کارڈ ٹیبلز */
-  .res-tbl {
-    width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 11.5px; background: #fff;
-  }
-  .res-tbl th { background: var(--c2); color: #fce38a; padding: 5px; border: 1px solid var(--gold); }
-  .res-tbl td { padding: 5px; border: 1px solid var(--gold); text-align: center; font-weight: bold; }
+  .res-tbl { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 11px; background: #fff; }
+  .res-tbl th { background: var(--c2); color: #fce38a; padding: 4px; border: 1px solid var(--gold); }
+  .res-tbl td { padding: 4px; border: 1px solid var(--gold); text-align: center; font-weight: bold; }
 
   .rep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0; }
-  .rep-stat {
-    background: #fff; border: 1.5px solid var(--gold); border-radius: 12px;
+  .rep-box {
+    background: #fff; border: 1.5px solid var(--gold); border-radius: 10px;
     padding: 6px 8px; display: flex; justify-content: space-between; align-items: center;
   }
 
-  .view-sec { display: none; }
-  .view-sec.active { display: block; }
+  .lang-row { display: flex; justify-content: center; gap: 5px; flex-wrap: wrap; margin: 7px 0; }
+  .l-btn {
+    background: linear-gradient(180deg, var(--c1), var(--c2)); color: #fce38a;
+    border: 1.5px solid var(--gold); border-radius: 20px; padding: 4px 12px;
+    font-family: inherit; font-size: 11px; font-weight: bold; cursor: pointer;
+  }
+  .l-btn.active { background: linear-gradient(180deg, #fae79c, #c59b27); color: #08381f; border-color: #08381f; }
+
+  .btn-gold {
+    background: linear-gradient(180deg, #fae79c, #c59b27); color: #08381f;
+    border: 1.5px solid #08381f; border-radius: 14px; padding: 8px;
+    font-family: inherit; font-size: 12px; font-weight: bold; text-align: center; cursor: pointer;
+  }
+  .btn-green {
+    width: 100%; background: linear-gradient(180deg, var(--c1), var(--c2)); color: #fff;
+    border: 2px solid #f6e08b; border-radius: 50px; padding: 9px;
+    font-family: inherit; font-size: 13px; font-weight: bold; cursor: pointer; margin-top: 6px;
+  }
+  .btn-red {
+    background: #dc2626; color: #fff; border: none; border-radius: 14px;
+    padding: 8px 10px; font-family: inherit; font-size: 11.5px; font-weight: bold; cursor: pointer;
+  }
+
+  .sec-box { display: none; }
+  .sec-box.active { display: block; }
 </style>
 </head>
 <body>
 
 <div class="top-hdr">
-  <div style="margin-bottom:6px;">
-    <button type="button" onclick="window.location.href='hazri.html'" style="background:rgba(0,0,0,0.3);color:#fce38a;border:1.5px solid #f6e08b;border-radius:12px;padding:3px 12px;font-family:inherit;font-size:11px;font-weight:bold;cursor:pointer;">🏠 واپس حاضری رجسٹر پر جائیں</button>
-  </div>
+  <button type="button" onclick="window.location.href='hazri.html'" style="background:rgba(0,0,0,0.3);color:#fce38a;border:1.5px solid #f6e08b;border-radius:12px;padding:3px 12px;font-family:inherit;font-size:11px;font-weight:bold;cursor:pointer;margin-bottom:5px;">🏠 واپس حاضری رجسٹر</button>
   <div class="mk-badge">🕌<br>M.K</div>
-  <div class="hdr-title">مکتب فیض ابوسفیان</div>
-  <div class="hdr-sub">بلال مسجد، داناپور تعلقہ بھوکردن ضلع جالنہ | معلم: محمد اختر خان</div>
+  <div style="font-size:20px;font-weight:bold;">مکتب فیض ابوسفیان</div>
+  <div style="font-size:10.5px;color:#fff;">بلال مسجد، داناپور تعلقہ بھوکردن ضلع جالنہ | معلم: محمد اختر خان</div>
 </div>
 
 <div class="wrap">
-  <!-- رنگ بدلنے کی 3D پٹی -->
-  <div class="theme-strip">
-    <span style="font-size:11.5px;font-weight:bold;color:#111;">رنگ بدلیں:</span>
-    <button type="button" class="t-dot" style="background:#08381f;" onclick="setTheme('#16794a','#08381f','#ece5d3')"></button>
-    <button type="button" class="t-dot" style="background:#0d2b52;" onclick="setTheme('#1d5aa6','#0d2b52','#eaf1fc')"></button>
-    <button type="button" class="t-dot" style="background:#590f1e;" onclick="setTheme('#9c1f38','#590f1e','#fceef1')"></button>
-    <button type="button" class="t-dot" style="background:#593b0e;" onclick="setTheme('#a67324','#593b0e','#fbf4e8')"></button>
-    <button type="button" class="t-dot" style="background:#381354;" onclick="setTheme('#6f2da8','#381354','#f4ecfc')"></button>
-    <button type="button" class="t-dot" style="background:#084747;" onclick="setTheme('#149494','#084747','#eaf8f8')"></button>
-  </div>
-
-  <!-- تین کارڈز کے مین ٹیبز -->
   <div class="main-tabs">
-    <button type="button" class="m-tab active" onclick="openMainSec('secSanad', this)">🎓 شہادتِ ناظرہ</button>
-    <button type="button" class="m-tab" onclick="openMainSec('secResult', this)">📊 رزلٹ کارڈ</button>
-    <button type="button" class="m-tab" onclick="openMainSec('secReport', this)">🕌 رپورٹ کارڈ</button>
+    <button type="button" class="m-tab active" onclick="showTab('secSanad', this)">🎓 شہادتِ ناظرہ</button>
+    <button type="button" class="m-tab" onclick="showTab('secResult', this)">📊 رزلٹ کارڈ</button>
+    <button type="button" class="m-tab" onclick="showTab('secReport', this)">🕌 رپورٹ کارڈ</button>
   </div>
 
-  <!-- مشترکہ طالب علم چننے کا خانہ -->
-  <div class="panel" style="padding:8px;">
-    <select id="globalRegSelect" class="sel-box" onchange="onSelectGlobalStudent(this.value)"></select>
-  </div>
-
-  <!-- ========================================== -->
-  <!-- 1. شہادتِ تکمیلِ ناظرہ (سند) سیکشن -->
-  <!-- ========================================== -->
-  <div id="secSanad" class="view-sec active">
+  <!-- 1. شہادتِ ناظرہ -->
+  <div id="secSanad" class="sec-box active">
     <div class="panel">
-      <!-- ڈیزائن 1 بمقابلہ ڈیزائن 2 سوئچ (تصویر 2 کے مطابق) -->
-      <div class="sub-design-row">
-        <button type="button" class="sd-btn active" id="btnSd1" onclick="switchSanadMode(1)">🕌 ڈیزائن 1: محرابی سند</button>
-        <button type="button" class="sd-btn" id="btnSd2" onclick="switchSanadMode(2)">🖼️ ڈیزائن 2: شاہی فوٹو سند</button>
+      <!-- بچوں کے نام کی فہرست + نیا نام جوڑنے کا خانہ -->
+      <div class="student-bar">
+        <select id="selListSanad" class="sel-box" style="margin-bottom:5px;" onchange="pickStudent(this.value)"></select>
+        <div style="display:flex;gap:5px;">
+          <input id="addNameSanad" class="inp-box" placeholder="نیا نام یہاں لکھ کر شامل کریں...">
+          <button type="button" class="btn-gold" style="white-space:nowrap;padding:6px 10px;" onclick="saveNewStudentName('addNameSanad')">➕ شامل</button>
+        </div>
       </div>
 
-      <div style="display:grid;grid-template-columns:2fr 1fr;gap:6px;margin-bottom:6px;">
-        <input id="snName" class="inp-box" value="محمد صلاح الدین اختر خان" placeholder="طالب علم کا نام" oninput="syncSanadData()">
-        <select id="snGender" class="sel-box" onchange="syncSanadData()">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px;">
+        <button type="button" class="m-tab active" id="sdBtn1" onclick="setSanadMode(1)">🕌 ڈیزائن 1: محرابی سند</button>
+        <button type="button" class="m-tab" id="sdBtn2" onclick="setSanadMode(2)">🖼️ ڈیزائن 2: شاہی فوٹو سند</button>
+      </div>
+
+      <div id="sd2PhotoUpload" style="display:none;margin-bottom:6px;">
+        <label class="btn-gold" style="display:block;">
+          🖼️ گیلری سے سنہری بیل بوٹوں والی سند کا فوٹو چنیں
+          <input type="file" accept="image/*" style="display:none;" onchange="setRoyalPhoto(event)">
+        </label>
+      </div>
+
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:5px;margin-bottom:5px;">
+        <input id="inSnName" class="inp-box" value="محمد صلاح الدین اختر خان" oninput="updateAllText()">
+        <select id="inSnGender" class="sel-box" onchange="updateAllText()">
           <option value="موصوف">موصوف (لڑکا)</option>
           <option value="موصوفہ">موصوفہ (لڑکی)</option>
         </select>
       </div>
-
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:6px;">
-        <input id="snHijri" class="inp-box" placeholder="ہجری تاریخ" oninput="syncSanadData()">
-        <input id="snGreg" class="inp-box" placeholder="عیسوی تاریخ" oninput="syncSanadData()">
-        <input id="snGrade" class="inp-box" value="اول" placeholder="درجہ" oninput="syncSanadData()">
+        <input id="inSnHijri" class="inp-box" oninput="updateAllText()">
+        <input id="inSnGreg" class="inp-box" oninput="updateAllText()">
+        <input id="inSnGrade" class="inp-box" value="اول" oninput="updateAllText()">
       </div>
 
-      <!-- ڈیزائن 2 کا گیلری فوٹو چننے والا باکس -->
-      <div id="sd2UploadWrap" style="display:none;background:#fffdf5;border:1.5px dashed var(--gold);border-radius:12px;padding:8px;margin-bottom:8px;text-align:center;">
-        <label class="btn-gold-sig" style="display:block;padding:7px;font-size:12px;">
-          🖼️ گیلری سے شاہی سند فوٹو لگائیں / تبدیل کریں
-          <input type="file" accept="image/*" style="display:none;" onchange="uploadSanadBgPhoto(event)">
-        </label>
+      <!-- صرف ایک چنی ہوئی چیز ہلانے والی پٹی -->
+      <div class="mover-strip">
+        <select id="pickItemSanad" class="sel-box" style="width:auto;padding:4px 6px;font-size:11px;background:#fae79c;">
+          <option value="name">✍️ صرف نام</option>
+          <option value="hijri">🌙 صرف ہجری تاریخ</option>
+          <option value="greg">📅 صرف عیسوی تاریخ</option>
+          <option value="grade">🏅 صرف درجہ</option>
+          <option value="sig">🖋️ صرف دستخط</option>
+        </select>
+        <button type="button" class="mv-btn" onclick="nudgeOne('pickItemSanad',0,-3,0)">⬆️ اوپر</button>
+        <button type="button" class="mv-btn" onclick="nudgeOne('pickItemSanad',0,3,0)">⬇️ نیچے</button>
+        <button type="button" class="mv-btn" onclick="nudgeOne('pickItemSanad',-3,0,0)">⬅️ بائیں</button>
+        <button type="button" class="mv-btn" onclick="nudgeOne('pickItemSanad',3,0,0)">➡️ دائیں</button>
+        <button type="button" class="mv-btn" onclick="nudgeOne('pickItemSanad',0,0,0.04)">🔍+ بڑا</button>
+        <button type="button" class="mv-btn" onclick="nudgeOne('pickItemSanad',0,0,-0.04)">🔍- چھوٹا</button>
+        <button type="button" class="mv-btn" onclick="nudgeOne('pickItemSanad',0,0,0)">🔄 ری سیٹ</button>
       </div>
 
-      <!-- کارڈ کا ڈسپلے -->
-      <div id="sanadCaptureArea" class="card-outer">
-        <!-- ڈیزائن 1: محرابی سند -->
-        <div id="sanadView1" class="card-inner">
+      <div id="cardSanadBox" class="card-outer">
+        <div id="sanadMode1" class="card-inner">
           <div class="card-arch">
             <div class="mk-badge">🕌<br>M.K</div>
-            <div style="font-family:'Amiri',serif;font-size:14px;color:#fef08a;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
-            <div style="font-family:'Amiri',serif;font-size:12px;color:#fde68a;">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</div>
+            <div style="font-family:'Amiri',serif;font-size:13px;color:#fef08a;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+            <div style="font-family:'Amiri',serif;font-size:11.5px;color:#fde68a;">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</div>
             <div class="banner-pill">مکتب فیض ابوسفیان</div>
-            <div style="font-size:11px;color:#fef9c3;">بلال مسجد، داناپور تعلقہ بھوکردن ضلع جالنہ</div>
+            <div style="font-size:10.5px;color:#fef9c3;">بلال مسجد، داناپور تعلقہ بھوکردن ضلع جالنہ</div>
           </div>
-
           <div style="text-align:center;"><div class="sub-pill">✦ کی فیض یافتہ شہادتِ تکمیلِ ناظرہ ✦</div></div>
-
           <div class="card-body">
-            <div style="font-family:'Amiri',serif;font-size:11px;color:#1f2937;line-height:1.6;margin-bottom:4px;">
-              اَلْحَمْدُ لِلَّهِ الَّذِي أَنْزَلَ الْقُرْآنَ وَشَرَّفَنَا بِتَعَلُّمِهِ وَتَعْلِيمِهِ نَاظِرَةً فَطُوبَى لِمَنْ يَتْلُو الْقُرْآنَ آنَاءَ اللَّيْلِ وَأَطْرَافَ النَّهَارِ وَصَلَّى اللَّهُ عَلَى رَسُولِهِ وَعَلَى آلِهِ وَأَصْحَابِهِ الَّذِينَ عَمِلُوا بِهِ - اَمَّا بَعْدُ -
-            </div>
             یہ عظیم تحریر مکتب فیض ابوسفیان، بلال مسجد، داناپور تعلقہ بھوکردن کی جانب سے<br>
-            <span class="sn-g-lbl">موصوف</span>
-            <span class="dot-val sn-nm-out">محمد صلاح الدین اختر خان</span>
-            متوطن داناپور تعلقہ بھوکردن<br>
-            کو تکمیل ناظرہ قرآن بطور شہادت سند دی جا رہی ہے۔ <span class="sn-g-lbl">موصوف</span> مکتب فیض ابوسفیان، بلال مسجد سے<br>
-            بتاریخ <span class="dot-val sn-hj-out">۱۰ رجب المرجب ۱۴۴۸</span> ھ بمطابق
-            <span class="dot-val sn-gr-out">۳۰ دسمبر ۲۰۲۶</span> ء میں ناظرہ قرآن سے فراغت حاصل کی۔<br>
-            موصوف / موصوفہ نے بڑی محنت وجدوجہد کے ساتھ اپنے مقصد میں مصروف رہ کر امتحانات میں<br>
-            درجہ <span class="dot-val sn-gd-out">اول</span> سے کامیابی حاصل کی۔ ہم توقع کامل رکھتے ہیں کہ تلاوت قرآن اور<br>
-            عمل بالقرآن کو ہمیشہ اپنا مشغلہ بنائے رکھیں گے۔ آمین۔
+            <span class="g-txt">موصوف</span> <span class="dot-val pos-name">محمد صلاح الدین اختر خان</span> متوطن داناپور تعلقہ بھوکردن<br>
+            کو تکمیل ناظرہ قرآن بطور شہادت سند دی جا رہی ہے۔ <span class="g-txt">موصوف</span> مکتب فیض ابوسفیان سے<br>
+            بتاریخ <span class="dot-val pos-hijri"></span> ھ بمطابق <span class="dot-val pos-greg"></span> ء میں فراغت حاصل کی۔<br>
+            اور امتحانات میں درجہ <span class="dot-val pos-grade">اول</span> سے کامیابی حاصل کی۔ آمین۔
           </div>
-
-          <div style="text-align:center;color:#c59b27;font-size:11px;letter-spacing:3px;margin:2px 0;">✦ ★ ★ ★ ★ ★ ✦</div>
-
           <div class="card-footer">
-            <div><div class="sig-box t-sig-slot"></div><div>دستخط معلم</div></div>
-            <div><div class="sig-box p-sig-slot"></div><div>دستخط صدر</div></div>
+            <div><div class="sig-box t-sig-box"></div><div>دستخط معلم</div></div>
+            <div><div class="sig-box p-sig-box"></div><div>دستخط صدر</div></div>
             <div><div class="sig-box" style="border:none;"><div class="gold-seal"><span>مکتب فیض</span><span>ابوسفیان</span><span>M.K</span></div></div><div>مہر مدرسہ</div></div>
           </div>
         </div>
 
-        <!-- ڈیزائن 2: شاہی فوٹو سند -->
-        <div id="sanadView2" class="photo-stage-wrap" style="display:none;">
-          <img id="sd2BgImg" class="bg-img" src="" alt="گیلری سے شاہی سند فوٹو چنیں">
-          <div id="ovSName" class="ov-item sn-nm-out">محمد صلاح الدین اختر خان</div>
-          <div id="ovSHijri" class="ov-item sn-hj-out">۱۰ رجب المرجب ۱۴۴۸</div>
-          <div id="ovSGreg" class="ov-item sn-gr-out">۳۰ دسمبر ۲۰۲۶</div>
-          <div id="ovSGrade" class="ov-item sn-gd-out">اول</div>
-          <div id="ovSTSig" class="ov-item t-sig-slot"></div>
-          <div id="ovSPSig" class="ov-item p-sig-slot"></div>
+        <div id="sanadMode2" class="photo-stage" style="display:none;">
+          <img id="imgRoyalBg" class="bg-img" src="" alt="گیلری سے شاہی سند فوٹو چنیں">
+          <div id="ov2Name" class="ov-el pos-name">محمد صلاح الدین اختر خان</div>
+          <div id="ov2Hijri" class="ov-el pos-hijri"></div>
+          <div id="ov2Greg" class="ov-el pos-greg"></div>
+          <div id="ov2Grade" class="ov-el pos-grade">اول</div>
+          <div id="ov2TSig" class="ov-el t-sig-box"></div>
+          <div id="ov2PSig" class="ov-el p-sig-box"></div>
         </div>
       </div>
 
-      <!-- تین زبانوں/رسم الخط کے بٹن -->
-      <div class="lang-pills-row">
-        <button type="button" class="l-pill active" onclick="convertSectionScript('sanadCaptureArea', 'ur', this)">اردو</button>
-        <button type="button" class="l-pill" onclick="convertSectionScript('sanadCaptureArea', 'hi', this)">हिन्दी (اردو الفاظ)</button>
-        <button type="button" class="l-pill" onclick="convertSectionScript('sanadCaptureArea', 'en', this)">English (Urdu)</button>
+      <div class="lang-row">
+        <button type="button" class="l-btn active" onclick="setScript('cardSanadBox','ur',this)">اردو</button>
+        <button type="button" class="l-btn" onclick="setScript('cardSanadBox','hi',this)">हिन्दी (اردو الفاظ)</button>
+        <button type="button" class="l-btn" onclick="setScript('cardSanadBox','en',this)">English (Urdu)</button>
       </div>
 
-      <!-- سگنیچر لگانے اور ہٹانے کے بٹن -->
-      <div class="sig-btn-row">
-        <label class="btn-gold-sig">
-          ✍️ گیلری سے سگنیچر لگائیں
-          <input type="file" accept="image/*" style="display:none;" onchange="applyCleanSignature(event, 't')">
-        </label>
-        <label class="btn-gold-sig" style="flex:0.75;font-size:11.5px;">
-          🖋️ صدر دستخط
-          <input type="file" accept="image/*" style="display:none;" onchange="applyCleanSignature(event, 'p')">
-        </label>
-        <button type="button" class="btn-red-del" onclick="clearAllSignatures()">🗑️ ہٹائیں</button>
+      <div style="display:flex;gap:5px;margin-top:6px;">
+        <label class="btn-gold" style="flex:1;">✍️ دستخط معلم<input type="file" accept="image/*" style="display:none;" onchange="loadCleanSig(event,'t')"></label>
+        <label class="btn-gold" style="flex:1;">🖋️ دستخط صدر<input type="file" accept="image/*" style="display:none;" onchange="loadCleanSig(event,'p')"></label>
+        <button type="button" class="btn-red" onclick="clearSigs()">🗑️ ہٹائیں</button>
       </div>
 
-      <button type="button" class="btn-wa-big" onclick="sendCardToWhatsApp('sanad')">💬 والدین کو سند واٹس ایپ پر بھیجیں</button>
-      <button type="button" class="btn-print-big" onclick="printCardSection('sanadCaptureArea')">🖨️ پرنٹ / PDF محفوظ کریں</button>
+      <button type="button" class="btn-green" onclick="shareWA('sanad')">💬 والدین کو سند واٹس ایپ پر بھیجیں</button>
+      <button type="button" class="btn-gold" style="width:100%;margin-top:6px;" onclick="printBox('cardSanadBox')">🖨️ پرنٹ / PDF محفوظ کریں</button>
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- 2. سالانہ / ششماہی رزلٹ کارڈ سیکشن -->
-  <!-- ========================================== -->
-  <div id="secResult" class="view-sec">
+  <!-- 2. رزلٹ کارڈ -->
+  <div id="secResult" class="sec-box">
     <div class="panel">
-      <div style="display:grid;grid-template-columns:2fr 1fr;gap:6px;margin-bottom:6px;">
-        <input id="rsName" class="inp-box" value="محمد صلاح الدین اختر خان" placeholder="طالب علم کا نام" oninput="calcResultCard()">
-        <input id="rsExam" class="inp-box" value="سالانہ امتحان 2026" placeholder="امتحان" oninput="calcResultCard()">
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:5px;margin-bottom:8px;">
-        <div><label style="font-size:10px;font-weight:bold;">قرآن</label><input id="mk1" type="number" class="inp-box" value="94" oninput="calcResultCard()"></div>
-        <div><label style="font-size:10px;font-weight:bold;">دینیات</label><input id="mk2" type="number" class="inp-box" value="90" oninput="calcResultCard()"></div>
-        <div><label style="font-size:10px;font-weight:bold;">حدیث/دعا</label><input id="mk3" type="number" class="inp-box" value="88" oninput="calcResultCard()"></div>
-        <div><label style="font-size:10px;font-weight:bold;">اخلاق</label><input id="mk4" type="number" class="inp-box" value="96" oninput="calcResultCard()"></div>
+      <div class="student-bar">
+        <select id="selListResult" class="sel-box" style="margin-bottom:5px;" onchange="pickStudent(this.value)"></select>
+        <div style="display:flex;gap:5px;">
+          <input id="addNameResult" class="inp-box" placeholder="نیا نام یہاں لکھ کر شامل کریں...">
+          <button type="button" class="btn-gold" style="white-space:nowrap;padding:6px 10px;" onclick="saveNewStudentName('addNameResult')">➕ شامل</button>
+        </div>
       </div>
 
-      <div id="resultCaptureArea" class="card-outer">
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:5px;margin-bottom:5px;">
+        <input id="inRsName" class="inp-box" value="محمد صلاح الدین اختر خان" oninput="updateAllText()">
+        <input id="inRsExam" class="inp-box" value="سالانہ امتحان 2026" oninput="updateAllText()">
+      </div>
+
+      <!-- مضامین اور ان کی مقدار + نمبرات -->
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:4px;margin-bottom:4px;">
+        <input id="subName1" class="inp-box" value="قرآن مجید / پارہ عم / نورانی قاعدہ" oninput="updateAllText()">
+        <input id="subMk1" type="number" class="inp-box" value="95" oninput="updateAllText()">
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:4px;margin-bottom:4px;">
+        <input id="subName2" class="inp-box" value="حدیثیں (مقدار: 25 احادیث)" oninput="updateAllText()">
+        <input id="subMk2" type="number" class="inp-box" value="90" oninput="updateAllText()">
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:4px;margin-bottom:4px;">
+        <input id="subName3" class="inp-box" value="دعائیں (مقدار: 30 دعائیں)" oninput="updateAllText()">
+        <input id="subMk3" type="number" class="inp-box" value="88" oninput="updateAllText()">
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:4px;margin-bottom:8px;">
+        <input id="subName4" class="inp-box" value="کلمے (مقدار: 6 کلمے مکمل)" oninput="updateAllText()">
+        <input id="subMk4" type="number" class="inp-box" value="96" oninput="updateAllText()">
+      </div>
+
+      <div id="cardResultBox" class="card-outer">
         <div class="card-inner">
           <div class="card-arch">
             <div class="mk-badge">🕌<br>M.K</div>
             <div class="banner-pill">مکتب فیض ابوسفیان</div>
-            <div style="font-size:11.5px;color:#fef9c3;">بلال مسجد، داناپور تعلقہ بھوکردن ضلع جالنہ</div>
+            <div style="font-size:10.5px;color:#fef9c3;">بلال مسجد، داناپور تعلقہ بھوکردن ضلع جالنہ</div>
           </div>
-
-          <div style="text-align:center;"><div class="sub-pill">📊 کشف الدرجات — <span id="vRsExam">سالانہ امتحان 2026</span></div></div>
-
+          <div style="text-align:center;"><div class="sub-pill">📊 رزلٹ کارڈ — <span id="outRsExam">سالانہ امتحان 2026</span></div></div>
           <div class="card-body">
-            <div style="background:#fff;border:1.5px solid var(--gold);border-radius:10px;padding:5px 10px;margin-bottom:6px;display:flex;justify-content:space-between;">
-              <span>نام طالب علم: <b id="vRsName" style="color:var(--c2);">محمد صلاح الدین اختر خان</b></span>
-              <span>تاریخ: <b class="sn-gr-out">۳۰ دسمبر ۲۰۲۶</b></span>
+            <div style="background:#fff;border:1.5px solid var(--gold);border-radius:8px;padding:4px 8px;margin-bottom:5px;display:flex;justify-content:space-between;">
+              <span>نام: <b id="outRsName" style="color:var(--c2);">محمد صلاح الدین اختر خان</b></span>
+              <span>تاریخ: <b class="pos-greg"></b></span>
             </div>
-
             <table class="res-tbl">
-              <thead>
-                <tr><th>مضمون</th><th>کل نمبرات</th><th>حاصل کردہ</th></tr>
-              </thead>
+              <thead><tr><th>مضمون و مقدار</th><th>کل</th><th>حاصل کردہ</th></tr></thead>
               <tbody>
-                <tr><td>قرآن مجید / ناظرہ</td><td>100</td><td id="vMk1">94</td></tr>
-                <tr><td>بنیادی دینیات و عقائد</td><td>100</td><td id="vMk2">90</td></tr>
-                <tr><td>احادیثِ نبوی ﷺ و مسنون دعائیں</td><td>100</td><td id="vMk3">88</td></tr>
-                <tr><td>سیرتِ طیبہ و حسنِ اخلاق</td><td>100</td><td id="vMk4">96</td></tr>
-                <tr style="background:#fef3c7;"><td>میزان (کل مجموعہ)</td><td>400</td><td id="vMkTotal">368</td></tr>
-                <tr style="background:#dcfce7;color:#166534;"><td>فیصد اور درجہ</td><td id="vMkPerc">92%</td><td id="vMkGrade">ممتاز (اول)</td></tr>
+                <tr><td id="outSub1">قرآن مجید / پارہ عم / نورانی قاعدہ</td><td>100</td><td id="outMk1">95</td></tr>
+                <tr><td id="outSub2">حدیثیں (مقدار: 25 احادیث)</td><td>100</td><td id="outMk2">90</td></tr>
+                <tr><td id="outSub3">دعائیں (مقدار: 30 دعائیں)</td><td>100</td><td id="outMk3">88</td></tr>
+                <tr><td id="outSub4">کلمے (مقدار: 6 کلمے مکمل)</td><td>100</td><td id="outMk4">96</td></tr>
+                <tr style="background:#fef3c7;"><td>کل مجموعہ</td><td>400</td><td id="outMkTot">369</td></tr>
+                <tr style="background:#dcfce7;color:#166534;"><td>فیصد و درجہ</td><td id="outMkPer">92.3%</td><td id="outMkGrd">ممتاز (اول)</td></tr>
               </tbody>
             </table>
           </div>
-
           <div class="card-footer">
-            <div><div class="sig-box t-sig-slot"></div><div>دستخط معلم</div></div>
-            <div><div class="sig-box p-sig-slot"></div><div>دستخط سرپرست</div></div>
+            <div><div class="sig-box t-sig-box"></div><div>دستخط معلم</div></div>
+            <div><div class="sig-box p-sig-box"></div><div>دستخط سرپرست</div></div>
             <div><div class="sig-box" style="border:none;"><div class="gold-seal"><span>مکتب فیض</span><span>ابوسفیان</span><span>M.K</span></div></div><div>مہر مدرسہ</div></div>
           </div>
         </div>
       </div>
 
-      <!-- تین زبانوں کے بٹن -->
-      <div class="lang-pills-row">
-        <button type="button" class="l-pill active" onclick="convertSectionScript('resultCaptureArea', 'ur', this)">اردو</button>
-        <button type="button" class="l-pill" onclick="convertSectionScript('resultCaptureArea', 'hi', this)">हिन्दी (اردو الفاظ)</button>
-        <button type="button" class="l-pill" onclick="convertSectionScript('resultCaptureArea', 'en', this)">English (Urdu)</button>
+      <div class="lang-row">
+        <button type="button" class="l-btn active" onclick="setScript('cardResultBox','ur',this)">اردو</button>
+        <button type="button" class="l-btn" onclick="setScript('cardResultBox','hi',this)">हिन्दी (اردو الفاظ)</button>
+        <button type="button" class="l-btn" onclick="setScript('cardResultBox','en',this)">English (Urdu)</button>
       </div>
 
-      <!-- سگنیچر لگانے و ہٹانے کے بٹن -->
-      <div class="sig-btn-row">
-        <label class="btn-gold-sig">
-          ✍️ گیلری سے سگنیچر لگائیں
-          <input type="file" accept="image/*" style="display:none;" onchange="applyCleanSignature(event, 't')">
-        </label>
-        <button type="button" class="btn-red-del" onclick="clearAllSignatures()">🗑️ ہٹائیں</button>
+      <div style="display:flex;gap:5px;margin-top:6px;">
+        <label class="btn-gold" style="flex:1;">✍️ گیلری سے سگنیچر لگائیں<input type="file" accept="image/*" style="display:none;" onchange="loadCleanSig(event,'t')"></label>
+        <button type="button" class="btn-red" onclick="clearSigs()">🗑️ ہٹائیں</button>
       </div>
 
-      <button type="button" class="btn-wa-big" onclick="sendCardToWhatsApp('result')">💬 والدین کو رزلٹ واٹس ایپ پر بھیجیں</button>
-      <button type="button" class="btn-print-big" onclick="printCardSection('resultCaptureArea')">🖨️ پرنٹ / PDF محفوظ کریں</button>
+      <button type="button" class="btn-green" onclick="shareWA('result')">💬 والدین کو رزلٹ واٹس ایپ پر بھیجیں</button>
+      <button type="button" class="btn-gold" style="width:100%;margin-top:6px;" onclick="printBox('cardResultBox')">🖨️ پرنٹ / PDF محفوظ کریں</button>
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- 3. والدین کا ماہانہ رپورٹ کارڈ سیکشن -->
-  <!-- ========================================== -->
-  <div id="secReport" class="view-sec">
+  <!-- 3. رپورٹ کارڈ -->
+  <div id="secReport" class="sec-box">
     <div class="panel">
-      <div style="display:grid;grid-template-columns:2fr 1fr;gap:6px;margin-bottom:6px;">
-        <input id="rpName" class="inp-box" value="محمد صلاح الدین اختر خان" placeholder="طالب علم کا نام" oninput="syncReportCard()">
-        <input id="rpMonth" class="inp-box" value="دسمبر 2026" placeholder="مہینہ" oninput="syncReportCard()">
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:5px;margin-bottom:8px;">
-        <div><label style="font-size:10px;font-weight:bold;">حاضری</label><input id="rpH" type="number" class="inp-box" value="24" oninput="syncReportCard()"></div>
-        <div><label style="font-size:10px;font-weight:bold;">غیر حاضری</label><input id="rpG" type="number" class="inp-box" value="1" oninput="syncReportCard()"></div>
-        <div><label style="font-size:10px;font-weight:bold;">رخصت</label><input id="rpR" type="number" class="inp-box" value="1" oninput="syncReportCard()"></div>
-        <div><label style="font-size:10px;font-weight:bold;">نصاب</label><input id="rpNisab" class="inp-box" value="ناظرہ قرآن" oninput="syncReportCard()"></div>
+      <div class="student-bar">
+        <select id="selListReport" class="sel-box" style="margin-bottom:5px;" onchange="pickStudent(this.value)"></select>
+        <div style="display:flex;gap:5px;">
+          <input id="addNameReport" class="inp-box" placeholder="نیا نام یہاں لکھ کر شامل کریں...">
+          <button type="button" class="btn-gold" style="white-space:nowrap;padding:6px 10px;" onclick="saveNewStudentName('addNameReport')">➕ شامل</button>
+        </div>
       </div>
 
-      <div id="reportCaptureArea" class="card-outer">
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:5px;margin-bottom:5px;">
+        <input id="inRpName" class="inp-box" value="محمد صلاح الدین اختر خان" oninput="updateAllText()">
+        <input id="inRpMonth" class="inp-box" value="دسمبر 2026" oninput="updateAllText()">
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:6px;">
+        <div><label style="font-size:10px;font-weight:bold;">حاضری</label><input id="inRpH" type="number" class="inp-box" value="24" oninput="saveStudentAttManual()"></div>
+        <div><label style="font-size:10px;font-weight:bold;">غیر حاضری</label><input id="inRpG" type="number" class="inp-box" value="1" oninput="saveStudentAttManual()"></div>
+        <div><label style="font-size:10px;font-weight:bold;">رخصت</label><input id="inRpR" type="number" class="inp-box" value="1" oninput="saveStudentAttManual()"></div>
+        <div><label style="font-size:10px;font-weight:bold;">نصاب</label><input id="inRpNisab" class="inp-box" value="ناظرہ قرآن" oninput="updateAllText()"></div>
+      </div>
+
+      <!-- اسٹار دینے کے بٹن -->
+      <div class="mover-strip">
+        <span style="font-size:11px;font-weight:bold;color:#08381f;">اسٹار دیں:</span>
+        <button type="button" class="mv-btn" onclick="setStars(1)">★ 1</button>
+        <button type="button" class="mv-btn" onclick="setStars(2)">★★ 2</button>
+        <button type="button" class="mv-btn" onclick="setStars(3)">★★★ 3</button>
+        <button type="button" class="mv-btn" onclick="setStars(4)">★★★★ 4</button>
+        <button type="button" class="mv-btn" style="background:#fae79c;" onclick="setStars(5)">★★★★★ 5</button>
+      </div>
+
+      <div id="cardReportBox" class="card-outer">
         <div class="card-inner">
           <div class="card-arch">
             <div class="mk-badge">🕌<br>M.K</div>
             <div class="banner-pill">مکتب فیض ابوسفیان</div>
-            <div style="font-size:11.5px;color:#fef9c3;">والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ • <span id="vRpMonth">دسمبر 2026</span></div>
+            <div style="font-size:11px;color:#fef9c3;">والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ • <span id="outRpMonth">دسمبر 2026</span></div>
           </div>
-
           <div class="card-body">
-            <div style="background:#fff;border:1.5px solid var(--gold);border-radius:10px;padding:6px 10px;margin-bottom:6px;">
-              عزیز طالب علم: <b id="vRpName" style="font-size:15px;color:var(--c2);">محمد صلاح الدین اختر خان</b><br>
-              جاری نصاب: <b id="vRpNisab" style="color:#b45309;">تکمیل ناظرہ قرآن مجید و بنیادی دینیات</b>
+            <div style="background:#fff;border:1.5px solid var(--gold);border-radius:10px;padding:6px 8px;margin-bottom:6px;">
+              عزیز طالب علم: <b id="outRpName" style="font-size:15px;color:var(--c2);">محمد صلاح الدین اختر خان</b><br>
+              جاری نصاب: <b id="outRpNisab" style="color:#b45309;">ناظرہ قرآن</b>
             </div>
-
             <div class="rep-grid">
-              <div class="rep-stat"><span>کل حاضری:</span><b id="vRpH" style="color:#15803d;font-size:16px;">24</b></div>
-              <div class="rep-stat"><span>غیر حاضری:</span><b id="vRpG" style="color:#dc2626;font-size:16px;">1</b></div>
-              <div class="rep-stat"><span>ایامِ رخصت:</span><b id="vRpR" style="color:#d97706;font-size:16px;">1</b></div>
-              <div class="rep-stat"><span>تعلیمی کیفیت:</span><b style="color:#b45309;">★★★★★</b></div>
+              <div class="rep-box"><span>کل حاضری:</span><b id="outRpH" style="color:#15803d;font-size:16px;">24</b></div>
+              <div class="rep-box"><span>غیر حاضری:</span><b id="outRpG" style="color:#dc2626;font-size:16px;">1</b></div>
+              <div class="rep-box"><span>ایامِ رخصت:</span><b id="outRpR" style="color:#d97706;font-size:16px;">1</b></div>
+              <div class="rep-box"><span>تعلیمی کیفیت:</span><b id="outRpStars" style="color:#b45309;">★★★★★</b></div>
             </div>
           </div>
-
           <div class="card-footer">
-            <div><div class="sig-box t-sig-slot"></div><div>دستخط معلم</div></div>
-            <div><div class="sig-box p-sig-slot"></div><div>دستخط سرپرست</div></div>
-            <div><div style="font-size:11px;padding-bottom:6px;">تاریخ: <b id="vRpDate">دسمبر 2026</b></div></div>
+            <div><div class="sig-box t-sig-box"></div><div>دستخط معلم</div></div>
+            <div><div class="sig-box p-sig-box"></div><div>دستخط سرپرست</div></div>
+            <div><div style="font-size:11px;padding-bottom:6px;">تاریخ: <b id="outRpDate">دسمبر 2026</b></div></div>
           </div>
         </div>
       </div>
 
-      <!-- تین زبانوں کے بٹن (تصویر 1 کے عین مطابق) -->
-      <div class="lang-pills-row">
-        <button type="button" class="l-pill active" onclick="convertSectionScript('reportCaptureArea', 'ur', this)">اردو</button>
-        <button type="button" class="l-pill" onclick="convertSectionScript('reportCaptureArea', 'hi', this)">हिन्दी (اردو الفاظ)</button>
-        <button type="button" class="l-pill" onclick="convertSectionScript('reportCaptureArea', 'en', this)">English (Urdu)</button>
+      <div class="lang-row">
+        <button type="button" class="l-btn active" onclick="setScript('cardReportBox','ur',this)">اردو</button>
+        <button type="button" class="l-btn" onclick="setScript('cardReportBox','hi',this)">हिन्दी (اردو الفاظ)</button>
+        <button type="button" class="l-btn" onclick="setScript('cardReportBox','en',this)">English (Urdu)</button>
       </div>
 
-      <!-- سگنیچر لگانے و ہٹانے کے بٹن (تصویر 1 کے عین مطابق) -->
-      <div class="sig-btn-row">
-        <label class="btn-gold-sig">
-          ✍️ گیلری سے سگنیچر لگائیں
-          <input type="file" accept="image/*" style="display:none;" onchange="applyCleanSignature(event, 't')">
-        </label>
-        <button type="button" class="btn-red-del" onclick="clearAllSignatures()">🗑️ ہٹائیں</button>
+      <div style="display:flex;gap:5px;margin-top:6px;">
+        <label class="btn-gold" style="flex:1;">✍️ گیلری سے سگنیچر لگائیں<input type="file" accept="image/*" style="display:none;" onchange="loadCleanSig(event,'t')"></label>
+        <button type="button" class="btn-red" onclick="clearSigs()">🗑️ ہٹائیں</button>
       </div>
 
-      <button type="button" class="btn-wa-big" onclick="sendCardToWhatsApp('report')">💬 والدین کو رپورٹ بھیجیں</button>
-      <button type="button" class="btn-print-big" onclick="printCardSection('reportCaptureArea')">🖨️ پرنٹ / PDF محفوظ کریں</button>
+      <button type="button" class="btn-green" onclick="shareWA('report')">💬 والدین کو رپورٹ بھیجیں</button>
+      <button type="button" class="btn-gold" style="width:100%;margin-top:6px;" onclick="printBox('cardReportBox')">🖨️ پرنٹ / PDF محفوظ کریں</button>
     </div>
   </div>
 </div>
@@ -526,246 +456,281 @@
 const HIJ_M = ['محرم الحرام','صفر المظفر','ربیع الاول','ربیع الثانی','جمادی الاولیٰ','جمادی الاخریٰ','رجب المرجب','شعبان المعظم','رمضان المبارک','شوال المکرم','ذوالقعدہ','ذوالحجہ'];
 const GRG_M = ['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
 
-/* 1. رنگ تبدیل کرنا */
-function setTheme(c1, c2, bg) {
-  document.documentElement.style.setProperty('--c1', c1);
-  document.documentElement.style.setProperty('--c2', c2);
-  document.documentElement.style.setProperty('--bg', bg);
-}
-
-/* 2. مین ٹیبز کھولنا */
-function openMainSec(secId, btn) {
-  document.querySelectorAll('.view-sec').forEach(s => s.classList.remove('active'));
-  document.getElementById(secId).classList.add('active');
+/* 1. ٹیبز اور سند موڈ */
+function showTab(id, btn) {
+  document.querySelectorAll('.sec-box').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
   document.querySelectorAll('.m-tab').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
 }
 
-/* 3. سند ڈیزائن 1 اور 2 کے درمیان تبدیلی */
-function switchSanadMode(mode) {
-  document.getElementById('btnSd1').classList.toggle('active', mode === 1);
-  document.getElementById('btnSd2').classList.toggle('active', mode === 2);
-  document.getElementById('sanadView1').style.display = (mode === 1) ? 'block' : 'none';
-  document.getElementById('sanadView2').style.display = (mode === 2) ? 'block' : 'none';
-  document.getElementById('sd2UploadWrap').style.display = (mode === 2) ? 'block' : 'none';
+function setSanadMode(m) {
+  document.getElementById('sdBtn1').classList.toggle('active', m === 1);
+  document.getElementById('sdBtn2').classList.toggle('active', m === 2);
+  document.getElementById('sanadMode1').style.display = (m === 1) ? 'block' : 'none';
+  document.getElementById('sanadMode2').style.display = (m === 2) ? 'block' : 'none';
+  document.getElementById('sd2PhotoUpload').style.display = (m === 2) ? 'block' : 'none';
 }
 
-function uploadSanadBgPhoto(e) {
+function setRoyalPhoto(e) {
   const f = e.target.files[0]; if (!f) return;
   const r = new FileReader();
   r.onload = ev => {
     try { localStorage.setItem('mk_royal_sanad_bg', ev.target.result); } catch (err) {}
-    document.getElementById('sd2BgImg').src = ev.target.result;
+    document.getElementById('imgRoyalBg').src = ev.target.result;
   };
   r.readAsDataURL(f);
 }
 
-/* 4. گیلری سگنیچر کا بیک گراؤنڈ 100% صاف کر کے تمام کارڈز پر لگانا */
-function applyCleanSignature(e, who) {
+/* 2. بچوں کی فہرست (محفوظ شدہ + رجسٹر سے خودکار) */
+function getStudentNamesList() {
+  const set = new Set(['محمد صلاح الدین اختر خان']);
+  const savedCustom = JSON.parse(localStorage.getItem('mk_custom_cards_students') || '[]');
+  savedCustom.forEach(n => { if (n) set.add(n.trim()); });
+
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k || k.includes('pos') || k.includes('bg') || k.includes('sig')) continue;
+    try {
+      const data = JSON.parse(localStorage.getItem(k));
+      if (Array.isArray(data)) {
+        data.forEach(item => {
+          const nm = (typeof item === 'string') ? item : (item && item.name ? item.name : '');
+          if (nm && nm.trim().length > 2 && nm.trim().length < 40) set.add(nm.trim());
+        });
+      }
+    } catch (e) {}
+  }
+  return Array.from(set);
+}
+
+function renderStudentSelects() {
+  const names = getStudentNamesList();
+  const html = '<option value="">📋 طالب علم کا نام چنیں (' + names.length + ')...</option>' +
+    names.map(n => `<option value="${n}">${n}</option>`).join('');
+  ['selListSanad', 'selListResult', 'selListReport'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  });
+}
+
+function saveNewStudentName(inpId) {
+  const inp = document.getElementById(inpId);
+  const nm = inp.value.trim();
+  if (!nm) return;
+  const arr = JSON.parse(localStorage.getItem('mk_custom_cards_students') || '[]');
+  if (!arr.includes(nm)) arr.push(nm);
+  localStorage.setItem('mk_custom_cards_students', JSON.stringify(arr));
+  inp.value = '';
+  renderStudentSelects();
+  pickStudent(nm);
+}
+
+function pickStudent(nm) {
+  if (!nm) return;
+  document.getElementById('inSnName').value = nm;
+  document.getElementById('inRsName').value = nm;
+  document.getElementById('inRpName').value = nm;
+
+  const isGirl = /(بنت|فاطمہ|عائشہ|خدیجہ|زینب|مریم|سمیہ|حفصہ|رقیہ|کلثوم|آمنہ|اسماء|صفیہ|جویریہ|میمونہ|سارہ|ہاجرہ|اقراء|عالیہ|ثانیہ|نازیہ|شازیہ|فوزیہ|بشریٰ|عظمیٰ|سدرہ|نور|الفیہ|ارم|انعم|مائرہ|حور|زہرہ|بتول|صدیقہ|طیبہ|رابعہ|حلیمہ|سلمیٰ)/.test(nm);
+  document.getElementById('inSnGender').value = isGirl ? 'موصوفہ' : 'موصوف';
+
+  /* اس طالب علم کی محفوظ شدہ حاضری لوڈ کرنا */
+  const attSaved = JSON.parse(localStorage.getItem('mk_att_card_' + nm) || 'null');
+  if (attSaved) {
+    document.getElementById('inRpH').value = attSaved.h;
+    document.getElementById('inRpG').value = attSaved.g;
+    document.getElementById('inRpR').value = attSaved.r;
+  }
+  updateAllText();
+}
+
+function saveStudentAttManual() {
+  const nm = document.getElementById('inRpName').value.trim();
+  if (nm) {
+    localStorage.setItem('mk_att_card_' + nm, JSON.stringify({
+      h: Number(document.getElementById('inRpH').value) || 0,
+      g: Number(document.getElementById('inRpG').value) || 0,
+      r: Number(document.getElementById('inRpR').value) || 0
+    }));
+  }
+  updateAllText();
+}
+
+/* 3. صرف چنے ہوئے ایک جزو کو پکا اوپر نیچے کرنا */
+const coords = JSON.parse(localStorage.getItem('mk_strict_coords_v3') || 'null') || {
+  name:  { x: 0, y: 0, s: 1 },
+  hijri: { x: 0, y: 0, s: 1 },
+  greg:  { x: 0, y: 0, s: 1 },
+  grade: { x: 0, y: 0, s: 1 },
+  sig:   { x: 0, y: 0, s: 1 }
+};
+
+function applyCoords() {
+  localStorage.setItem('mk_strict_coords_v3', JSON.stringify(coords));
+  const apply = (cls, p) => {
+    document.querySelectorAll(cls).forEach(el => {
+      el.style.transform = `translate(${p.x}px, ${p.y}px) scale(${p.s})`;
+    });
+  };
+  apply('.pos-name', coords.name);
+  apply('.pos-hijri', coords.hijri);
+  apply('.pos-greg', coords.greg);
+  apply('.pos-grade', coords.grade);
+  apply('.t-sig-box img, .p-sig-box img', coords.sig);
+}
+
+function nudgeOne(selId, dx, dy, ds) {
+  const key = document.getElementById(selId).value;
+  if (dx === 0 && dy === 0 && ds === 0) {
+    coords[key] = { x: 0, y: 0, s: 1 };
+  } else {
+    coords[key].x += dx;
+    coords[key].y += dy;
+    coords[key].s = Math.max(0.65, Math.min(1.5, +(coords[key].s + ds).toFixed(2)));
+  }
+  applyCoords();
+}
+
+/* 4. تحریر اپڈیٹ اور اسٹار */
+function setStars(n) {
+  document.getElementById('outRpStars').textContent = '★'.repeat(n) + '☆'.repeat(5 - n);
+}
+
+function updateAllText() {
+  const g = document.getElementById('inSnGender').value;
+  document.querySelectorAll('.g-txt').forEach(el => el.textContent = g);
+  document.querySelectorAll('.pos-name').forEach(el => el.textContent = document.getElementById('inSnName').value);
+  document.querySelectorAll('.pos-hijri').forEach(el => el.textContent = document.getElementById('inSnHijri').value);
+  document.querySelectorAll('.pos-greg').forEach(el => el.textContent = document.getElementById('inSnGreg').value);
+  document.querySelectorAll('.pos-grade').forEach(el => el.textContent = document.getElementById('inSnGrade').value);
+
+  document.getElementById('outRsName').textContent = document.getElementById('inRsName').value;
+  document.getElementById('outRsExam').textContent = document.getElementById('inRsExam').value;
+  document.getElementById('outSub1').textContent = document.getElementById('subName1').value;
+  document.getElementById('outSub2').textContent = document.getElementById('subName2').value;
+  document.getElementById('outSub3').textContent = document.getElementById('subName3').value;
+  document.getElementById('outSub4').textContent = document.getElementById('subName4').value;
+
+  const m1 = Number(document.getElementById('subMk1').value) || 0;
+  const m2 = Number(document.getElementById('subMk2').value) || 0;
+  const m3 = Number(document.getElementById('subMk3').value) || 0;
+  const m4 = Number(document.getElementById('subMk4').value) || 0;
+  const tot = m1 + m2 + m3 + m4;
+  document.getElementById('outMk1').textContent = m1;
+  document.getElementById('outMk2').textContent = m2;
+  document.getElementById('outMk3').textContent = m3;
+  document.getElementById('outMk4').textContent = m4;
+  document.getElementById('outMkTot').textContent = tot;
+  document.getElementById('outMkPer').textContent = ((tot / 400) * 100).toFixed(1) + '%';
+  document.getElementById('outMkGrd').textContent = (tot >= 340) ? 'ممتاز (اول)' : (tot >= 260) ? 'جید جداً (دوم)' : 'جید (سوم)';
+
+  document.getElementById('outRpName').textContent = document.getElementById('inRpName').value;
+  const mn = document.getElementById('inRpMonth').value;
+  document.getElementById('outRpMonth').textContent = mn;
+  document.getElementById('outRpDate').textContent = mn;
+  document.getElementById('outRpH').textContent = document.getElementById('inRpH').value;
+  document.getElementById('outRpG').textContent = document.getElementById('inRpG').value;
+  document.getElementById('outRpR').textContent = document.getElementById('inRpR').value;
+  document.getElementById('outRpNisab').textContent = document.getElementById('inRpNisab').value;
+}
+
+/* 5. گیلری سگنیچر */
+function loadCleanSig(e, who) {
   const f = e.target.files[0]; if (!f) return;
   const r = new FileReader();
   r.onload = ev => {
     const img = new Image();
     img.onload = () => {
-      const c = document.createElement('canvas');
-      const cropH = Math.floor(img.height * 0.94);
+      const c = document.createElement('canvas'), cropH = Math.floor(img.height * 0.94);
       c.width = img.width; c.height = cropH;
       const cx = c.getContext('2d');
       cx.drawImage(img, 0, 0, img.width, cropH, 0, 0, img.width, cropH);
-      const idata = cx.getImageData(0, 0, c.width, c.height);
-      const d = idata.data;
+      const idata = cx.getImageData(0, 0, c.width, c.height), d = idata.data;
       for (let i = 0; i < d.length; i += 4) {
-        const br = (d[i] + d[i+1] + d[i+2]) / 3;
-        const sat = Math.max(d[i], d[i+1], d[i+2]) - Math.min(d[i], d[i+1], d[i+2]);
+        const br = (d[i] + d[i+1] + d[i+2]) / 3, sat = Math.max(d[i], d[i+1], d[i+2]) - Math.min(d[i], d[i+1], d[i+2]);
         if ((br > 155 && sat < 45) || (br > 125 && sat < 28)) d[i+3] = 0;
       }
       cx.putImageData(idata, 0, 0);
-      const cleanPng = c.toDataURL('image/png');
-      try { localStorage.setItem(who === 't' ? 'mk_saved_tsig' : 'mk_saved_psig', cleanPng); } catch (err) {}
-      renderSavedSignatures();
+      const url = c.toDataURL('image/png');
+      try { localStorage.setItem(who === 't' ? 'mk_sig_t' : 'mk_sig_p', url); } catch (err) {}
+      renderSigs();
     };
     img.src = ev.target.result;
   };
   r.readAsDataURL(f);
 }
 
-function renderSavedSignatures() {
-  const tUrl = localStorage.getItem('mk_saved_tsig') || '';
-  const pUrl = localStorage.getItem('mk_saved_psig') || '';
-  document.querySelectorAll('.t-sig-slot').forEach(el => {
-    el.innerHTML = tUrl ? `<img src="${tUrl}" alt="دستخط معلم">` : '';
-  });
-  document.querySelectorAll('.p-sig-slot').forEach(el => {
-    el.innerHTML = pUrl ? `<img src="${pUrl}" alt="دستخط صدر">` : '';
-  });
+function renderSigs() {
+  const t = localStorage.getItem('mk_sig_t') || '';
+  const p = localStorage.getItem('mk_sig_p') || '';
+  document.querySelectorAll('.t-sig-box').forEach(el => el.innerHTML = t ? `<img src="${t}">` : '');
+  document.querySelectorAll('.p-sig-box').forEach(el => el.innerHTML = p ? `<img src="${p}">` : '');
+  applyCoords();
 }
 
-function clearAllSignatures() {
-  localStorage.removeItem('mk_saved_tsig');
-  localStorage.removeItem('mk_saved_psig');
-  renderSavedSignatures();
+function clearSigs() {
+  localStorage.removeItem('mk_sig_t');
+  localStorage.removeItem('mk_sig_p');
+  renderSigs();
 }
 
-/* 5. نام، تاریخ، نمبرات اور حاضری کی مطابقت */
-function syncSanadData() {
-  const g = document.getElementById('snGender').value;
-  const nm = document.getElementById('snName').value.trim() || '........................';
-  const hj = document.getElementById('snHijri').value.trim() || '................';
-  const gr = document.getElementById('snGreg').value.trim() || '................';
-  const gd = document.getElementById('snGrade').value.trim() || 'اول';
-
-  document.querySelectorAll('.sn-g-lbl').forEach(el => el.textContent = g);
-  document.querySelectorAll('.sn-nm-out').forEach(el => el.textContent = nm);
-  document.querySelectorAll('.sn-hj-out').forEach(el => el.textContent = hj);
-  document.querySelectorAll('.sn-gr-out').forEach(el => el.textContent = gr);
-  document.querySelectorAll('.sn-gd-out').forEach(el => el.textContent = gd);
-}
-
-function calcResultCard() {
-  document.getElementById('vRsName').textContent = document.getElementById('rsName').value.trim() || '........................';
-  document.getElementById('vRsExam').textContent = document.getElementById('rsExam').value.trim() || 'سالانہ امتحان';
-  const m1 = Number(document.getElementById('mk1').value) || 0;
-  const m2 = Number(document.getElementById('mk2').value) || 0;
-  const m3 = Number(document.getElementById('mk3').value) || 0;
-  const m4 = Number(document.getElementById('mk4').value) || 0;
-  const tot = m1 + m2 + m3 + m4;
-  const perc = ((tot / 400) * 100).toFixed(1) + '%';
-  const grade = (tot >= 340) ? 'ممتاز (اول)' : (tot >= 260) ? 'جید جداً (دوم)' : (tot >= 180) ? 'جید (سوم)' : 'مقبول';
-
-  document.getElementById('vMk1').textContent = m1;
-  document.getElementById('vMk2').textContent = m2;
-  document.getElementById('vMk3').textContent = m3;
-  document.getElementById('vMk4').textContent = m4;
-  document.getElementById('vMkTotal').textContent = tot;
-  document.getElementById('vMkPerc').textContent = perc;
-  document.getElementById('vMkGrade').textContent = grade;
-}
-
-function syncReportCard() {
-  document.getElementById('vRpName').textContent = document.getElementById('rpName').value.trim() || '........................';
-  const mn = document.getElementById('rpMonth').value.trim() || 'دسمبر 2026';
-  document.getElementById('vRpMonth').textContent = mn;
-  document.getElementById('vRpDate').textContent = mn;
-  document.getElementById('vRpH').textContent = document.getElementById('rpH').value || 0;
-  document.getElementById('vRpG').textContent = document.getElementById('rpG').value || 0;
-  document.getElementById('vRpR').textContent = document.getElementById('rpR').value || 0;
-  document.getElementById('vRpNisab').textContent = document.getElementById('rpNisab').value.trim() || 'ناظرہ قرآن';
-}
-
-function onSelectGlobalStudent(nm) {
-  if (!nm) return;
-  document.getElementById('snName').value = nm;
-  document.getElementById('rsName').value = nm;
-  document.getElementById('rpName').value = nm;
-
-  const isGirl = /(بنت|فاطمہ|عائشہ|خدیجہ|زینب|مریم|سمیہ|حفصہ|رقیہ|کلثوم|آمنہ|اسماء|صفیہ|جویریہ|میمونہ|سارہ|ہاجرہ|اقراء|عالیہ|ثانیہ|نازیہ|شازیہ|فوزیہ|بشریٰ|عظمیٰ|سدرہ|نور|الفیہ|ارم|انعم|مائرہ|حور|زہرہ|بتول|صدیقہ|طیبہ|رابعہ|حلیمہ|سلمیٰ)/.test(nm);
-  document.getElementById('snGender').value = isGirl ? 'موصوفہ' : 'موصوف';
-
-  syncSanadData();
-  calcResultCard();
-  syncReportCard();
-}
-
-/* 6. تین رسم الخط (اردو / ہندی / انگریزی) تبدیلی */
-const PHRASES = [
-  ['مکتب فیض ابوسفیان', 'मकतब फैज़ अबू सुफ़यान', 'Maktab Faiz Abu Sufyan'],
-  ['بلال مسجد، داناپور تعلقہ بھوکردن ضلع جالنہ', 'बिलाल मस्जिद, दानापुर तहसील भोकरदन ज़िला जालना', 'Bilal Masjid, Danapur Taluka Bhokardan Dist. Jalna'],
-  ['کی فیض یافتہ شہادتِ تکمیلِ ناظرہ', 'की फ़ैज़ याफ़्ता शहादत-ए-तक्मील-ए-नाज़िरा', 'Ki Faiz Yafta Shahadat-e-Takmeel-e-Nazira'],
-  ['والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ', 'वालिदैन का माहाना हाज़िरी व कैफ़ियत रिपोर्ट कार्ड', 'Walidain ka Mahana Hazri wa Kaifiyat Report Card'],
-  ['کشف الدرجات', 'कश्फ़-उद-दरजात', 'Kashf-ud-Darajat'],
-  ['دستخط معلم', 'दस्तख़त मुअल्लिम', 'Dastkhat Muallim'],
-  ['دستخط صدر', 'दस्तख़त सद्र', 'Dastkhat Sadr'],
-  ['دستخط سرپرست', 'दस्तख़त सरपरस्त', 'Dastkhat Sarparast'],
-  ['مہر مدرسہ', 'मुहर मदरसा', 'Mohar Madrasa'],
-  ['محمد صلاح الدین اختر خان', 'मुहम्मद सलाहुद्दीन अख्तर खान', 'Mohammad Salahuddin Akhtar Khan']
-];
-const H_MAP = {'ا':'अ','آ':'आ','أ':'अ','إ':'इ','ب':'ब','پ':'प','ت':'त','ٹ':'ट','ث':'स','ج':'ज','چ':'च','ح':'ह','خ':'ख़','د':'द','ڈ':'ड','ذ':'ज़','ر':'र','ڑ':'ड़','ز':'ज़','ژ':'झ़','س':'स','ش':'श','ص':'स','ض':'ज़','ط':'त','ظ':'ज़','ع':'अ','غ':'ग़','ف':'फ़','ق':'क़','ک':'क','گ':'ग','ل':'ल','م':'म','ن':'न','ں':'ं','و':'व','ہ':'ह','ھ':'ह','ء':'','ی':'य','ے':'े','ئ':'ई','ۃ':'ह','َ':'','ِ':'ि','ُ':'ु','ً':'ं','ّ':'','ْ':'','ٰ':'ा'};
-const E_MAP = {'ا':'a','آ':'aa','أ':'a','إ':'i','ب':'b','پ':'p','ت':'t','ٹ':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ڈ':'d','ذ':'z','ر':'r','ڑ':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ک':'k','گ':'g','ل':'l','م':'m','ن':'n','ں':'n','و':'o','ہ':'h','ھ':'h','ء':'','ی':'i','ے':'e','ئ':'i','ۃ':'h','َ':'a','ِ':'i','ُ':'u','ً':'an','ّ':'','ْ':'','ٰ':'a'};
-
-function toScript(txt, mode) {
-  if (!txt || mode === 'ur') return txt;
-  const col = (mode === 'hi') ? 1 : 2;
-  let out = txt;
-  PHRASES.forEach(p => { if (out.includes(p[0])) out = out.split(p[0]).join(p[col]); });
-  if (/[\u0600-\u06FF]/.test(out)) {
-    out = out.split(/(\s+)/).map(tok => {
-      if (!/[\u0600-\u06FF]/.test(tok)) return tok;
-      let res = '';
-      for (let i = 0; i < tok.length; i++) {
-        const c = tok[i];
-        if (mode === 'hi') {
-          if (i === 0 && c === 'ا') res += 'अ';
-          else if (c === 'ا') res += 'ा';
-          else if (c === 'ی' && i > 0) res += 'ी';
-          else if (c === 'و' && i > 0) res += 'ू';
-          else res += (H_MAP[c] !== undefined ? H_MAP[c] : c);
-        } else {
-          res += (E_MAP[c] !== undefined ? E_MAP[c] : c);
-        }
-      }
-      return mode === 'en' ? (res.charAt(0).toUpperCase() + res.slice(1)) : res;
-    }).join('');
-  }
-  return out;
-}
-
-function convertSectionScript(areaId, mode, btn) {
-  const row = btn.parentElement;
-  row.querySelectorAll('.l-pill').forEach(b => b.classList.remove('active'));
+/* 6. تین رسم الخط */
+const H_M = {'ا':'अ','آ':'आ','أ':'अ','إ':'इ','ب':'ब','پ':'प','ت':'त','ٹ':'ट','ث':'स','ج':'ज','چ':'च','ح':'ह','خ':'ख़','د':'द','ڈ':'ड','ذ':'ज़','ر':'र','ڑ':'ड़','ز':'ज़','ژ':'झ़','س':'स','ش':'श','ص':'स','ض':'ज़','ط':'त','ظ':'ज़','ع':'अ','غ':'ग़','ف':'फ़','ق':'क़','ک':'क','گ':'ग','ل':'ल','م':'म','ن':'न','ں':'ं','و':'व','ہ':'ह','ھ':'ह','ء':'','ی':'य','ے':'े','ئ':'ई','ۃ':'ह','َ':'','ِ':'ि','ُ':'ु','ً':'ं','ّ':'','ْ':'','ٰ':'ा'};
+const E_M = {'ا':'a','آ':'aa','أ':'a','إ':'i','ب':'b','پ':'p','ت':'t','ٹ':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ڈ':'d','ذ':'z','ر':'r','ڑ':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ک':'k','گ':'g','ل':'l','م':'m','ن':'n','ں':'n','و':'o','ہ':'h','ھ':'h','ء':'','ی':'i','ے':'e','ئ':'i','ۃ':'h','َ':'a','ِ':'i','ُ':'u','ً':'an','ّ':'','ْ':'','ٰ':'a'};
+function setScript(boxId, lang, btn) {
+  btn.parentElement.querySelectorAll('.l-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-
-  const area = document.getElementById(areaId);
-  const w = document.createTreeWalker(area, NodeFilter.SHOW_TEXT, null, false);
+  const box = document.getElementById(boxId);
+  const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, null, false);
   let n;
   while ((n = w.nextNode())) {
-    const p = n.parentElement;
-    if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE') continue;
-    if (!n._origUr) n._origUr = n.nodeValue;
-    n.nodeValue = (mode === 'ur') ? n._origUr : toScript(n._origUr, mode);
+    if (!n._ur) n._ur = n.nodeValue;
+    if (lang === 'ur') { n.nodeValue = n._ur; continue; }
+    n.nodeValue = n._ur.split(/(\s+)/).map(tok => {
+      if (!/[\u0600-\u06FF]/.test(tok)) return tok;
+      let out = '';
+      for (let i = 0; i < tok.length; i++) {
+        const c = tok[i];
+        if (lang === 'hi') {
+          if (i === 0 && c === 'ا') out += 'अ';
+          else if (c === 'ا') out += 'ा';
+          else if (c === 'ی' && i > 0) out += 'ी';
+          else if (c === 'و' && i > 0) out += 'ू';
+          else out += (H_M[c] !== undefined ? H_M[c] : c);
+        } else {
+          out += (E_M[c] !== undefined ? E_M[c] : c);
+        }
+      }
+      return lang === 'en' ? (out.charAt(0).toUpperCase() + out.slice(1)) : out;
+    }).join('');
   }
-  area.style.direction = (mode === 'ur') ? 'rtl' : 'ltr';
+  box.style.direction = (lang === 'ur') ? 'rtl' : 'ltr';
 }
 
-/* 7. واٹس ایپ پیغام اور A4 پرنٹ */
-function sendCardToWhatsApp(type) {
+/* 7. واٹس ایپ اور پرنٹ */
+function shareWA(type) {
   let msg = '';
-  if (type === 'sanad') {
-    const nm = document.getElementById('snName').value;
-    const hj = document.getElementById('snHijri').value;
-    const gr = document.getElementById('snGreg').value;
-    msg = `*مکتب فیض ابوسفیان، بلال مسجد داناپور*\n*شہادتِ تکمیلِ ناظرہ قرآن مجید*\n\nطالب علم: *${nm}*\nہجری تاریخ: ${hj}ھ\nعیسوی تاریخ: ${gr}ء\n\nاللہ تعالیٰ علم و عمل میں برکت عطا فرمائے۔ آمین۔`;
-  } else if (type === 'result') {
-    const nm = document.getElementById('rsName').value;
-    const ex = document.getElementById('rsExam').value;
-    const tot = document.getElementById('vMkTotal').textContent;
-    const per = document.getElementById('vMkPerc').textContent;
-    const grd = document.getElementById('vMkGrade').textContent;
-    msg = `*مکتب فیض ابوسفیان — ${ex}*\n\nطالب علم: *${nm}*\nکل حاصل کردہ نمبرات: *${tot} / 400*\nفیصد: *${per}*\nدرجہ: *${grd}*`;
-  } else {
-    const nm = document.getElementById('rpName').value;
-    const mn = document.getElementById('rpMonth').value;
-    const h = document.getElementById('rpH').value;
-    const g = document.getElementById('rpG').value;
-    const r = document.getElementById('rpR').value;
-    msg = `*مکتب فیض ابوسفیان — ماہانہ رپورٹ کارڈ (${mn})*\n\nطالب علم: *${nm}*\nکل حاضری: *${h}*\nغیر حاضری: *${g}*\nرخصت: *${r}*`;
-  }
+  if (type === 'sanad') msg = `*مکتب فیض ابوسفیان*\nشہادتِ تکمیلِ ناظرہ قرآن مجید\nطالب علم: *${document.getElementById('inSnName').value}*\nہجری: ${document.getElementById('inSnHijri').value}ھ\nعیسوی: ${document.getElementById('inSnGreg').value}ء`;
+  else if (type === 'result') msg = `*مکتب فیض ابوسفیان — رزلٹ کارڈ*\nطالب علم: *${document.getElementById('inRsName').value}*\nمجموعہ: *${document.getElementById('outMkTot').textContent}/400* (${document.getElementById('outMkPer').textContent})`;
+  else msg = `*مکتب فیض ابوسفیان — ماہانہ رپورٹ کارڈ*\nطالب علم: *${document.getElementById('inRpName').value}*\nحاضری: *${document.getElementById('inRpH').value}* | غیر حاضری: *${document.getElementById('inRpG').value}* | رخصت: *${document.getElementById('inRpR').value}*`;
   window.open('https://whatsapp.com' + encodeURIComponent(msg), '_blank');
 }
 
-function printCardSection(areaId) {
-  const area = document.getElementById(areaId);
+function printBox(boxId) {
+  const el = document.getElementById(boxId);
   const w = window.open('', '_blank');
   if (!w) { window.print(); return; }
-  const styles = Array.from(document.querySelectorAll('style')).map(s => s.outerHTML).join('');
-  w.document.write(`<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="UTF-8">${styles}<style>@page{size:A4 portrait;margin:6mm;}body{background:#fff;padding:0;margin:0;display:flex;justify-content:center;}.card-outer{width:100%;max-width:520px;box-shadow:none;}</style></head><body>${area.outerHTML}<script>setTimeout(()=>window.print(),450);<\/script></body></html>`);
+  const st = Array.from(document.querySelectorAll('style')).map(s => s.outerHTML).join('');
+  w.document.write(`<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="UTF-8">${st}<style>@page{size:A4 portrait;margin:6mm;}body{background:#fff;padding:0;margin:0;display:flex;justify-content:center;}.card-outer{width:100%;max-width:500px;}</style></head><body>${el.outerHTML}<script>setTimeout(()=>window.print(),400);<\/script></body></html>`);
   w.document.close();
 }
 
-/* 8. ابتدائی لوڈنگ */
-(function initAllCards() {
+/* 8. ابتدائی لوڈ */
+(function init() {
   const now = new Date();
   let y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
-  const gregStr = `${d} ${GRG_M[m - 1]} ${y}`;
+  document.getElementById('inSnGreg').value = `${d} ${GRG_M[m - 1]} ${y}`;
   if (m < 3) { y -= 1; m += 12; }
   const a = Math.floor(y / 100), b = 2 - a + Math.floor(a / 4);
   const jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + b - 1524;
@@ -777,609 +742,16 @@ function printCardSection(areaId) {
   const hm = Math.floor((24 * l) / 709);
   const hd = l - Math.floor((709 * hm) / 24);
   const hy = 30 * n + j - 30;
-  const hijriStr = `${hd} ${HIJ_M[hm - 1]} ${hy}`;
+  document.getElementById('inSnHijri').value = `${hd} ${HIJ_M[hm - 1]} ${hy}`;
 
-  document.getElementById('snHijri').value = hijriStr;
-  document.getElementById('snGreg').value = gregStr;
-  document.getElementById('rpMonth').value = `${GRG_M[now.getMonth()]} ${now.getFullYear()}`;
+  const bg = localStorage.getItem('mk_royal_sanad_bg');
+  if (bg) document.getElementById('imgRoyalBg').src = bg;
 
-  const savedBg = localStorage.getItem('mk_royal_sanad_bg');
-  if (savedBg) document.getElementById('sd2BgImg').src = savedBg;
-
-  /* حاضری رجسٹر سے بچوں کے نام لوڈ کرنا */
-  let names = ['محمد صلاح الدین اختر خان'];
-  try {
-    const arr = JSON.parse(localStorage.getItem('mk_students_v1')) || [];
-    arr.forEach(s => {
-      const nm = (typeof s === 'string') ? s : (s && s.name);
-      if (nm && !names.includes(nm)) names.push(nm);
-    });
-  } catch (e) {}
-
-  document.getElementById('globalRegSelect').innerHTML =
-    '<option value="">📋 حاضری رجسٹر سے طالب علم چنیں...</option>' +
-    names.map(nm => `<option value="${nm}">${nm}</option>`).join('');
-
-  renderSavedSignatures();
-  syncSanadData();
-  calcResultCard();
-  syncReportCard();
+  renderStudentSelects();
+  renderSigs();
+  updateAllText();
+  applyCoords();
 })();
 </script>
 </body>
 </html>
-<style>
-  .txt-mover-bar {
-    display: flex;
-    justify-content: center;
-    gap: 4px;
-    flex-wrap: wrap;
-    background: #fcf8ee;
-    border: 1.5px solid #d4af37;
-    border-radius: 12px;
-    padding: 5px 6px;
-    margin-bottom: 7px;
-  }
-  .mv-btn {
-    background: #fff;
-    color: #08381f;
-    border: 1.5px solid #c59b27;
-    border-radius: 8px;
-    padding: 4px 7px;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: bold;
-    cursor: pointer;
-  }
-  .mv-btn:active { background: #fae79c; }
-</style>
-
-<script>
-(function combinedAllInOneEnhancements() {
-  /* 1. ہر کارڈ کی تحریر کی پوزیشن محفوظ اور لاگو کرنا */
-  const posState = JSON.parse(localStorage.getItem('mk_cards_pos_v1')) || {
-    sanad:  { x: 0, y: 0, s: 1 },
-    result: { x: 0, y: 0, s: 1 },
-    report: { x: 0, y: 0, s: 1 }
-  };
-
-  function applyPosState() {
-    localStorage.setItem('mk_cards_pos_v1', JSON.stringify(posState));
-
-    const sn = posState.sanad;
-    const sv1Body = document.querySelector('#sanadView1 .card-body');
-    if (sv1Body) {
-      sv1Body.style.transform = `translate(${sn.x}px, ${sn.y}px) scale(${sn.s})`;
-      sv1Body.style.transformOrigin = 'center top';
-    }
-    document.querySelectorAll('#sanadView2 .ov-item').forEach(el => {
-      el.style.transform = `translate(${sn.x}px, ${sn.y}px) scale(${sn.s})`;
-    });
-
-    const rs = posState.result;
-    const rsBody = document.querySelector('#resultCaptureArea .card-body');
-    if (rsBody) {
-      rsBody.style.transform = `translate(${rs.x}px, ${rs.y}px) scale(${rs.s})`;
-      rsBody.style.transformOrigin = 'center top';
-    }
-
-    const rp = posState.report;
-    const rpBody = document.querySelector('#reportCaptureArea .card-body');
-    if (rpBody) {
-      rpBody.style.transform = `translate(${rp.x}px, ${rp.y}px) scale(${rp.s})`;
-      rpBody.style.transformOrigin = 'center top';
-    }
-  }
-
-  window.nudgeCardText = function(key, dx, dy, ds) {
-    if (dx === 0 && dy === 0 && ds === 0) {
-      posState[key] = { x: 0, y: 0, s: 1 };
-    } else {
-      posState[key].x += dx;
-      posState[key].y += dy;
-      posState[key].s = Math.max(0.7, Math.min(1.4, +(posState[key].s + ds).toFixed(2)));
-    }
-    applyPosState();
-  };
-
-  function injectMoverBars() {
-    const map = [
-      { areaId: 'sanadCaptureArea', key: 'sanad' },
-      { areaId: 'resultCaptureArea', key: 'result' },
-      { areaId: 'reportCaptureArea', key: 'report' }
-    ];
-    map.forEach(item => {
-      const area = document.getElementById(item.areaId);
-      if (!area || (area.previousElementSibling && area.previousElementSibling.classList.contains('txt-mover-bar'))) return;
-
-      const bar = document.createElement('div');
-      bar.className = 'txt-mover-bar';
-      bar.innerHTML = `
-        <button type="button" class="mv-btn" onclick="nudgeCardText('${item.key}',0,-5,0)">⬆️ اوپر</button>
-        <button type="button" class="mv-btn" onclick="nudgeCardText('${item.key}',0,5,0)">⬇️ نیچے</button>
-        <button type="button" class="mv-btn" onclick="nudgeCardText('${item.key}',-5,0,0)">⬅️ بائیں</button>
-        <button type="button" class="mv-btn" onclick="nudgeCardText('${item.key}',5,0,0)">➡️ دائیں</button>
-        <button type="button" class="mv-btn" onclick="nudgeCardText('${item.key}',0,0,0.05)">🔍+ بڑا</button>
-        <button type="button" class="mv-btn" onclick="nudgeCardText('${item.key}',0,0,-0.05)">🔍- چھوٹا</button>
-        <button type="button" class="mv-btn" onclick="nudgeCardText('${item.key}',0,0,0)">🔄 ری سیٹ</button>
-      `;
-      area.parentNode.insertBefore(bar, area);
-    });
-    applyPosState();
-  }
-
-  /* 2. حاضری رجسٹر سے طلبہ کے نام اور حاضری/غیرحاضری/رخصت نکالنا */
-  function getRegisterData() {
-    let stdList = [];
-    const sKeys = ['mk_students_v1', 'students', 'mk_students', 'maktab_students'];
-    for (const k of sKeys) {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(k));
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          stdList = parsed.map((s, idx) => (typeof s === 'string')
-            ? { id: idx, name: s.trim() }
-            : { id: s.id ?? idx, name: (s.name || '').trim() }
-          ).filter(x => x.name);
-          break;
-        }
-      } catch (e) {}
-    }
-
-    let attObj = {};
-    const aKeys = ['mk_att_v1', 'attData', 'mk_attendance', 'maktab_att'];
-    for (const k of aKeys) {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(k));
-        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && Object.keys(parsed).length > 0) {
-          attObj = parsed;
-          break;
-        }
-      } catch (e) {}
-    }
-    return { stdList, attObj };
-  }
-
-  function fillStudentAttendance(studentName) {
-    const { stdList, attObj } = getRegisterData();
-    const stIndex = stdList.findIndex(s => s.name === studentName);
-    const stObj = stIndex >= 0 ? stdList[stIndex] : null;
-
-    let hCount = 0, gCount = 0, rCount = 0;
-    const now = new Date();
-    const curY = String(now.getFullYear());
-    const curM = String(now.getMonth());
-
-    if (stObj && attObj) {
-      const idStr = String(stObj.id);
-      const idxStr = String(stIndex);
-
-      Object.keys(attObj).forEach(key => {
-        const val = attObj[key];
-        const parts = key.split('_');
-        const matchesStudent = (parts[0] === idStr || parts[0] === idxStr || key.startsWith(idStr + '-') || key.startsWith(idxStr + '-'));
-        const matchesMonth = key.includes(`_${curY}_${curM}_`) || key.includes(`-${curY}-${curM}-`) || parts.length < 3;
-
-        if (matchesStudent && matchesMonth) {
-          const checkVals = (typeof val === 'object' && val !== null) ? Object.values(val) : [val];
-          checkVals.forEach(v => {
-            if (v === 'H' || v === 'L') hCount++;
-            else if (v === 'G') gCount++;
-            else if (v === 'R') rCount++;
-          });
-        }
-      });
-    }
-
-    const savedManual = JSON.parse(localStorage.getItem('mk_rep_saved_' + studentName) || 'null');
-    if (hCount === 0 && gCount === 0 && rCount === 0 && savedManual) {
-      hCount = savedManual.h;
-      gCount = savedManual.g;
-      rCount = savedManual.r;
-    }
-
-    document.getElementById('rpH').value = hCount;
-    document.getElementById('rpG').value = gCount;
-    document.getElementById('rpR').value = rCount;
-    if (typeof syncReportCard === 'function') syncReportCard();
-  }
-
-  /* دستی تبدیلی بھی محفوظ رکھنا */
-  ['rpH', 'rpG', 'rpR'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.addEventListener('input', function() {
-        const nm = document.getElementById('rpName').value.trim();
-        if (nm) {
-          localStorage.setItem('mk_rep_saved_' + nm, JSON.stringify({
-            h: Number(document.getElementById('rpH').value) || 0,
-            g: Number(document.getElementById('rpG').value) || 0,
-            r: Number(document.getElementById('rpR').value) || 0
-          }));
-        }
-      });
-    }
-  });
-
-  /* 3. تینوں کارڈز میں الگ الگ ناموں کی فہرست جوڑنا */
-  function setupThreeStudentDropdowns() {
-    const { stdList } = getRegisterData();
-    const names = ['محمد صلاح الدین اختر خان'];
-    stdList.forEach(s => { if (s.name && !names.includes(s.name)) names.push(s.name); });
-
-    const optionsHtml = '<option value="">📋 حاضری رجسٹر سے طالب علم چنیں...</option>' +
-      names.map(n => `<option value="${n}">${n}</option>`).join('');
-
-    const sections = [
-      { secId: 'secSanad',  selId: 'selSanadStudent' },
-      { secId: 'secResult', selId: 'selResultStudent' },
-      { secId: 'secReport', selId: 'selReportStudent' }
-    ];
-
-    sections.forEach(item => {
-      const panel = document.querySelector(`#${item.secId} .panel`);
-      if (!panel) return;
-
-      let sel = document.getElementById(item.selId);
-      if (!sel) {
-        sel = document.createElement('select');
-        sel.id = item.selId;
-        sel.className = 'sel-box';
-        sel.style.cssText = 'width:100%;margin-bottom:7px;background:#fffdf2;border:2px solid #c59b27;';
-        sel.onchange = function() {
-          if (!this.value) return;
-          if (typeof window.onSelectGlobalStudent === 'function') {
-            window.onSelectGlobalStudent(this.value);
-          }
-          fillStudentAttendance(this.value);
-          sections.forEach(other => {
-            const oSel = document.getElementById(other.selId);
-            if (oSel) oSel.value = this.value;
-          });
-        };
-        panel.insertBefore(sel, panel.firstChild);
-      }
-
-      const cur = sel.value;
-      sel.innerHTML = optionsHtml;
-      if (cur) sel.value = cur;
-    });
-
-    const gSel = document.getElementById('globalRegSelect');
-    if (gSel && gSel.parentElement && gSel.parentElement.classList.contains('panel')) {
-      gSel.parentElement.style.display = 'none';
-    }
-  }
-
-  injectMoverBars();
-  setupThreeStudentDropdowns();
-  setInterval(function() {
-    injectMoverBars();
-    setupThreeStudentDropdowns();
-  }, 500);
-})();
-</script>
-<script>
-(function upgradeAllThreeCardsComplete() {
-  /* 1. حاضری رجسٹر کے نام نکالنا (تمام ممکنہ کلیدوں سے) */
-  function fetchAllStudents() {
-    let list = ['محمد صلاح الدین اختر خان'];
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      try {
-        const val = JSON.parse(localStorage.getItem(k));
-        if (Array.isArray(val) && val.length > 0) {
-          val.forEach(item => {
-            const nm = (typeof item === 'string') ? item.trim() : (item && item.name ? String(item.name).trim() : '');
-            if (nm && nm.length > 1 && !list.includes(nm)) list.push(nm);
-          });
-        }
-      } catch (e) {}
-    }
-    return list;
-  }
-
-  /* 2. ہر جزو (صرف نام، صرف ہجری، صرف عیسوی، صرف دستخط) کی الگ پوزیشن */
-  const itemPos = JSON.parse(localStorage.getItem('mk_single_item_pos')) || {
-    name:  { x: 0, y: 0, s: 1 },
-    hijri: { x: 0, y: 0, s: 1 },
-    greg:  { x: 0, y: 0, s: 1 },
-    sig:   { x: 0, y: 0, s: 1 }
-  };
-
-  function applyIndividualPositions() {
-    localStorage.setItem('mk_single_item_pos', JSON.stringify(itemPos));
-    const applyTo = (selectors, p) => {
-      document.querySelectorAll(selectors).forEach(el => {
-        el.style.display = 'inline-block';
-        el.style.transform = `translate(${p.x}px, ${p.y}px) scale(${p.s})`;
-      });
-    };
-    applyTo('.sn-nm-out, #vRsName, #vRpName', itemPos.name);
-    applyTo('.sn-hj-out', itemPos.hijri);
-    applyTo('.sn-gr-out, #vRpDate', itemPos.greg);
-    applyTo('.t-sig-slot img, .p-sig-slot img', itemPos.sig);
-  }
-
-  window.moveSelectedElementOnly = function(secKey, dx, dy, ds) {
-    const sel = document.getElementById('targetEl_' + secKey);
-    const target = sel ? sel.value : 'name';
-    if (dx === 0 && dy === 0 && ds === 0) {
-      itemPos[target] = { x: 0, y: 0, s: 1 };
-    } else {
-      itemPos[target].x += dx;
-      itemPos[target].y += dy;
-      itemPos[target].s = Math.max(0.65, Math.min(1.5, +(itemPos[target].s + ds).toFixed(2)));
-    }
-    applyIndividualPositions();
-  };
-
-  /* 3. تینوں کارڈز میں ناموں کی فہرست اور الگ عنصر ہلانے والے بٹن لگانا */
-  function setupDropdownsAndMovers() {
-    const names = fetchAllStudents();
-    const opts = '<option value="">📋 رجسٹر سے طالب علم کا نام چنیں...</option>' +
-      names.map(n => `<option value="${n}">${n}</option>`).join('');
-
-    [
-      { sec: 'secSanad',  area: 'sanadCaptureArea',  key: 'sanad' },
-      { sec: 'secResult', area: 'resultCaptureArea', key: 'result' },
-      { sec: 'secReport', area: 'reportCaptureArea', key: 'report' }
-    ].forEach(cfg => {
-      const panel = document.querySelector(`#${cfg.sec} .panel`);
-      const area = document.getElementById(cfg.area);
-      if (!panel || !area) return;
-
-      /* ناموں کی فہرست */
-      let stSel = document.getElementById('dd_' + cfg.key);
-      if (!stSel) {
-        stSel = document.createElement('select');
-        stSel.id = 'dd_' + cfg.key;
-        stSel.className = 'sel-box';
-        stSel.style.cssText = 'width:100%;margin-bottom:8px;background:#fffdf0;border:2px solid #c59b27;font-size:13px;';
-        stSel.onchange = function() {
-          if (!this.value) return;
-          if (typeof window.onSelectGlobalStudent === 'function') window.onSelectGlobalStudent(this.value);
-          ['sanad','result','report'].forEach(k => {
-            const other = document.getElementById('dd_' + k);
-            if (other) other.value = this.value;
-          });
-        };
-        panel.insertBefore(stSel, panel.firstChild);
-      }
-      const prevVal = stSel.value;
-      stSel.innerHTML = opts;
-      if (prevVal) stSel.value = prevVal;
-
-      /* پرانی پورے باکس والی موور پٹی ہٹا کر صرف چنی ہوئی چیز ہلانے والی پٹی لگانا */
-      const oldBar = area.previousElementSibling;
-      if (oldBar && oldBar.classList.contains('txt-mover-bar') && !oldBar.getAttribute('data-single-mode')) {
-        oldBar.remove();
-      }
-      if (!document.getElementById('singleBar_' + cfg.key)) {
-        const bar = document.createElement('div');
-        bar.id = 'singleBar_' + cfg.key;
-        bar.className = 'txt-mover-bar';
-        bar.setAttribute('data-single-mode', '1');
-        bar.innerHTML = `
-          <select id="targetEl_${cfg.key}" class="sel-box" style="width:auto;padding:4px 6px;font-size:11px;background:#fae79c;">
-            <option value="name">✍️ صرف نام</option>
-            <option value="hijri">🌙 صرف ہجری تاریخ</option>
-            <option value="greg">📅 صرف عیسوی تاریخ</option>
-            <option value="sig">🖋️ صرف دستخط</option>
-          </select>
-          <button type="button" class="mv-btn" onclick="moveSelectedElementOnly('${cfg.key}',0,-4,0)">⬆️ اوپر</button>
-          <button type="button" class="mv-btn" onclick="moveSelectedElementOnly('${cfg.key}',0,4,0)">⬇️ نیچے</button>
-          <button type="button" class="mv-btn" onclick="moveSelectedElementOnly('${cfg.key}',-4,0,0)">⬅️ بائیں</button>
-          <button type="button" class="mv-btn" onclick="moveSelectedElementOnly('${cfg.key}',4,0,0)">➡️ دائیں</button>
-          <button type="button" class="mv-btn" onclick="moveSelectedElementOnly('${cfg.key}',0,0,0.05)">🔍+ بڑا</button>
-          <button type="button" class="mv-btn" onclick="moveSelectedElementOnly('${cfg.key}',0,0,-0.05)">🔍- چھوٹا</button>
-          <button type="button" class="mv-btn" onclick="moveSelectedElementOnly('${cfg.key}',0,0,0)">🔄 ری سیٹ</button>
-        `;
-        area.parentNode.insertBefore(bar, area);
-      }
-    });
-  }
-
-  /* 4. رزلٹ کارڈ میں نئے مضامین اور ان کی مقدار لکھنے کا آپشن */
-  function upgradeResultSubjectsAndQty() {
-    const resSec = document.getElementById('secResult');
-    if (!resSec || document.getElementById('customQtyGrid')) return;
-
-    const marksGrid = resSec.querySelector('div[style*="repeat(4, 1fr)"]');
-    if (marksGrid) {
-      marksGrid.innerHTML = `
-        <div><label style="font-size:9.5px;font-weight:bold;">قرآن/عم/قاعدہ</label><input id="mk1" type="number" class="inp-box" value="94" oninput="calcResultCard()"></div>
-        <div><label style="font-size:9.5px;font-weight:bold;">حدیثیں</label><input id="mk2" type="number" class="inp-box" value="90" oninput="calcResultCard()"></div>
-        <div><label style="font-size:9.5px;font-weight:bold;">دعائیں</label><input id="mk3" type="number" class="inp-box" value="88" oninput="calcResultCard()"></div>
-        <div><label style="font-size:9.5px;font-weight:bold;">کلمے</label><input id="mk4" type="number" class="inp-box" value="96" oninput="calcResultCard()"></div>
-      `;
-
-      const qtyBox = document.createElement('div');
-      qtyBox.id = 'customQtyGrid';
-      qtyBox.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px;';
-      qtyBox.innerHTML = `
-        <input id="qtySub1" class="inp-box" value="قرآن مجید / پارہ عم / نورانی قاعدہ" placeholder="مضمون 1 اور مقدار">
-        <input id="qtySub2" class="inp-box" value="حدیثیں (25 احادیث)" placeholder="حدیثیں کی مقدار">
-        <input id="qtySub3" class="inp-box" value="دعائیں (30 مسنون دعائیں)" placeholder="دعائیں کی مقدار">
-        <input id="qtySub4" class="inp-box" value="کلمے (6 کلمے مکمل)" placeholder="کلمے کی مقدار">
-      `;
-      marksGrid.parentNode.insertBefore(qtyBox, marksGrid.nextSibling);
-
-      const syncSubjects = () => {
-        const rows = document.querySelectorAll('#resultCaptureArea .res-tbl tbody tr');
-        if (rows.length >= 4) {
-          rows[0].children[0].textContent = document.getElementById('qtySub1').value.trim() || 'قرآن مجید / پارہ عم / نورانی قاعدہ';
-          rows[1].children[0].textContent = document.getElementById('qtySub2').value.trim() || 'حدیثیں';
-          rows[2].children[0].textContent = document.getElementById('qtySub3').value.trim() || 'دعائیں';
-          rows[3].children[0].textContent = document.getElementById('qtySub4').value.trim() || 'کلمے';
-        }
-      };
-      ['qtySub1','qtySub2','qtySub3','qtySub4'].forEach(id => {
-        document.getElementById(id).oninput = syncSubjects;
-      });
-      syncSubjects();
-    }
-  }
-
-  /* 5. رپورٹ کارڈ میں اسٹار (★) دینے کا آپشن */
-  function addStarPickerToReport() {
-    const repSec = document.getElementById('secReport');
-    const repArea = document.getElementById('reportCaptureArea');
-    if (!repSec || !repArea || document.getElementById('repStarPickerBar')) return;
-
-    const starBar = document.createElement('div');
-    starBar.id = 'repStarPickerBar';
-    starBar.style.cssText = 'display:flex;justify-content:center;align-items:center;gap:5px;background:#fffdf5;border:1.5px solid #d4af37;border-radius:12px;padding:6px;margin-bottom:7px;';
-    starBar.innerHTML = `
-      <span style="font-size:11.5px;font-weight:bold;color:#08381f;">اسٹار دیں:</span>
-      <button type="button" class="mv-btn" onclick="setReportStars(1)">★ 1</button>
-      <button type="button" class="mv-btn" onclick="setReportStars(2)">★★ 2</button>
-      <button type="button" class="mv-btn" onclick="setReportStars(3)">★★★ 3</button>
-      <button type="button" class="mv-btn" onclick="setReportStars(4)">★★★★ 4</button>
-      <button type="button" class="mv-btn" style="background:#fae79c;" onclick="setReportStars(5)">★★★★★ 5</button>
-    `;
-    repArea.parentNode.insertBefore(starBar, repArea);
-
-    window.setReportStars = function(cnt) {
-      const starsStr = '★'.repeat(cnt) + '☆'.repeat(5 - cnt);
-      document.querySelectorAll('#reportCaptureArea .rep-stat b').forEach(b => {
-        if (b.textContent.includes('★') || b.textContent.includes('☆')) {
-          b.textContent = starsStr;
-        }
-      });
-    };
-  }
-
-  setupDropdownsAndMovers();
-  upgradeResultSubjectsAndQty();
-  addStarPickerToReport();
-  applyIndividualPositions();
-  setInterval(function() {
-    setupDropdownsAndMovers();
-    applyIndividualPositions();
-  }, 600);
-})();
-</script>
-<script>
-(function fixStudentsListAndFreezePositions() {
-  /* 1. فالتو ڈبل ڈراپ ڈاؤن اور مسلسل ہلانے والے پرانے لوپ کو صاف کرنا */
-  document.querySelectorAll('#selSanadStudent, #selResultStudent, #selReportStudent').forEach(el => el.remove());
-
-  /* 2. فون میں محفوظ حاضری رجسٹر کے تمام بچوں کے نام گہرائی سے نکالنا */
-  function extractEveryStudentName() {
-    const found = new Set(['محمد صلاح الدین اختر خان']);
-    const ignoreWords = ['حاضر','غیر حاضر','رخصت','ہفتہ','اتوار','پیر','منگل','بدھ','جمعرات','جمعہ','جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر','اول','دوم','سوم','موصوف','موصوفہ','محمد اختر خان','مکتب فیض ابوسفیان'];
-
-    function scanObj(obj) {
-      if (!obj) return;
-      if (Array.isArray(obj)) {
-        obj.forEach(item => {
-          if (typeof item === 'string') {
-            const s = item.replace(/^\d+[\.\-\)\s]*/, '').trim();
-            if (s.length >= 3 && s.length <= 45 && /[\u0600-\u06FFa-zA-Z]/.test(s) && !ignoreWords.includes(s)) {
-              found.add(s);
-            }
-          } else if (item && typeof item === 'object') {
-            const cand = item.name || item.studentName || item.stName || item.title || item.n;
-            if (typeof cand === 'string') {
-              const s = cand.replace(/^\d+[\.\-\)\s]*/, '').trim();
-              if (s.length >= 3 && s.length <= 45 && !ignoreWords.includes(s)) found.add(s);
-            }
-            scanObj(Object.values(item));
-          }
-        });
-      } else if (typeof obj === 'object') {
-        Object.keys(obj).forEach(k => {
-          /* اگر کلید خود طالب علم کا نام ہو */
-          if (k.length >= 4 && k.length <= 40 && /[\u0600-\u06FF]/.test(k) && !k.startsWith('mk_') && !ignoreWords.includes(k)) {
-            found.add(k.trim());
-          }
-          scanObj(obj[k]);
-        });
-      }
-    }
-
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (!key || key.includes('pos') || key.includes('bg') || key.includes('sig')) continue;
-      try {
-        const parsed = JSON.parse(localStorage.getItem(key));
-        scanObj(parsed);
-      } catch (e) {}
-    }
-
-    return Array.from(found);
-  }
-
-  /* 3. تینوں کارڈز میں صرف ایک ہی صاف ناموں کی فہرست لگانا (صرف ایک بار، بار بار ری سیٹ نہیں ہوگی) */
-  const allStudents = extractEveryStudentName();
-  const optionsHtml = '<option value="">📋 حاضری رجسٹر سے طالب علم چنیں (' + allStudents.length + ' طلبہ)...</option>' +
-    allStudents.map(n => `<option value="${n}">${n}</option>`).join('');
-
-  ['dd_sanad', 'dd_result', 'dd_report'].forEach(id => {
-    const sel = document.getElementById(id);
-    if (sel) {
-      sel.innerHTML = optionsHtml;
-    }
-  });
-
-  /* 4. ہر عنصر (صرف نام، صرف ہجری، صرف عیسوی، صرف درجہ، صرف دستخط) کو بالکل ساکن اور پکا رکھنا */
-  const fixedCoords = JSON.parse(localStorage.getItem('mk_frozen_coords_v2')) || {
-    name:  { x: 0, y: 0, s: 1 },
-    hijri: { x: 0, y: 0, s: 1 },
-    greg:  { x: 0, y: 0, s: 1 },
-    grade: { x: 0, y: 0, s: 1 },
-    sig:   { x: 0, y: 0, s: 1 }
-  };
-
-  function applyFrozenCoordsOnce() {
-    localStorage.setItem('mk_frozen_coords_v2', JSON.stringify(fixedCoords));
-
-    const setStyle = (selector, p) => {
-      document.querySelectorAll(selector).forEach(el => {
-        el.style.setProperty('display', el.classList.contains('ov-item') ? 'block' : 'inline-block', 'important');
-        el.style.setProperty('transform', `translate(${p.x}px, ${p.y}px) scale(${p.s})`, 'important');
-        el.style.setProperty('transition', 'none', 'important');
-      });
-    };
-
-    setStyle('.sn-nm-out, #vRsName, #vRpName', fixedCoords.name);
-    setStyle('.sn-hj-out', fixedCoords.hijri);
-    setStyle('.sn-gr-out, #vRpDate', fixedCoords.greg);
-    setStyle('.sn-gd-out', fixedCoords.grade);
-    setStyle('.t-sig-slot img, .p-sig-slot img', fixedCoords.sig);
-  }
-
-  /* پرانے ہلانے والے فنکشن کو پکے اور ساکن فنکشن سے بدلنا */
-  window.moveSelectedElementOnly = function(secKey, dx, dy, ds) {
-    const sel = document.getElementById('targetEl_' + secKey);
-    const target = sel ? sel.value : 'name';
-    if (!fixedCoords[target]) fixedCoords[target] = { x: 0, y: 0, s: 1 };
-
-    if (dx === 0 && dy === 0 && ds === 0) {
-      fixedCoords[target] = { x: 0, y: 0, s: 1 };
-    } else {
-      fixedCoords[target].x += dx;
-      fixedCoords[target].y += dy;
-      fixedCoords[target].s = Math.max(0.65, Math.min(1.5, +(fixedCoords[target].s + ds).toFixed(2)));
-    }
-    applyFrozenCoordsOnce();
-  };
-
-  /* ڈراپ ڈاؤن میں "صرف درجہ" کا آپشن بھی جوڑنا */
-  ['targetEl_sanad', 'targetEl_result', 'targetEl_report'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el && !el.querySelector('option[value="grade"]')) {
-      const opt = document.createElement('option');
-      opt.value = 'grade';
-      opt.textContent = '🏅 صرف درجہ';
-      el.appendChild(opt);
-    }
-  });
-
-  /* رپورٹ کارڈ اور شاہی سند کے اندر کسی بھی عنصر کو بے وجہ ہلنے سے روکنا */
-  const repBody = document.querySelector('#reportCaptureArea .card-body');
-  if (repBody) repBody.style.setProperty('transform', 'none', 'important');
-
-  applyFrozenCoordsOnce();
-})();
-</script>
