@@ -5757,3 +5757,35 @@ document.addEventListener('click', function(e) {
   initThirdSanad();
 })();
 </script>
+<style>
+  /* سند، رزلٹ اور رپورٹ کارڈ کے تمام پینلز مکمل غائب کرنا */
+  #tabReport, #tabSanad, #tabResult,
+  #cleanFinalSanadWrap, #thirdSanadBox, #shahadatNaziraWrap {
+    display: none !important;
+  }
+</style>
+
+<script>
+(function removeSanadResultReportCompletely() {
+  function hideCardsAndButtons() {
+    /* 1. ہوم اسکرین کے ٹائلز اور نیچے نیویگیشن بار کے بٹن ہٹانا */
+    document.querySelectorAll('.app-tile-3d, .nav-btn, button').forEach(function(el) {
+      const tx = (el.textContent || '').trim();
+      const oc = el.getAttribute('onclick') || '';
+
+      if (
+        oc.includes('tabReport') || oc.includes('tabSanad') || oc.includes('tabResult') ||
+        oc.includes('maktab-all-in-one') ||
+        tx === 'رپورٹ' || tx === 'رزلت' || tx === 'سند' ||
+        tx.includes('فوٹو رپورٹ کارڈ') || tx.includes('فوٹو سند فراغت') ||
+        tx.includes('فوٹو رزلٹ کارڈ') || tx.includes('نیا رپورٹ و سند')
+      ) {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  }
+
+  setInterval(hideCardsAndButtons, 250);
+  hideCardsAndButtons();
+})();
+</script>
