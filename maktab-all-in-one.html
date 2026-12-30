@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
@@ -14,7 +13,6 @@
     --gold-main: #c59b27;
     --gold-light: #f2d479;
     --bg-cream: #fcf9f2;
-    --card-zoom: 1;
   }
 
   * {
@@ -34,7 +32,6 @@
     overflow-x: hidden;
   }
 
-  /* سب سے اوپر کنٹرول پٹی: واپس بٹن اور زبانیں */
   .top-nav-bar {
     width: 100%;
     max-width: 400px;
@@ -57,20 +54,14 @@
     padding: 6px 12px;
     border-radius: 20px;
     font-family: inherit;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: bold;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 4px;
     text-decoration: none;
     box-shadow: 0 2px 6px rgba(0,0,0,0.2);
   }
 
-  .lang-group {
-    display: flex;
-    gap: 4px;
-  }
+  .lang-group { display: flex; gap: 4px; }
 
   .lang-btn {
     padding: 5px 9px;
@@ -89,7 +80,6 @@
     border-color: var(--gold-main);
   }
 
-  /* 3 ٹیبز: رپورٹ کارڈ، سند، رزلٹ کارڈ */
   .tabs-bar {
     width: 100%;
     max-width: 400px;
@@ -117,25 +107,24 @@
     color: #fff;
   }
 
-  /* رنگ بدلنے اور گیلری بیک گراؤنڈ پٹی */
   .tools-bar {
     width: 100%;
     max-width: 400px;
     background: #fff;
-    padding: 8px 12px;
+    padding: 8px 10px;
     border-radius: 18px;
     border: 1px solid #dfd5bc;
     margin-bottom: 12px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
   }
 
-  .colors-row {
+  .colors-row, .bg-tools-row {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 5px;
     flex-wrap: wrap;
   }
 
@@ -148,17 +137,9 @@
     box-shadow: 0 0 0 1px #bbb;
   }
 
-  .bg-tools-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    flex-wrap: wrap;
-  }
-
   .mini-tool-btn {
-    padding: 5px 9px;
-    font-size: 11.5px;
+    padding: 5px 8px;
+    font-size: 11px;
     border-radius: 10px;
     border: 1px solid var(--gold-main);
     background: #fcf8ed;
@@ -168,12 +149,6 @@
     font-family: inherit;
   }
 
-  .mini-tool-btn:active {
-    transform: scale(0.95);
-    background: #f3e8c8;
-  }
-
-  /* کارڈ زوم ریپر */
   .card-scale-wrapper {
     width: 100%;
     max-width: 400px;
@@ -183,19 +158,17 @@
     transition: transform 0.2s ease;
   }
 
-  /* مین 3D کارڈ */
   .main-card {
     width: 100%;
     max-width: 400px;
     background-color: var(--bg-cream);
-    border-radius: 24px;
-    border: 2.5px solid var(--gold-main);
-    box-shadow: 0 12px 28px rgba(0,0,0,0.16);
+    border-radius: 22px;
+    border: 3px solid var(--gold-main);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.18);
     overflow: hidden;
     position: relative;
   }
 
-  /* الگ بیک گراؤنڈ امیج لیئر تاکہ زوم اور اوپر نیچے 100% کام کرے */
   .bg-image-layer {
     position: absolute;
     inset: 0;
@@ -206,7 +179,6 @@
     z-index: 0;
     display: none;
     transform-origin: center center;
-    transition: transform 0.12s ease;
   }
 
   .card-foreground {
@@ -214,24 +186,23 @@
     z-index: 2;
   }
 
-  /* محرابی ہیڈر */
   .arch-top {
     background: linear-gradient(180deg, var(--theme-dark), var(--theme-light));
     color: #fff;
     text-align: center;
-    padding: 16px 14px 32px;
+    padding: 16px 14px 30px;
     border-bottom: 4px solid var(--gold-main);
-    border-radius: 0 0 50% 50% / 0 0 38px 38px;
+    border-radius: 0 0 50% 50% / 0 0 36px 36px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.15);
   }
 
   .logo-circle {
-    width: 52px;
-    height: 52px;
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
     border: 2px solid var(--gold-light);
     background: var(--theme-dark);
-    margin: 0 auto 4px;
+    margin: 0 auto 5px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -239,6 +210,7 @@
     color: var(--gold-light);
     font-size: 11px;
     font-weight: bold;
+    line-height: 1.1;
   }
 
   .arch-inp {
@@ -252,9 +224,8 @@
   }
 
   .title-inp { font-size: 22px; font-weight: bold; }
-  .sub-inp { font-size: 12.5px; color: #ffe082; }
+  .sub-inp { font-size: 12px; color: #ffe082; }
 
-  /* کارڈ کے اندر کا مواد */
   .card-section { display: none; padding: 12px 14px; }
   .card-section.active { display: block; }
 
@@ -273,8 +244,8 @@
     width: 54px;
     height: 54px;
     border-radius: 50%;
-    border: 2px solid var(--theme-main);
-    background: #eee;
+    border: 2px solid var(--gold-main);
+    background: #f5efe0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -293,14 +264,14 @@
     gap: 5px;
     font-size: 13px;
     font-weight: bold;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
   .st-row input {
     width: 100%;
     border: 1px solid #e2d8be;
     background: #fff;
     border-radius: 6px;
-    padding: 2px 6px;
+    padding: 3px 6px;
     font-family: inherit;
     font-size: 13px;
     font-weight: bold;
@@ -316,15 +287,15 @@
 
   .stat-box {
     background: rgba(255,255,255,0.92);
-    border: 1px solid #d5c59c;
+    border: 1.5px solid var(--gold-main);
     border-radius: 12px;
-    padding: 8px;
+    padding: 8px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
 
-  .stat-box span { font-size: 11px; color: #555; display: block; }
+  .stat-box span { font-size: 11.5px; color: #444; display: block; font-weight: bold; }
   .stat-box input {
     width: 65px;
     border: none;
@@ -336,25 +307,26 @@
   }
 
   .ic-round {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 12px;
+    font-size: 13px;
+    flex-shrink: 0;
   }
 
   .perf-box {
     background: rgba(255,255,255,0.92);
-    border: 1px solid #d5c59c;
+    border: 1.5px solid var(--gold-main);
     border-radius: 14px;
     padding: 10px;
     text-align: center;
   }
 
-  .perf-box h4 { margin: 0 0 8px; font-size: 14.5px; }
+  .perf-box h4 { margin: 0 0 8px; font-size: 14px; color: var(--theme-dark); }
 
   .p-row {
     display: flex;
@@ -369,31 +341,67 @@
   .p-slider { flex: 1; accent-color: var(--theme-main); }
 
   .stars { display: flex; direction: ltr; gap: 2px; cursor: pointer; }
-  .star { color: #ccc; font-size: 15px; }
+  .star { color: #ccc; font-size: 16px; }
   .star.on { color: var(--gold-main); }
 
-  /* سند اور رزلٹ باکس */
   .sanad-body {
     background: rgba(255,255,255,0.94);
     border: 2px solid var(--gold-main);
     border-radius: 16px;
-    padding: 14px;
+    padding: 14px 12px;
     text-align: center;
-    line-height: 1.9;
+    line-height: 2;
   }
 
-  .sanad-inp {
+  .sanad-badge {
+    display: inline-block;
+    background: var(--theme-main);
+    color: #fff;
+    border: 1.5px solid var(--gold-light);
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+
+  .sanad-arabic {
+    font-size: 12px;
+    color: var(--theme-dark);
+    font-weight: bold;
+    margin-bottom: 8px;
+    line-height: 1.7;
+  }
+
+  .sanad-text {
+    font-size: 13px;
+    color: #222;
+    text-align: justify;
+    text-align-last: center;
+  }
+
+  .sanad-inline-inp {
     border: none;
-    border-bottom: 1.5px dashed var(--theme-main);
+    border-bottom: 1.5px dotted var(--theme-main);
     background: transparent;
     font-family: inherit;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: bold;
     text-align: center;
     color: var(--theme-dark);
     outline: none;
-    width: 90%;
-    margin: 2px 0;
+    width: 140px;
+  }
+
+  .sanad-signs {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 22px;
+    padding-top: 8px;
+    border-top: 1px dashed #d5c59c;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--theme-dark);
   }
 
   .marks-table {
@@ -427,7 +435,6 @@
     padding: 2px;
   }
 
-  /* نیچے شیئر اور پرنٹ بٹن */
   .footer-btns {
     padding: 0 14px 14px;
     display: flex;
@@ -470,7 +477,6 @@
 </head>
 <body>
 
-  <!-- سب سے اوپر: واپس حاضری ایپ بٹن + زبانیں -->
   <div class="top-nav-bar">
     <a href="hazri.html" class="back-app-btn" id="txtBackBtn">🏠 واپس حاضری ایپ</a>
     <div class="lang-group">
@@ -480,14 +486,12 @@
     </div>
   </div>
 
-  <!-- 3 کارڈز کے ٹیبز -->
   <div class="tabs-bar">
     <button class="tab-btn active" id="tabBtnReport" onclick="openCardTab('secReport', this)">📄 رپورٹ کارڈ</button>
     <button class="tab-btn" id="tabBtnSanad" onclick="openCardTab('secSanad', this)">🎓 سندِ فراغت</button>
     <button class="tab-btn" id="tabBtnResult" onclick="openCardTab('secResult', this)">📊 رزلٹ کارڈ</button>
   </div>
 
-  <!-- رنگ بدلنے اور چھوٹا بڑا / اوپر نیچے کرنے کی پٹی -->
   <div class="tools-bar">
     <div class="colors-row">
       <div class="c-dot" style="background:#184e31;" onclick="changeCardTheme('#0e331f','#184e31','#277349')"></div>
@@ -510,21 +514,17 @@
     </div>
   </div>
 
-  <!-- کارڈ زوم ریپر -->
   <div class="card-scale-wrapper" id="cardScaleWrapper">
-    <!-- مین کارڈ باکس -->
     <div class="main-card" id="mainCardBox">
-      <!-- بیک گراؤنڈ فوٹو کے لیے الگ امیج لیئر -->
       <img id="bgImgLayer" class="bg-image-layer" alt="">
 
       <div class="card-foreground">
         <div class="arch-top" id="archHeaderBox">
           <div class="logo-circle">🕌<br>M.K</div>
           <input type="text" class="arch-inp title-inp" id="inpMaktab" value="مکتب فیض ابوسفیان">
-          <input type="text" class="arch-inp sub-inp" id="inpSubTitle" value="والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ • دسمبر 2026">
+          <input type="text" class="arch-inp sub-inp" id="inpSubTitle" value="بلال مسجد، داناپور تعلقہ بھوکردن ضلع جالنہ">
         </div>
 
-        <!-- سیکشن 1: ماہانہ رپورٹ کارڈ -->
         <div class="card-section active" id="secReport">
           <div class="info-box">
             <div class="st-pic" id="stPicBox" onclick="document.getElementById('stPicInp').click()">👤</div>
@@ -593,7 +593,7 @@
                 <span class="star on" onclick="setStars(this,2)">★</span>
                 <span class="star on" onclick="setStars(this,3)">★</span>
                 <span class="star on" onclick="setStars(this,4)">★</span>
-                <span class="star" onclick="setStars(this,5)">★</span>
+                <span class="star on" onclick="setStars(this,5)">★</span>
               </div>
             </div>
             <div class="p-row">
@@ -610,22 +610,29 @@
           </div>
         </div>
 
-        <!-- سیکشن 2: سندِ فراغت -->
         <div class="card-section" id="secSanad">
           <div class="sanad-body">
-            <h3 style="color:var(--theme-main); margin:0 0 6px;" id="sanadHeading">سندِ فراغت و اعزاز</h3>
-            <p style="font-size:13px; margin:4px 0;" id="sanadLine1">تصدیق کی جاتی ہے کہ عزیز طالب علم</p>
-            <input type="text" class="sanad-inp" id="sanadName" value="محمد صلاح الدین اختر خان" oninput="syncStudentName(this.value)">
-            <p style="font-size:13px; margin:4px 0;" id="sanadLine2">نے اس مکتب سے درج ذیل نصاب مکمل کر لیا ہے:</p>
-            <input type="text" class="sanad-inp" id="sanadCourse" value="تکمیلِ ناظرہ قرآن مجید و بنیادی دینیات">
-            <div style="display:flex; justify-content:space-between; margin-top:18px; font-size:12px; font-weight:bold;">
-              <span id="sanadDate">تاریخ: دسمبر 2026</span>
-              <span id="sanadSign">دستخط مہتمم</span>
+            <div class="sanad-badge" id="sanadHeading">کی فیض یافتہ شہادت تکمیل ناظرہ</div>
+            <div class="sanad-arabic">
+              بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ<br>
+              خَیْرُکُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهٗ
+            </div>
+            <div class="sanad-text" id="sanadBodyText">
+              یہ عظیم تحریر مکتب فیض ابوسفیان، بلال مسجد، داناپور تعلقہ بھوکردن کی جانب سے موصوف/موصوفہ
+              <input type="text" class="sanad-inline-inp" id="sanadName" value="محمد صلاح الدین اختر خان" oninput="syncStudentName(this.value)">
+              متوطن <input type="text" class="sanad-inline-inp" style="width:115px;" value="داناپور تعلقہ بھوکردن">
+              کو تکمیل ناظرہ قرآن بطور شہادت سند دی جا رہی ہے۔ موصوف نے بتاریخ
+              <input type="text" class="sanad-inline-inp" style="width:85px;" value="10 رجب"> ھ بمطابق
+              <input type="text" class="sanad-inline-inp" style="width:95px;" value="30 دسمبر 2026"> ء میں ناظرہ قرآن سے فراغت حاصل کی۔
+            </div>
+            <div class="sanad-signs">
+              <span id="signStamp">مہر مدرسہ</span>
+              <span id="signSadr">دستخط صدر</span>
+              <span id="signTeacher">دستخط معلم</span>
             </div>
           </div>
         </div>
 
-        <!-- سیکشن 3: سالانہ رزلٹ کارڈ -->
         <div class="card-section" id="secResult">
           <div class="info-box" style="margin-bottom:8px;">
             <div class="st-inputs">
@@ -673,7 +680,6 @@
           </table>
         </div>
 
-        <!-- نیچے شیئر اور پرنٹ بٹن -->
         <div class="footer-btns">
           <button class="wa-btn" id="btnSendWa" onclick="shareToWhatsApp()">والدین کو رپورٹ بھیجیں 💬</button>
           <button class="print-btn" id="btnSavePdf" onclick="window.print()">پرنٹ / PDF محفوظ کریں 🖨️</button>
@@ -710,9 +716,7 @@
         img.src = ev.target.result;
         img.style.display = 'block';
         hasBgPhoto = true;
-        bgOffsetX = 0;
-        bgOffsetY = 0;
-        bgScale = 1;
+        bgOffsetX = 0; bgOffsetY = 0; bgScale = 1;
         updateTransforms();
         document.getElementById('archHeaderBox').style.background = 'transparent';
         document.getElementById('archHeaderBox').style.boxShadow = 'none';
@@ -723,11 +727,9 @@
 
   function updateTransforms() {
     if (hasBgPhoto) {
-      const img = document.getElementById('bgImgLayer');
-      img.style.transform = `translate(${bgOffsetX}px, ${bgOffsetY}px) scale(${bgScale})`;
+      document.getElementById('bgImgLayer').style.transform = `translate(${bgOffsetX}px, ${bgOffsetY}px) scale(${bgScale})`;
     } else {
-      const wrapper = document.getElementById('cardScaleWrapper');
-      wrapper.style.transform = `translateY(${bgOffsetY}px) scale(${cardScale})`;
+      document.getElementById('cardScaleWrapper').style.transform = `translateY(${bgOffsetY}px) scale(${cardScale})`;
     }
   }
 
@@ -752,10 +754,7 @@
     img.style.display = 'none';
     img.style.transform = 'none';
     hasBgPhoto = false;
-    bgOffsetX = 0;
-    bgOffsetY = 0;
-    bgScale = 1;
-    cardScale = 1;
+    bgOffsetX = 0; bgOffsetY = 0; bgScale = 1; cardScale = 1;
     document.getElementById('cardScaleWrapper').style.transform = 'none';
     document.getElementById('archHeaderBox').style.background = '';
   }
@@ -810,58 +809,40 @@
 
   const i18n = {
     ur: {
-      dir: 'rtl',
-      back: '🏠 واپس حاضری ایپ',
+      dir: 'rtl', back: '🏠 واپس حاضری ایپ',
       tRep: '📄 رپورٹ کارڈ', tSan: '🎓 سندِ فراغت', tRes: '📊 رزلٹ کارڈ',
-      pickBg: '🖼️ فوٹو فریم چنیں',
-      up: '⬆️ اوپر', down: '⬇️ نیچے', zoomIn: '🔍+ بڑا', zoomOut: '🔍- چھوٹا', reset: '🔄 ری سیٹ',
-      maktab: 'مکتب فیض ابوسفیان',
-      sub: 'والدین کا ماہانہ حاضری و کیفیت رپورٹ کارڈ • دسمبر 2026',
-      stName: 'محمد صلاح الدین اختر خان',
-      course: 'تکمیلِ ناظرہ قرآن مجید و بنیادی دینیات',
+      pickBg: '🖼️ فوٹو فریم چنیں', up: '⬆️ اوپر', down: '⬇️ نیچے', zoomIn: '🔍+ بڑا', zoomOut: '🔍- چھوٹا', reset: '🔄 ری سیٹ',
+      maktab: 'مکتب فیض ابوسفیان', sub: 'بلال مسجد، داناپور تعلقہ بھوکردن ضلع جالنہ',
       name: 'نام:', roll: 'رول نمبر:', pres: 'کل حاضری:', abs: 'غیر حاضری:', leave: 'ایام رخصت:', exam: 'ماہانہ امتحان:',
       perf: 'تعلیمی نصاب و کارکردگی', p1: 'حاضری', p2: 'امتحان', p3: 'اخلاق',
-      sHead: 'سندِ فراغت و اعزاز', sL1: 'تصدیق کی جاتی ہے کہ عزیز طالب علم', sL2: 'نے اس مکتب سے درج ذیل نصاب مکمل کر لیا ہے:',
-      sDate: 'تاریخ: دسمبر 2026', sSign: 'دستخط مہتمم',
-      thSub: 'مضمون', thTot: 'کل نمبر', thObt: 'حاصل کردہ', thTotal: 'میزان (کل)',
-      sub1: 'قرآن مجید / ناظرہ', sub2: 'احادیث و مسنون دعائیں', sub3: 'کلمے اور نماز', sub4: 'اخلاق و حاضری',
+      sanHead: 'کی فیض یافتہ شہادت تکمیل ناظرہ', stamp: 'مہر مدرسہ', sadr: 'دستخط صدر', teacher: 'دستخط معلم',
+      thSub: 'مضمون', thTot: 'کل نمبر', thObt: 'حاصل کردہ',
+      s1: 'قرآن مجید / ناظرہ', s2: 'احادیث و مسنون دعائیں', s3: 'کلمے اور نماز', s4: 'اخلاق و حاضری', totRow: 'میزان (کل)',
       wa: 'والدین کو رپورٹ بھیجیں 💬', pdf: 'پرنٹ / PDF محفوظ کریں 🖨️'
     },
     hi: {
-      dir: 'ltr',
-      back: '🏠 वापस हाज़िरी ऐप',
-      tRep: '📄 रिपोर्ट कार्ड', tSan: '🎓 सनद', tRes: '📊 रिज़ल्ट कार्ड',
-      pickBg: '🖼️ फोटो फ्रेम चुनें',
-      up: '⬆️ ऊपर', down: '⬇️ नीचे', zoomIn: '🔍+ बड़ा', zoomOut: '🔍- छोटा', reset: '🔄 रीसेट',
-      maktab: 'मकतब फ़ैज़ अबू सुफ़ियान',
-      sub: 'मासिक उपस्थिति एवं प्रगति रिपोर्ट कार्ड • दिसंबर 2026',
-      stName: 'मोहम्मद सलाहुद्दीन अख़्तर ख़ान',
-      course: 'तक्मील-ए-नाज़िरा क़ुरआन मजीद व बुनियादी दीनियात',
-      name: 'नाम:', roll: 'रोल नंबर:', pres: 'कुल हाज़िरी:', abs: 'ग़ैर हाज़िरी:', leave: 'अवकाश:', exam: 'मासिक परीक्षा:',
-      perf: 'शैक्षणिक पाठ्यक्रम एवं प्रदर्शन', p1: 'हाज़िरी', p2: 'परीक्षा', p3: 'आचरण',
-      sHead: 'सनद-ए-फ़राग़त (प्रमाण पत्र)', sL1: 'प्रमाणित किया जाता है कि प्रिय छात्र', sL2: 'ने इस मकतब से निम्नलिखित पाठ्यक्रम पूरा कर लिया है:',
-      sDate: 'तारीख़: दिसंबर 2026', sSign: 'हस्ताक्षर मोहतमिम',
-      thSub: 'विषय', thTot: 'कुल अंक', thObt: 'प्राप्तांक', thTotal: 'कुल योग',
-      sub1: 'क़ुरआन मजीद / नाज़िरा', sub2: 'हदीसें और दुआएं', sub3: 'कलमे और नमाज़', sub4: 'आचरण और उपस्थिति',
-      wa: 'व्हाट्सएप पर रिपोर्ट भेजें 💬', pdf: 'प्रिंट / PDF सेव करें 🖨️'
+      dir: 'ltr', back: '🏠 हाज़िरी ऐप पर जाएं',
+      tRep: '📄 रिपोर्ट कार्ड', tSan: '🎓 सनद (सर्टिफिकेट)', tRes: '📊 रिज़ल्ट कार्ड',
+      pickBg: '🖼️ फोटो फ्रेम चुनें', up: '⬆️ ऊपर', down: '⬇️ नीचे', zoomIn: '🔍+ बड़ा', zoomOut: '🔍- छोटा', reset: '🔄 रीसेट',
+      maktab: 'मकतब फ़ैज़ अबू सुफ़ियान', sub: 'बिलाल मस्जिद, दानापुर तहसील भोकरदन जिला जालना',
+      name: 'नाम:', roll: 'रोल नंबर:', pres: 'कुल हाज़िरी:', abs: 'ग़ैर हाज़िरी:', leave: 'छुट्टी के दिन:', exam: 'मासिक परीक्षा:',
+      perf: 'शैक्षणिक प्रदर्शन और अख़लाक़', p1: 'हाज़िरी', p2: 'परीक्षा', p3: 'अख़लाक़',
+      sanHead: 'शहादत तकमील नाज़िरा क़ुरआन (सनद)', stamp: 'मदरसा मुहर', sadr: 'सदर हस्ताक्षर', teacher: 'उस्ताद हस्ताक्षर',
+      thSub: 'विषय', thTot: 'कुल अंक', thObt: 'प्राप्तांक',
+      s1: 'क़ुरआन मजीद / नाज़िरा', s2: 'हदीस और मसनून दुआएं', s3: 'कलमे और नमाज़', s4: 'अख़लाक़ और हाज़िरी', totRow: 'कुल योग',
+      wa: 'अभिभावकों को रिपोर्ट भेजें 💬', pdf: 'प्रिंट / PDF सेव करें 🖨️'
     },
     en: {
-      dir: 'ltr',
-      back: '🏠 Back to Hazri App',
-      tRep: '📄 Report Card', tSan: '🎓 Certificate', tRes: '📊 Result Card',
-      pickBg: '🖼️ Pick Photo Frame',
-      up: '⬆️ Up', down: '⬇️ Down', zoomIn: '🔍+ Zoom In', zoomOut: '🔍- Zoom Out', reset: '🔄 Reset',
-      maktab: 'Maktab Faiz Abu Sufiyan',
-      sub: 'Monthly Attendance & Progress Report Card • Dec 2026',
-      stName: 'Mohammad Salahuddin Akhtar Khan',
-      course: 'Completion of Nazira Quran Majeed & Basic Islamic Studies',
-      name: 'Name:', roll: 'Roll No:', pres: 'Present:', abs: 'Absent:', leave: 'Leave:', exam: 'Monthly Exam:',
-      perf: 'Academic Curriculum & Performance', p1: 'Attendance', p2: 'Exam', p3: 'Conduct',
-      sHead: 'Certificate of Completion', sL1: 'This is to certify that dear student', sL2: 'has successfully completed the following course:',
-      sDate: 'Date: December 2026', sSign: 'Principal Signature',
-      thSub: 'Subject', thTot: 'Total', thObt: 'Obtained', thTotal: 'Grand Total',
-      sub1: 'Quran Majeed / Nazira', sub2: 'Hadiths & Duas', sub3: 'Kalimas & Salah', sub4: 'Conduct & Attendance',
-      wa: 'Send Report on WhatsApp 💬', pdf: 'Print / Save PDF 🖨️'
+      dir: 'ltr', back: '🏠 Back to Attendance',
+      tRep: '📄 Report Card', tSan: '🎓 Certificate (Sanad)', tRes: '📊 Result Card',
+      pickBg: '🖼️ Pick Photo Frame', up: '⬆️ Up', down: '⬇️ Down', zoomIn: '🔍+ Zoom In', zoomOut: '🔍- Zoom Out', reset: '🔄 Reset',
+      maktab: 'Maktab Faiz Abu Sufiyan', sub: 'Bilal Masjid, Danapur Tq. Bhokardan Dist. Jalna',
+      name: 'Name:', roll: 'Roll No:', pres: 'Total Present:', abs: 'Absent:', leave: 'Leave Days:', exam: 'Monthly Exam:',
+      perf: 'Academic Performance & Conduct', p1: 'Attendance', p2: 'Exam', p3: 'Conduct',
+      sanHead: 'Certificate of Nazira Quran Completion', stamp: 'Madrasa Stamp', sadr: 'President Sign', teacher: 'Teacher Sign',
+      thSub: 'Subject', thTot: 'Total Marks', thObt: 'Obtained',
+      s1: 'Quran Majeed / Nazira', s2: 'Hadith & Masnoon Duas', s3: 'Kalimas & Salah', s4: 'Conduct & Attendance', totRow: 'Grand Total',
+      wa: 'Send Report to Parents 💬', pdf: 'Print / Save PDF 🖨️'
     }
   };
 
@@ -869,7 +850,6 @@
     currentLang = lang;
     const d = i18n[lang];
     document.documentElement.dir = d.dir;
-    document.documentElement.lang = lang;
     document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
 
@@ -878,7 +858,6 @@
     document.getElementById('tabBtnSanad').innerText = d.tSan;
     document.getElementById('tabBtnResult').innerText = d.tRes;
     document.getElementById('txtPickBg').innerText = d.pickBg;
-
     document.getElementById('btnUp').innerText = d.up;
     document.getElementById('btnDown').innerText = d.down;
     document.getElementById('btnZoomIn').innerText = d.zoomIn;
@@ -887,9 +866,6 @@
 
     document.getElementById('inpMaktab').value = d.maktab;
     document.getElementById('inpSubTitle').value = d.sub;
-    syncStudentName(d.stName);
-    document.getElementById('sanadCourse').value = d.course;
-
     document.getElementById('lblName').innerText = d.name;
     document.getElementById('resLblName').innerText = d.name;
     document.getElementById('lblRoll').innerText = d.roll;
@@ -902,249 +878,23 @@
     document.getElementById('lblP2').innerText = d.p2;
     document.getElementById('lblP3').innerText = d.p3;
 
-    document.getElementById('sanadHeading').innerText = d.sHead;
-    document.getElementById('sanadLine1').innerText = d.sL1;
-    document.getElementById('sanadLine2').innerText = d.sL2;
-    document.getElementById('sanadDate').innerText = d.sDate;
-    document.getElementById('sanadSign').innerText = d.sSign;
+    document.getElementById('sanadHeading').innerText = d.sanHead;
+    document.getElementById('signStamp').innerText = d.stamp;
+    document.getElementById('signSadr').innerText = d.sadr;
+    document.getElementById('signTeacher').innerText = d.teacher;
 
     document.getElementById('thSub').innerText = d.thSub;
     document.getElementById('thTot').innerText = d.thTot;
     document.getElementById('thObt').innerText = d.thObt;
-    document.getElementById('thTotalRow').innerText = d.thTotal;
-    document.getElementById('sub1').innerText = d.sub1;
-    document.getElementById('sub2').innerText = d.sub2;
-    document.getElementById('sub3').innerText = d.sub3;
-    document.getElementById('sub4').innerText = d.sub4;
+    document.getElementById('sub1').innerText = d.s1;
+    document.getElementById('sub2').innerText = d.s2;
+    document.getElementById('sub3').innerText = d.s3;
+    document.getElementById('sub4').innerText = d.s4;
+    document.getElementById('thTotalRow').innerText = d.totRow;
 
     document.getElementById('btnSendWa').innerText = d.wa;
     document.getElementById('btnSavePdf').innerText = d.pdf;
   }
 </script>
-
 </body>
 </html>
-<script>
-(function setUrduWordsInHindiAndEnglishScript() {
-  /* [اصل اردو, ہندی رسم الخط میں اردو الفاظ, انگریزی رسم الخط میں اردو الفاظ] */
-  const DICT_URDU_SCRIPT = [
-    ['مکتب فیض ابوسفیان بلال مسجد داناپور', 'मकतब फैज़ अबू सुफ़यान बिलाल मस्जिद दानापुर', 'Maktab Faiz Abu Sufyan Bilal Masjid Danapur'],
-    ['مکتب فیض ابوسفیان', 'मकतब फैज़ अबू सुफ़यान', 'Maktab Faiz Abu Sufyan'],
-    ['زیر نگرانی: جامعہ اسلامیہ ریاض العلوم انواء | معلم: محمد اختر خان', 'ज़ेरे निगरानी: जामिया इस्लामिया रियाज़ुल उलूम अनवा | मुअल्लिम: मुहम्मद अख्तर खान', 'Zere Nigrani: Jamia Islamia Riyazul Uloom Anwa | Muallim: Mohammad Akhtar Khan'],
-    ['بلال مسجد، داناپور', 'बिलाल मस्जिद, दानापुर', 'Bilal Masjid, Danapur'],
-    ['مہتمم مکتب فیض ابوسفیان', 'मोहतमिम मकतब फैज़ अबू सुफ़यान', 'Mohtamim Maktab Faiz Abu Sufyan'],
-    ['قرآن مجید کی جماعت', 'कुरआन मजीद की जमात', 'Quran Majeed ki Jamaat'],
-    ['پارہ عم کی جماعت', 'पारा अम्म की जमात', 'Para Amma ki Jamaat'],
-    ['نورانی قاعدہ کی جماعت', 'नूरानी कायदा की जमात', 'Noorani Qaida ki Jamaat'],
-    ['کل طالبات (لڑکیاں)', 'कुल तालिबात (लड़कियां)', 'Kul Talibaat (Ladkiyan)'],
-    ['کل طلبہ (لڑکے)', 'कुल तलबा (लड़के)', 'Kul Talaba (Ladke)'],
-    ['کل تعداد', 'कुल तादाद', 'Kul Tadaad'],
-    ['تعداد کل فارغین', 'तादाद कुल फ़ारिग़ीन', 'Tadaad Kul Farigheen'],
-    ['فارغین کی فہرست درج کریں:', 'फ़ारिग़ीन की फ़हरिस्त दर्ज करें:', 'Farigheen ki Fehrist Darj Karein:'],
-    ['کورس (ناظرہ / حفظ)', 'कोर्स (नाज़िरा / हिफ़्ज़)', 'Course (Nazira / Hifz)'],
-    ['طالب علم کا نام', 'तालिब-ए-इल्म का नाम', 'Talib-e-Ilm ka Naam'],
-    ['نام طالب علم', 'नाम तालिब-ए-इल्म', 'Naam Talib-e-Ilm'],
-    ['ابھی کوئی نام شامل نہیں ہے', 'अभी कोई नाम शामिल नहीं है', 'Abhi koi naam shamil nahi hai'],
-    ['کلک ترتیب: ح (حاضر) ← غ (غیر حاضر) ← ل (لیٹ + خودکار وقت) ← ر (رخصت)', 'क्लिक तरतीब: ح (हाज़िर) ← غ (गैर हाज़िर) ← ل (लेट + ख़ुदकार वक़्त) ← ر (रुख़सत)', 'Click Tarteeb: ح (Hazir) ← غ (Ghair Hazir) ← ل (Late + Khudkar Waqt) ← ر (Rukhsat)'],
-    ['گیلری فوٹو سے رپورٹ کارڈ بنائیں', 'गैलरी फोटो से रिपोर्ट कार्ड बनाएं', 'Gallery Photo se Report Card Banayein'],
-    ['گیلری فوٹو سے سندِ فراغت بنائیں', 'गैलरी फोटो से सनद-ए-फ़राग़त बनाएं', 'Gallery Photo se Sanad-e-Faraghat Banayein'],
-    ['گیلری فوٹو سے رزلٹ کارڈ بنائیں', 'गैलरी फोटो से रिज़ल्ट कार्ड बनाएं', 'Gallery Photo se Result Card Banayein'],
-    ['گیلری سے رپورٹ کارڈ کا فوٹو چنیں', 'गैलरी से रिपोर्ट कार्ड का फोटो चुनें', 'Gallery se Report Card ka Photo Chunein'],
-    ['گیلری سے سند کا فوٹو چنیں', 'गैलरी से सनद का फोटो चुनें', 'Gallery se Sanad ka Photo Chunein'],
-    ['گیلری سے رزلٹ کارڈ کا فوٹو چنیں', 'गैलरी से रिज़ल्ट कार्ड का फोटो चुनें', 'Gallery se Result Card ka Photo Chunein'],
-    ['رپورٹ کارڈ ڈاؤن لوڈ / واٹس ایپ پر بھیجیں', 'रिपोर्ट कार्ड डाउनलोड / व्हाट्सएप पर भेजें', 'Report Card Download / WhatsApp par Bhejein'],
-    ['سند ڈاؤن لوڈ / واٹس ایپ پر بھیجیں', 'सनद डाउनलोड / व्हाट्सएप पर भेजें', 'Sanad Download / WhatsApp par Bhejein'],
-    ['رزلٹ کارڈ ڈاؤن لوڈ / واٹس ایپ پر بھیجیں', 'रिज़ल्ट कार्ड डाउनलोड / व्हाट्सएप पर भेजें', 'Result Card Download / WhatsApp par Bhejein'],
-    ['لیٹ آنے والے بچوں کا ٹائم ٹیبل', 'लेट आने वाले बच्चों का टाइम टेबल', 'Late Aane Wale Bachon ka Time Table'],
-    ['مکتب گیلری اور اہم تصاویر / فائلیں', 'मकतब गैलरी और अहम तसावीर / फ़ाइलें', 'Maktab Gallery aur Aham Tasaveer / Files'],
-    ['تصویر یا فائل کا عنوان لکھیں', 'तस्वीर या फ़ाइल का उनवान लिखें', 'Tasveer ya File ka Unwan Likhein'],
-    ['تصویر شامل کریں', 'तस्वीर शामिल करें', 'Tasveer Shamil Karein'],
-    ['تعلیمی کارکردگی و اخلاق:', 'तालीमी कारकर्दगी व अख़लाक़:', 'Taleemi Karkardagi wa Akhlaq:'],
-    ['سندِ فراغت و اعزاز', 'सनद-ए-फ़राग़त व ऐज़ाज़', 'Sanad-e-Faraghat wa Aizaz'],
-    ['تکمیلِ ناظرہ قرآن مجید', 'तक्मील-ए-नाज़िरा कुरआन मजीद', 'Takmeel-e-Nazira Quran Majeed'],
-    ['سالانہ امتحان 2026', 'सालाना इम्तिहान 2026', 'Salana Imtihan 2026'],
-    ['حدیث کی تعداد', 'हदीस की तादाद', 'Hadith ki Tadaad'],
-    ['دعاؤں کی تعداد', 'दुआओं की तादाद', 'Duaon ki Tadaad'],
-    ['کلموں کی تعداد', 'कलमों की तादाद', 'Kalmon ki Tadaad'],
-    ['تعلیم الاسلام کی مقدار', 'तालीमुल इस्लाम की मिक़दार', 'Taleem-ul-Islam ki Miqdar'],
-    ['تعلیم الاسلام', 'तालीमुल इस्लाम', 'Taleem-ul-Islam'],
-    ['حصہ اول مکمل', 'हिस्सा अव्वल मुकम्मल', 'Hissa Awwal Mukammal'],
-    ['تختی نمبر 12 مکمل', 'तख़्ती नंबर 12 मुकम्मल', 'Takhti No. 12 Mukammal'],
-    ['سورۃ النبا تا سورۃ الفجر', 'सूरह नबा ता सूरह फ़ज्र', 'Surah Naba ta Surah Fajr'],
-    ['نورانی قاعدہ', 'नूरानी कायदा', 'Noorani Qaida'],
-    ['پارہ عم', 'पारा अम्म', 'Para Amma'],
-    ['قرآن مجید', 'कुरआन मजीद', 'Quran Majeed'],
-    ['مقدار / تفصیل', 'मिक़दार / तफ़सील', 'Miqdar / Tafseel'],
-    ['حاصل کردہ', 'हासिल कर्दा', 'Hasil Karda'],
-    ['کل میزان:', 'कुल मीज़ान:', 'Kul Meezan:'],
-    ['فیصد (%):', 'फ़ीसद (%):', 'Feesad (%):'],
-    ['درجہ:', 'दर्जा:', 'Darja:'],
-    ['ممتاز (A+)', 'मुमताज़ (A+)', 'Mumtaz (A+)'],
-    ['جید جداً (A)', 'जय्यिद जिद्दन (A)', 'Jayyid Jiddan (A)'],
-    ['جید (B)', 'जय्यिद (B)', 'Jayyid (B)'],
-    ['مقبول (C)', 'मक़बूल (C)', 'Maqbool (C)'],
-    ['محنت کی ضرورت', 'मेहनत की ज़रूरत', 'Mehnat ki Zaroorat'],
-    ['دستخط سرپرست:', 'दस्तखत सरपरस्त:', 'Dastkhat Sarparast:'],
-    ['دستخط معلم:', 'दस्तखत मुअल्लिम:', 'Dastkhat Muallim:'],
-    ['دستخط مہتمم:', 'दस्तखत मोहतमिम:', 'Dastkhat Mohtamim:'],
-    ['مہر مکتب', 'मोहर मकतब', 'Mohar Maktab'],
-    ['کل حاضری:', 'कुल हाज़िरी:', 'Kul Hazri:'],
-    ['غیر حاضری:', 'गैर हाज़िरी:', 'Ghair Hazri:'],
-    ['ایامِ رخصت:', 'अय्याम-ए-रुख़सत:', 'Ayyam-e-Rukhsat:'],
-    ['ماہانہ امتحان:', 'माहाना इम्तिहान:', 'Mahana Imtihan:'],
-    ['رول نمبر:', 'रोल नंबर:', 'Roll Number:'],
-    ['نیا نام جوڑیں', 'नया नाम जोड़ें', 'Naya Naam Jodein'],
-    ['نام درست کریں', 'नाम दुरुस्त करें', 'Naam Durust Karein'],
-    ['نام کٹ کریں', 'नाम कट करें', 'Naam Cut Karein'],
-    ['پرنٹ / PDF', 'प्रिंट / PDF', 'Print / PDF'],
-    ['مکتب سیٹنگ', 'मकतब सेटिंग', 'Maktab Setting'],
-    ['رنگ بدلیں:', 'रंग बदलें:', 'Rang Badlein:'],
-    ['حاضری رجسٹر', 'हाज़िरी रजिस्टर', 'Hazri Register'],
-    ['فوٹو رپورٹ کارڈ', 'फोटो रिपोर्ट कार्ड', 'Photo Report Card'],
-    ['فوٹو سندِ فراغت', 'फोटो सनद-ए-फ़राग़त', 'Photo Sanad-e-Faraghat'],
-    ['فوٹو رزلٹ کارڈ', 'फोटो रिज़ल्ट कार्ड', 'Photo Result Card'],
-    ['لیٹ ٹائم ٹیبل', 'लेट टाइम टेबल', 'Late Time Table'],
-    ['گیلری و فائلیں', 'गैलरी व फ़ाइलें', 'Gallery wa Files'],
-    ['لیٹ ٹائم', 'लेट टाइम', 'Late Time'],
-    ['محفوظ کریں', 'महफ़ूज़ करें', 'Mahfooz Karein'],
-    ['آمد کا وقت', 'आमद का वक़्त', 'Aamad ka Waqt'],
-    ['غیر حاضر', 'गैर हाज़िर', 'Ghair Hazir'],
-    ['حاضر', 'हाज़िर', 'Hazir'],
-    ['رخصت', 'रुख़सत', 'Rukhsat'],
-    ['چھٹی', 'छुट्टी', 'Chutti'],
-    ['تعطیلات', 'तातीलात', 'Tateelat'],
-    ['ہفتہ چھٹی', 'हफ़्ता छुट्टी', 'Hafta Chutti'],
-    ['جمعہ چھٹی', 'जुमा छुट्टी', 'Juma Chutti'],
-    ['اتوار چھٹی', 'इतवार छुट्टी', 'Itwar Chutti'],
-    ['ہجری', 'हिजरी', 'Hijri'],
-    ['آج', 'आज', 'Aaj'],
-    ['محرم الحرام', 'मुहर्रम उल हराम', 'Muharram-ul-Haram'],
-    ['صفر المظفر', 'सफ़र उल मुज़फ़्फ़र', 'Safar-ul-Muzaffar'],
-    ['ربیع الاول', 'रबी उल अव्वल', 'Rabi-ul-Awwal'],
-    ['ربیع الثانی', 'रबी उस सानी', 'Rabi-us-Sani'],
-    ['جمادی الاولیٰ', 'जुमादा अल-ऊला', 'Jumada-ul-Ula'],
-    ['جمادی الاخریٰ', 'जुमादा अल-आख़िरा', 'Jumada-ul-Akhira'],
-    ['رجب المرجب', 'रजब उल मुरज्जब', 'Rajab-ul-Murajjab'],
-    ['شعبان المعظم', 'शाबान उल मुअज़्ज़म', 'Shaban-ul-Muazzam'],
-    ['رمضان المبارک', 'रमज़ान उल मुबारक', 'Ramadan-ul-Mubarak'],
-    ['شوال المکرم', 'शव्वाल उल मुकर्रम', 'Shawwal-ul-Mukarram'],
-    ['ذوالقعدہ', 'ज़ुल क़ादा', 'Zil-Qadah'],
-    ['ذوالحجہ', 'ज़ुल हिज्जा', 'Zil-Hijjah'],
-    ['جنوری', 'जनवरी', 'January'], ['فروری', 'फ़रवरी', 'February'], ['مارچ', 'मार्च', 'March'],
-    ['اپریل', 'अप्रैल', 'April'], ['مئی', 'मई', 'May'], ['جون', 'जून', 'June'],
-    ['جولائی', 'जुलाई', 'July'], ['اگست', 'अगस्त', 'August'], ['ستمبر', 'सितंबर', 'September'],
-    ['اکتوبر', 'अक्टूबर', 'October'], ['نومبر', 'नवंबर', 'November'], ['دسمبر', 'दिसंबर', 'December'],
-    ['اتوار', 'इतवार', 'Itwar'], ['پیر', 'पीर', 'Peer'], ['منگل', 'मंगल', 'Mangal'],
-    ['بدھ', 'बुध', 'Budh'], ['جمعرات', 'जुमेरात', 'Jumerat'], ['جمعہ', 'जुमा', 'Juma'], ['ہفتہ', 'हफ़्ता', 'Hafta'],
-    ['صبح', 'सुबह', 'Subah'], ['شام', 'शाम', 'Shaam'],
-    ['اوپر', 'ऊपर', 'Upar'], ['نیچے', 'नीचे', 'Neeche'], ['بڑا', 'बड़ा', 'Bada'], ['چھوٹا', 'छोटा', 'Chota'],
-    ['عنوان', 'उनवान', 'Unwan'], ['مضمون', 'मज़मून', 'Mazmoon'], ['کل', 'कुल', 'Kul'],
-    ['نام:', 'नाम:', 'Naam:'], ['نام', 'नाम', 'Naam'], ['تاریخ:', 'तारीख़:', 'Tareekh:'], ['تاریخ', 'तारीख़', 'Tareekh'],
-    ['وقت', 'वक़्त', 'Waqt'], ['کورس', 'कोर्स', 'Course'], ['سال', 'साल', 'Saal'], ['نمبر', 'नंबर', 'Number'],
-    ['حذف', 'हज़्फ़', 'Hazf'], ['شامل', 'शामिल', 'Shamil'],
-    ['ہوم', 'होम', 'Home'], ['حاضری', 'हाज़िरी', 'Hazri'], ['رپورٹ', 'रिपोर्ट', 'Report'],
-    ['سند', 'सनद', 'Sanad'], ['رزلٹ', 'रिज़ल्ट', 'Result'], ['بیک اپ', 'बैकअप', 'Backup'], ['بحال', 'बहाल', 'Bahaal']
-  ];
-
-  const H_CH = {'ا':'अ','آ':'आ','أ':'अ','إ':'इ','ب':'ब','پ':'प','ت':'त','ٹ':'ट','ث':'स','ج':'ज','چ':'च','ح':'ह','خ':'ख़','د':'द','ڈ':'ड','ذ':'ज़','ر':'र','ڑ':'ड़','ز':'ज़','ژ':'झ़','س':'स','ش':'श','ص':'स','ض':'ज़','ط':'त','ظ':'ज़','ع':'अ','غ':'ग़','ف':'फ़','ق':'क़','ک':'क','گ':'ग','ل':'ल','م':'म','ن':'न','ں':'ं','و':'व','ہ':'ह','ھ':'ह','ء':'','ی':'य','ے':'े','ئ':'ई','ۃ':'ह','َ':'','ِ':'ि','ُ':'ु','ً':'ं','ّ':'','ْ':'','ٰ':'ा'};
-  const E_CH = {'ا':'a','آ':'aa','أ':'a','إ':'i','ب':'b','پ':'p','ت':'t','ٹ':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ڈ':'d','ذ':'z','ر':'r','ڑ':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ک':'k','گ':'g','ل':'l','م':'m','ن':'n','ں':'n','و':'o','ہ':'h','ھ':'h','ء':'','ی':'i','ے':'e','ئ':'i','ۃ':'h','َ':'a','ِ':'i','ُ':'u','ً':'an','ّ':'','ْ':'','ٰ':'a'};
-
-  function scriptTransliterate(word, lang) {
-    if (!/[\u0600-\u06FF]/.test(word)) return word;
-    if (lang === 'hi') {
-      let s = word.replace(/بن/g,'बिन').replace(/بنت/g,'बिन्त').replace(/محمد/g,'मुहम्मद').replace(/عبدال/g,'अब्दुल ').replace(/ال/g,'अल');
-      let o = '';
-      for (let i = 0; i < s.length; i++) {
-        const c = s[i];
-        if (i === 0 && c === 'ا') o += 'अ';
-        else if (c === 'ا') o += 'ा';
-        else if (c === 'ی' && i > 0) o += 'ी';
-        else if (c === 'و' && i > 0) o += 'ू';
-        else o += (H_CH[c] !== undefined ? H_CH[c] : c);
-      }
-      return o;
-    } else {
-      let s = word.replace(/بن/g,'Bin').replace(/بنت/g,'Bint').replace(/محمد/g,'Mohammad').replace(/عبدال/g,'Abdul ').replace(/ال/g,'Al-');
-      let o = '';
-      for (let i = 0; i < s.length; i++) o += (E_CH[s[i]] !== undefined ? E_CH[s[i]] : s[i]);
-      return o.charAt(0).toUpperCase() + o.slice(1);
-    }
-  }
-
-  function translateToUrduScript(str, lang) {
-    if (!str || lang === 'ur') return str;
-    const col = (lang === 'hi') ? 1 : 2;
-    let res = str;
-    DICT_URDU_SCRIPT.forEach(pair => {
-      if (res.includes(pair[0])) res = res.split(pair[0]).join(pair[col]);
-    });
-    if (/[\u0600-\u06FF]/.test(res)) {
-      res = res.split(/(\s+)/).map(p => /[\u0600-\u06FF]/.test(p) ? scriptTransliterate(p, lang) : p).join('');
-    }
-    return res;
-  }
-
-  let activeScript = localStorage.getItem('mk_selected_lang') || 'ur';
-
-  function applyScriptNow(lang) {
-    if (lang === 'ur') return;
-    document.documentElement.dir = 'ltr';
-    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-    let nd;
-    while ((nd = w.nextNode())) {
-      const p = nd.parentElement;
-      if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.classList.contains('slot')) continue;
-      if (nd.nodeValue && nd.nodeValue.trim()) {
-        const nv = translateToUrduScript(nd.nodeValue, lang);
-        if (nv !== nd.nodeValue) nd.nodeValue = nv;
-      }
-    }
-    document.querySelectorAll('input, textarea').forEach(el => {
-      if (el.placeholder) el.placeholder = translateToUrduScript(el.placeholder, lang);
-      if (el.type !== 'number' && el.type !== 'date' && el.type !== 'time' && el.type !== 'file' && el.type !== 'color' && el.value) {
-        el.value = translateToUrduScript(el.value, lang);
-      }
-    });
-    document.querySelectorAll('select option').forEach(op => {
-      op.textContent = translateToUrduScript(op.textContent, lang);
-    });
-  }
-
-  document.addEventListener('click', function(e) {
-    const btn = e.target.closest('button, .t-pill');
-    if (!btn) return;
-    const txt = btn.textContent.trim();
-    if (txt === 'اردو') {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      localStorage.setItem('mk_selected_lang', 'ur');
-      location.reload();
-    } else if (txt === 'हिन्दी') {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      if (activeScript === 'en') { localStorage.setItem('mk_selected_lang', 'hi'); location.reload(); return; }
-      activeScript = 'hi';
-      localStorage.setItem('mk_selected_lang', 'hi');
-      applyScriptNow('hi');
-    } else if (txt === 'English') {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      if (activeScript === 'hi') { localStorage.setItem('mk_selected_lang', 'en'); location.reload(); return; }
-      activeScript = 'en';
-      localStorage.setItem('mk_selected_lang', 'en');
-      applyScriptNow('en');
-    }
-  }, true);
-
-  /* جدول یا رزلٹ اپڈیٹ ہونے پر بھی منتخب رسم الخط برقرار رکھنا */
-  const obs = new MutationObserver(() => {
-    if (activeScript !== 'ur') applyScriptNow(activeScript);
-  });
-  const tbl = document.getElementById('attTable');
-  if (tbl) obs.observe(tbl, { childList: true });
-
-  if (activeScript !== 'ur') {
-    setTimeout(() => applyScriptNow(activeScript), 250);
-  }
-})();
-</script>
