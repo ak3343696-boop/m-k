@@ -870,3 +870,38 @@ function printBox(boxId) {
   };
 })();
 </script>
+<script>
+(function forceFillAll36StudentsNow() {
+  const ALL_36 = [
+    'محمد صلاح الدین اختر خان','محمد معین اختر خان','رضوان بن حسام','ناظم بن یوسف',
+    'عابد بن شاکر','سفیان بن رفیق','حسین بن آصف','ایان بن ایوب','علی بن عبدالرحیم',
+    'افروز بن افسر','مزمل بن سلیم','عفان بن عبدالقیوم','عمار بن نصیر','حمزہ بن بشیر',
+    'منیر بن عارف','ریحان بن عبدالرحیم','خالد بن سعید','عائشہ بنت فہیم',
+    'حمیرا بنت عبدالرحیم','اقصیٰ بنت رفیق','ثانیہ بنت عبدالرحیم','اقصیٰ بنت ایوب',
+    'عالیہ بنت آصف','عائشہ بنت ندیم','عالیہ بنت معین','مریم بنت قیوم','طیبہ بنت یعقوب',
+    'عائشہ بنت عبدالرحمن','فاطمہ بنت زبیر','ثانیہ بنت فہیم','طیبہ بنت فاروق',
+    'عافیہ بنت فاروق','عالیہ بنت شفیق','عائشہ بنت عمران','عفراء بنت سمیر','عفراء بنت اصغر'
+  ];
+
+  function fillNow() {
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem('mk_allinone_students_master') || '[]'); } catch (e) {}
+    const list = (Array.isArray(saved) && saved.length > 1) ? saved : ALL_36;
+    localStorage.setItem('mk_allinone_students_master', JSON.stringify(list));
+
+    const opts = '<option value="">📋 طالب علم کا نام چنیں (' + list.length + ')...</option>' +
+      list.map(n => '<option value="' + n + '">' + n + '</option>').join('');
+
+    ['selListSanad', 'selListResult', 'selListReport'].forEach(function(id) {
+      const sel = document.getElementById(id);
+      if (sel && sel.options.length <= 2) {
+        sel.innerHTML = opts;
+      }
+    });
+  }
+
+  fillNow();
+  setTimeout(fillNow, 300);
+  setTimeout(fillNow, 1000);
+})();
+</script>
