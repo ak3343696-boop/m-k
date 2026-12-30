@@ -6011,3 +6011,33 @@ document.addEventListener('click', function(e) {
   }, true);
 })();
 </script>
+<script>
+(function fitAllStudentsOnePagePdf() {
+  const origOpen = window.open;
+  window.open = function() {
+    const w = origOpen.apply(this, arguments);
+    if (w && w.document) {
+      const origWrite = w.document.write.bind(w.document);
+      w.document.write = function(html) {
+        if (typeof html === 'string' && html.includes('ماہانہ حاضری رجسٹر طلبہ')) {
+          html = html.replace('</style>', `
+            @page { size: A4 landscape; margin: 3mm; }
+            .pdf-hdr { padding: 2px 6px; margin-bottom: 2px; }
+            .pdf-hdr h2 { font-size: 13px; }
+            .pdf-sub { font-size: 9px; }
+            table { font-size: 7px !important; }
+            th { padding: 1px 0 !important; line-height: 1 !important; }
+            td { padding: 0.5px 0 !important; height: 11px !important; }
+            th:first-child, td:first-child { font-size: 7.5px !important; }
+            .num-badge { width: 11px !important; height: 11px !important; font-size: 7px !important; }
+            .slot, .slot-btn { font-size: 6.5px !important; line-height: 0.95 !important; padding: 0 !important; }
+            .pdf-ftr { margin-top: 2px; font-size: 8.5px; }
+          </style>`);
+        }
+        return origWrite(html);
+      };
+    }
+    return w;
+  };
+})();
+</script>
