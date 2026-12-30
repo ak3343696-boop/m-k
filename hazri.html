@@ -5558,3 +5558,202 @@ document.addEventListener('click', function(e) {
   syncCleanTabs();
 })();
 </script>
+<style>
+  #thirdSanadBox {
+    background: linear-gradient(155deg, #fff, #f7efd9);
+    border: 2.5px solid #d4af37;
+    border-radius: 20px;
+    padding: 10px;
+    margin-top: 12px;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.14);
+  }
+  .ts-stage {
+    position: relative;
+    width: 100%;
+    border: 3px solid #d4af37;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fbf8ef;
+    margin: 8px 0;
+  }
+  .ts-stage img.ts-bg { width: 100%; height: auto; display: block; }
+  .ts-field {
+    position: absolute;
+    font-weight: bold;
+    color: #064e3b;
+    text-align: center;
+    pointer-events: none;
+    line-height: 1.1;
+  }
+  #tsName  { top: 58.6%; left: 34%; width: 44%; font-size: 11.5px; white-space: nowrap; }
+  #tsHijri { top: 66.2%; left: 60%; width: 24%; font-size: 9.5px; white-space: nowrap; }
+  #tsGreg  { top: 66.2%; left: 35%; width: 21%; font-size: 10px; white-space: nowrap; }
+  #tsGrade { top: 73.6%; left: 67.5%; width: 11%; font-size: 11px; }
+  #tsTSig  { bottom: 7.4%; right: 13%; width: 20%; height: 38px; display: flex; align-items: flex-end; justify-content: center; }
+  #tsPSig  { bottom: 7.4%; left: 40%; width: 20%; height: 38px; display: flex; align-items: flex-end; justify-content: center; }
+  #tsTSig img, #tsPSig img { max-height: 38px; width: auto; }
+</style>
+
+<script>
+(function appendThirdSanadBelowTwo() {
+  const HIJ_M = ['محرم الحرام','صفر المظفر','ربیع الاول','ربیع الثانی','جمادی الاولیٰ','جمادی الاخریٰ','رجب المرجب','شعبان المعظم','رمضان المبارک','شوال المکرم','ذوالقعدہ','ذوالحجہ'];
+  const GRG_M = ['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
+
+  function getTodayUrduDates() {
+    const now = new Date();
+    let y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+    const greg = `${d} ${GRG_M[m - 1]} ${y}`;
+    if (m < 3) { y -= 1; m += 12; }
+    const a = Math.floor(y / 100), b = 2 - a + Math.floor(a / 4);
+    const jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + b - 1524;
+    let l = jd - 1948440 + 10632;
+    const n = Math.floor((l - 1) / 10631);
+    l = l - 10631 * n + 354;
+    const j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719)) + (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
+    l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50)) - (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
+    const hm = Math.floor((24 * l) / 709);
+    const hd = l - Math.floor((709 * hm) / 24);
+    const hy = 30 * n + j - 30;
+    return { hijri: `${hd} ${HIJ_M[hm - 1]} ${hy}`, greg: greg };
+  }
+
+  function cleanBgToPng(file, cb) {
+    const r = new FileReader();
+    r.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas'), cropH = Math.floor(img.height * 0.94);
+        c.width = img.width; c.height = cropH;
+        const cx = c.getContext('2d');
+        cx.drawImage(img, 0, 0, img.width, cropH, 0, 0, img.width, cropH);
+        const idata = cx.getImageData(0, 0, c.width, c.height), d = idata.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const br = (d[i] + d[i+1] + d[i+2]) / 3, sat = Math.max(d[i], d[i+1], d[i+2]) - Math.min(d[i], d[i+1], d[i+2]);
+          if ((br > 155 && sat < 45) || (br > 125 && sat < 28)) d[i+3] = 0;
+        }
+        cx.putImageData(idata, 0, 0);
+        cb(c.toDataURL('image/png'));
+      };
+      img.src = ev.target.result;
+    };
+    r.readAsDataURL(file);
+  }
+
+  function initThirdSanad() {
+    const tab = document.getElementById('tabSanad');
+    if (!tab || document.getElementById('thirdSanadBox')) return;
+
+    const savedBg = localStorage.getItem('mk_third_sanad_bg') || localStorage.getItem('mk_royal_sanad_bg') || '';
+    const savedTSig = localStorage.getItem('mk_third_tsig') || '';
+    const savedPSig = localStorage.getItem('mk_third_psig') || '';
+    const dt = getTodayUrduDates();
+
+    let names = [];
+    try {
+      const arr = JSON.parse(localStorage.getItem('mk_students_v1')) || [];
+      arr.forEach(s => { const n = (typeof s === 'string') ? s : (s && s.name); if (n) names.push(n); });
+    } catch (e) {}
+
+    const box = document.createElement('div');
+    box.id = 'thirdSanadBox';
+    box.innerHTML = `
+      <div style="text-align:center;font-size:15px;font-weight:bold;color:#08381f;margin-bottom:8px;">👑 تیسری سند: شاہی فوٹو شہادتِ ناظرہ</div>
+
+      <label class="upload-gold-btn" style="margin-bottom:6px;cursor:pointer;">
+        🖼️ گیلری سے تیسری سند کا فوٹو چنیں / بدلیں
+        <input type="file" id="tsBgInp" accept="image/*" style="display:none;">
+      </label>
+
+      <select id="tsRegSel" class="sel-box" style="width:100%;margin-bottom:6px;">
+        <option value="">📋 رجسٹر سے طالب علم چنیں...</option>
+        ${names.map(n => `<option value="${n}">${n}</option>`).join('')}
+      </select>
+
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:5px;margin-bottom:6px;">
+        <input id="tsInName" class="inp-box" value="محمد صلاح الدین اختر خان" placeholder="طالب علم کا نام">
+        <input id="tsInGrade" class="inp-box" value="اول" placeholder="درجہ">
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px;">
+        <input id="tsInHijri" class="inp-box" value="${dt.hijri}" placeholder="ہجری تاریخ">
+        <input id="tsInGreg" class="inp-box" value="${dt.greg}" placeholder="عیسوی تاریخ">
+      </div>
+
+      <div style="display:flex;gap:5px;margin-bottom:6px;">
+        <label class="upload-gold-btn" style="flex:1;margin:0;padding:7px;font-size:11.5px;cursor:pointer;">
+          ✍️ دستخط معلم
+          <input type="file" id="tsTSigInp" accept="image/*" style="display:none;">
+        </label>
+        <label class="btn-green" style="flex:1;margin:0;padding:7px;font-size:11.5px;text-align:center;cursor:pointer;">
+          🖋️ دستخط صدر
+          <input type="file" id="tsPSigInp" accept="image/*" style="display:none;">
+        </label>
+      </div>
+
+      <div id="tsPrintArea" class="ts-stage" style="display:${savedBg ? 'block' : 'none'};">
+        <img id="tsBgImg" class="ts-bg" src="${savedBg}" alt="تیسری سند">
+        <div id="tsName" class="ts-field">محمد صلاح الدین اختر خان</div>
+        <div id="tsHijri" class="ts-field">${dt.hijri}</div>
+        <div id="tsGreg" class="ts-field">${dt.greg}</div>
+        <div id="tsGrade" class="ts-field">اول</div>
+        <div id="tsTSig" class="ts-field">${savedTSig ? `<img src="${savedTSig}">` : ''}</div>
+        <div id="tsPSig" class="ts-field">${savedPSig ? `<img src="${savedPSig}">` : ''}</div>
+      </div>
+
+      <button type="button" id="tsPrintBtn" class="btn-green" style="width:100%;margin-top:6px;">🖨️ تیسری سند پرنٹ / PDF محفوظ کریں</button>
+    `;
+
+    tab.appendChild(box);
+
+    const syncTs = () => {
+      document.getElementById('tsName').textContent = document.getElementById('tsInName').value.trim();
+      document.getElementById('tsGrade').textContent = document.getElementById('tsInGrade').value.trim();
+      document.getElementById('tsHijri').textContent = document.getElementById('tsInHijri').value.trim();
+      document.getElementById('tsGreg').textContent = document.getElementById('tsInGreg').value.trim();
+    };
+    ['tsInName','tsInGrade','tsInHijri','tsInGreg'].forEach(id => document.getElementById(id).oninput = syncTs);
+
+    document.getElementById('tsRegSel').onchange = function() {
+      if (this.value) { document.getElementById('tsInName').value = this.value; syncTs(); }
+    };
+
+    document.getElementById('tsBgInp').onchange = function(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try { localStorage.setItem('mk_third_sanad_bg', ev.target.result); } catch (err) {}
+        document.getElementById('tsBgImg').src = ev.target.result;
+        document.getElementById('tsPrintArea').style.display = 'block';
+      };
+      r.readAsDataURL(f);
+    };
+
+    document.getElementById('tsTSigInp').onchange = function(e) {
+      if (!e.target.files[0]) return;
+      cleanBgToPng(e.target.files[0], url => {
+        try { localStorage.setItem('mk_third_tsig', url); } catch (err) {}
+        document.getElementById('tsTSig').innerHTML = `<img src="${url}">`;
+      });
+    };
+
+    document.getElementById('tsPSigInp').onchange = function(e) {
+      if (!e.target.files[0]) return;
+      cleanBgToPng(e.target.files[0], url => {
+        try { localStorage.setItem('mk_third_psig', url); } catch (err) {}
+        document.getElementById('tsPSig').innerHTML = `<img src="${url}">`;
+      });
+    };
+
+    document.getElementById('tsPrintBtn').onclick = function() {
+      const card = document.getElementById('tsPrintArea');
+      const w = window.open('', '_blank');
+      if (!w) { window.print(); return; }
+      w.document.write(`<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="UTF-8"><style>@page{size:A4 portrait;margin:5mm;}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{margin:0;font-family:Tahoma,serif;direction:rtl;}.ts-stage{position:relative;width:100%;}.ts-bg{width:100%;display:block;}.ts-field{position:absolute;font-weight:bold;color:#064e3b;text-align:center;}#tsName{top:58.6%;left:34%;width:44%;font-size:15px;}#tsHijri{top:66.2%;left:60%;width:24%;font-size:12px;}#tsGreg{top:66.2%;left:35%;width:21%;font-size:12.5px;}#tsGrade{top:73.6%;left:67.5%;width:11%;font-size:13.5px;}#tsTSig{bottom:7.4%;right:13%;width:20%;height:46px;display:flex;align-items:flex-end;justify-content:center;}#tsPSig{bottom:7.4%;left:40%;width:20%;height:46px;display:flex;align-items:flex-end;justify-content:center;}#tsTSig img,#tsPSig img{max-height:46px;}</style></head><body>${card.outerHTML}<script>setTimeout(()=>window.print(),450);<\/script></body></html>`);
+      w.document.close();
+    };
+  }
+
+  setInterval(initThirdSanad, 300);
+  initThirdSanad();
+})();
+</script>
