@@ -1058,3 +1058,204 @@ function printCardSection(areaId) {
   }, 500);
 })();
 </script>
+<script>
+(function upgradeAllThreeCardsComplete() {
+  /* 1. حاضری رجسٹر کے نام نکالنا (تمام ممکنہ کلیدوں سے) */
+  function fetchAllStudents() {
+    let list = ['محمد صلاح الدین اختر خان'];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      try {
+        const val = JSON.parse(localStorage.getItem(k));
+        if (Array.isArray(val) && val.length > 0) {
+          val.forEach(item => {
+            const nm = (typeof item === 'string') ? item.trim() : (item && item.name ? String(item.name).trim() : '');
+            if (nm && nm.length > 1 && !list.includes(nm)) list.push(nm);
+          });
+        }
+      } catch (e) {}
+    }
+    return list;
+  }
+
+  /* 2. ہر جزو (صرف نام، صرف ہجری، صرف عیسوی، صرف دستخط) کی الگ پوزیشن */
+  const itemPos = JSON.parse(localStorage.getItem('mk_single_item_pos')) || {
+    name:  { x: 0, y: 0, s: 1 },
+    hijri: { x: 0, y: 0, s: 1 },
+    greg:  { x: 0, y: 0, s: 1 },
+    sig:   { x: 0, y: 0, s: 1 }
+  };
+
+  function applyIndividualPositions() {
+    localStorage.setItem('mk_single_item_pos', JSON.stringify(itemPos));
+    const applyTo = (selectors, p) => {
+      document.querySelectorAll(selectors).forEach(el => {
+        el.style.display = 'inline-block';
+        el.style.transform = `translate(${p.x}px, ${p.y}px) scale(${p.s})`;
+      });
+    };
+    applyTo('.sn-nm-out, #vRsName, #vRpName', itemPos.name);
+    applyTo('.sn-hj-out', itemPos.hijri);
+    applyTo('.sn-gr-out, #vRpDate', itemPos.greg);
+    applyTo('.t-sig-slot img, .p-sig-slot img', itemPos.sig);
+  }
+
+  window.moveSelectedElementOnly = function(secKey, dx, dy, ds) {
+    const sel = document.getElementById('targetEl_' + secKey);
+    const target = sel ? sel.value : 'name';
+    if (dx === 0 && dy === 0 && ds === 0) {
+      itemPos[target] = { x: 0, y: 0, s: 1 };
+    } else {
+      itemPos[target].x += dx;
+      itemPos[target].y += dy;
+      itemPos[target].s = Math.max(0.65, Math.min(1.5, +(itemPos[target].s + ds).toFixed(2)));
+    }
+    applyIndividualPositions();
+  };
+
+  /* 3. تینوں کارڈز میں ناموں کی فہرست اور الگ عنصر ہلانے والے بٹن لگانا */
+  function setupDropdownsAndMovers() {
+    const names = fetchAllStudents();
+    const opts = '<option value="">📋 رجسٹر سے طالب علم کا نام چنیں...</option>' +
+      names.map(n => `<option value="${n}">${n}</option>`).join('');
+
+    [
+      { sec: 'secSanad',  area: 'sanadCaptureArea',  key: 'sanad' },
+      { sec: 'secResult', area: 'resultCaptureArea', key: 'result' },
+      { sec: 'secReport', area: 'reportCaptureArea', key: 'report' }
+    ].forEach(cfg => {
+      const panel = document.querySelector(`#${cfg.sec} .panel`);
+      const area = document.getElementById(cfg.area);
+      if (!panel || !area) return;
+
+      /* ناموں کی فہرست */
+      let stSel = document.getElementById('dd_' + cfg.key);
+      if (!stSel) {
+        stSel = document.createElement('select');
+        stSel.id = 'dd_' + cfg.key;
+        stSel.className = 'sel-box';
+        stSel.style.cssText = 'width:100%;margin-bottom:8px;background:#fffdf0;border:2px solid #c59b27;font-size:13px;';
+        stSel.onchange = function() {
+          if (!this.value) return;
+          if (typeof window.onSelectGlobalStudent === 'function') window.onSelectGlobalStudent(this.value);
+          ['sanad','result','report'].forEach(k => {
+            const other = document.getElementById('dd_' + k);
+            if (other) other.value = this.value;
+          });
+        };
+        panel.insertBefore(stSel, panel.firstChild);
+      }
+      const prevVal = stSel.value;
+      stSel.innerHTML = opts;
+      if (prevVal) stSel.value = prevVal;
+
+      /* پرانی پورے باکس والی موور پٹی ہٹا کر صرف چنی ہوئی چیز ہلانے والی پٹی لگانا */
+      const oldBar = area.previousElementSibling;
+      if (oldBar && oldBar.classList.contains('txt-mover-bar') && !oldBar.getAttribute('data-single-mode')) {
+        oldBar.remove();
+      }
+      if (!document.getElementById('singleBar_' + cfg.key)) {
+        const bar = document.createElement('div');
+        bar.id = 'singleBar_' + cfg.key;
+        bar.className = 'txt-mover-bar';
+        bar.setAttribute('data-single-mode', '1');
+        bar.innerHTML = `
+          <select id="targetEl_${cfg.key}" class="sel-box" style="width:auto;padding:4px 6px;font-size:11px;background:#fae79c;">
+            <option value="name">✍️ صرف نام</option>
+            <option value="hijri">🌙 صرف ہجری تاریخ</option>
+            <option value="greg">📅 صرف عیسوی تاریخ</option>
+            <option value="sig">🖋️ صرف دستخط</option>
+          </select>
+          <button type="button" class="mv-btn" onclick="moveSelectedElementOnly('${cfg.key}',0,-4,0)">⬆️ اوپر</button>
+          <button type="button" class="mv-btn" onclick="moveSelectedElementOnly('${cfg.key}',0,4,0)">⬇️ نیچے</button>
+          <button type="button" class="mv-btn" onclick="moveSelectedElementOnly('${cfg.key}',-4,0,0)">⬅️ بائیں</button>
+          <button type="button" class="mv-btn" onclick="moveSelectedElementOnly('${cfg.key}',4,0,0)">➡️ دائیں</button>
+          <button type="button" class="mv-btn" onclick="moveSelectedElementOnly('${cfg.key}',0,0,0.05)">🔍+ بڑا</button>
+          <button type="button" class="mv-btn" onclick="moveSelectedElementOnly('${cfg.key}',0,0,-0.05)">🔍- چھوٹا</button>
+          <button type="button" class="mv-btn" onclick="moveSelectedElementOnly('${cfg.key}',0,0,0)">🔄 ری سیٹ</button>
+        `;
+        area.parentNode.insertBefore(bar, area);
+      }
+    });
+  }
+
+  /* 4. رزلٹ کارڈ میں نئے مضامین اور ان کی مقدار لکھنے کا آپشن */
+  function upgradeResultSubjectsAndQty() {
+    const resSec = document.getElementById('secResult');
+    if (!resSec || document.getElementById('customQtyGrid')) return;
+
+    const marksGrid = resSec.querySelector('div[style*="repeat(4, 1fr)"]');
+    if (marksGrid) {
+      marksGrid.innerHTML = `
+        <div><label style="font-size:9.5px;font-weight:bold;">قرآن/عم/قاعدہ</label><input id="mk1" type="number" class="inp-box" value="94" oninput="calcResultCard()"></div>
+        <div><label style="font-size:9.5px;font-weight:bold;">حدیثیں</label><input id="mk2" type="number" class="inp-box" value="90" oninput="calcResultCard()"></div>
+        <div><label style="font-size:9.5px;font-weight:bold;">دعائیں</label><input id="mk3" type="number" class="inp-box" value="88" oninput="calcResultCard()"></div>
+        <div><label style="font-size:9.5px;font-weight:bold;">کلمے</label><input id="mk4" type="number" class="inp-box" value="96" oninput="calcResultCard()"></div>
+      `;
+
+      const qtyBox = document.createElement('div');
+      qtyBox.id = 'customQtyGrid';
+      qtyBox.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px;';
+      qtyBox.innerHTML = `
+        <input id="qtySub1" class="inp-box" value="قرآن مجید / پارہ عم / نورانی قاعدہ" placeholder="مضمون 1 اور مقدار">
+        <input id="qtySub2" class="inp-box" value="حدیثیں (25 احادیث)" placeholder="حدیثیں کی مقدار">
+        <input id="qtySub3" class="inp-box" value="دعائیں (30 مسنون دعائیں)" placeholder="دعائیں کی مقدار">
+        <input id="qtySub4" class="inp-box" value="کلمے (6 کلمے مکمل)" placeholder="کلمے کی مقدار">
+      `;
+      marksGrid.parentNode.insertBefore(qtyBox, marksGrid.nextSibling);
+
+      const syncSubjects = () => {
+        const rows = document.querySelectorAll('#resultCaptureArea .res-tbl tbody tr');
+        if (rows.length >= 4) {
+          rows[0].children[0].textContent = document.getElementById('qtySub1').value.trim() || 'قرآن مجید / پارہ عم / نورانی قاعدہ';
+          rows[1].children[0].textContent = document.getElementById('qtySub2').value.trim() || 'حدیثیں';
+          rows[2].children[0].textContent = document.getElementById('qtySub3').value.trim() || 'دعائیں';
+          rows[3].children[0].textContent = document.getElementById('qtySub4').value.trim() || 'کلمے';
+        }
+      };
+      ['qtySub1','qtySub2','qtySub3','qtySub4'].forEach(id => {
+        document.getElementById(id).oninput = syncSubjects;
+      });
+      syncSubjects();
+    }
+  }
+
+  /* 5. رپورٹ کارڈ میں اسٹار (★) دینے کا آپشن */
+  function addStarPickerToReport() {
+    const repSec = document.getElementById('secReport');
+    const repArea = document.getElementById('reportCaptureArea');
+    if (!repSec || !repArea || document.getElementById('repStarPickerBar')) return;
+
+    const starBar = document.createElement('div');
+    starBar.id = 'repStarPickerBar';
+    starBar.style.cssText = 'display:flex;justify-content:center;align-items:center;gap:5px;background:#fffdf5;border:1.5px solid #d4af37;border-radius:12px;padding:6px;margin-bottom:7px;';
+    starBar.innerHTML = `
+      <span style="font-size:11.5px;font-weight:bold;color:#08381f;">اسٹار دیں:</span>
+      <button type="button" class="mv-btn" onclick="setReportStars(1)">★ 1</button>
+      <button type="button" class="mv-btn" onclick="setReportStars(2)">★★ 2</button>
+      <button type="button" class="mv-btn" onclick="setReportStars(3)">★★★ 3</button>
+      <button type="button" class="mv-btn" onclick="setReportStars(4)">★★★★ 4</button>
+      <button type="button" class="mv-btn" style="background:#fae79c;" onclick="setReportStars(5)">★★★★★ 5</button>
+    `;
+    repArea.parentNode.insertBefore(starBar, repArea);
+
+    window.setReportStars = function(cnt) {
+      const starsStr = '★'.repeat(cnt) + '☆'.repeat(5 - cnt);
+      document.querySelectorAll('#reportCaptureArea .rep-stat b').forEach(b => {
+        if (b.textContent.includes('★') || b.textContent.includes('☆')) {
+          b.textContent = starsStr;
+        }
+      });
+    };
+  }
+
+  setupDropdownsAndMovers();
+  upgradeResultSubjectsAndQty();
+  addStarPickerToReport();
+  applyIndividualPositions();
+  setInterval(function() {
+    setupDropdownsAndMovers();
+    applyIndividualPositions();
+  }, 600);
+})();
+</script>
