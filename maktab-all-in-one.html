@@ -808,3 +808,253 @@ function printCardSection(areaId) {
 </script>
 </body>
 </html>
+<style>
+  .txt-mover-bar {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    background: #fcf8ee;
+    border: 1.5px solid #d4af37;
+    border-radius: 12px;
+    padding: 5px 6px;
+    margin-bottom: 7px;
+  }
+  .mv-btn {
+    background: #fff;
+    color: #08381f;
+    border: 1.5px solid #c59b27;
+    border-radius: 8px;
+    padding: 4px 7px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .mv-btn:active { background: #fae79c; }
+</style>
+
+<script>
+(function combinedAllInOneEnhancements() {
+  /* 1. ہر کارڈ کی تحریر کی پوزیشن محفوظ اور لاگو کرنا */
+  const posState = JSON.parse(localStorage.getItem('mk_cards_pos_v1')) || {
+    sanad:  { x: 0, y: 0, s: 1 },
+    result: { x: 0, y: 0, s: 1 },
+    report: { x: 0, y: 0, s: 1 }
+  };
+
+  function applyPosState() {
+    localStorage.setItem('mk_cards_pos_v1', JSON.stringify(posState));
+
+    const sn = posState.sanad;
+    const sv1Body = document.querySelector('#sanadView1 .card-body');
+    if (sv1Body) {
+      sv1Body.style.transform = `translate(${sn.x}px, ${sn.y}px) scale(${sn.s})`;
+      sv1Body.style.transformOrigin = 'center top';
+    }
+    document.querySelectorAll('#sanadView2 .ov-item').forEach(el => {
+      el.style.transform = `translate(${sn.x}px, ${sn.y}px) scale(${sn.s})`;
+    });
+
+    const rs = posState.result;
+    const rsBody = document.querySelector('#resultCaptureArea .card-body');
+    if (rsBody) {
+      rsBody.style.transform = `translate(${rs.x}px, ${rs.y}px) scale(${rs.s})`;
+      rsBody.style.transformOrigin = 'center top';
+    }
+
+    const rp = posState.report;
+    const rpBody = document.querySelector('#reportCaptureArea .card-body');
+    if (rpBody) {
+      rpBody.style.transform = `translate(${rp.x}px, ${rp.y}px) scale(${rp.s})`;
+      rpBody.style.transformOrigin = 'center top';
+    }
+  }
+
+  window.nudgeCardText = function(key, dx, dy, ds) {
+    if (dx === 0 && dy === 0 && ds === 0) {
+      posState[key] = { x: 0, y: 0, s: 1 };
+    } else {
+      posState[key].x += dx;
+      posState[key].y += dy;
+      posState[key].s = Math.max(0.7, Math.min(1.4, +(posState[key].s + ds).toFixed(2)));
+    }
+    applyPosState();
+  };
+
+  function injectMoverBars() {
+    const map = [
+      { areaId: 'sanadCaptureArea', key: 'sanad' },
+      { areaId: 'resultCaptureArea', key: 'result' },
+      { areaId: 'reportCaptureArea', key: 'report' }
+    ];
+    map.forEach(item => {
+      const area = document.getElementById(item.areaId);
+      if (!area || (area.previousElementSibling && area.previousElementSibling.classList.contains('txt-mover-bar'))) return;
+
+      const bar = document.createElement('div');
+      bar.className = 'txt-mover-bar';
+      bar.innerHTML = `
+        <button type="button" class="mv-btn" onclick="nudgeCardText('${item.key}',0,-5,0)">⬆️ اوپر</button>
+        <button type="button" class="mv-btn" onclick="nudgeCardText('${item.key}',0,5,0)">⬇️ نیچے</button>
+        <button type="button" class="mv-btn" onclick="nudgeCardText('${item.key}',-5,0,0)">⬅️ بائیں</button>
+        <button type="button" class="mv-btn" onclick="nudgeCardText('${item.key}',5,0,0)">➡️ دائیں</button>
+        <button type="button" class="mv-btn" onclick="nudgeCardText('${item.key}',0,0,0.05)">🔍+ بڑا</button>
+        <button type="button" class="mv-btn" onclick="nudgeCardText('${item.key}',0,0,-0.05)">🔍- چھوٹا</button>
+        <button type="button" class="mv-btn" onclick="nudgeCardText('${item.key}',0,0,0)">🔄 ری سیٹ</button>
+      `;
+      area.parentNode.insertBefore(bar, area);
+    });
+    applyPosState();
+  }
+
+  /* 2. حاضری رجسٹر سے طلبہ کے نام اور حاضری/غیرحاضری/رخصت نکالنا */
+  function getRegisterData() {
+    let stdList = [];
+    const sKeys = ['mk_students_v1', 'students', 'mk_students', 'maktab_students'];
+    for (const k of sKeys) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(k));
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          stdList = parsed.map((s, idx) => (typeof s === 'string')
+            ? { id: idx, name: s.trim() }
+            : { id: s.id ?? idx, name: (s.name || '').trim() }
+          ).filter(x => x.name);
+          break;
+        }
+      } catch (e) {}
+    }
+
+    let attObj = {};
+    const aKeys = ['mk_att_v1', 'attData', 'mk_attendance', 'maktab_att'];
+    for (const k of aKeys) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(k));
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && Object.keys(parsed).length > 0) {
+          attObj = parsed;
+          break;
+        }
+      } catch (e) {}
+    }
+    return { stdList, attObj };
+  }
+
+  function fillStudentAttendance(studentName) {
+    const { stdList, attObj } = getRegisterData();
+    const stIndex = stdList.findIndex(s => s.name === studentName);
+    const stObj = stIndex >= 0 ? stdList[stIndex] : null;
+
+    let hCount = 0, gCount = 0, rCount = 0;
+    const now = new Date();
+    const curY = String(now.getFullYear());
+    const curM = String(now.getMonth());
+
+    if (stObj && attObj) {
+      const idStr = String(stObj.id);
+      const idxStr = String(stIndex);
+
+      Object.keys(attObj).forEach(key => {
+        const val = attObj[key];
+        const parts = key.split('_');
+        const matchesStudent = (parts[0] === idStr || parts[0] === idxStr || key.startsWith(idStr + '-') || key.startsWith(idxStr + '-'));
+        const matchesMonth = key.includes(`_${curY}_${curM}_`) || key.includes(`-${curY}-${curM}-`) || parts.length < 3;
+
+        if (matchesStudent && matchesMonth) {
+          const checkVals = (typeof val === 'object' && val !== null) ? Object.values(val) : [val];
+          checkVals.forEach(v => {
+            if (v === 'H' || v === 'L') hCount++;
+            else if (v === 'G') gCount++;
+            else if (v === 'R') rCount++;
+          });
+        }
+      });
+    }
+
+    const savedManual = JSON.parse(localStorage.getItem('mk_rep_saved_' + studentName) || 'null');
+    if (hCount === 0 && gCount === 0 && rCount === 0 && savedManual) {
+      hCount = savedManual.h;
+      gCount = savedManual.g;
+      rCount = savedManual.r;
+    }
+
+    document.getElementById('rpH').value = hCount;
+    document.getElementById('rpG').value = gCount;
+    document.getElementById('rpR').value = rCount;
+    if (typeof syncReportCard === 'function') syncReportCard();
+  }
+
+  /* دستی تبدیلی بھی محفوظ رکھنا */
+  ['rpH', 'rpG', 'rpR'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', function() {
+        const nm = document.getElementById('rpName').value.trim();
+        if (nm) {
+          localStorage.setItem('mk_rep_saved_' + nm, JSON.stringify({
+            h: Number(document.getElementById('rpH').value) || 0,
+            g: Number(document.getElementById('rpG').value) || 0,
+            r: Number(document.getElementById('rpR').value) || 0
+          }));
+        }
+      });
+    }
+  });
+
+  /* 3. تینوں کارڈز میں الگ الگ ناموں کی فہرست جوڑنا */
+  function setupThreeStudentDropdowns() {
+    const { stdList } = getRegisterData();
+    const names = ['محمد صلاح الدین اختر خان'];
+    stdList.forEach(s => { if (s.name && !names.includes(s.name)) names.push(s.name); });
+
+    const optionsHtml = '<option value="">📋 حاضری رجسٹر سے طالب علم چنیں...</option>' +
+      names.map(n => `<option value="${n}">${n}</option>`).join('');
+
+    const sections = [
+      { secId: 'secSanad',  selId: 'selSanadStudent' },
+      { secId: 'secResult', selId: 'selResultStudent' },
+      { secId: 'secReport', selId: 'selReportStudent' }
+    ];
+
+    sections.forEach(item => {
+      const panel = document.querySelector(`#${item.secId} .panel`);
+      if (!panel) return;
+
+      let sel = document.getElementById(item.selId);
+      if (!sel) {
+        sel = document.createElement('select');
+        sel.id = item.selId;
+        sel.className = 'sel-box';
+        sel.style.cssText = 'width:100%;margin-bottom:7px;background:#fffdf2;border:2px solid #c59b27;';
+        sel.onchange = function() {
+          if (!this.value) return;
+          if (typeof window.onSelectGlobalStudent === 'function') {
+            window.onSelectGlobalStudent(this.value);
+          }
+          fillStudentAttendance(this.value);
+          sections.forEach(other => {
+            const oSel = document.getElementById(other.selId);
+            if (oSel) oSel.value = this.value;
+          });
+        };
+        panel.insertBefore(sel, panel.firstChild);
+      }
+
+      const cur = sel.value;
+      sel.innerHTML = optionsHtml;
+      if (cur) sel.value = cur;
+    });
+
+    const gSel = document.getElementById('globalRegSelect');
+    if (gSel && gSel.parentElement && gSel.parentElement.classList.contains('panel')) {
+      gSel.parentElement.style.display = 'none';
+    }
+  }
+
+  injectMoverBars();
+  setupThreeStudentDropdowns();
+  setInterval(function() {
+    injectMoverBars();
+    setupThreeStudentDropdowns();
+  }, 500);
+})();
+</script>
