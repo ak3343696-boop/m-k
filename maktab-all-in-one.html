@@ -1259,3 +1259,127 @@ function printCardSection(areaId) {
   }, 600);
 })();
 </script>
+<script>
+(function fixStudentsListAndFreezePositions() {
+  /* 1. فالتو ڈبل ڈراپ ڈاؤن اور مسلسل ہلانے والے پرانے لوپ کو صاف کرنا */
+  document.querySelectorAll('#selSanadStudent, #selResultStudent, #selReportStudent').forEach(el => el.remove());
+
+  /* 2. فون میں محفوظ حاضری رجسٹر کے تمام بچوں کے نام گہرائی سے نکالنا */
+  function extractEveryStudentName() {
+    const found = new Set(['محمد صلاح الدین اختر خان']);
+    const ignoreWords = ['حاضر','غیر حاضر','رخصت','ہفتہ','اتوار','پیر','منگل','بدھ','جمعرات','جمعہ','جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر','اول','دوم','سوم','موصوف','موصوفہ','محمد اختر خان','مکتب فیض ابوسفیان'];
+
+    function scanObj(obj) {
+      if (!obj) return;
+      if (Array.isArray(obj)) {
+        obj.forEach(item => {
+          if (typeof item === 'string') {
+            const s = item.replace(/^\d+[\.\-\)\s]*/, '').trim();
+            if (s.length >= 3 && s.length <= 45 && /[\u0600-\u06FFa-zA-Z]/.test(s) && !ignoreWords.includes(s)) {
+              found.add(s);
+            }
+          } else if (item && typeof item === 'object') {
+            const cand = item.name || item.studentName || item.stName || item.title || item.n;
+            if (typeof cand === 'string') {
+              const s = cand.replace(/^\d+[\.\-\)\s]*/, '').trim();
+              if (s.length >= 3 && s.length <= 45 && !ignoreWords.includes(s)) found.add(s);
+            }
+            scanObj(Object.values(item));
+          }
+        });
+      } else if (typeof obj === 'object') {
+        Object.keys(obj).forEach(k => {
+          /* اگر کلید خود طالب علم کا نام ہو */
+          if (k.length >= 4 && k.length <= 40 && /[\u0600-\u06FF]/.test(k) && !k.startsWith('mk_') && !ignoreWords.includes(k)) {
+            found.add(k.trim());
+          }
+          scanObj(obj[k]);
+        });
+      }
+    }
+
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key || key.includes('pos') || key.includes('bg') || key.includes('sig')) continue;
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key));
+        scanObj(parsed);
+      } catch (e) {}
+    }
+
+    return Array.from(found);
+  }
+
+  /* 3. تینوں کارڈز میں صرف ایک ہی صاف ناموں کی فہرست لگانا (صرف ایک بار، بار بار ری سیٹ نہیں ہوگی) */
+  const allStudents = extractEveryStudentName();
+  const optionsHtml = '<option value="">📋 حاضری رجسٹر سے طالب علم چنیں (' + allStudents.length + ' طلبہ)...</option>' +
+    allStudents.map(n => `<option value="${n}">${n}</option>`).join('');
+
+  ['dd_sanad', 'dd_result', 'dd_report'].forEach(id => {
+    const sel = document.getElementById(id);
+    if (sel) {
+      sel.innerHTML = optionsHtml;
+    }
+  });
+
+  /* 4. ہر عنصر (صرف نام، صرف ہجری، صرف عیسوی، صرف درجہ، صرف دستخط) کو بالکل ساکن اور پکا رکھنا */
+  const fixedCoords = JSON.parse(localStorage.getItem('mk_frozen_coords_v2')) || {
+    name:  { x: 0, y: 0, s: 1 },
+    hijri: { x: 0, y: 0, s: 1 },
+    greg:  { x: 0, y: 0, s: 1 },
+    grade: { x: 0, y: 0, s: 1 },
+    sig:   { x: 0, y: 0, s: 1 }
+  };
+
+  function applyFrozenCoordsOnce() {
+    localStorage.setItem('mk_frozen_coords_v2', JSON.stringify(fixedCoords));
+
+    const setStyle = (selector, p) => {
+      document.querySelectorAll(selector).forEach(el => {
+        el.style.setProperty('display', el.classList.contains('ov-item') ? 'block' : 'inline-block', 'important');
+        el.style.setProperty('transform', `translate(${p.x}px, ${p.y}px) scale(${p.s})`, 'important');
+        el.style.setProperty('transition', 'none', 'important');
+      });
+    };
+
+    setStyle('.sn-nm-out, #vRsName, #vRpName', fixedCoords.name);
+    setStyle('.sn-hj-out', fixedCoords.hijri);
+    setStyle('.sn-gr-out, #vRpDate', fixedCoords.greg);
+    setStyle('.sn-gd-out', fixedCoords.grade);
+    setStyle('.t-sig-slot img, .p-sig-slot img', fixedCoords.sig);
+  }
+
+  /* پرانے ہلانے والے فنکشن کو پکے اور ساکن فنکشن سے بدلنا */
+  window.moveSelectedElementOnly = function(secKey, dx, dy, ds) {
+    const sel = document.getElementById('targetEl_' + secKey);
+    const target = sel ? sel.value : 'name';
+    if (!fixedCoords[target]) fixedCoords[target] = { x: 0, y: 0, s: 1 };
+
+    if (dx === 0 && dy === 0 && ds === 0) {
+      fixedCoords[target] = { x: 0, y: 0, s: 1 };
+    } else {
+      fixedCoords[target].x += dx;
+      fixedCoords[target].y += dy;
+      fixedCoords[target].s = Math.max(0.65, Math.min(1.5, +(fixedCoords[target].s + ds).toFixed(2)));
+    }
+    applyFrozenCoordsOnce();
+  };
+
+  /* ڈراپ ڈاؤن میں "صرف درجہ" کا آپشن بھی جوڑنا */
+  ['targetEl_sanad', 'targetEl_result', 'targetEl_report'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && !el.querySelector('option[value="grade"]')) {
+      const opt = document.createElement('option');
+      opt.value = 'grade';
+      opt.textContent = '🏅 صرف درجہ';
+      el.appendChild(opt);
+    }
+  });
+
+  /* رپورٹ کارڈ اور شاہی سند کے اندر کسی بھی عنصر کو بے وجہ ہلنے سے روکنا */
+  const repBody = document.querySelector('#reportCaptureArea .card-body');
+  if (repBody) repBody.style.setProperty('transform', 'none', 'important');
+
+  applyFrozenCoordsOnce();
+})();
+</script>
