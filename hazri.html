@@ -5443,3 +5443,441 @@ setInterval(function() {
   }, 200);
 })();
 </script>
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رپورٹ کارڈ اور رزلٹ کارڈ - مکتب فیض ابوسفیان</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #14532d;
+            --gold-color: #d4af37;
+            --bg-cream: #fcf9f2;
+        }
+
+        body {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            background-color: #f3f0e6;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* کنٹرول پینل (رنگ اور ٹیبز) */
+        .controls {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 2px solid var(--gold-color);
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            background-color: white;
+            color: var(--primary-color);
+            border: 2px solid var(--gold-color);
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .color-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 2px solid var(--gold-color);
+            cursor: pointer;
+        }
+
+        .print-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: 2px solid var(--gold-color);
+            padding: 5px 16px;
+            border-radius: 25px;
+            font-family: 'Noto Nastaliq Urdu', serif;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* کارڈ کا مرکزی محرابی فریم (سند جیسا ڈیزائن) */
+        .card-container {
+            width: 100%;
+            max-width: 780px;
+            background-color: var(--bg-cream);
+            border: 10px solid var(--primary-color);
+            outline: 3px solid var(--gold-color);
+            outline-offset: -14px;
+            border-radius: 15px;
+            padding: 25px;
+            box-sizing: border-box;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: none;
+        }
+
+        .card-container.active {
+            display: block;
+        }
+
+        .mihrab-header {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50% 50% 25px 25px / 35% 35% 25px 25px;
+            padding: 25px 20px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--gold-color);
+            margin-bottom: 15px;
+        }
+
+        .logo-circle {
+            width: 70px;
+            height: 70px;
+            background: #0a2e18;
+            border: 3px solid var(--gold-color);
+            border-radius: 50%;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-color);
+            font-family: sans-serif;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .arabic-header {
+            font-family: 'Amiri', serif;
+            color: #f3e5ab;
+            font-size: 18px;
+            margin: 3px 0;
+        }
+
+        .maktab-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 8px 0 3px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .address {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .card-badge {
+            background-color: #f5eedc;
+            border: 2px solid var(--gold-color);
+            border-radius: 30px;
+            padding: 5px 25px;
+            display: inline-block;
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* طالب علم کی تفصیلات کا خانہ */
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            background: #fffdf7;
+            border: 1.5px solid var(--gold-color);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: var(--primary-color);
+            white-space: nowrap;
+        }
+
+        .editable-input {
+            width: 100%;
+            border: none;
+            border-bottom: 1.5px dotted #555;
+            background: transparent;
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 16px;
+            color: #000;
+            padding: 2px 5px;
+        }
+
+        .editable-input:focus {
+            outline: none;
+            border-bottom: 1.5px solid var(--primary-color);
+        }
+
+        /* جدول (Table) */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background: white;
+            font-size: 16px;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            border: 1.5px solid var(--gold-color);
+            padding: 8px;
+            font-weight: bold;
+        }
+
+        td {
+            border: 1.5px solid var(--gold-color);
+            padding: 8px;
+            text-align: center;
+        }
+
+        td input {
+            width: 90%;
+            border: none;
+            text-align: center;
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 15px;
+            background: transparent;
+        }
+
+        td input:focus {
+            outline: none;
+            background: #fcf9f2;
+        }
+
+        .summary-box {
+            display: flex;
+            justify-content: space-around;
+            background: #f5eedc;
+            border: 1.5px solid var(--gold-color);
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 16px;
+        }
+
+        .signatures {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 45px;
+            padding-top: 10px;
+            text-align: center;
+        }
+
+        .sig-box {
+            width: 28%;
+            border-top: 2px solid #555;
+            padding-top: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        @media print {
+            .controls, .tab-buttons { display: none; }
+            body { background: white; padding: 0; }
+            .card-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <span>رنگ بدلیں:</span>
+        <button class="color-btn" style="background:#14532d;" onclick="changeColor('#14532d')"></button>
+        <button class="color-btn" style="background:#556b2f;" onclick="changeColor('#556b2f')"></button>
+        <button class="color-btn" style="background:#1e3a8a;" onclick="changeColor('#1e3a8a')"></button>
+        <button class="color-btn" style="background:#7f1d1d;" onclick="changeColor('#7f1d1d')"></button>
+        <button class="color-btn" style="background:#4c1d95;" onclick="changeColor('#4c1d95')"></button>
+        <button class="print-btn" onclick="window.print()">🖨️ پرنٹ / PDF محفوظ کریں</button>
+    </div>
+
+    <div class="tab-buttons">
+        <button class="tab-btn active" onclick="switchCard('result', this)">📊 رزلٹ کارڈ</button>
+        <button class="tab-btn" onclick="switchCard('report', this)">📋 ماہانہ / سالانہ رپورٹ کارڈ</button>
+    </div>
+
+    <!-- 1. رزلٹ کارڈ سیکشن -->
+    <div id="result-card" class="card-container active">
+        <div class="mihrab-header">
+            <div class="logo-circle">M.K</div>
+            <div class="arabic-header">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div class="maktab-title">مکتب فیض ابوسفیان</div>
+        </div>
+
+        <div style="text-align: center;">
+            <div class="address">بلال مسجد، داناپور تعلقہ بھوکردن ضلع جالنہ</div>
+            <div class="card-badge">امتحانی رزلٹ کارڈ</div>
+        </div>
+
+        <div class="student-info">
+            <div class="info-row"><span class="info-label">نام طالب علم:</span><input type="text" class="editable-input" placeholder="نام لکھیں"></div>
+            <div class="info-row"><span class="info-label">ولدیت:</span><input type="text" class="editable-input" placeholder="والد کا نام"></div>
+            <div class="info-row"><span class="info-label">رول نمبر:</span><input type="text" class="editable-input" placeholder="101"></div>
+            <div class="info-row"><span class="info-label">درجہ / کلاس:</span><input type="text" class="editable-input" placeholder="ناظرہ / قاعدہ"></div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>نمبر شمار</th>
+                    <th>مضمون</th>
+                    <th>کل نمبرات</th>
+                    <th>حاصل کردہ نمبرات</th>
+                    <th>کیفیت / ریمارکس</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>ناظرہ قرآن / قاعدہ</td><td><input type="number" class="max-m" value="100" oninput="calcTotal()"></td><td><input type="number" class="obt-m" placeholder="0" oninput="calcTotal()"></td><td><input type="text" placeholder="ممتاز"></td></tr>
+                <tr><td>2</td><td>مسنون دعائیں و کلمات</td><td><input type="number" class="max-m" value="100" oninput="calcTotal()"></td><td><input type="number" class="obt-m" placeholder="0" oninput="calcTotal()"></td><td><input type="text" placeholder="بہترین"></td></tr>
+                <tr><td>3</td><td>نماز کے مسائل</td><td><input type="number" class="max-m" value="100" oninput="calcTotal()"></td><td><input type="number" class="obt-m" placeholder="0" oninput="calcTotal()"></td><td><input type="text" placeholder="عمدہ"></td></tr>
+                <tr><td>4</td><td>دینیات و سیرت</td><td><input type="number" class="max-m" value="100" oninput="calcTotal()"></td><td><input type="number" class="obt-m" placeholder="0" oninput="calcTotal()"></td><td><input type="text" placeholder="بہترین"></td></tr>
+                <tr><td>5</td><td>اردو / اخلاقیات</td><td><input type="number" class="max-m" value="100" oninput="calcTotal()"></td><td><input type="number" class="obt-m" placeholder="0" oninput="calcTotal()"></td><td><input type="text" placeholder="عمدہ"></td></tr>
+            </tbody>
+        </table>
+
+        <div class="summary-box">
+            <div>کل نمبرات: <span id="total-max">500</span></div>
+            <div>حاصل کردہ: <span id="total-obt">0</span></div>
+            <div>فیصد: <span id="total-per">0%</span></div>
+            <div>نتیجہ: <span id="final-grade">-</span></div>
+        </div>
+
+        <div class="signatures">
+            <div class="sig-box">دستخط معلم</div>
+            <div class="sig-box">دستخط صدر</div>
+            <div class="sig-box">دستخط سرپرست</div>
+        </div>
+    </div>
+
+    <!-- 2. رپورٹ کارڈ سیکشن -->
+    <div id="report-card" class="card-container">
+        <div class="mihrab-header">
+            <div class="logo-circle">M.K</div>
+            <div class="arabic-header">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div class="maktab-title">مکتب فیض ابوسفیان</div>
+        </div>
+
+        <div style="text-align: center;">
+            <div class="address">بلال مسجد، داناپور تعلقہ بھوکردن ضلع جالنہ</div>
+            <div class="card-badge">تعلیمی و تربیتی رپورٹ کارڈ</div>
+        </div>
+
+        <div class="student-info">
+            <div class="info-row"><span class="info-label">نام طالب علم:</span><input type="text" class="editable-input" placeholder="نام لکھیں"></div>
+            <div class="info-row"><span class="info-label">ولدیت:</span><input type="text" class="editable-input" placeholder="والد کا نام"></div>
+            <div class="info-row"><span class="info-label">ماہ / سال:</span><input type="text" class="editable-input" placeholder="رمضان المبارک 1447ھ"></div>
+            <div class="info-row"><span class="info-label">کل حاضری:</span><input type="text" class="editable-input" placeholder="26 / 28 یوم"></div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>تعلیمی و تربیتی شعبہ</th>
+                    <th>موجودہ کیفیت / مقدار</th>
+                    <th>درجہ (گریڈ)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>تلاوتِ قرآن / ناظرہ کی رفتار</td><td><input type="text" placeholder="پارہ نمبر 15 مکمل"></td><td><input type="text" placeholder="بہترین"></td></tr>
+                <tr><td>تجوید و مخارج کی ادائیگی</td><td><input type="text" placeholder="تسلی بخش"></td><td><input type="text" placeholder="عمدہ"></td></tr>
+                <tr><td>پابندیِ وقت اور حاضری</td><td><input type="text" placeholder="باقاعدہ حاضر"></td><td><input type="text" placeholder="ممتاز"></td></tr>
+                <tr><td>اخلاق، صفائی اور آداب</td><td><input type="text" placeholder="نہایت شائستہ"></td><td><input type="text" placeholder="ممتاز"></td></tr>
+                <tr><td>نماز اور مسنون دعاؤں کا اہتمام</td><td><input type="text" placeholder="پابند"></td><td><input type="text" placeholder="بہترین"></td></tr>
+            </tbody>
+        </table>
+
+        <div class="info-row" style="margin-bottom: 15px; background: #fffdf7; padding: 10px; border: 1.5px solid var(--gold-color); border-radius: 8px;">
+            <span class="info-label">معلم کی خصوصی رائے:</span>
+            <input type="text" class="editable-input" placeholder="طالب علم کی تعلیمی ترقی قابلِ تعریف ہے...">
+        </div>
+
+        <div class="signatures">
+            <div class="sig-box">دستخط معلم</div>
+            <div class="sig-box">دستخط صدر</div>
+            <div class="sig-box">مہر مدرسہ</div>
+        </div>
+    </div>
+
+    <script>
+        function changeColor(color) {
+            document.documentElement.style.setProperty('--primary-color', color);
+        }
+
+        function switchCard(type, btn) {
+            document.querySelectorAll('.card-container').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(type + '-card').classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function calcTotal() {
+            let maxInputs = document.querySelectorAll('.max-m');
+            let obtInputs = document.querySelectorAll('.obt-m');
+            let totalMax = 0, totalObt = 0;
+
+            maxInputs.forEach(inp => totalMax += Number(inp.value) || 0);
+            obtInputs.forEach(inp => totalObt += Number(inp.value) || 0);
+
+            document.getElementById('total-max').innerText = totalMax;
+            document.getElementById('total-obt').innerText = totalObt;
+
+            let per = totalMax > 0 ? ((totalObt / totalMax) * 100).toFixed(1) : 0;
+            document.getElementById('total-per').innerText = per + '%';
+
+            let grade = '-';
+            if (totalObt > 0) {
+                if (per >= 85) grade = 'ممتاز (A+)';
+                else if (per >= 70) grade = 'جید جداً (A)';
+                else if (per >= 55) grade = 'جید (B)';
+                else if (per >= 40) grade = 'مقبول (C)';
+                else grade = 'ناکام';
+            }
+            document.getElementById('final-grade').innerText = grade;
+        }
+    </script>
+
+</body>
+</html>
