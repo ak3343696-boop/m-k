@@ -5811,3 +5811,204 @@ document.addEventListener('click', function(e) {
   attachButtonOnly();
 })();
 </script>
+<script>
+(function fullMonthCleanPdfPrint() {
+  function printFullMonthRegisterClean() {
+    const tbl = document.getElementById('attTable');
+    if (!tbl) { window.print(); return; }
+
+    /* مہینہ، سال اور ہجری عنوان حاصل کرنا */
+    const mSel = document.getElementById('selMonth');
+    const ySel = document.getElementById('selYear');
+    const hijriEl = document.getElementById('hijriText') || document.getElementById('mainHijriLabel');
+    const monthTxt = mSel ? mSel.options[mSel.selectedIndex].text : '';
+    const yearTxt = ySel ? ySel.value : '';
+    const hijriTxt = hijriEl ? hijriEl.textContent.trim() : '';
+
+    /* جدول کی نقل تیار کر کے فالتو واٹس ایپ آئیکن ہٹانا تاکہ نام صاف پرنٹ ہوں */
+    const cloneTbl = tbl.cloneNode(true);
+    cloneTbl.querySelectorAll('.wa-ico, button').forEach(b => b.remove());
+
+    const w = window.open('', '_blank');
+    if (!w) { window.print(); return; }
+
+    w.document.write(`
+      <!DOCTYPE html>
+      <html lang="ur" dir="rtl">
+      <head>
+        <meta charset="UTF-8">
+        <title>حاضری رجسٹر - ${monthTxt} ${yearTxt}</title>
+        <style>
+          @page {
+            size: A4 landscape;
+            margin: 5mm;
+          }
+          * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+          body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Nastaliq Urdu', Tahoma, sans-serif;
+            direction: rtl;
+            background: #ffffff;
+            color: #000000;
+          }
+          .pdf-hdr {
+            text-align: center;
+            border: 2px solid #08381f;
+            background: #f8f0d8;
+            border-radius: 8px;
+            padding: 4px 8px;
+            margin-bottom: 5px;
+          }
+          .pdf-hdr h2 {
+            margin: 0;
+            font-size: 16px;
+            color: #08381f;
+          }
+          .pdf-sub {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 2px;
+            color: #111;
+          }
+          table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 8.5px;
+          }
+          th {
+            background: #08381f !important;
+            color: #fce38a !important;
+            border: 1px solid #000 !important;
+            padding: 2px 1px !important;
+            text-align: center;
+            font-weight: bold;
+            line-height: 1.15;
+          }
+          th.wk-off {
+            background: #9f1239 !important;
+            color: #fff !important;
+          }
+          td {
+            border: 1px solid #444 !important;
+            padding: 1.5px 1px !important;
+            text-align: center;
+            font-weight: bold;
+            vertical-align: middle;
+          }
+          /* طالب علم کے نام والا پہلا کالم چوڑا اور واضح رکھنا */
+          th:first-child, td:first-child {
+            position: static !important;
+            width: 115px !important;
+            min-width: 115px !important;
+            text-align: right !important;
+            padding-right: 4px !important;
+            background: #fdfbf2 !important;
+            color: #000 !important;
+            font-size: 9px !important;
+            white-space: nowrap;
+            overflow: hidden;
+          }
+          th:first-child {
+            background: #062b17 !important;
+            color: #fce38a !important;
+            text-align: center !important;
+          }
+          .name-pill {
+            border: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            padding: 0 !important;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+          }
+          .num-badge {
+            background: #e5d5a8 !important;
+            color: #000 !important;
+            width: 14px;
+            height: 14px;
+            font-size: 8px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+          }
+          .slot, .slot-btn {
+            display: block !important;
+            padding: 1px 0 !important;
+            margin: 0 !important;
+            box-shadow: none !important;
+            border-radius: 2px !important;
+            font-size: 8px !important;
+            line-height: 1.1 !important;
+          }
+          .st-H { background: #dcfce7 !important; color: #14532d !important; }
+          .st-G { background: #fee2e2 !important; color: #7f1d1d !important; }
+          .st-L { background: #dbeafe !important; color: #1e3a8a !important; }
+          .st-R { background: #fef3c7 !important; color: #78350f !important; }
+          .st-unmarked { color: #ccc !important; }
+          .holiday-cell {
+            background: #f3f4f6 !important;
+            color: #9f1239 !important;
+            font-size: 7.5px !important;
+          }
+          .sum-col {
+            width: 24px !important;
+            background: #fffbeb !important;
+            font-size: 8.5px !important;
+          }
+          .pdf-ftr {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 0 10px;
+          }
+        </style>
+      </head>
+      <body>
+        <div class="pdf-hdr">
+          <h2>مکتب فیض ابوسفیان — ماہانہ حاضری رجسٹر طلبہ</h2>
+          <div class="pdf-sub">
+            <span>مقام: بلال مسجد، داناپور تعلقہ بھوکردن ضلع جالنہ</span>
+            <span>ماہ: ${monthTxt} ${yearTxt}ء (${hijriTxt})</span>
+            <span>معلم: محمد اختر خان</span>
+          </div>
+        </div>
+        ${cloneTbl.outerHTML}
+        <div class="pdf-ftr">
+          <span>اشارات: ح = حاضر | غ = غیر حاضر | ل = لیٹ | ر = رخصت</span>
+          <span>دستخط معلم: ______________________</span>
+        </div>
+        <script>
+          setTimeout(function() { window.print(); }, 400);
+        <\/script>
+      </body>
+      </html>
+    `);
+    w.document.close();
+  }
+
+  /* حاضری رجسٹر کے پرنٹ بٹن پر سیدھا یہ صاف PDF فنکشن جوڑنا */
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const tx = btn.textContent || '';
+    const tabHazri = document.getElementById('tabHazri');
+    if (tabHazri && tabHazri.contains(btn) && (tx.includes('پرنٹ') || tx.includes('PDF'))) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      printFullMonthRegisterClean();
+    }
+  }, true);
+})();
+</script>
