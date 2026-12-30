@@ -998,3 +998,48 @@ function printBox(boxId) {
   setTimeout(() => updateDropdownsNow(''), 800);
 })();
 </script>
+<script>
+(function makeMausoofMausoofaOptionalEverywhere() {
+  function applyGenderToSanadText() {
+    const gSel = document.getElementById('inSnGender');
+    const isFemale = gSel && gSel.value === 'موصوفہ';
+
+    const sanadBox = document.getElementById('sanadMode1');
+    if (!sanadBox) return;
+
+    const bodyEl = sanadBox.querySelector('.card-body');
+    if (!bodyEl) return;
+
+    /* محفوظ شدہ عناصر (نام، ہجری، عیسوی، درجہ) کو برقرار رکھتے ہوئے تحریر اپڈیٹ کرنا */
+    const nmVal = document.getElementById('inSnName')?.value || 'محمد صلاح الدین اختر خان';
+    const hjVal = document.getElementById('inSnHijri')?.value || '';
+    const grVal = document.getElementById('inSnGreg')?.value || '';
+    const gdVal = document.getElementById('inSnGrade')?.value || 'اول';
+
+    const titleWord = isFemale ? 'موصوفہ' : 'موصوف';
+    const verb1 = isFemale ? 'مصروف رہی' : 'مصروف رہا';
+    const verb2 = isFemale ? 'کامیاب ہوتی رہی' : 'کامیاب ہوتا رہا';
+
+    bodyEl.innerHTML = `
+      یہ عظیم تحریر مکتب فیض ابوسفیان، بلال مسجد، داناپور تعلقہ بھوکردن کی جانب سے<br>
+      <span class="g-txt">${titleWord}</span> <span class="dot-val pos-name">${nmVal}</span> متوطن داناپور تعلقہ بھوکردن<br>
+      کو تکمیل ناظرہ قرآن بطور شہادت سند دی جا رہی ہے۔ <span class="g-txt">${titleWord}</span> مکتب فیض ابوسفیان سے<br>
+      بتاریخ <span class="dot-val pos-hijri">${hjVal}</span> ھ بمطابق <span class="dot-val pos-greg">${grVal}</span> ء میں فراغت حاصل کی۔<br>
+      ${titleWord} نے بڑی محنت وجدوجہد کے ساتھ اپنے مقصد میں ${verb1} اور امتحانات میں<br>
+      درجہ <span class="dot-val pos-grade">${gdVal}</span> سے ${verb2}۔ ${titleWord} سے توقع کامل رکھتے ہیں، تلاوت قرآن اور<br>
+      عمل بالقرآن کو ہمیشہ اپنا مشغلہ بنائے رکھے۔ آمین۔
+    `;
+
+    if (typeof applyCoords === 'function') applyCoords();
+  }
+
+  /* جب بھی موصوف/موصوفہ بدلا جائے یا نیا نام لکھا جائے تو فوری تحریر اپڈیٹ کرنا */
+  const origUpdate = window.updateAllText;
+  window.updateAllText = function() {
+    if (typeof origUpdate === 'function') origUpdate();
+    applyGenderToSanadText();
+  };
+
+  applyGenderToSanadText();
+})();
+</script>
