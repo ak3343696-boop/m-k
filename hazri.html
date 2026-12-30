@@ -5789,3 +5789,25 @@ document.addEventListener('click', function(e) {
   hideCardsAndButtons();
 })();
 </script>
+<script>
+(function keepFarigheenAndAddCardsButton() {
+  function attachButtonOnly() {
+    const grid = document.querySelector('.apps-grid-3d');
+    if (grid && !document.getElementById('btnOpenAllInOneCards')) {
+      const tile = document.createElement('button');
+      tile.id = 'btnOpenAllInOneCards';
+      tile.type = 'button';
+      tile.className = 'app-tile-3d';
+      tile.style.gridColumn = 'span 2';
+      tile.innerHTML = '<div class="icon-sphere-3d">🎓</div><div>شہادتِ ناظرہ، رزلٹ و رپورٹ کارڈ</div>';
+      tile.onclick = function() {
+        window.location.href = 'maktab-all-in-one.html';
+      };
+      grid.appendChild(tile);
+    }
+  }
+
+  setInterval(attachButtonOnly, 300);
+  attachButtonOnly();
+})();
+</script>
