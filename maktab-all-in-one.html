@@ -755,3 +755,118 @@ function printBox(boxId) {
 </script>
 </body>
 </html>
+<script>
+(function perfectHindiEnglishStudentNames() {
+  const EXACT_NAMES_DICT = [
+    ['محمد صلاح الدین اختر خان', 'मुहम्मद सलाहुद्दीन अख़्तर ख़ान', 'Mohammad Salahuddin Akhtar Khan'],
+    ['محمد معین اختر خان', 'मुहम्मद मोईन अख़्तर ख़ान', 'Mohammad Moin Akhtar Khan'],
+    ['رضوان بن حسام', 'रिज़वान बिन हुसाम', 'Rizwan Bin Husam'],
+    ['ناظم بن یوسف', 'नाज़िम बिन यूसुफ़', 'Nazim Bin Yusuf'],
+    ['عابد بن شاکر', 'आबिद बिन शाकिर', 'Abid Bin Shakir'],
+    ['سفیان بن رفیق', 'सुफ़ियान बिन रफ़ीक़', 'Sufiyan Bin Rafiq'],
+    ['حسین بن آصف', 'हुसैन बिन आसिफ़', 'Hussain Bin Asif'],
+    ['ایان بن ایوب', 'अयान बिन अय्यूब', 'Ayan Bin Ayyub'],
+    ['علی بن عبدالرحیم', 'अली बिन अब्दुर्रहीम', 'Ali Bin Abdurrahim'],
+    ['افروز بن افسر', 'अफ़रोज़ बिन अफ़सर', 'Afroz Bin Afsar'],
+    ['مزمل بن سلیم', 'मुज़म्मिल बिन सलीम', 'Muzzammil Bin Saleem'],
+    ['عفان بن عبدالقیوم', 'अफ़्फ़ान बिन अब्दुल क़य्यूम', 'Affan Bin Abdul Qayyum'],
+    ['عمار بن نصیر', 'अम्मार बिन नसीर', 'Ammar Bin Naseer'],
+    ['حمزہ بن بشیر', 'हमज़ा बिन बशीर', 'Hamza Bin Bashir'],
+    ['منیر بن عارف', 'मुनीर बिन आरिफ़', 'Munir Bin Arif'],
+    ['ریحان بن عبدالرحیم', 'रेहान बिन अब्दुर्रहीम', 'Rehan Bin Abdurrahim'],
+    ['خالد بن سعید', 'ख़ालिद बिन सईद', 'Khalid Bin Saeed'],
+    ['عائشہ بنت فہیم', 'आयशा बिन्त फ़हीम', 'Ayesha Bint Faheem'],
+    ['حمیرا بنت عبدالرحیم', 'हुमैरा बिन्त अब्दुर्रहीम', 'Humaira Bint Abdurrahim'],
+    ['اقصیٰ بنت رفیق', 'अक़्सा बिन्त रफ़ीक़', 'Aqsa Bint Rafiq'],
+    ['ثانیہ بنت عبدالرحیم', 'सानिया बिन्त अब्दुर्रहीम', 'Saniya Bint Abdurrahim'],
+    ['اقصیٰ بنت ایوب', 'अक़्सा बिन्त अय्यूब', 'Aqsa Bint Ayyub'],
+    ['عالیہ بنت آصف', 'आलिया बिन्त आसिफ़', 'Aliya Bint Asif'],
+    ['عائشہ بنت ندیم', 'आयशा बिन्त नदीम', 'Ayesha Bint Nadeem'],
+    ['عالیہ بنت معین', 'आलिया बिन्त मोईन', 'Aliya Bint Moin'],
+    ['مریم بنت قیوم', 'मरयम बिन्त क़य्यूम', 'Maryam Bint Qayyum'],
+    ['طیبہ بنت یعقوب', 'तैयबा बिन्त याक़ूब', 'Tayyaba Bint Yaqub'],
+    ['عائشہ بنت عبدالرحمن', 'आयशा बिन्त अब्दुर्रहमान', 'Ayesha Bint Abdurrahman'],
+    ['فاطمہ بنت زبیر', 'फ़ातिमा बिन्त ज़ुबैर', 'Fatima Bint Zubair'],
+    ['ثانیہ بنت فہیم', 'सानिया बिन्त फ़हीम', 'Saniya Bint Faheem'],
+    ['طیبہ بنت فاروق', 'तैयबा बिन्त फ़ारूक़', 'Tayyaba Bint Farooq'],
+    ['عافیہ بنت فاروق', 'आफ़िया बिन्त फ़ारूक़', 'Afiya Bint Farooq'],
+    ['عالیہ بنت شفیق', 'आलिया बिन्त शफ़ीक़', 'Aliya Bint Shafiq'],
+    ['عائشہ بنت عمران', 'आयशा बिन्त इमरान', 'Ayesha Bint Imran'],
+    ['عفراء بنت سمیر', 'अफ़रा बिन्त समीर', 'Afra Bint Sameer'],
+    ['عفراء بنت اصغر', 'अफ़रा बिन्त असग़र', 'Afra Bint Asghar'],
+    ['موصوفہ', 'मौसूफ़ा', 'Mausoofa'],
+    ['موصوف', 'मौसूफ़', 'Mausoof'],
+    ['بنت', 'बिन्त', 'Bint'],
+    ['بن', 'बिन', 'Bin']
+  ];
+
+  const H_CH = {'ا':'अ','آ':'आ','أ':'अ','إ':'इ','ب':'ब','پ':'प','ت':'त','ٹ':'ट','ث':'स','ج':'ज','چ':'च','ح':'ह','خ':'ख़','د':'द','ڈ':'ड','ذ':'ज़','ر':'र','ڑ':'ड़','ز':'ज़','ژ':'झ़','س':'स','ش':'श','ص':'स','ض':'ज़','ط':'त','ظ':'ज़','ع':'अ','غ':'ग़','ف':'फ़','ق':'क़','ک':'क','گ':'ग','ل':'ल','م':'म','ن':'न','ں':'ं','و':'व','ہ':'ह','ھ':'ह','ء':'','ی':'य','ے':'े','ئ':'ई','ۃ':'ह','َ':'','ِ':'ि','ُ':'ु','ً':'ं','ّ':'','ْ':'','ٰ':'ा'};
+  const E_CH = {'ا':'a','آ':'aa','أ':'a','إ':'i','ب':'b','پ':'p','ت':'t','ٹ':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ڈ':'d','ذ':'z','ر':'r','ڑ':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ک':'k','گ':'g','ل':'l','م':'m','ن':'n','ں':'n','و':'o','ہ':'h','ھ':'h','ء':'','ی':'i','ے':'e','ئ':'i','ۃ':'h','َ':'a','ِ':'i','ُ':'u','ً':'an','ّ':'','ْ':'','ٰ':'a'};
+
+  function convertSmart(str, lang) {
+    if (!str || lang === 'ur') return str;
+    const col = (lang === 'hi') ? 1 : 2;
+    let out = str;
+    EXACT_NAMES_DICT.forEach(item => {
+      if (out.includes(item[0])) out = out.split(item[0]).join(item[col]);
+    });
+    if (/[\u0600-\u06FF]/.test(out)) {
+      out = out.split(/(\s+)/).map(tok => {
+        if (!/[\u0600-\u06FF]/.test(tok)) return tok;
+        let r = '';
+        for (let i = 0; i < tok.length; i++) {
+          const c = tok[i];
+          if (lang === 'hi') {
+            if (i === 0 && c === 'ا') r += 'अ';
+            else if (c === 'ا') r += 'ा';
+            else if (c === 'ی' && i > 0) r += 'ी';
+            else if (c === 'و' && i > 0) r += 'ू';
+            else r += (H_CH[c] !== undefined ? H_CH[c] : c);
+          } else {
+            r += (E_CH[c] !== undefined ? E_CH[c] : c);
+          }
+        }
+        return lang === 'en' ? (r.charAt(0).toUpperCase() + r.slice(1)) : r;
+      }).join('');
+    }
+    return out;
+  }
+
+  /* پرانے setScript کو اپڈیٹ کرنا تاکہ نیا چنا گیا نام بھی فوری ہندی/انگلش میں بدلے */
+  window.setScript = function(boxId, lang, btn) {
+    if (btn && btn.parentElement) {
+      btn.parentElement.querySelectorAll('.l-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    const box = document.getElementById(boxId);
+    if (!box) return;
+    box.setAttribute('data-cur-lang', lang);
+
+    const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, null, false);
+    let n;
+    while ((n = w.nextNode())) {
+      /* اگر موجودہ متن اردو حروف پر مشتمل ہے تو اسے نئی اصل اردو کے طور پر محفوظ کریں */
+      if (/[\u0600-\u06FF]/.test(n.nodeValue)) {
+        n._ur = n.nodeValue;
+      }
+      if (!n._ur) n._ur = n.nodeValue;
+      n.nodeValue = (lang === 'ur') ? n._ur : convertSmart(n._ur, lang);
+    }
+    box.style.direction = (lang === 'ur') ? 'rtl' : 'ltr';
+  };
+
+  /* جب فہرست سے نیا نام چنا جائے اور کارڈ پہلے سے ہندی یا انگلش میں ہو تو نیا نام بھی اسی زبان میں دکھانا */
+  const origPick = window.pickStudent;
+  window.pickStudent = function(nm) {
+    if (typeof origPick === 'function') origPick(nm);
+    ['cardSanadBox', 'cardResultBox', 'cardReportBox'].forEach(boxId => {
+      const box = document.getElementById(boxId);
+      const curLang = box ? box.getAttribute('data-cur-lang') : 'ur';
+      if (curLang && curLang !== 'ur') {
+        const activeBtn = box.parentElement.querySelector('.l-btn.active');
+        window.setScript(boxId, curLang, activeBtn);
+      }
+    });
+  };
+})();
+</script>
