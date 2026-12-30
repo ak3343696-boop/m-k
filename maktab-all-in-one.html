@@ -905,3 +905,96 @@ function printBox(boxId) {
   setTimeout(fillNow, 1000);
 })();
 </script>
+<script>
+(function forceShowAllThreeButtonsAndCleanList() {
+  /* 1. پرانی غلط 36 ناموں والی فہرست صاف کر کے صرف اصل نام رکھنا */
+  if (!localStorage.getItem('mk_force_clean_v2')) {
+    localStorage.setItem('mk_allinone_students_master', JSON.stringify(['محمد صلاح الدین اختر خان']));
+    localStorage.setItem('mk_custom_cards_students', JSON.stringify(['محمد صلاح الدین اختر خان']));
+    localStorage.setItem('mk_force_clean_v2', '1');
+  }
+
+  function getCleanList() {
+    let arr = [];
+    try { arr = JSON.parse(localStorage.getItem('mk_allinone_students_master') || '[]'); } catch (e) {}
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function saveCleanList(arr) {
+    localStorage.setItem('mk_allinone_students_master', JSON.stringify(arr));
+    localStorage.setItem('mk_custom_cards_students', JSON.stringify(arr));
+  }
+
+  function updateDropdownsNow(selName) {
+    const list = getCleanList();
+    const opts = '<option value="">📋 طالب علم کا نام چنیں (' + list.length + ')...</option>' +
+      list.map(n => `<option value="${n}">${n}</option>`).join('');
+
+    ['selListSanad', 'selListResult', 'selListReport'].forEach(id => {
+      const sel = document.getElementById(id);
+      if (sel) {
+        sel.innerHTML = opts;
+        if (selName && list.includes(selName)) sel.value = selName;
+      }
+    });
+  }
+
+  /* 2. تینوں کارڈز میں "➕ شامل" بٹن کی جگہ تین واضح بٹن لگانا */
+  [
+    { selId: 'selListSanad',  inpId: 'addNameSanad' },
+    { selId: 'selListResult', inpId: 'addNameResult' },
+    { selId: 'selListReport', inpId: 'addNameReport' }
+  ].forEach(cfg => {
+    const inp = document.getElementById(cfg.inpId);
+    if (!inp || !inp.parentElement) return;
+    const row = inp.parentElement;
+    row.style.cssText = 'display:flex;gap:4px;flex-wrap:wrap;margin-top:5px;';
+    row.innerHTML = `
+      <input id="${cfg.inpId}" class="inp-box" style="flex:1;min-width:140px;" placeholder="نیا نام لکھیں یا درست نام ٹائپ کریں...">
+      <button type="button" class="btn-gold" style="padding:6px 9px;font-size:11.5px;" onclick="doAddSt('${cfg.inpId}')">➕ جوڑیں</button>
+      <button type="button" class="mv-btn" style="background:#0d6efd;color:#fff;border:none;padding:6px 9px;font-size:11.5px;border-radius:12px;" onclick="doEditSt('${cfg.selId}','${cfg.inpId}')">✏️ درست</button>
+      <button type="button" class="btn-red" style="padding:6px 9px;font-size:11.5px;" onclick="doDelSt('${cfg.selId}')">🗑️ ہٹائیں</button>
+    `;
+  });
+
+  window.doAddSt = function(inpId) {
+    const inp = document.getElementById(inpId);
+    const nm = inp ? inp.value.trim() : '';
+    if (!nm) { alert('پہلے باکس میں نام لکھیں۔'); return; }
+    const list = getCleanList();
+    if (!list.includes(nm)) list.push(nm);
+    saveCleanList(list);
+    inp.value = '';
+    updateDropdownsNow(nm);
+    if (typeof window.pickStudent === 'function') window.pickStudent(nm);
+  };
+
+  window.doEditSt = function(selId, inpId) {
+    const sel = document.getElementById(selId);
+    const inp = document.getElementById(inpId);
+    const oldNm = sel ? sel.value : '';
+    if (!oldNm) { alert('پہلے اوپر فہرست سے وہ نام چنیں جسے درست کرنا ہے۔'); return; }
+    const newNm = (inp && inp.value.trim()) ? inp.value.trim() : '';
+    if (!newNm) { alert('نیچے والے باکس میں صحیح نام لکھ کر پھر درست دبائیں۔'); return; }
+    const list = getCleanList();
+    const idx = list.indexOf(oldNm);
+    if (idx !== -1) list[idx] = newNm;
+    saveCleanList(list);
+    inp.value = '';
+    updateDropdownsNow(newNm);
+    if (typeof window.pickStudent === 'function') window.pickStudent(newNm);
+  };
+
+  window.doDelSt = function(selId) {
+    const sel = document.getElementById(selId);
+    const target = sel ? sel.value : '';
+    if (!target) { alert('پہلے اوپر فہرست سے وہ نام چنیں جسے ہٹانا ہے۔'); return; }
+    const list = getCleanList().filter(n => n !== target);
+    saveCleanList(list);
+    updateDropdownsNow('');
+  };
+
+  updateDropdownsNow('');
+  setTimeout(() => updateDropdownsNow(''), 800);
+})();
+</script>
