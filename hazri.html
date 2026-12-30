@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
@@ -5055,14 +5056,166 @@ setInterval(function() {
   }, 300);
 })();
 </script>
-<script>
-window.alert = function() {};
-document.addEventListener('click', function(e) {
-  const b = e.target.closest('button');
-  if (b && (b.textContent.includes('واٹس ایپ') || b.textContent.includes('ڈاؤن لوڈ'))) {
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    window.print();
+<style>
+  /* 1. پہلی اور دوسری سند کے اندر کا پرانا لکھا ہوا فالتو متن مکمل غائب کرنا */
+  #sanLayer > div,
+  #customSanadBox .stage-layer > div,
+  #tabSanad .white-box {
+    display: none !important;
   }
-}, true);
+
+  /* 2. شاہی سنہری سند کے فوٹو باکس اور اس کے خالی خانوں کی درست سیٹنگ */
+  .royal-sanad-stage {
+    position: relative !important;
+    width: 100% !important;
+    min-height: 440px !important;
+    border: 3px solid #d4af37 !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    background: #fbf8ef !important;
+    margin: 6px 0 !important;
+  }
+  .royal-sanad-stage img.bg-sanad-photo {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+  .rs-field {
+    position: absolute !important;
+    font-weight: bold !important;
+    color: #064e3b !important;
+    text-align: center !important;
+    pointer-events: none !important;
+    line-height: 1.1 !important;
+  }
+  /* تیسری تصویر کے نقطوں والے خالی خانوں کی عین جگہ */
+  .rs-name  { top: 58.6% !important; left: 34% !important; width: 44% !important; font-size: 11px !important; white-space: nowrap !important; }
+  .rs-hijri { top: 66.2% !important; left: 60% !important; width: 24% !important; font-size: 9px !important; white-space: nowrap !important; }
+  .rs-greg  { top: 66.2% !important; left: 35% !important; width: 21% !important; font-size: 9.5px !important; white-space: nowrap !important; }
+  .rs-grade { top: 73.6% !important; left: 67.5% !important; width: 11% !important; font-size: 10.5px !important; }
+  .rs-sig   { bottom: 7.5% !important; right: 13% !important; width: 20% !important; height: 36px !important; display: flex !important; align-items: flex-end !important; justify-content: center !important; }
+  .rs-sig img { max-height: 36px !important; width: auto !important; }
+</style>
+
+<script>
+(function replaceSanadTextWithRoyalPhoto() {
+  const HIJ_M = ['محرم الحرام','صفر المظفر','ربیع الاول','ربیع الثانی','جمادی الاولیٰ','جمادی الاخریٰ','رجب المرجب','شعبان المعظم','رمضان المبارک','شوال المکرم','ذوالقعدہ','ذوالحجہ'];
+  const GRG_M = ['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
+
+  function getTodayHijriAndGreg() {
+    const now = new Date();
+    let y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+    const gregStr = `${d} ${GRG_M[m - 1]} ${y}`;
+    if (m < 3) { y -= 1; m += 12; }
+    const a = Math.floor(y / 100), b = 2 - a + Math.floor(a / 4);
+    const jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + b - 1524;
+    let l = jd - 1948440 + 10632;
+    const n = Math.floor((l - 1) / 10631);
+    l = l - 10631 * n + 354;
+    const j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719)) + (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
+    l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50)) - (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
+    const hm = Math.floor((24 * l) / 709);
+    const hd = l - Math.floor((709 * hm) / 24);
+    const hy = 30 * n + j - 30;
+    return { hijri: `${hd} ${HIJ_M[hm - 1]} ${hy}`, greg: gregStr };
+  }
+
+  function buildRoyalPhotoStage(containerEl, uid) {
+    if (!containerEl || containerEl.querySelector('.royal-sanad-stage')) return;
+
+    const savedBg = localStorage.getItem('mk_royal_sanad_bg') || '';
+    const savedSig = localStorage.getItem('mk_royal_sanad_sig') || '';
+    const dates = getTodayHijriAndGreg();
+
+    /* پرانے باکس کا سادہ مواد صاف کرنا */
+    containerEl.style.backgroundImage = 'none';
+    containerEl.style.padding = '4px';
+
+    const stage = document.createElement('div');
+    stage.className = 'royal-sanad-stage';
+    stage.innerHTML = `
+      <div class="rs-upload-bar" style="padding:10px;background:#fffdf5;border-bottom:1.5px dashed #d4af37;text-align:center;">
+        <label class="upload-gold-btn" style="margin:0;padding:7px;font-size:12px;cursor:pointer;">
+          🖼️ تیسری تصویر (سنہری بیل بوٹوں والی سند) یہاں چنیں
+          <input type="file" accept="image/*" style="display:none;" onchange="saveRoyalSanadBgPhoto(event)">
+        </label>
+      </div>
+      <div class="rs-canvas-wrap" style="position:relative;width:100%;display:${savedBg ? 'block' : 'none'};">
+        <img class="bg-sanad-photo" src="${savedBg}" alt="شاہی سند">
+        <div class="rs-field rs-name">محمد صلاح الدین اختر خان</div>
+        <div class="rs-field rs-hijri">${dates.hijri}</div>
+        <div class="rs-field rs-greg">${dates.greg}</div>
+        <div class="rs-field rs-grade">اول</div>
+        <div class="rs-field rs-sig">${savedSig ? `<img src="${savedSig}">` : ''}</div>
+      </div>
+    `;
+    containerEl.appendChild(stage);
+  }
+
+  window.saveRoyalSanadBgPhoto = function(e) {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = function(ev) {
+      try { localStorage.setItem('mk_royal_sanad_bg', ev.target.result); } catch (err) {}
+      document.querySelectorAll('.bg-sanad-photo').forEach(im => im.src = ev.target.result);
+      document.querySelectorAll('.rs-canvas-wrap').forEach(w => w.style.display = 'block');
+    };
+    r.readAsDataURL(f);
+  };
+
+  /* گیلری سگنیچر لگانے پر تیسری سند کے دستخط معلم خانے میں خودکار بٹھانا */
+  function hookCleanSigUpload() {
+    document.querySelectorAll('#tabSanad input[type="file"]').forEach(inp => {
+      if (inp.getAttribute('onchange') && inp.getAttribute('onchange').includes('saveRoyalSanadBgPhoto')) return;
+      if (inp.getAttribute('data-rs-sig-hooked')) return;
+      inp.setAttribute('data-rs-sig-hooked', '1');
+
+      inp.onchange = function(e) {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas'), cropH = Math.floor(img.height * 0.94);
+            c.width = img.width; c.height = cropH;
+            const cx = c.getContext('2d');
+            cx.drawImage(img, 0, 0, img.width, cropH, 0, 0, img.width, cropH);
+            const idata = cx.getImageData(0, 0, c.width, c.height), d = idata.data;
+            for (let i = 0; i < d.length; i += 4) {
+              const br = (d[i] + d[i+1] + d[i+2]) / 3, sat = Math.max(d[i], d[i+1], d[i+2]) - Math.min(d[i], d[i+1], d[i+2]);
+              if ((br > 155 && sat < 45) || (br > 125 && sat < 28)) d[i+3] = 0;
+            }
+            cx.putImageData(idata, 0, 0);
+            const cleanUrl = c.toDataURL('image/png');
+            try { localStorage.setItem('mk_royal_sanad_sig', cleanUrl); } catch (err) {}
+            document.querySelectorAll('.rs-sig').forEach(s => s.innerHTML = `<img src="${cleanUrl}">`);
+          };
+          img.src = ev.target.result;
+        };
+        r.readAsDataURL(f);
+      };
+    });
+  }
+
+  /* اوپر لکھے جانے والے نام اور تاریخ کو تیسری سند پر مسلسل اپڈیٹ رکھنا */
+  setInterval(function() {
+    const box1 = document.getElementById('customSanadBox');
+    if (box1) buildRoyalPhotoStage(box1, 1);
+
+    document.querySelectorAll('#tabSanad .photo-stage').forEach((st, idx) => {
+      if (st.id !== 'customSanadBox') buildRoyalPhotoStage(st, idx + 2);
+    });
+
+    hookCleanSigUpload();
+
+    const nameInp = document.getElementById('snName');
+    const dateInp = document.getElementById('snDate');
+    if (nameInp && nameInp.value.trim()) {
+      document.querySelectorAll('.rs-name').forEach(el => el.textContent = nameInp.value.trim());
+    }
+    if (dateInp && dateInp.value.trim()) {
+      document.querySelectorAll('.rs-greg').forEach(el => el.textContent = dateInp.value.trim());
+    }
+  }, 350);
+})();
 </script>
