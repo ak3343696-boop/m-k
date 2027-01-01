@@ -1,0 +1,490 @@
+!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>مکتب فیض ابو سفیان — اصل شاہی 3D HD سند اسٹوڈیو</title>
+<style>
+  @import url('https://googleapis.com');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', Tahoma, serif;
+    background: radial-gradient(circle at top, #182232, #090d14);
+    color: #1f2937;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .top-bar {
+    background: linear-gradient(135deg, #063b21 0%, #022011 100%);
+    color: #fef08a;
+    padding: 6px 10px;
+    border-bottom: 2px solid #facc15;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    z-index: 60;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  }
+
+  .brand { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: bold; }
+  .mk-badge { border: 1.5px solid #fef08a; border-radius: 50%; padding: 1px 6px; font-size: 0.6rem; background: #064e3b; }
+
+  .zoom-toggle { display: flex; gap: 4px; }
+  .zt-btn {
+    background: rgba(255,255,255,0.12); color: #fef08a; border: 1px solid #facc15;
+    border-radius: 12px; padding: 2px 8px; font-family: inherit; font-size: 0.6rem; font-weight: bold; cursor: pointer;
+  }
+  .zt-btn.active { background: linear-gradient(180deg, #fef08a, #eab308); color: #052e16; }
+
+  .center-stage {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    overflow: auto; padding: 10px 26px 56px 26px;
+  }
+
+  .frame-3d {
+    width: var(--stage-w, 85%);
+    max-width: 440px;
+    padding: 6px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #fef9c3 0%, #facc15 35%, #78350f 70%, #fef08a 100%);
+    box-shadow: 0 22px 48px rgba(0,0,0,0.92), inset 0 2px 4px rgba(255,255,255,0.8);
+    transition: width 0.2s ease;
+  }
+
+  .cert-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 840 / 1188;
+    border-radius: 7px;
+    overflow: hidden;
+    background: #fbf8ef;
+  }
+
+  .real-sanad-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .placeholder-msg {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 20px; background: #fdfbf7; color: #064e3b; font-size: 0.85rem; font-weight: bold;
+  }
+
+  .body-overlay {
+    position: absolute;
+    top: calc(58.5% + var(--body-y, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    width: var(--body-w, 74%);
+    text-align: justify;
+    text-align-last: center;
+    color: #111827;
+    font-size: var(--active-fs, 8.8px);
+    line-height: var(--body-lh, 1.85);
+    font-weight: 700;
+  }
+
+  .u-val { color: #064e3b; border-bottom: 1px dotted #6b7280; padding: 0 2px; }
+
+  .footer-overlay {
+    position: absolute;
+    bottom: calc(9.5% - var(--sig-y, 0px));
+    left: 12%;
+    right: 12%;
+    height: 7.5%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end;
+    text-align: center;
+  }
+
+  .f-slot { height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+  .f-slot img { max-height: calc(32px * var(--sc, 1)); max-width: 90%; object-fit: contain; }
+  .sig-txt { color: #1e3a8a; font-size: calc(var(--active-fs, 8.8px) * 1.05); transform: rotate(-3deg); }
+
+  .side-tab {
+    position: fixed; top: 48%; transform: translateY(-50%); z-index: 80;
+    writing-mode: vertical-rl; padding: 12px 6px; font-family: inherit;
+    font-size: 0.72rem; font-weight: bold; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,0.75);
+  }
+  .tab-right { right: 0; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #065f46, #022c22); color: #fef08a; border: 2px solid #facc15; border-right: none; }
+  .tab-left { left: 0; border-radius: 0 14px 14px 0; background: linear-gradient(180deg, #fef08a, #ca8a04); color: #052e16; border: 2px solid #fef9c3; border-left: none; }
+
+  .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 90; }
+  .drawer-backdrop.open { display: block; }
+
+  .drawer {
+    position: fixed; top: 0; bottom: 0; width: 82%; max-width: 330px;
+    background: #fffef9; z-index: 100; padding: 10px; overflow-y: auto; transition: transform 0.25s ease;
+  }
+  .drawer-right { right: 0; border-left: 3px solid #d4af37; transform: translateX(100%); }
+  .drawer-right.open { transform: translateX(0); }
+  .drawer-left { left: 0; border-right: 3px solid #d4af37; transform: translateX(-100%); }
+  .drawer-left.open { transform: translateX(0); }
+
+  .d-head {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #063b21; color: #fef08a; padding: 7px 10px; border-radius: 10px; margin-bottom: 8px; font-size: 0.78rem; font-weight: bold;
+  }
+  .x-close { background: #dc2626; color: #fff; border: none; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; }
+
+  .sec-lbl { font-size: 0.68rem; font-weight: bold; color: #064e3b; margin: 6px 0 4px 0; display: block; border-bottom: 1px dashed #d4af37; padding-bottom: 2px; }
+  .row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; margin-bottom: 6px; }
+  .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 6px; }
+  .pill-btn {
+    border-radius: 10px; padding: 6px 4px; font-family: inherit; font-size: 0.66rem; font-weight: bold;
+    cursor: pointer; border: 1.5px solid #b45309; background: #fdfbf7; text-align: center;
+  }
+  .pill-btn.active { background: #063b21; color: #fef08a; border-color: #facc15; }
+
+  .inp-grp { margin-bottom: 5px; }
+  .inp-grp label { display: block; font-size: 0.62rem; font-weight: bold; color: #374151; margin-bottom: 1px; }
+  .inp { width: 100%; padding: 5px 8px; border-radius: 10px; border: 1.5px solid #d4af37; background: #fff; font-family: inherit; font-size: 0.72rem; text-align: center; font-weight: bold; }
+
+  .ctrl-row {
+    background: #f5f1e6; border: 1px solid #dfd5be; border-radius: 10px;
+    padding: 5px 7px; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; font-size: 0.65rem; font-weight: bold;
+  }
+  .c-btns { display: flex; gap: 4px; align-items: center; }
+  .c-sm { width: 25px; height: 25px; border-radius: 50%; border: 1.2px solid #9a6b16; font-weight: bold; cursor: pointer; background: #fde047; }
+
+  .bottom-export {
+    position: fixed; bottom: 0; left: 0; right: 0; background: #042f1a; border-top: 2px solid #d4af37;
+    padding: 5px 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; z-index: 70;
+  }
+  .exp-b { border-radius: 10px; padding: 6px 4px; font-family: inherit; font-size: 0.68rem; font-weight: bold; cursor: pointer; border: 1.5px solid #facc15; text-align: center; }
+  .eb-gold { background: linear-gradient(180deg, #fef08a, #eab308); color: #1f2937; }
+  .eb-wa { background: linear-gradient(180deg, #16a34a, #14532d); color: #fff; }
+  .eb-pr { background: linear-gradient(180deg, #2563eb, #1e3a8a); color: #fff; }
+
+  @media print {
+    @page { size: A4 portrait; margin: 0; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #fff; height: auto; overflow: visible; }
+    .top-bar, .side-tab, .drawer, .drawer-backdrop, .bottom-export, .placeholder-msg { display: none !important; }
+    .center-stage { padding: 0; }
+    .frame-3d { width: 210mm !important; max-width: none !important; border-radius: 0; padding: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="brand"><span class="mk-badge">M.K</span><span>مکتب فیض ابو سفیان — اصل سند</span></div>
+  <div class="zoom-toggle">
+    <button type="button" class="zt-btn active" id="btnNorm" onclick="setZoom(false)">👁️ نارمل</button>
+    <button type="button" class="zt-btn" id="btnZoom" onclick="setZoom(true)">🔍 زوم</button>
+  </div>
+</div>
+
+<button type="button" class="side-tab tab-right" onclick="openD('rightDrawer')">⚙️ سیٹنگ و فوٹو</button>
+<button type="button" class="side-tab tab-left" onclick="openD('leftDrawer')">✍️ نام و عبارت</button>
+
+<div class="drawer-backdrop" id="backdrop" onclick="closeD()"></div>
+
+<!-- RIGHT DRAWER -->
+<div class="drawer drawer-right" id="rightDrawer">
+  <div class="d-head"><span>⚙️ اصل سند فوٹو اور سائز</span><button type="button" class="x-close" onclick="closeD()">✕</button></div>
+
+  <span class="sec-lbl">🌐 1. بھاشا / زبان تبدیل کریں:</span>
+  <div class="row-3">
+    <button type="button" class="pill-btn active" id="langUr" onclick="setSanadLang('ur')">اردو</button>
+    <button type="button" class="pill-btn" id="langHi" onclick="setSanadLang('hi')">हिन्दी</button>
+    <button type="button" class="pill-btn" id="langEn" onclick="setSanadLang('en')">English</button>
+  </div>
+
+  <span class="sec-lbl">🖼️ 2. اپنی اصل سند کا فوٹو لگائیں:</span>
+  <div class="inp-grp">
+    <input type="file" accept="image/*" class="inp" style="background:#fef08a;" onchange="loadRealSanad(event)">
+  </div>
+
+  <span class="sec-lbl">📐 3. زوم اور نارمل تحریر سائز:</span>
+  <div class="ctrl-row"><span>👁️ نارمل تحریر سائز:</span><div class="c-btns"><button type="button" class="c-sm" onclick="adjN(0.4)">+</button><span id="lN">8.8</span><button type="button" class="c-sm" onclick="adjN(-0.4)">-</button></div></div>
+  <div class="ctrl-row"><span>🔍 زوم تحریر سائز:</span><div class="c-btns"><button type="button" class="c-sm" onclick="adjZ(0.5)">+</button><span id="lZ">12.5</span><button type="button" class="c-sm" onclick="adjZ(-0.5)">-</button></div></div>
+  <div class="ctrl-row"><span>تحریر اوپر / نیچے:</span><div class="c-btns"><button type="button" class="c-sm" onclick="adjY(-2)">↑</button><button type="button" class="c-sm" onclick="adjY(2)">↓</button></div></div>
+  <div class="ctrl-row"><span>متن کی چوڑائی:</span><div class="c-btns"><button type="button" class="c-sm" onclick="adjW(2)">↔</button><button type="button" class="c-sm" onclick="adjW(-2)">→←</button></div></div>
+  <div class="ctrl-row"><span>دستخط اوپر / نیچے:</span><div class="c-btns"><button type="button" class="c-sm" onclick="adjSY(-2)">↑</button><button type="button" class="c-sm" onclick="adjSY(2)">↓</button></div></div>
+
+  <span class="sec-lbl">✍️ 4. دستخط و مہر فوٹو (مستقل محفوظ):</span>
+  <div class="inp-grp"><label>دستخط معلم:</label><input type="file" accept="image/*" class="inp" onchange="upAsset(event,'slotT','mk_sig_teacher')"></div>
+  <div class="inp-grp"><label>دستخط صدر:</label><input type="file" accept="image/*" class="inp" onchange="upAsset(event,'slotP','mk_sig_pres')"></div>
+  <div class="inp-grp"><label>مہر مدرسہ:</label><input type="file" accept="image/*" class="inp" onchange="upAsset(event,'slotS','mk_sig_seal')"></div>
+
+  <button type="button" class="pill-btn active" style="width:100%;padding:7px;margin-top:6px;" onclick="saveAll()">💾 سیٹنگ محفوظ کریں</button>
+</div>
+
+<!-- LEFT DRAWER -->
+<div class="drawer drawer-left" id="leftDrawer">
+  <div class="d-head"><span>✍️ نام اور تاریخ لکھیں</span><button type="button" class="x-close" onclick="closeD()">✕</button></div>
+
+  <span class="sec-lbl">📋 رجسٹر سے طالب علم منتخب کریں:</span>
+  <div class="inp-grp">
+    <select id="selStudentList" class="inp" onchange="pickStudentFromList(this.value)">
+      <option value="">-- فہرست سے نام چنیں --</option>
+    </select>
+  </div>
+
+  <div class="row-2">
+    <button type="button" class="pill-btn active" id="bBoy" onclick="setG('boy')">👦 لڑکا (موصوف)</button>
+    <button type="button" class="pill-btn" id="bGirl" onclick="setG('girl')">👧 لڑکی (موصوفہ)</button>
+  </div>
+
+  <div class="inp-grp"><label>نام:</label><input class="inp" id="inName" value="محمد صلاح الدین اختر خان" oninput="sync()"></div>
+  <div class="inp-grp"><label>پتہ:</label><input class="inp" id="inCity" value="دانا پور، تعلقہ بھوکردن، ضلع جالنہ" oninput="sync()"></div>
+  <div class="row-2">
+    <div class="inp-grp"><label>ہجری تاریخ:</label><input class="inp" id="inHijri" value="22 رجب المرجب 1448" oninput="sync()"></div>
+    <div class="inp-grp"><label>عیسوی تاریخ:</label><input class="inp" id="inGreg" value="1 جنوری 2027" oninput="sync()"></div>
+  </div>
+  <div class="row-2">
+    <div class="inp-grp"><label>درجہ:</label><input class="inp" id="inGrade" value="اول" oninput="sync()"></div>
+    <div class="inp-grp"><label>دستخط معلم:</label><input class="inp" id="inT" value="محمد اختر خان" oninput="sync()"></div>
+  </div>
+</div>
+
+<!-- CENTER STAGE -->
+<div class="center-stage">
+  <div class="frame-3d" id="frame3d">
+    <div class="cert-box" id="certCaptureBox">
+      <img id="sanadPhoto" class="real-sanad-img" src="" alt="">
+      <div class="placeholder-msg" id="phMsg">
+        <div>🖼️ اپنی اصل سند کی تصویر لگانے کے لیے دائیں جانب <b>"⚙️ سیٹنگ و فوٹو"</b> دبائیں</div>
+        <button type="button" class="pill-btn active" style="margin-top:10px;padding:8px 14px;" onclick="openD('rightDrawer')">📂 ابھی اصل سند منتخب کریں</button>
+      </div>
+
+      <div class="body-overlay" id="bodyOverlay">
+        <span class="gw">موصوف</span> <span class="u-val" id="oName">محمد صلاح الدین اختر خان</span>
+        متوطن <span class="u-val" id="oCity">دانا پور، تعلقہ بھوکردن، ضلع جالنہ</span> کو تکمیل ناظرہ قرآن بطور شہادت سند دی جا رہی ہے۔
+        <span class="gw">موصوف</span> مکتب فیض ابو سفیان، بلال مسجد سے بتاریخ <span class="u-val" id="oHijri">22 رجب المرجب 1448</span> ھ بمطابق
+        <span class="u-val" id="oGreg">1 جنوری 2027</span> ء میں ناظرہ قرآن سے فراغت حاصل کی۔
+        <span class="gw">موصوف</span> نے بڑی محنت اور جدوجہد کے ساتھ اپنے مقصد میں مصروف <span id="v1">رہا</span> اور امتحانات میں درجہ
+        <span class="u-val" id="oGrade">اول</span> سے کامیاب <span id="v2">ہوتا رہا</span>۔ <span class="gw">موصوف</span> سے توقع کامل رکھتے ہیں، تلاوت قرآن اور عمل بالقرآن کو ہمیشہ اپنا مشغلہ بنائے <span id="v3">رکھے</span>۔ آمین۔
+      </div>
+
+      <div class="footer-overlay" id="footerOverlay">
+        <div class="f-slot" id="slotT"><span class="sig-txt" id="oT">محمد اختر خان</span></div>
+        <div class="f-slot" id="slotP"></div>
+        <div class="f-slot" id="slotS"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-export">
+  <button type="button" class="exp-b eb-gold" onclick="downloadHighResImage()">📥 HD فوٹو</button>
+  <button type="button" class="exp-b eb-wa" onclick="shareWA()">📲 واٹس ایپ</button>
+  <button type="button" class="exp-b eb-pr" onclick="window.print()">🖨️ پرنٹ / PDF</button>
+</div>
+
+<script src="https://cloudflare.com"></script>
+<script>
+let c = { z: false, nFs: 8.8, zFs: 12.5, y: 0, w: 74, sy: 0, g: 'boy', lang: 'ur' };
+
+function openD(id) {
+  closeD();
+  document.getElementById('backdrop').classList.add('open');
+  document.getElementById(id).classList.add('open');
+}
+function closeD() {
+  document.getElementById('backdrop').classList.remove('open');
+  document.getElementById('rightDrawer').classList.remove('open');
+  document.getElementById('leftDrawer').classList.remove('open');
+}
+
+function loadRealSanad(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    document.getElementById('sanadPhoto').src = ev.target.result;
+    document.getElementById('phMsg').style.display = 'none';
+    try { localStorage.setItem('mk_real_sanad_bg', ev.target.result); } catch (err) {}
+    closeD();
+  };
+  r.readAsDataURL(f);
+}
+
+/* دستخط اور مہر کا پس منظر صاف کر کے مستقل محفوظ کرنا */
+function upAsset(e, slot, storageKey) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const cvs = document.createElement('canvas');
+      cvs.width = img.width; cvs.height = img.height;
+      const ctx = cvs.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      const idata = ctx.getImageData(0, 0, cvs.width, cvs.height), d = idata.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const br = (d[i] + d[i+1] + d[i+2]) / 3;
+        const sat = Math.max(d[i], d[i+1], d[i+2]) - Math.min(d[i], d[i+1], d[i+2]);
+        if (br > 175 && sat < 40) d[i+3] = 0;
+      }
+      ctx.putImageData(idata, 0, 0);
+      const cleanPng = cvs.toDataURL('image/png');
+      document.getElementById(slot).innerHTML = `<img src="${cleanPng}">`;
+      try { localStorage.setItem(storageKey, cleanPng); } catch (err) {}
+    };
+    img.src = ev.target.result;
+  };
+  r.readAsDataURL(f);
+}
+
+function apply() {
+  document.getElementById('frame3d').style.setProperty('--stage-w', c.z ? '130%' : '85%');
+  const b = document.getElementById('bodyOverlay');
+  b.style.setProperty('--active-fs', (c.z ? c.zFs : c.nFs) + 'px');
+  b.style.setProperty('--body-y', c.y + 'px');
+  b.style.setProperty('--body-w', c.w + '%');
+  document.getElementById('footerOverlay').style.setProperty('--sig-y', c.sy + 'px');
+  document.getElementById('lN').textContent = c.nFs.toFixed(1);
+  document.getElementById('lZ').textContent = c.zFs.toFixed(1);
+  document.getElementById('btnNorm').classList.toggle('active', !c.z);
+  document.getElementById('btnZoom').classList.toggle('active', c.z);
+}
+
+function setZoom(v) { c.z = v; apply(); }
+function adjN(d) { c.nFs = Math.max(6, Math.min(16, c.nFs + d)); apply(); }
+function adjZ(d) { c.zFs = Math.max(8, Math.min(22, c.zFs + d)); apply(); }
+function adjY(d) { c.y += d; apply(); }
+function adjW(d) { c.w = Math.max(55, Math.min(92, c.w + d)); apply(); }
+function adjSY(d) { c.sy += d; apply(); }
+
+function setG(g) {
+  c.g = g; const b = (g === 'boy');
+  document.getElementById('bBoy').classList.toggle('active', b);
+  document.getElementById('bGirl').classList.toggle('active', !b);
+  document.querySelectorAll('.gw').forEach(e => e.textContent = b ? 'موصوف' : 'موصوفہ');
+  document.getElementById('v1').textContent = b ? 'رہا' : 'رہی';
+  document.getElementById('v2').textContent = b ? 'ہوتا رہا' : 'ہوتی رہی';
+  document.getElementById('v3').textContent = b ? 'رکھے' : 'رکھیں';
+  if (c.lang !== 'ur') setSanadLang(c.lang);
+}
+
+function sync() {
+  document.getElementById('oName').textContent = document.getElementById('inName').value;
+  document.getElementById('oCity').textContent = document.getElementById('inCity').value;
+  document.getElementById('oHijri').textContent = document.getElementById('inHijri').value;
+  document.getElementById('oGreg').textContent = document.getElementById('inGreg').value;
+  document.getElementById('oGrade').textContent = document.getElementById('inGrade').value;
+  if (!document.querySelector('#slotT img')) document.getElementById('oT').textContent = document.getElementById('inT').value;
+  if (c.lang !== 'ur') setSanadLang(c.lang);
+}
+
+/* بھاشا تبدیلی (اردو، ہندی، انگلش) */
+const H_M = {'ا':'अ','آ':'आ','أ':'अ','إ':'इ','ب':'ब','پ':'प','ت':'त','ٹ':'ट','ث':'स','ج':'ज','چ':'च','ح':'ह','خ':'ख़','د':'द','ڈ':'ड','ذ':'ज़','ر':'र','ڑ':'ड़','ز':'ज़','ژ':'झ़','س':'स','ش':'श','ص':'स','ض':'ज़','ط':'त','ظ':'ज़','ع':'अ','غ':'ग़','ف':'फ़','ق':'क़','ک':'क','گ':'ग','ل':'ल','م':'म','ن':'न','ں':'ं','و':'व','ہ':'ह','ھ':'ह','ء':'','ی':'य','ے':'े','ئ':'ई','ۃ':'ह','َ':'','ِ':'ि','ُ':'ु','ً':'ं','ّ':'','ْ':'','ٰ':'ा'};
+const E_M = {'ا':'a','آ':'aa','أ':'a','إ':'i','ب':'b','پ':'p','ت':'t','ٹ':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ڈ':'d','ذ':'z','ر':'r','ڑ':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ک':'k','گ':'g','ل':'l','م':'m','ن':'n','ں':'n','و':'o','ہ':'h','ھ':'h','ء':'','ی':'i','ے':'e','ئ':'i','ۃ':'h','َ':'a','ِ':'i','ُ':'u','ً':'an','ّ':'','ْ':'','ٰ':'a'};
+
+function toScript(str, lang) {
+  return str.split(/(\s+)/).map(tok => {
+    if (!/[\u0600-\u06FF]/.test(tok)) return tok;
+    let out = '';
+    for (let i = 0; i < tok.length; i++) {
+      const ch = tok[i];
+      if (lang === 'hi') {
+        if (i === 0 && ch === 'ا') out += 'अ';
+        else if (ch === 'ا') out += 'ा';
+        else if (ch === 'ی' && i > 0) out += 'ी';
+        else if (ch === 'و' && i > 0) out += 'ू';
+        else out += (H_M[ch] !== undefined ? H_M[ch] : ch);
+      } else {
+        out += (E_M[ch] !== undefined ? E_M[ch] : ch);
+      }
+    }
+    return lang === 'en' ? (out.charAt(0).toUpperCase() + out.slice(1)) : out;
+  }).join('');
+}
+
+function setSanadLang(lang) {
+  c.lang = lang;
+  ['langUr', 'langHi', 'langEn'].forEach(id => document.getElementById(id).classList.remove('active'));
+  document.getElementById(lang === 'ur' ? 'langUr' : lang === 'hi' ? 'langHi' : 'langEn').classList.add('active');
+
+  const box = document.getElementById('bodyOverlay');
+  box.style.direction = (lang === 'ur') ? 'rtl' : 'ltr';
+
+  const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, null, false);
+  let nd;
+  while ((nd = w.nextNode())) {
+    if (/[\u0600-\u06FF]/.test(nd.nodeValue)) nd._ur = nd.nodeValue;
+    if (lang === 'ur') {
+      if (nd._ur) nd.nodeValue = nd._ur;
+    } else if (nd._ur) {
+      nd.nodeValue = toScript(nd._ur, lang);
+    }
+  }
+}
+
+/* رجسٹر سے طلبہ کی فہرست لوڈ کرنا */
+function loadRegisterStudents() {
+  const sel = document.getElementById('selStudentList');
+  let list = [];
+  ['mk_students_v1', 'mk_allinone_students_master', 'students'].forEach(k => {
+    if (list.length > 0) return;
+    try {
+      const arr = JSON.parse(localStorage.getItem(k) || '[]');
+      if (Array.isArray(arr) && arr.length > 0) {
+        list = arr.map(item => (typeof item === 'string') ? item : item.name);
+      }
+    } catch (e) {}
+  });
+
+  if (list.length > 0) {
+    sel.innerHTML = '<option value="">📋 رجسٹر سے نام چنیں (' + list.length + ')...</option>' +
+      list.map(nm => `<option value="${nm}">${nm}</option>`).join('');
+  }
+}
+
+function pickStudentFromList(nm) {
+  if (!nm) return;
+  document.getElementById('inName').value = nm;
+  const isGirl = /(بنت|فاطمہ|عائشہ|خدیجہ|زینب|مریم|سمیہ|حفصہ|رقیہ|کلثوم|آمنہ|اسماء|صفیہ|جویریہ|میمونہ|سارہ|ہاجرہ|اقراء|عالیہ|ثانیہ|نازیہ|شازیہ|فوزیہ|بشریٰ|عظمیٰ|سدرہ|نور|الفیہ|ارم|انعم|مائرہ|حور|زہرہ|بتول|صدیقہ|طیبہ|رابعہ|حلیمہ|سلمیٰ)/.test(nm);
+  setG(isGirl ? 'girl' : 'boy');
+  sync();
+}
+
+function shareWA() {
+  const txt = `📜 *مکتب فیض ابوسفیان — شہادتِ تکمیلِ ناظرہ*\n*نام:* ${document.getElementById('inName').value}\n*تاریخ:* ${document.getElementById('inHijri').value} ھ بمطابق ${document.getElementById('inGreg').value} ء`;
+  window.open('https://whatsapp.com' + encodeURIComponent(txt), '_blank');
+}
+
+function downloadHighResImage() {
+  const target = document.getElementById('certCaptureBox');
+  if (typeof html2canvas !== 'function') { window.print(); return; }
+  html2canvas(target, { scale: 3, useCORS: true }).then(canvas => {
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = 'Sanad-' + (document.getElementById('inName').value || 'Maktab') + '.png';
+    a.click();
+  });
+}
+
+function saveAll() {
+  localStorage.setItem('mk_real_cfg', JSON.stringify(c));
+  alert('سیٹنگ محفوظ ہو گئی!');
+}
+
+/* محفوظ شدہ ڈیٹا بحال کرنا */
+const savedBg = localStorage.getItem('mk_real_sanad_bg');
+if (savedBg) { document.getElementById('sanadPhoto').src = savedBg; document.getElementById('phMsg').style.display = 'none'; }
+
+[['slotT','mk_sig_teacher'], ['slotP','mk_sig_pres'], ['slotS','mk_sig_seal']].forEach(([sl, key]) => {
+  const s = localStorage.getItem(key);
+  if (s) document.getElementById(sl).innerHTML = `<img src="${s}">`;
+});
+
+const savedCfg = JSON.parse(localStorage.getItem('mk_real_cfg') || 'null');
+if (savedCfg) { Object.assign(c, savedCfg); setG(c.g); }
+loadRegisterStudents();
+apply();
+</script>
+</body>
+</html>
