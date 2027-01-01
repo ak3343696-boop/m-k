@@ -7033,3 +7033,226 @@ document.addEventListener('click', function(e) {
   }, true);
 })();
 </script>
+<style>
+  /* 1. معلم حاضری فارم میں صبح و شام کے اوقات کے کالم چوڑے کرنا تاکہ پورا وقت صاف نظر آئے */
+  #mudPrintArea .mud-split {
+    grid-template-columns: 1.9fr 0.9fr !important;
+    gap: 5px !important;
+  }
+  #mudPrintArea .mud-tbl th:nth-child(4),
+  #mudPrintArea .mud-tbl td:nth-child(4),
+  #mudPrintArea .mud-tbl th:nth-child(6),
+  #mudPrintArea .mud-tbl td:nth-child(6) {
+    min-width: 64px !important;
+    width: 64px !important;
+  }
+  #mudPrintArea .mud-tbl td input {
+    font-size: 9.5px !important;
+    font-weight: bold !important;
+    padding: 1px 0 !important;
+    width: 100% !important;
+  }
+  #mudPrintArea .mud-side {
+    padding: 4px !important;
+    font-size: 9px !important;
+  }
+  #mudPrintArea .mud-row input {
+    width: 34px !important;
+    font-size: 9.5px !important;
+  }
+  /* دوہرے فالتو + اور - بٹن چھپانا */
+  #mudPrintArea .mud-row button:nth-of-type(n+3) {
+    display: none !important;
+  }
+</style>
+
+<script>
+(function masterFixUrduHindiAndMudWidth() {
+  /* =========================================================
+     1. اوپر سے چاند اور A4 پرنٹ کے باہر نکلے ہوئے بٹن چھپانا
+     ========================================================= */
+  function hideExtraTopItems() {
+    const hdr = document.querySelector('.top-hdr');
+    if (!hdr) return;
+    hdr.querySelectorAll('select, button, .t-pill').forEach(el => {
+      if (el.id === 'btnOpenMkSettings' || el.closest('#mkSettingsModal')) return;
+      const tx = (el.textContent || '').trim();
+      if (tx.includes('Chand') || tx.includes('چاند') || tx.includes('चांद') ||
+          tx.includes('A4') || tx.includes('Maktab Setting') || tx.includes('مکتब') || tx.includes('मकतब सेटिंग')) {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  }
+
+  /* =========================================================
+     2. ہر اصل اردو تحریر کو محفوظ رکھنا تاکہ اردو بٹن 100% کام کرے
+     ========================================================= */
+  function capturePureUrdu() {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let nd;
+    while ((nd = w.nextNode())) {
+      const p = nd.parentElement;
+      if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE') continue;
+      if (/[\u0600-\u06FF]/.test(nd.nodeValue) && !nd._pureUr) {
+        nd._pureUr = nd.nodeValue;
+      }
+    }
+    document.querySelectorAll('select option').forEach(opt => {
+      if (/[\u0600-\u06FF]/.test(opt.textContent) && !opt._pureUrOpt) {
+        opt._pureUrOpt = opt.textContent;
+      }
+    });
+  }
+
+  /* عام الفاظ کی صاف اور درست ہندی ڈکشنری (تاکہ ٹوٹے ہوئے الفاظ نہ بنیں) */
+  const CLEAN_HI_DICT = {
+    'مکتب فیض ابوسفیان': 'मकतब फ़ैज़ अबू सुफ़ियान',
+    'زیر نگرانی: جامعہ اسلامیہ ریاض العلوم انواء | معلم: محمد اختر خان': 'ज़ेरे निगरानी: जामिया इस्लामिया रियाज़ुल उलूम अन्वा | मुअल्लिम: मुहम्मद अख्तर ख़ान',
+    'ہوم': 'होम',
+    'سیٹنگ': 'सेटिंग',
+    'سیٹنگ (رنگ و بھاشا)': 'सेटिंग (रंग व भाषा)',
+    'اوپری حصہ چھپائیں (فل اسکرین حاضری)': 'ऊपरी हिस्सा छुपाएं (फुल स्क्रीन हाज़िरी)',
+    'اوپری ہیڈر واپس دکھائیں': 'ऊपरी हेडर वापस दिखाएं',
+    'پچھلا صفحہ': 'पिछला सफ़हा',
+    'اگلا صفحہ (نیا)': 'अगला सफ़हा (नया)',
+    'آج کا صفحہ': 'आज का सफ़हा',
+    'ہجری': 'हिजरी',
+    'تعطیلات': 'तातीलात (छुट्टियां)',
+    'ہفتہ چھٹی': 'हफ़्ता छुट्टी',
+    'جمعہ چھٹی': 'जुमा छुट्टी',
+    'اتوار چھٹی': 'इतवार छुट्टी',
+    'پرنٹ / PDF': 'प्रिंट / PDF',
+    'نام کٹ کریں': 'नाम कट करें',
+    'نام درست کریں': 'नाम दुरुस्त करें',
+    'نیا نام جوڑیں': 'नया नाम जोड़ें',
+    'نام طالب علم': 'नाम तालिब-ए-इल्म',
+    'چھٹی': 'छुट्टी',
+    'آج': 'आज',
+    'حاضری': 'हाज़िरी',
+    'مدرسین': 'मुदर्रिसीन',
+    'لیٹ ٹائم': 'लेट टाइम',
+    'بیک اپ': 'बैकअप',
+    'بحال': 'बहाल',
+    'اتوار': 'इतवार',
+    'پیر': 'पीर',
+    'منگل': 'मंगल',
+    'بدھ': 'बुध',
+    'جمعرات': 'जुमेरात',
+    'جمعہ': 'जुमा',
+    'ہفتہ': 'हफ़्ता'
+  };
+
+  const H_M = {'ا':'अ','آ':'आ','أ':'अ','إ':'इ','ب':'ब','پ':'प','ت':'त','ٹ':'ट','ث':'स','ج':'ज','چ':'च','ح':'ह','خ':'ख़','د':'द','ڈ':'ड','ذ':'ज़','ر':'र','ڑ':'ड़','ز':'ज़','ژ':'झ़','س':'स','ش':'श','ص':'स','ض':'ज़','ط':'त','ظ':'ज़','ع':'अ','غ':'ग़','ف':'फ़','ق':'क़','ک':'क','گ':'ग','ل':'ल','م':'म','ن':'न','ں':'ं','و':'व','ہ':'ह','ھ':'ह','ء':'','ی':'य','ے':'े','ئ':'ई','ۃ':'ह','َ':'','ِ':'ि','ُ':'ु','ً':'ं','ّ':'','ْ':'','ٰ':'ा'};
+  const E_M = {'ا':'a','آ':'aa','أ':'a','إ':'i','ب':'b','پ':'p','ت':'t','ٹ':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ڈ':'d','ذ':'z','ر':'r','ڑ':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ک':'k','گ':'g','ل':'l','م':'m','ن':'n','ں':'n','و':'o','ہ':'h','ھ':'h','ء':'','ی':'i','ے':'e','ئ':'i','ۃ':'h','َ':'a','ِ':'i','ُ':'u','ً':'an','ّ':'','ْ':'','ٰ':'a'};
+
+  function smartTranslate(text, lang) {
+    const trimmed = text.trim();
+    if (lang === 'hi' && CLEAN_HI_DICT[trimmed]) {
+      return text.replace(trimmed, CLEAN_HI_DICT[trimmed]);
+    }
+    return text.split(/(\s+)/).map(tok => {
+      if (!/[\u0600-\u06FF]/.test(tok)) return tok;
+      if (lang === 'hi' && CLEAN_HI_DICT[tok]) return CLEAN_HI_DICT[tok];
+      let out = '';
+      for (let i = 0; i < tok.length; i++) {
+        const c = tok[i];
+        if (lang === 'hi') {
+          if (i === 0 && (c === 'ا' || c === 'أ')) out += 'अ';
+          else if (i === 0 && c === 'آ') out += 'आ';
+          else if (c === 'ا') out += 'ा';
+          else if (c === 'ی' && i > 0) out += 'ी';
+          else if (c === 'ے' && i > 0) out += 'े';
+          else if (c === 'و' && i > 0) out += 'ू';
+          else if (c === 'ہ' && i === tok.length - 1) out += 'ा';
+          else out += (H_M[c] !== undefined ? H_M[c] : c);
+        } else {
+          out += (E_M[c] !== undefined ? E_M[c] : c);
+        }
+      }
+      return lang === 'en' ? (out.charAt(0).toUpperCase() + out.slice(1)) : out;
+    }).join('');
+  }
+
+  /* =========================================================
+     3. زبان تبدیلی کا حتمی فنکشن (اردو دباتے ہی 100% واپس اصل اردو)
+     ========================================================= */
+  window.setAppLang = function(lang) {
+    const modal = document.getElementById('mkSettingsModal');
+    if (modal) modal.classList.remove('open');
+
+    /* پرانی تمام خودکار زبان کی میموری ختم کرنا */
+    ['mk_saved_app_lang', 'mk_app_lang', 'appLang', 'mk_lang', 'selectedLang'].forEach(k => {
+      localStorage.removeItem(k);
+    });
+
+    if (lang === 'ur') {
+      sessionStorage.setItem('mk_current_session_lang', 'ur');
+      let restored = 0;
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      let nd;
+      while ((nd = w.nextNode())) {
+        if (nd._pureUr) { nd.nodeValue = nd._pureUr; restored++; }
+      }
+      document.querySelectorAll('select option').forEach(opt => {
+        if (opt._pureUrOpt) opt.textContent = opt._pureUrOpt;
+      });
+      if (typeof window.buildTable === 'function') window.buildTable();
+      if (typeof window.buildMudTable === 'function') window.buildMudTable();
+
+      /* اگر صفحہ لوڈ ہی ہندی/انگلش میں ہوا تھا تو تازہ اردو صفحہ کھولیں */
+      if (restored === 0) {
+        window.location.href = window.location.pathname + '?ur=' + Date.now();
+      }
+      return;
+    }
+
+    sessionStorage.setItem('mk_current_session_lang', lang);
+    capturePureUrdu();
+
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let nd;
+    while ((nd = w.nextNode())) {
+      const p = nd.parentElement;
+      if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.classList.contains('slot')) continue;
+      if (nd._pureUr) {
+        nd.nodeValue = smartTranslate(nd._pureUr, lang);
+      }
+    }
+    document.querySelectorAll('select option').forEach(opt => {
+      if (opt._pureUrOpt) opt.textContent = smartTranslate(opt._pureUrOpt, lang);
+    });
+  };
+
+  /* 4. سیٹنگ یا کسی بھی بٹن پر اردو / ہندی / انگلش کلک پکڑنا */
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button, .t-pill');
+    if (!btn) return;
+    const tx = (btn.textContent || '').trim();
+    if (tx === 'اردو' || tx === 'Urdu' || tx === 'उर्दू') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.setAppLang('ur');
+    } else if (tx === 'हिन्दी' || tx === 'Hindi' || tx === 'ہندی') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.setAppLang('hi');
+    } else if (tx === 'English' || tx === 'انگلش') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.setAppLang('en');
+    }
+  }, true);
+
+  /* 5. صفحہ کھلتے ہی اصل اردو محفوظ کرنا اور اگر ہندی/انگلش میں اٹکا ہو تو فوراً اردو لانا */
+  capturePureUrdu();
+  hideExtraTopItems();
+  setTimeout(function() {
+    capturePureUrdu();
+    hideExtraTopItems();
+    const sLang = sessionStorage.getItem('mk_current_session_lang');
+    if (!sLang || sLang === 'ur') {
+      ['mk_saved_app_lang', 'mk_app_lang', 'appLang'].forEach(k => localStorage.removeItem(k));
+    }
+  }, 350);
+})();
+</script>
