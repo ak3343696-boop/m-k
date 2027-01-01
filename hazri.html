@@ -6389,3 +6389,415 @@ document.addEventListener('click', function(e) {
   setTimeout(applySavedYearMonth, 250);
 })();
 </script>
+<script>
+(function fullCombinedSystemV4() {
+  const UR_MONTHS = ['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
+
+  /* =========================================================
+     1. اوپر سے Chand: 0 اور A4 Prnt ہٹا کر ⚙️ سیٹنگ میں لگانا
+     ========================================================= */
+  function hideTopClutterAndAddToSettings() {
+    const hdr = document.querySelector('.top-hdr');
+    if (!hdr) return;
+
+    let chandEl = null;
+    let a4BtnEl = null;
+
+    hdr.querySelectorAll('select, button, label, .t-pill, div, span').forEach(el => {
+      if (el.id === 'btnOpenMkSettings' || el.closest('#mkSettingsModal')) return;
+      const tx = (el.textContent || '').trim();
+      const val = (el.value || '').trim();
+
+      if (tx.includes('Chand') || tx.includes('چاند') || val.includes('Chand')) {
+        if (el.tagName === 'SELECT' || el.tagName === 'BUTTON' || el.classList.contains('t-pill')) {
+          chandEl = el;
+          el.style.setProperty('display', 'none', 'important');
+        }
+      }
+      if (tx.includes('A4 Prnt') || tx.includes('A4 Print') || tx.includes('A4 پرنٹ')) {
+        if (el.tagName === 'BUTTON' || el.classList.contains('t-pill')) {
+          a4BtnEl = el;
+          el.style.setProperty('display', 'none', 'important');
+        }
+      }
+      if (tx.includes('Maktab Setting') || tx.includes('مکتب سیٹنگ')) {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+
+    const setCard = document.querySelector('#mkSettingsModal .mk-set-card');
+    if (setCard && !document.getElementById('setExtraChandPrintBox')) {
+      const box = document.createElement('div');
+      box.id = 'setExtraChandPrintBox';
+      box.style.cssText = 'margin-top:9px;padding-top:8px;border-top:1.5px solid #d4af37;';
+      box.innerHTML = `
+        <div style="font-size:11.5px;font-weight:bold;color:#08381f;margin-bottom:5px;">🌙 چاند کی تاریخ اور A4 پرنٹ:</div>
+        <div id="setExtraControlsRow" style="display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;"></div>
+      `;
+      setCard.appendChild(box);
+
+      const row = document.getElementById('setExtraControlsRow');
+      if (chandEl) {
+        chandEl.style.setProperty('display', 'inline-block', 'important');
+        chandEl.style.cssText += ';background:#fffdf8;color:#08381f;border:1.5px solid #d4af37;border-radius:10px;padding:5px 8px;font-weight:bold;';
+        row.appendChild(chandEl);
+      }
+      if (a4BtnEl) {
+        a4BtnEl.style.setProperty('display', 'inline-block', 'important');
+        a4BtnEl.className = 't-pill gold';
+        a4BtnEl.style.cssText += ';padding:6px 12px !important;font-size:11px !important;';
+        row.appendChild(a4BtnEl);
+      }
+    }
+  }
+
+  /* =========================================================
+     2. بھاشا (زبان) تبدیلی — اب اردو بٹن 100% فوری واپس اردو کرے گا
+     ========================================================= */
+  const H_M = {'ا':'अ','آ':'आ','أ':'अ','إ':'इ','ب':'ब','پ':'प','ت':'त','ٹ':'ट','ث':'स','ج':'ज','چ':'च','ح':'ह','خ':'ख़','د':'द','ڈ':'ड','ذ':'ज़','ر':'र','ڑ':'ड़','ز':'ज़','ژ':'झ़','س':'स','ش':'श','ص':'स','ض':'ज़','ط':'त','ظ':'ज़','ع':'अ','غ':'ग़','ف':'फ़','ق':'क़','ک':'क','گ':'ग','ل':'ल','م':'म','ن':'न','ں':'ं','و':'व','ہ':'ह','ھ':'ह','ء':'','ی':'य','ے':'े','ئ':'ई','ۃ':'ह','َ':'','ِ':'ि','ُ':'ु','ً':'ं','ّ':'','ْ':'','ٰ':'ा'};
+  const E_M = {'ا':'a','آ':'aa','أ':'a','إ':'i','ب':'b','پ':'p','ت':'t','ٹ':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ڈ':'d','ذ':'z','ر':'r','ڑ':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ک':'k','گ':'g','ل':'l','م':'m','ن':'n','ں':'n','و':'o','ہ':'h','ھ':'h','ء':'','ی':'i','ے':'e','ئ':'i','ۃ':'h','َ':'a','ِ':'i','ُ':'u','ً':'an','ّ':'','ْ':'','ٰ':'a'};
+
+  function translateWord(tok, lang) {
+    if (!/[\u0600-\u06FF]/.test(tok)) return tok;
+    let out = '';
+    for (let i = 0; i < tok.length; i++) {
+      const c = tok[i];
+      if (lang === 'hi') {
+        if (i === 0 && c === 'ا') out += 'अ';
+        else if (c === 'ا') out += 'ा';
+        else if (c === 'ی' && i > 0) out += 'ी';
+        else if (c === 'و' && i > 0) out += 'ू';
+        else out += (H_M[c] !== undefined ? H_M[c] : c);
+      } else {
+        out += (E_M[c] !== undefined ? E_M[c] : c);
+      }
+    }
+    return lang === 'en' ? (out.charAt(0).toUpperCase() + out.slice(1)) : out;
+  }
+
+  window.setAppLang = function(lang) {
+    localStorage.setItem('mk_saved_app_lang', lang);
+    if (typeof window.closeSettingsModal === 'function') window.closeSettingsModal();
+    const modal = document.getElementById('mkSettingsModal');
+    if (modal) modal.classList.remove('open');
+
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let nd;
+    while ((nd = w.nextNode())) {
+      const p = nd.parentElement;
+      if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.classList.contains('slot')) continue;
+
+      /* ہر اصل اردو تحریر کو ہمیشہ کے لیے محفوظ رکھنا */
+      if (/[\u0600-\u06FF]/.test(nd.nodeValue)) {
+        nd._origUrduText = nd.nodeValue;
+      }
+
+      if (lang === 'ur') {
+        if (nd._origUrduText) nd.nodeValue = nd._origUrduText;
+      } else if (nd._origUrduText) {
+        nd.nodeValue = nd._origUrduText.split(/(\s+)/).map(tok => translateWord(tok, lang)).join('');
+      }
+    }
+
+    /* ڈراپ ڈاؤن آپشنز (select > option) کو بھی اردو/ہندی/انگلش میں محفوظ طریقے سے بدلنا */
+    document.querySelectorAll('select option').forEach(opt => {
+      if (/[\u0600-\u06FF]/.test(opt.textContent)) {
+        opt._origUrduOpt = opt.textContent;
+      }
+      if (lang === 'ur') {
+        if (opt._origUrduOpt) opt.textContent = opt._origUrduOpt;
+      } else if (opt._origUrduOpt) {
+        opt.textContent = opt._origUrduOpt.split(/(\s+)/).map(tok => translateWord(tok, lang)).join('');
+      }
+    });
+  };
+
+  /* =========================================================
+     3. بچوں کی حاضری کا خودکار ماہانہ صفحہ + سابقہ صفحات محفوظ رکھنا
+     ========================================================= */
+  function archiveCurrentStudentMonth() {
+    const mEl = document.getElementById('selMonth');
+    const yEl = document.getElementById('selYear');
+    if (!mEl || !yEl) return;
+
+    const m = Number(mEl.value);
+    const y = Number(yEl.value);
+    const pageKey = `${y}-${m}`;
+
+    const att = JSON.parse(localStorage.getItem('mk_att_v1') || '{}');
+    const hasAtt = Object.keys(att).some(k => k.includes(`_${y}_${m}_`));
+
+    const idxList = JSON.parse(localStorage.getItem('mk_st_saved_pages_index') || '[]');
+    if (hasAtt && !idxList.includes(pageKey)) {
+      idxList.push(pageKey);
+      idxList.sort();
+      localStorage.setItem('mk_st_saved_pages_index', JSON.stringify(idxList));
+    }
+    updateStudentSavedDropdown();
+  }
+
+  function updateStudentSavedDropdown() {
+    const sel = document.getElementById('selStSavedArchives');
+    const mEl = document.getElementById('selMonth');
+    const yEl = document.getElementById('selYear');
+    if (!sel || !mEl || !yEl) return;
+
+    const curKey = `${yEl.value}-${mEl.value}`;
+    const list = JSON.parse(localStorage.getItem('mk_st_saved_pages_index') || '[]');
+    if (!list.includes(curKey)) list.push(curKey);
+    list.sort();
+
+    sel.innerHTML = list.map(pk => {
+      const [py, pm] = pk.split('-').map(Number);
+      const isCur = (pk === curKey);
+      return `<option value="${pk}" ${isCur ? 'selected' : ''}>📄 صفحہ: ${UR_MONTHS[pm]} ${py}ء ${isCur ? '(کھلا ہوا)' : '(محفوظ)'}</option>`;
+    }).join('');
+  }
+
+  function setupStudentMonthlyPagerUI() {
+    const tabHazri = document.getElementById('tabHazri');
+    const hijriBar = tabHazri ? tabHazri.querySelector('.hijri-bar') : null;
+    if (!tabHazri || !hijriBar || document.getElementById('stMonthlyPagerBar')) return;
+
+    const bar = document.createElement('div');
+    bar.id = 'stMonthlyPagerBar';
+    bar.style.cssText = 'background:linear-gradient(180deg,#fffef9,#f4ebd3);border:1.5px solid #d4af37;border-radius:11px;padding:5px 7px;margin-bottom:6px;box-shadow:0 3px 8px rgba(0,0,0,0.1);';
+    bar.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:4px;">
+        <button type="button" class="h-adj" onclick="stepStudentMonthPage(-1)">◀️ پچھلا صفحہ</button>
+        <span id="stPageStatusBadge" style="font-size:10.5px;font-weight:bold;color:#08381f;">📄 ماہانہ رجسٹر</span>
+        <button type="button" class="h-adj" onclick="stepStudentMonthPage(1)">اگلا صفحہ (نیا) ▶️</button>
+      </div>
+      <div style="display:flex;gap:4px;align-items:center;">
+        <select id="selStSavedArchives" class="sel-box" style="flex:1;" onchange="jumpToSavedStudentPage(this.value)"></select>
+        <button type="button" class="t-pill gold" style="padding:3px 7px !important;white-space:nowrap;" onclick="jumpToCurrentStudentLiveMonth()">📅 آج کا صفحہ</button>
+      </div>
+    `;
+    tabHazri.insertBefore(bar, hijriBar);
+
+    const origBuildTbl = window.buildTable;
+    window.buildTable = function() {
+      if (typeof origBuildTbl === 'function') origBuildTbl();
+      archiveCurrentStudentMonth();
+      const mEl = document.getElementById('selMonth');
+      const yEl = document.getElementById('selYear');
+      const badge = document.getElementById('stPageStatusBadge');
+      if (mEl && yEl && badge) {
+        badge.textContent = `📄 صفحہ: ${UR_MONTHS[Number(mEl.value)]} ${yEl.value}ء`;
+      }
+      const savedLang = localStorage.getItem('mk_saved_app_lang');
+      if (savedLang && savedLang !== 'ur') window.setAppLang(savedLang);
+    };
+  }
+
+  window.stepStudentMonthPage = function(delta) {
+    const mEl = document.getElementById('selMonth');
+    const yEl = document.getElementById('selYear');
+    if (!mEl || !yEl) return;
+
+    let m = Number(mEl.value) + delta;
+    let y = Number(yEl.value);
+    if (m < 0) { m = 11; y -= 1; }
+    if (m > 11) { m = 0; y += 1; }
+
+    if (!Array.from(yEl.options).some(o => Number(o.value) === y)) {
+      const opt = document.createElement('option');
+      opt.value = String(y);
+      opt.textContent = String(y);
+      yEl.appendChild(opt);
+    }
+    mEl.value = String(m);
+    yEl.value = String(y);
+    localStorage.setItem('mk_sel_month', String(m));
+    localStorage.setItem('mk_sel_year', String(y));
+    if (typeof window.buildTable === 'function') window.buildTable();
+  };
+
+  window.jumpToSavedStudentPage = function(pageKey) {
+    if (!pageKey) return;
+    const [py, pm] = pageKey.split('-');
+    const mEl = document.getElementById('selMonth');
+    const yEl = document.getElementById('selYear');
+    if (!mEl || !yEl) return;
+
+    if (!Array.from(yEl.options).some(o => o.value === py)) {
+      const opt = document.createElement('option');
+      opt.value = py;
+      opt.textContent = py;
+      yEl.appendChild(opt);
+    }
+    yEl.value = py;
+    mEl.value = pm;
+    localStorage.setItem('mk_sel_month', pm);
+    localStorage.setItem('mk_sel_year', py);
+    if (typeof window.buildTable === 'function') window.buildTable();
+  };
+
+  window.jumpToCurrentStudentLiveMonth = function() {
+    const now = new Date();
+    const curY = String(Math.max(2027, now.getFullYear()));
+    const curM = String(now.getMonth());
+    window.jumpToSavedStudentPage(`${curY}-${curM}`);
+  };
+
+  /* =========================================================
+     4. مدرسین حاضری کے الگ ماہانہ صفحات + سابقہ صفحات محفوظ رکھنا
+     ========================================================= */
+  function archiveCurrentMudMonthState() {
+    const mEl = document.getElementById('mudMonth');
+    const yEl = document.getElementById('mudYear');
+    if (!mEl || !yEl) return;
+
+    const m = Number(mEl.value);
+    const y = Number(yEl.value);
+    const pageKey = `${y}-${m}`;
+
+    const rows = JSON.parse(localStorage.getItem('mk_mud_rows') || '{}');
+    const signs = JSON.parse(localStorage.getItem('mk_mud_clicked_signs') || '{}');
+    const lvs = JSON.parse(localStorage.getItem('mk_mud_custom_leaves') || '{}');
+
+    const hasData = Object.keys(signs).some(k => k.startsWith(pageKey + '-')) ||
+                    Object.keys(rows).some(k => k.startsWith(pageKey + '-')) ||
+                    Object.keys(lvs).some(k => k.startsWith(pageKey + '-'));
+
+    const archiveIndex = JSON.parse(localStorage.getItem('mk_mud_saved_pages_index') || '[]');
+    if (hasData && !archiveIndex.includes(pageKey)) {
+      archiveIndex.push(pageKey);
+      archiveIndex.sort();
+      localStorage.setItem('mk_mud_saved_pages_index', JSON.stringify(archiveIndex));
+    }
+    updateSavedMudPagesDropdown();
+  }
+
+  function updateSavedMudPagesDropdown() {
+    const sel = document.getElementById('selMudSavedArchives');
+    const mEl = document.getElementById('mudMonth');
+    const yEl = document.getElementById('mudYear');
+    if (!sel || !mEl || !yEl) return;
+
+    const curKey = `${yEl.value}-${mEl.value}`;
+    const index = JSON.parse(localStorage.getItem('mk_mud_saved_pages_index') || '[]');
+    if (!index.includes(curKey)) index.push(curKey);
+    index.sort();
+
+    sel.innerHTML = index.map(pk => {
+      const [py, pm] = pk.split('-').map(Number);
+      const isCur = (pk === curKey);
+      return `<option value="${pk}" ${isCur ? 'selected' : ''}>📄 صفحہ: ${UR_MONTHS[pm]} ${py}ء ${isCur ? '(کھلا ہوا)' : '(محفوظ)'}</option>`;
+    }).join('');
+  }
+
+  function setupMudMonthlyPagerUI() {
+    const printArea = document.getElementById('mudPrintArea');
+    if (!printArea || document.getElementById('mudMonthlyPagerBar')) return;
+
+    const bar = document.createElement('div');
+    bar.id = 'mudMonthlyPagerBar';
+    bar.style.cssText = 'background:linear-gradient(180deg,#fffef9,#f4ebd3);border:2px solid #d4af37;border-radius:12px;padding:6px 8px;margin-bottom:7px;box-shadow:0 4px 10px rgba(0,0,0,0.12);';
+    bar.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:5px;">
+        <button type="button" class="h-adj" onclick="stepMudMonthPage(-1)">◀️ پچھلا صفحہ</button>
+        <span id="mudPageStatusBadge" style="font-size:11px;font-weight:bold;color:#08381f;">📄 ماہانہ صفحہ</span>
+        <button type="button" class="h-adj" onclick="stepMudMonthPage(1)">اگلا صفحہ (نیا) ▶️</button>
+      </div>
+      <div style="display:flex;gap:5px;align-items:center;">
+        <select id="selMudSavedArchives" class="sel-box" style="flex:1;" onchange="jumpToSavedMudPage(this.value)"></select>
+        <button type="button" class="t-pill gold" style="padding:4px 8px !important;white-space:nowrap;" onclick="jumpToCurrentLiveMonth()">📅 آج کا نیا صفحہ</button>
+      </div>
+    `;
+    printArea.parentNode.insertBefore(bar, printArea);
+
+    const origBuildMud = window.buildMudTable;
+    window.buildMudTable = function() {
+      if (typeof origBuildMud === 'function') origBuildMud();
+      archiveCurrentMudMonthState();
+      const mEl = document.getElementById('mudMonth');
+      const yEl = document.getElementById('mudYear');
+      const badge = document.getElementById('mudPageStatusBadge');
+      if (mEl && yEl && badge) {
+        badge.textContent = `📄 صفحہ: ${UR_MONTHS[Number(mEl.value)]} ${yEl.value}ء`;
+      }
+      const savedLang = localStorage.getItem('mk_saved_app_lang');
+      if (savedLang && savedLang !== 'ur') window.setAppLang(savedLang);
+    };
+  }
+
+  window.stepMudMonthPage = function(delta) {
+    const mEl = document.getElementById('mudMonth');
+    const yEl = document.getElementById('mudYear');
+    if (!mEl || !yEl) return;
+
+    let m = Number(mEl.value) + delta;
+    let y = Number(yEl.value);
+    if (m < 0) { m = 11; y -= 1; }
+    if (m > 11) { m = 0; y += 1; }
+
+    if (!Array.from(yEl.options).some(o => Number(o.value) === y)) {
+      const opt = document.createElement('option');
+      opt.value = String(y);
+      opt.textContent = String(y);
+      yEl.appendChild(opt);
+    }
+    mEl.value = String(m);
+    yEl.value = String(y);
+    localStorage.setItem('mk_mud_month', String(m));
+    localStorage.setItem('mk_mud_year', String(y));
+    if (typeof window.buildMudTable === 'function') window.buildMudTable();
+  };
+
+  window.jumpToSavedMudPage = function(pageKey) {
+    if (!pageKey) return;
+    const [py, pm] = pageKey.split('-');
+    const mEl = document.getElementById('mudMonth');
+    const yEl = document.getElementById('mudYear');
+    if (!mEl || !yEl) return;
+
+    if (!Array.from(yEl.options).some(o => o.value === py)) {
+      const opt = document.createElement('option');
+      opt.value = py;
+      opt.textContent = py;
+      yEl.appendChild(opt);
+    }
+    yEl.value = py;
+    mEl.value = pm;
+    localStorage.setItem('mk_mud_month', pm);
+    localStorage.setItem('mk_mud_year', py);
+    if (typeof window.buildMudTable === 'function') window.buildMudTable();
+  };
+
+  window.jumpToCurrentLiveMonth = function() {
+    const now = new Date();
+    const curY = String(Math.max(2027, now.getFullYear()));
+    const curM = String(now.getMonth());
+    window.jumpToSavedMudPage(`${curY}-${curM}`);
+  };
+
+  /* 5. مہینہ تبدیل ہوتے ہی خودکار نئے صفحے پر منتقل کرنا */
+  function autoAdvanceWhenRealMonthChanges() {
+    const now = new Date();
+    const realLiveKey = `${Math.max(2027, now.getFullYear())}-${now.getMonth()}`;
+    const lastSeenRealKey = localStorage.getItem('mk_last_seen_real_month_key');
+
+    if (lastSeenRealKey && lastSeenRealKey !== realLiveKey) {
+      /* نیا مہینہ شروع ہو گیا ہے—خودکار نئے صفحے پر جائیں */
+      window.jumpToCurrentStudentLiveMonth();
+      window.jumpToCurrentLiveMonth();
+    }
+    localStorage.setItem('mk_last_seen_real_month_key', realLiveKey);
+  }
+
+  /* ابتدائی اجرا */
+  hideTopClutterAndAddToSettings();
+  setupStudentMonthlyPagerUI();
+  setupMudMonthlyPagerUI();
+
+  setTimeout(function() {
+    hideTopClutterAndAddToSettings();
+    setupStudentMonthlyPagerUI();
+    setupMudMonthlyPagerUI();
+    autoAdvanceWhenRealMonthChanges();
+    archiveCurrentStudentMonth();
+    archiveCurrentMudMonthState();
+  }, 400);
+})();
+</script>
