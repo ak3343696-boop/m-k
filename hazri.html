@@ -6041,3 +6041,296 @@ document.addEventListener('click', function(e) {
   };
 })();
 </script>
+<style>
+  /* 1. فل 3D HD چمکدار ڈیزائن اور چھوٹے نفیس بٹن */
+  .top-hdr {
+    background: linear-gradient(165deg, var(--c1), var(--c2), #031a0e) !important;
+    padding: 8px 8px 14px !important;
+    border-radius: 0 0 28px 28px !important;
+    box-shadow: 0 12px 26px rgba(0,0,0,0.45), inset 0 2px 5px rgba(255,255,255,0.45), inset 0 -4px 8px rgba(0,0,0,0.4) !important;
+  }
+  .logo-circle {
+    width: 48px !important;
+    height: 48px !important;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,255,255,0.8) !important;
+  }
+
+  /* تمام بٹن چھوٹے، نفیس اور 3D */
+  .t-pill, .mini-b, .h-adj {
+    padding: 3px 8px !important;
+    font-size: 10px !important;
+    border-radius: 10px !important;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.28), inset 0 1px 2px rgba(255,255,255,0.6) !important;
+  }
+  .act-btn {
+    padding: 5px 4px !important;
+    font-size: 10px !important;
+    border-radius: 9px !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3), inset 0 1px 2px rgba(255,255,255,0.45) !important;
+  }
+  .sel-box, .inp-box {
+    padding: 4px 6px !important;
+    font-size: 11px !important;
+    border-radius: 8px !important;
+  }
+  .panel, .top-box {
+    padding: 7px !important;
+    margin-bottom: 7px !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.18), inset 0 2px 4px #fff !important;
+  }
+
+  /* حاضری کے خانوں (ص / ش) کو 3D HD ابھار دینا */
+  .slot, .slot-btn {
+    padding: 2px 0 !important;
+    font-size: 10px !important;
+    border-radius: 5px !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.18), inset 0 1px 1px rgba(255,255,255,0.7) !important;
+  }
+  .name-pill {
+    padding: 2px 5px !important;
+    border-radius: 9px !important;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.14), inset 0 1px 2px #fff !important;
+  }
+
+  /* حاضری جدول کو فل اسکرین پر جمانا تاکہ اوپر کی تاریخیں اسکرول میں نہ چھپیں */
+  .table-frame {
+    max-height: 74vh !important;
+    overflow: auto !important;
+    border-radius: 14px !important;
+    box-shadow: 0 14px 28px rgba(0,0,0,0.28) !important;
+  }
+  .reg-tbl thead th {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 12 !important;
+  }
+  .reg-tbl thead th.th-sticky {
+    z-index: 20 !important;
+  }
+
+  /* فل اسکرین حاضری موڈ (جب اوپری حصہ چھپایا جائے) */
+  body.compact-hazri-mode .top-hdr,
+  body.compact-hazri-mode .top-box {
+    display: none !important;
+  }
+  body.compact-hazri-mode .table-frame {
+    max-height: 82vh !important;
+  }
+
+  /* پرانی کھلی ہوئی رنگوں کی پٹی چھپانا (اب سیٹنگ کے اندر ہوگی) */
+  .color-bar-3d {
+    display: none !important;
+  }
+
+  /* نیچے نیویگیشن بار کے چھوٹے نفیس 3D بٹن */
+  .bottom-nav {
+    padding: 4px 4px !important;
+    box-shadow: 0 -6px 16px rgba(0,0,0,0.35) !important;
+  }
+  .nav-btn {
+    padding: 4px 2px !important;
+    font-size: 10px !important;
+    border-radius: 9px !important;
+  }
+
+  /* ⚙️ سیٹنگ پاپ اپ ونڈو */
+  #mkSettingsModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  #mkSettingsModal.open {
+    display: flex;
+  }
+  .mk-set-card {
+    width: 100%;
+    max-width: 390px;
+    background: linear-gradient(155deg, #fffdf8, #f4ebd3);
+    border: 3px solid #d4af37;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.55), inset 0 2px 5px #fff;
+    text-align: center;
+  }
+  .set-sec-lbl {
+    font-size: 12px;
+    font-weight: bold;
+    color: #08381f;
+    margin: 8px 0 5px;
+  }
+  .set-colors-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    justify-items: center;
+    background: #fff;
+    padding: 8px;
+    border-radius: 14px;
+    border: 1.5px solid #d4af37;
+  }
+  .set-swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2.5px solid #d4af37;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3), inset 0 2px 3px rgba(255,255,255,0.6);
+  }
+</style>
+
+<script>
+(function upgradeUxSettingsAndNoReset() {
+  /* 1. ریفریش کرنے پر باہر نہ جائے—آخری کھلا ہوا صفحہ محفوظ رکھنا */
+  const origSwitchTab = window.switchTab;
+  window.switchTab = function(tabId, btn) {
+    if (tabId) localStorage.setItem('mk_last_active_tab', tabId);
+    if (typeof origSwitchTab === 'function') {
+      origSwitchTab(tabId, btn);
+    } else {
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+      const el = document.getElementById(tabId);
+      if (el) el.classList.add('active');
+    }
+    if (tabId !== 'tabHazri') {
+      document.body.classList.remove('compact-hazri-mode');
+    }
+  };
+
+  /* 2. اوپر والے فالتو زبان و زوم بٹن چھپا کر ایک خوبصورت "⚙️ سیٹنگ" بٹن لگانا */
+  function setupSettingsButtonAndModal() {
+    const topRow = document.querySelector('.ctrl-top-row');
+    if (topRow && !document.getElementById('btnOpenMkSettings')) {
+      Array.from(topRow.children).forEach(el => {
+        const tx = (el.textContent || '').trim();
+        if (tx === 'اردو' || tx === 'हिन्दी' || tx === 'English' || tx === '-A' || tx === '+A' || tx.includes('لوگو')) {
+          el.style.display = 'none';
+        }
+      });
+
+      const setBtn = document.createElement('button');
+      setBtn.id = 'btnOpenMkSettings';
+      setBtn.type = 'button';
+      setBtn.className = 't-pill gold';
+      setBtn.innerHTML = '⚙️ سیٹنگ (رنگ و بھاشا)';
+      setBtn.onclick = function() {
+        document.getElementById('mkSettingsModal').classList.add('open');
+      };
+      topRow.appendChild(setBtn);
+    }
+
+    if (!document.getElementById('mkSettingsModal')) {
+      const modal = document.createElement('div');
+      modal.id = 'mkSettingsModal';
+      modal.innerHTML = `
+        <div class="mk-set-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #d4af37;padding-bottom:6px;">
+            <span style="font-size:15px;font-weight:bold;color:#08381f;">⚙️ ایپ سیٹنگ (رنگ و بھاشا)</span>
+            <button type="button" onclick="document.getElementById('mkSettingsModal').classList.remove('open')" style="background:#dc3545;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-weight:bold;cursor:pointer;">✕</button>
+          </div>
+
+          <div class="set-sec-lbl">🎨 ایپ کا رنگ (Theme Color) بدلیں:</div>
+          <div class="set-colors-grid">
+            <button type="button" class="set-swatch" style="background:linear-gradient(135deg,#16794a,#08381f);" onclick="applySavedTheme('#16794a','#08381f','#e9e3d3')"></button>
+            <button type="button" class="set-swatch" style="background:linear-gradient(135deg,#1d5aa6,#0d2b52);" onclick="applySavedTheme('#1d5aa6','#0d2b52','#eaf1fc')"></button>
+            <button type="button" class="set-swatch" style="background:linear-gradient(135deg,#9c1f38,#590f1e);" onclick="applySavedTheme('#9c1f38','#590f1e','#fceef1')"></button>
+            <button type="button" class="set-swatch" style="background:linear-gradient(135deg,#a67324,#593b0e);" onclick="applySavedTheme('#a67324','#593b0e','#fbf4e8')"></button>
+            <button type="button" class="set-swatch" style="background:linear-gradient(135deg,#6f2da8,#381354);" onclick="applySavedTheme('#6f2da8','#381354','#f4ecfc')"></button>
+            <button type="button" class="set-swatch" style="background:linear-gradient(135deg,#149494,#084747);" onclick="applySavedTheme('#149494','#084747','#eaf8f8')"></button>
+            <button type="button" class="set-swatch" style="background:linear-gradient(135deg,#3d424a,#181a1e);" onclick="applySavedTheme('#3d424a','#181a1e','#eef0f3')"></button>
+            <button type="button" class="set-swatch" style="background:linear-gradient(135deg,#6d872c,#374713);" onclick="applySavedTheme('#6d872c','#374713','#f2f8ea')"></button>
+          </div>
+
+          <div class="set-sec-lbl">🌐 بھاشا / زبان (Language) تبدیل کریں:</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;">
+            <button type="button" class="t-pill gold" style="padding:7px !important;font-size:12px !important;" onclick="changeAppLanguageSaved('ur')">اردو</button>
+            <button type="button" class="t-pill gold" style="padding:7px !important;font-size:12px !important;" onclick="changeAppLanguageSaved('hi')">हिन्दी</button>
+            <button type="button" class="t-pill gold" style="padding:7px !important;font-size:12px !important;" onclick="changeAppLanguageSaved('en')">English</button>
+          </div>
+
+          <div class="set-sec-lbl">🔍 اسکرین سائز اور لوگو:</div>
+          <div style="display:flex;justify-content:center;gap:6px;">
+            <button type="button" class="t-pill" style="background:#08381f;padding:6px 12px !important;" onclick="if(typeof changeAppZoom==='function')changeAppZoom(-0.05)">-A چھوٹا</button>
+            <button type="button" class="t-pill" style="background:#08381f;padding:6px 12px !important;" onclick="if(typeof changeAppZoom==='function')changeAppZoom(0.05)">+A بڑا</button>
+            <label class="t-pill gold" style="padding:6px 12px !important;cursor:pointer;">🖼️ لوگو بدلیں<input type="file" accept="image/*" style="display:none;" onchange="if(typeof uploadLogo==='function')uploadLogo(event)"></label>
+          </div>
+        </div>
+      `;
+      modal.onclick = function(e) { if (e.target === modal) modal.classList.remove('open'); };
+      document.body.appendChild(modal);
+    }
+  }
+
+  window.applySavedTheme = function(c1, c2, bg) {
+    localStorage.setItem('mk_saved_theme_3d', JSON.stringify({ c1, c2, bg }));
+    if (typeof window.set3DTheme === 'function') {
+      window.set3DTheme(c1, c2, bg);
+    } else {
+      document.documentElement.style.setProperty('--c1', c1);
+      document.documentElement.style.setProperty('--c2', c2);
+      document.documentElement.style.setProperty('--bg', bg);
+    }
+  };
+
+  window.changeAppLanguageSaved = function(lang) {
+    localStorage.setItem('mk_saved_app_lang', lang);
+    document.getElementById('mkSettingsModal').classList.remove('open');
+    if (typeof window.setAppLang === 'function') {
+      window.setAppLang(lang);
+    }
+  };
+
+  /* 3. حاضری لیتے وقت بار بار نیچے نہ کرنا پڑے—اوپری حصہ چھپانے کا فوری بٹن */
+  function setupQuickFullScreenHazriBtn() {
+    const tabHazri = document.getElementById('tabHazri');
+    if (!tabHazri || document.getElementById('btnToggleHazriFocus')) return;
+
+    const bar = document.createElement('div');
+    bar.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:5px;';
+    bar.innerHTML = `
+      <button type="button" id="btnToggleHazriFocus" class="t-pill gold" style="flex:1;padding:5px !important;font-size:11px !important;" onclick="toggleHazriFocusMode()">🔼 اوپری حصہ چھپائیں (فل اسکرین حاضری)</button>
+      <button type="button" class="t-pill" style="background:#08381f;padding:5px 10px !important;" onclick="document.getElementById('mkSettingsModal').classList.add('open')">⚙️ سیٹنگ</button>
+    `;
+    tabHazri.insertBefore(bar, tabHazri.firstChild);
+  }
+
+  window.toggleHazriFocusMode = function() {
+    const isCompact = document.body.classList.toggle('compact-hazri-mode');
+    const btn = document.getElementById('btnToggleHazriFocus');
+    if (btn) {
+      btn.innerHTML = isCompact
+        ? '🔽 اوپری ہیڈر واپس دکھائیں'
+        : '🔼 اوپری حصہ چھپائیں (فل اسکرین حاضری)';
+    }
+  };
+
+  /* 4. محفوظ شدہ رنگ، زبان اور آخری اسکرین کو ریفریش کے بعد فوری بحال کرنا */
+  setupSettingsButtonAndModal();
+  setupQuickFullScreenHazriBtn();
+
+  const savedTheme = JSON.parse(localStorage.getItem('mk_saved_theme_3d') || 'null');
+  if (savedTheme) window.applySavedTheme(savedTheme.c1, savedTheme.c2, savedTheme.bg);
+
+  const lastTab = localStorage.getItem('mk_last_active_tab');
+  if (lastTab && document.getElementById(lastTab)) {
+    setTimeout(function() {
+      const navBtns = document.querySelectorAll('.nav-btn');
+      let matchedBtn = null;
+      navBtns.forEach(b => {
+        if ((b.getAttribute('onclick') || '').includes(lastTab)) matchedBtn = b;
+      });
+      window.switchTab(lastTab, matchedBtn);
+    }, 120);
+  }
+
+  const savedLang = localStorage.getItem('mk_saved_app_lang');
+  if (savedLang && savedLang !== 'ur' && typeof window.setAppLang === 'function') {
+    setTimeout(function() { window.setAppLang(savedLang); }, 250);
+  }
+})();
+</script>
