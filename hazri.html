@@ -4,9 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>مکتب فیض ابوسفیان — 3D HD مکمل مکتب ایپ</title>
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
-  @import url('https://googleapis.com');
-
   :root {
     --c1: #15803d;
     --c2: #064e3b;
@@ -24,12 +23,11 @@
     font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', Tahoma, serif;
     background: radial-gradient(circle at top, #fdfbf7 0%, var(--bg) 100%);
     color: #111827;
-    padding-bottom: 78px;
+    padding-bottom: 85px;
     zoom: var(--scale);
     direction: rtl;
   }
 
-  /* 3D HD ہیڈر */
   .top-hdr {
     background: linear-gradient(160deg, var(--c1) 0%, var(--c2) 55%, var(--c3) 100%);
     color: var(--gold1);
@@ -55,7 +53,7 @@
     cursor: pointer;
     box-shadow: 0 4px 8px rgba(0,0,0,0.35), inset 0 1px 2px #fff;
   }
-  .btn-3d:active { transform: translateY(2px); box-shadow: 0 1px 3px rgba(0,0,0,0.4); }
+  .btn-3d:active { transform: translateY(2px); }
 
   .btn-green-3d {
     background: linear-gradient(180deg, var(--c1) 0%, var(--c2) 100%);
@@ -81,7 +79,6 @@
 
   .wrap { max-width: 500px; margin: 0 auto; padding: 0 7px; }
 
-  /* 3D HD کارڈ پینل */
   .card-3d {
     background: linear-gradient(155deg, #ffffff 0%, #f7f0dc 100%);
     border: 2px solid var(--gold3);
@@ -92,10 +89,7 @@
   }
 
   .sec-hd { text-align: center; font-size: 14px; font-weight: bold; color: var(--c2); margin-bottom: 6px; }
-
-  /* شمار و گنتی باکس */
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 6px; }
 
   .stat-box {
     background: linear-gradient(180deg, #fff 0%, #f5ebd1 100%);
@@ -118,7 +112,6 @@
     box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
   }
 
-  /* ہوم اسکرین ٹائلز */
   .tiles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
   .tile-3d {
     background: linear-gradient(155deg, #fff 0%, #f6edd4 100%);
@@ -148,12 +141,10 @@
     box-shadow: 0 6px 12px rgba(0,0,0,0.38), inset 0 2px 3px rgba(255,255,255,0.5);
   }
 
-  /* جدول (فارغین و لیٹ ٹائم) */
   .mini-tbl { width: 100%; border-collapse: collapse; font-size: 11px; text-align: center; margin-top: 5px; }
   .mini-tbl th { background: linear-gradient(180deg, var(--c1), var(--c2)); color: var(--gold1); padding: 4px; border: 1px solid #000; }
   .mini-tbl td { background: #fff; border: 1px solid #cbd5e1; padding: 4px; font-weight: bold; }
 
-  /* طلبہ حاضری رجسٹر */
   body.full-hazri .top-hdr, body.full-hazri #homeStatsCard { display: none !important; }
   body.full-hazri .reg-frame { max-height: 82vh; }
 
@@ -203,7 +194,6 @@
   .hol-cell { background: #fee2e2; color: #9f1239; font-size: 9px; font-weight: bold; text-align: center; border: 1px solid #cbd5e1; }
   .sum-c { background: #fffef8; border: 1px solid var(--gold3); font-family: sans-serif; font-weight: bold; text-align: center; min-width: 26px; }
 
-  /* مدرسین حاضری فارم (صبح و شام کے چوڑے اوقات کے ساتھ) */
   .mud-paper { background: #fff; border: 2px solid #000; padding: 7px; border-radius: 8px; }
   .mud-top { text-align: center; border-bottom: 2px solid #000; padding-bottom: 4px; margin-bottom: 5px; }
   .mud-info { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; font-size: 10px; font-weight: bold; border-bottom: 1.5px solid #000; padding-bottom: 5px; margin-bottom: 5px; }
@@ -221,7 +211,6 @@
   .side-hd { background: #111; color: #fff; text-align: center; padding: 2px; border-radius: 4px; font-weight: bold; margin-bottom: 4px; }
   .side-r { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dotted #666; padding: 2px 0; font-weight: bold; }
 
-  /* سند، رزلٹ اور رپورٹ اسٹوڈیو */
   .studio-frame {
     width: 92%; max-width: 420px; margin: 6px auto; padding: 6px; border-radius: 12px;
     background: linear-gradient(145deg, #fef9c3, #facc15 35%, #78350f 70%, #fef08a);
@@ -249,7 +238,6 @@
   }
   .cert-ftr img { max-height: 28px; max-width: 90%; object-fit: contain; }
 
-  /* سیٹنگ ماڈل */
   .modal-bg {
     display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65);
     z-index: 9999; align-items: center; justify-content: center; padding: 12px;
@@ -263,7 +251,6 @@
   .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; justify-items: center; margin: 8px 0 12px; }
   .sw-dot { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--gold3); cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
 
-  /* نچلا 3D نیویگیشن بار */
   .bot-nav {
     position: fixed; bottom: 0; left: 0; right: 0;
     background: linear-gradient(180deg, var(--c1), var(--c3));
@@ -296,7 +283,6 @@
   </div>
 
   <div class="wrap">
-    <!-- جماعتوں اور طلبہ کی گنتی -->
     <div class="card-3d" id="homeStatsCard">
       <div class="grid-3">
         <div class="stat-box"><label>قرآن مجید کی جماعت</label><input type="number" id="stQuran" value="14" oninput="calcStats()"></div>
@@ -590,7 +576,7 @@
     </div>
   </div>
 
-  <!-- سیٹنگ ماڈل (کلر تھیم + اردو/ہندی/انگلش رسم الخط + لوگو) -->
+  <!-- سیٹنگ ماڈل -->
   <div id="setModal" class="modal-bg" onclick="if(event.target===this)closeSet()">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--gold3);padding-bottom:6px;">
@@ -655,7 +641,6 @@ const DEFAULT_STUDENTS = [
   'عافیہ بنت فاروق','عالیہ بنت شفیق','عائشہ بنت عمران','عفراء بنت سمیر','عفراء بنت اصغر'
 ];
 
-/* 1. خالص حسابی ہجری تاریخ */
 function toHijri(gy, gm, gd, off) {
   const dt = new Date(gy, gm, gd + (off || 0));
   let d = dt.getDate(), m = dt.getMonth() + 1, y = dt.getFullYear();
@@ -671,11 +656,11 @@ function toHijri(gy, gm, gd, off) {
   return { d: l - Math.floor((709 * hm) / 24), mName: HIJ_M[hm - 1] || '', y: 30 * n + j - 30 };
 }
 
-/* 2. ٹیب نیویگیشن (ریفریش پر بھی اسی صفحے پر ٹکا رہے گا) */
 function goTab(id) {
   localStorage.setItem('mk_active_view', id);
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
   document.querySelectorAll('.nb-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-v') === id));
   if (id !== 'vHazri') document.body.classList.remove('full-hazri');
   if (id === 'vHazri') renderStTable();
@@ -689,7 +674,31 @@ function toggleFocusHazri() {
   document.getElementById('btnFocusHdr').textContent = on ? '🔽 اوپری ہیڈر واپس دکھائیں' : '🔼 اوپری حصہ چھپائیں (فل اسکرین حاضری)';
 }
 
-/* 3. سیٹنگ، کلر تھیم اور لوگو */
 function openSet() { document.getElementById('setModal').classList.add('open'); }
 function closeSet() { document.getElementById('setModal').classList.remove('open'); }
-function setTheme(c1, c2, c3, bg)
+function setTheme(c1, c2, c3, bg) {
+  localStorage.setItem('mk_3d_palette', JSON.stringify({ c1, c2, c3, bg }));
+  document.documentElement.style.setProperty('--c1', c1);
+  document.documentElement.style.setProperty('--c2', c2);
+  document.documentElement.style.setProperty('--c3', c3);
+  document.documentElement.style.setProperty('--bg', bg);
+}
+function adjZoom(d) {
+  let z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--scale')) || 1;
+  z = Math.max(0.85, Math.min(1.2, +(z + d).toFixed(2)));
+  document.documentElement.style.setProperty('--scale', z);
+}
+function upLogo(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    try { localStorage.setItem('mk_custom_logo', ev.target.result); } catch (err) {}
+    const im = document.getElementById('appLogo'); im.src = ev.target.result; im.style.display = 'block';
+  };
+  r.readAsDataURL(f);
+}
+
+const H_MAP = {'ا':'अ','آ':'आ','أ':'अ','إ':'इ','ب':'ब','پ':'प','ت':'त','ٹ':'ट','ث':'स','ج':'ज','چ':'च','ح':'ह','خ':'ख़','د':'द','ڈ':'ड','ذ':'ज़','ر':'र','ڑ':'ड़','ز':'ज़','ژ':'झ़','س':'स','ش':'श','ص':'स','ض':'ज़','ط':'त','ظ':'ज़','ع':'अ','غ':'ग़','ف':'फ़','ق':'क़','ک':'क','گ':'ग','ل':'ल','م':'म','ن':'न','ں':'ं','و':'व','ہ':'ह','ھ':'ह','ء':'','ی':'य','ے':'े','ئ':'ई','ۃ':'ह','َ':'','ِ':'ि','ُ':'ु','ً':'ं','ّ':'','ْ':'','ٰ':'ा'};
+const E_MAP = {'ا':'a','آ':'aa','أ':'a','إ':'i','ب':'b','پ':'p','ت':'t','ٹ':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ڈ':'d','ذ':'z','ر':'r','ڑ':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ک':'k','گ':'g','ل':'l','م':'m','ن':'n','ں':'n','و':'o','ہ':'h','ھ':'h','ء':'','ی':'i','ے':'e','ئ':'i','ۃ':'h','َ':'a','ِ':'i','ُ':'u','ً':'an','ّ':'','ْ':'','ٰ':'a'};
+
+function wordToScript(
