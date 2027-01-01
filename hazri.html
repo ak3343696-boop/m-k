@@ -6334,3 +6334,58 @@ document.addEventListener('click', function(e) {
   }
 })();
 </script>
+<script>
+(function lockCurrentYear2027AndSelectedMonth() {
+  /* 1. اگر پرانی میموری میں 2026 محفوظ ہو تو اسے 2027 پر اپڈیٹ کرنا */
+  if (localStorage.getItem('mk_sel_year') === '2026') localStorage.setItem('mk_sel_year', '2027');
+  if (localStorage.getItem('mk_mud_year') === '2026') localStorage.setItem('mk_mud_year', '2027');
+
+  function applySavedYearMonth() {
+    const now = new Date();
+    const minYear = Math.max(2027, now.getFullYear());
+    const defMonth = now.getMonth();
+
+    /* طلبہ حاضری رجسٹر کا سال و مہینہ */
+    const sYear = document.getElementById('selYear');
+    const sMonth = document.getElementById('selMonth');
+    if (sYear) {
+      const savedY = localStorage.getItem('mk_sel_year');
+      sYear.value = (savedY && Number(savedY) >= 2027) ? savedY : String(minYear);
+      sYear.addEventListener('change', function() {
+        localStorage.setItem('mk_sel_year', this.value);
+      });
+    }
+    if (sMonth) {
+      const savedM = localStorage.getItem('mk_sel_month');
+      sMonth.value = (savedM !== null) ? savedM : String(defMonth);
+      sMonth.addEventListener('change', function() {
+        localStorage.setItem('mk_sel_month', this.value);
+      });
+    }
+
+    /* مدرسین حاضری فارم کا سال و مہینہ */
+    const mYear = document.getElementById('mudYear');
+    const mMonth = document.getElementById('mudMonth');
+    if (mYear) {
+      const savedMY = localStorage.getItem('mk_mud_year');
+      mYear.value = (savedMY && Number(savedMY) >= 2027) ? savedMY : String(minYear);
+      mYear.addEventListener('change', function() {
+        localStorage.setItem('mk_mud_year', this.value);
+      });
+    }
+    if (mMonth) {
+      const savedMM = localStorage.getItem('mk_mud_month');
+      mMonth.value = (savedMM !== null) ? savedMM : String(defMonth);
+      mMonth.addEventListener('change', function() {
+        localStorage.setItem('mk_mud_month', this.value);
+      });
+    }
+
+    if (typeof window.buildTable === 'function') window.buildTable();
+    if (typeof window.buildMudTable === 'function') window.buildMudTable();
+  }
+
+  applySavedYearMonth();
+  setTimeout(applySavedYearMonth, 250);
+})();
+</script>
