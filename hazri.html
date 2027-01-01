@@ -7255,3 +7255,433 @@ document.addEventListener('click', function(e) {
   }, 350);
 })();
 </script>
+<script>
+(function urduWordsInThreeScripts() {
+  /* 1. سیٹنگ پاپ اپ میں تینوں زبانوں کے بٹن نمایاں رکھنا */
+  function ensureLangButtonsVisible() {
+    const modal = document.getElementById('mkSettingsModal');
+    if (!modal) return;
+    modal.querySelectorAll('div, button').forEach(el => {
+      const tx = (el.textContent || '').trim();
+      if (tx.includes('بھاشا') || tx.includes('زبان') || tx === 'हिन्दी' || tx === 'English' || tx === 'اردو') {
+        el.style.removeProperty('display');
+      }
+    });
+  }
+
+  /* 2. اردو الفاظ و ناموں کی درست ہندی اور انگلش رسم الخط ڈکشنری */
+  const WORD_SCRIPTS = {
+    'مکتب': { hi: 'मकतब', en: 'Maktab' },
+    'فیض': { hi: 'फ़ैज़', en: 'Faiz' },
+    'ابوسفیان': { hi: 'अबू सुफ़ियान', en: 'Abu Sufiyan' },
+    'زیر': { hi: 'ज़ेरे', en: 'Zer-e' },
+    'نگرانی': { hi: 'निगरानी', en: 'Nigrani' },
+    'جامعہ': { hi: 'जामिया', en: 'Jamia' },
+    'اسلامیہ': { hi: 'इस्लामिया', en: 'Islamia' },
+    'ریاض': { hi: 'रियाज़ुल', en: 'Riyazul' },
+    'العلوم': { hi: 'उलूम', en: 'Uloom' },
+    'انواء': { hi: 'अन्वा', en: 'Anwa' },
+    'معلم': { hi: 'मुअल्लिम', en: 'Muallim' },
+    'محمد': { hi: 'मुहम्मद', en: 'Mohammad' },
+    'اختر': { hi: 'अख्तर', en: 'Akhtar' },
+    'خان': { hi: 'ख़ान', en: 'Khan' },
+    'صلاح': { hi: 'सलाहुद्दीन', en: 'Salahuddin' },
+    'الدین': { hi: '', en: '' },
+    'معین': { hi: 'मुईन', en: 'Mueen' },
+    'ہوم': { hi: 'होम', en: 'Home' },
+    'سیٹنگ': { hi: 'सेटिंग', en: 'Setting' },
+    'رنگ': { hi: 'रंग', en: 'Rang' },
+    'بھاشا': { hi: 'भाषा', en: 'Bhasha' },
+    'زبان': { hi: 'ज़बान', en: 'Zaban' },
+    'حاضری': { hi: 'हाज़िरी', en: 'Hazri' },
+    'رجسٹر': { hi: 'रजिस्टर', en: 'Register' },
+    'مدرسین': { hi: 'मुदर्रिसीन', en: 'Mudarrisin' },
+    'لیٹ': { hi: 'लेट', en: 'Late' },
+    'ٹائم': { hi: 'टाइम', en: 'Time' },
+    'ٹیبل': { hi: 'टेबल', en: 'Table' },
+    'بیک': { hi: 'बैक', en: 'Back' },
+    'اپ': { hi: 'अप', en: 'Up' },
+    'فائلیں': { hi: 'फ़ाइलें', en: 'Files' },
+    'شہادتِ': { hi: 'शहादत-ए', en: 'Shahadat-e' },
+    'ناظرہ': { hi: 'नाज़िरा', en: 'Nazira' },
+    'رزلٹ': { hi: 'रिज़ल्ट', en: 'Result' },
+    'رپورٹ': { hi: 'रिपोर्ट', en: 'Report' },
+    'کارڈ': { hi: 'कार्ड', en: 'Card' },
+    'قرآن': { hi: 'क़ुरआन', en: 'Quran' },
+    'مجید': { hi: 'मजीद', en: 'Majeed' },
+    'پارہ': { hi: 'पारा', en: 'Para' },
+    'عم': { hi: 'अम्मा', en: 'Amma' },
+    'نورانی': { hi: 'नूरानी', en: 'Noorani' },
+    'قاعدہ': { hi: 'क़ायदा', en: 'Qaida' },
+    'جماعت': { hi: 'जमात', en: 'Jamat' },
+    'طلبہ': { hi: 'तलबा', en: 'Talaba' },
+    'طالبات': { hi: 'तालिबात', en: 'Talibat' },
+    'لڑکے': { hi: 'लड़के', en: 'Ladke' },
+    'لڑکیاں': { hi: 'लड़कियां', en: 'Ladkiyan' },
+    'تعداد': { hi: 'तादाद', en: 'Tadad' },
+    'فارغین': { hi: 'फ़ारिग़ीन', en: 'Farigheen' },
+    'فہرست': { hi: 'फ़हरिस्त', en: 'Fehrist' },
+    'شامل': { hi: 'शामिल', en: 'Shamil' },
+    'اوپری': { hi: 'ऊपरी', en: 'Oopri' },
+    'حصہ': { hi: 'हिस्सा', en: 'Hissa' },
+    'چھپائیں': { hi: 'छुपाएं', en: 'Chhupayen' },
+    'فل': { hi: 'फुल', en: 'Full' },
+    'اسکرین': { hi: 'स्क्रीन', en: 'Screen' },
+    'پچھلا': { hi: 'पिछला', en: 'Pichhla' },
+    'اگلا': { hi: 'अगला', en: 'Agla' },
+    'صفحہ': { hi: 'सफ़हा', en: 'Safha' },
+    'نیا': { hi: 'नया', en: 'Naya' },
+    'آج': { hi: 'आज', en: 'Aaj' },
+    'ہجری': { hi: 'हिजरी', en: 'Hijri' },
+    'تعطیلات': { hi: 'तातीलात', en: 'Tateelat' },
+    'چھٹی': { hi: 'छुट्टी', en: 'Chhutti' },
+    'پرنٹ': { hi: 'प्रिंट', en: 'Print' },
+    'نام': { hi: 'नाम', en: 'Naam' },
+    'طالب': { hi: 'तालिब-ए', en: 'Talib-e' },
+    'علم': { hi: 'इल्म', en: 'Ilm' },
+    'درست': { hi: 'दुरुस्त', en: 'Durust' },
+    'کٹ': { hi: 'कट', en: 'Cut' },
+    'بن': { hi: 'बिन', en: 'Bin' },
+    'بنت': { hi: 'बिन्त', en: 'Bint' },
+    'اتوار': { hi: 'इतवार', en: 'Itwar' },
+    'پیر': { hi: 'पीर', en: 'Peer' },
+    'منگل': { hi: 'मंगल', en: 'Mangal' },
+    'بدھ': { hi: 'बुध', en: 'Budh' },
+    'جمعرات': { hi: 'जुमेरात', en: 'Jumerat' },
+    'جمعہ': { hi: 'जुमा', en: 'Juma' },
+    'ہفتہ': { hi: 'हफ़्ता', en: 'Hafta' }
+  };
+
+  /* باقی ناموں اور الفاظ کے لیے بہتر صوتی تبدیلی (Phonetic Transliteration) */
+  const H_MAP = {'ا':'अ','آ':'आ','أ':'अ','إ':'इ','ب':'ब','پ':'प','ت':'त','ٹ':'ट','ث':'स','ج':'ज','چ':'च','ح':'ह','خ':'ख़','د':'द','ڈ':'ड','ذ':'ज़','ر':'र','ڑ':'ड़','ز':'ज़','ژ':'झ़','س':'स','ش':'श','ص':'स','ض':'ज़','ط':'त','ظ':'ज़','ع':'अ','غ':'ग़','ف':'फ़','ق':'क़','ک':'क','گ':'ग','ل':'ल','م':'म','ن':'न','ں':'ं','و':'व','ہ':'ह','ھ':'ह','ء':'','ی':'य','ے':'े','ئ':'ई','ۃ':'ह','َ':'','ِ':'ि','ُ':'ु','ً':'ं','ّ':'','ْ':'','ٰ':'ा'};
+  const E_MAP = {'ا':'a','آ':'aa','أ':'a','إ':'i','ب':'b','پ':'p','ت':'t','ٹ':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ڈ':'d','ذ':'z','ر':'r','ڑ':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ک':'k','گ':'g','ل':'l','م':'m','ن':'n','ں':'n','و':'o','ہ':'h','ھ':'h','ء':'','ی':'i','ے':'e','ئ':'i','ۃ':'h','َ':'a','ِ':'i','ُ':'u','ً':'an','ّ':'','ْ':'','ٰ':'a'};
+
+  function transliterateUrduWord(word, lang) {
+    const clean = word.replace(/[،۔:()]/g, '');
+    if (WORD_SCRIPTS[clean] && WORD_SCRIPTS[clean][lang] !== undefined) {
+      return word.replace(clean, WORD_SCRIPTS[clean][lang]);
+    }
+    let out = '';
+    for (let i = 0; i < word.length; i++) {
+      const ch = word[i];
+      if (!/[\u0600-\u06FF]/.test(ch)) { out += ch; continue; }
+      if (lang === 'hi') {
+        if (i === 0 && (ch === 'ا' || ch === 'أ')) out += 'अ';
+        else if (i === 0 && ch === 'آ') out += 'आ';
+        else if (ch === 'ا') out += 'ा';
+        else if (ch === 'ی' && i > 0) out += 'ी';
+        else if (ch === 'ے' && i > 0) out += 'े';
+        else if (ch === 'و' && i > 0) out += 'ू';
+        else if (ch === 'ہ' && i === word.length - 1) out += 'ा';
+        else out += (H_MAP[ch] !== undefined ? H_MAP[ch] : ch);
+      } else {
+        if (i === 0 && (ch === 'ا' || ch === 'أ')) out += 'a';
+        else if (ch === 'ا') out += 'a';
+        else if (ch === 'ہ' && i === word.length - 1) out += 'a';
+        else out += (E_MAP[ch] !== undefined ? E_MAP[ch] : ch);
+      }
+    }
+    return lang === 'en' ? (out.charAt(0).toUpperCase() + out.slice(1)) : out;
+  }
+
+  function convertSentenceScript(text, lang) {
+    return text.split(/(\s+)/).map(tok => /[\u0600-\u06FF]/.test(tok) ? transliterateUrduWord(tok, lang) : tok).join('');
+  }
+
+  /* 3. ہر اصل اردو تحریر کو ہمیشہ محفوظ رکھنا تاکہ اردو بٹن 100% کام کرے */
+  function backupPureUrduNodes() {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let nd;
+    while ((nd = w.nextNode())) {
+      const p = nd.parentElement;
+      if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE') continue;
+      if (/[\u0600-\u06FF]/.test(nd.nodeValue) && !nd._pureUrduSrc) {
+        nd._pureUrduSrc = nd.nodeValue;
+      }
+    }
+    document.querySelectorAll('select option').forEach(opt => {
+      if (/[\u0600-\u06FF]/.test(opt.textContent) && !opt._pureUrduOptSrc) {
+        opt._pureUrduOptSrc = opt.textContent;
+      }
+    });
+  }
+
+  /* 4. تینوں رسم الخط (اردو / ہندی / انگلش) میں تبدیلی کا پکا فنکشن */
+  window.setAppLang = function(lang) {
+    const modal = document.getElementById('mkSettingsModal');
+    if (modal) modal.classList.remove('open');
+
+    if (lang === 'ur') {
+      sessionStorage.setItem('mk_script_mode', 'ur');
+      let restored = 0;
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      let nd;
+      while ((nd = w.nextNode())) {
+        if (nd._pureUrduSrc) { nd.nodeValue = nd._pureUrduSrc; restored++; }
+      }
+      document.querySelectorAll('select option').forEach(opt => {
+        if (opt._pureUrduOptSrc) opt.textContent = opt._pureUrduOptSrc;
+      });
+      if (typeof window.buildTable === 'function') window.buildTable();
+      if (typeof window.buildMudTable === 'function') window.buildMudTable();
+      if (restored === 0) window.location.reload();
+      return;
+    }
+
+    sessionStorage.setItem('mk_script_mode', lang);
+    backupPureUrduNodes();
+
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let nd;
+    while ((nd = w.nextNode())) {
+      const p = nd.parentElement;
+      if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.classList.contains('slot')) continue;
+      if (nd._pureUrduSrc) {
+        nd.nodeValue = convertSentenceScript(nd._pureUrduSrc, lang);
+      }
+    }
+    document.querySelectorAll('select option').forEach(opt => {
+      if (opt._pureUrduOptSrc) opt.textContent = convertSentenceScript(opt._pureUrduOptSrc, lang);
+    });
+  };
+
+  /* 5. سیٹنگ پاپ اپ میں اردو / ہندی / انگلش بٹنوں پر کلک پکڑنا */
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button, .t-pill');
+    if (!btn || !btn.closest('#mkSettingsModal')) return;
+    const tx = (btn.textContent || '').trim();
+    if (tx === 'اردو') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      window.setAppLang('ur');
+    } else if (tx === 'हिन्दी') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      window.setAppLang('hi');
+    } else if (tx === 'English') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      window.setAppLang('en');
+    }
+  }, true);
+
+  ensureLangButtonsVisible();
+  backupPureUrduNodes();
+  setTimeout(function() {
+    ensureLangButtonsVisible();
+    backupPureUrduNodes();
+  }, 400);
+})();
+</script>
+<script>
+(function urduWordsInThreeScripts() {
+  /* 1. سیٹنگ پاپ اپ میں تینوں زبانوں کے بٹن نمایاں رکھنا */
+  function ensureLangButtonsVisible() {
+    const modal = document.getElementById('mkSettingsModal');
+    if (!modal) return;
+    modal.querySelectorAll('div, button').forEach(el => {
+      const tx = (el.textContent || '').trim();
+      if (tx.includes('بھاشا') || tx.includes('زبان') || tx === 'हिन्दी' || tx === 'English' || tx === 'اردو') {
+        el.style.removeProperty('display');
+      }
+    });
+  }
+
+  /* 2. اردو الفاظ و ناموں کی درست ہندی اور انگلش رسم الخط ڈکشنری */
+  const WORD_SCRIPTS = {
+    'مکتب': { hi: 'मकतब', en: 'Maktab' },
+    'فیض': { hi: 'फ़ैज़', en: 'Faiz' },
+    'ابوسفیان': { hi: 'अबू सुफ़ियान', en: 'Abu Sufiyan' },
+    'زیر': { hi: 'ज़ेरे', en: 'Zer-e' },
+    'نگرانی': { hi: 'निगरानी', en: 'Nigrani' },
+    'جامعہ': { hi: 'जामिया', en: 'Jamia' },
+    'اسلامیہ': { hi: 'इस्लामिया', en: 'Islamia' },
+    'ریاض': { hi: 'रियाज़ुल', en: 'Riyazul' },
+    'العلوم': { hi: 'उलूम', en: 'Uloom' },
+    'انواء': { hi: 'अन्वा', en: 'Anwa' },
+    'معلم': { hi: 'मुअल्लिम', en: 'Muallim' },
+    'محمد': { hi: 'मुहम्मद', en: 'Mohammad' },
+    'اختر': { hi: 'अख्तर', en: 'Akhtar' },
+    'خان': { hi: 'ख़ान', en: 'Khan' },
+    'صلاح': { hi: 'सलाहुद्दीन', en: 'Salahuddin' },
+    'الدین': { hi: '', en: '' },
+    'معین': { hi: 'मुईन', en: 'Mueen' },
+    'ہوم': { hi: 'होम', en: 'Home' },
+    'سیٹنگ': { hi: 'सेटिंग', en: 'Setting' },
+    'رنگ': { hi: 'रंग', en: 'Rang' },
+    'بھاشا': { hi: 'भाषा', en: 'Bhasha' },
+    'زبان': { hi: 'ज़बान', en: 'Zaban' },
+    'حاضری': { hi: 'हाज़िरी', en: 'Hazri' },
+    'رجسٹر': { hi: 'रजिस्टर', en: 'Register' },
+    'مدرسین': { hi: 'मुदर्रिसीन', en: 'Mudarrisin' },
+    'لیٹ': { hi: 'लेट', en: 'Late' },
+    'ٹائم': { hi: 'टाइम', en: 'Time' },
+    'ٹیبل': { hi: 'टेबल', en: 'Table' },
+    'بیک': { hi: 'बैक', en: 'Back' },
+    'اپ': { hi: 'अप', en: 'Up' },
+    'فائلیں': { hi: 'फ़ाइलें', en: 'Files' },
+    'شہادتِ': { hi: 'शहादत-ए', en: 'Shahadat-e' },
+    'ناظرہ': { hi: 'नाज़िरा', en: 'Nazira' },
+    'رزلٹ': { hi: 'रिज़ल्ट', en: 'Result' },
+    'رپورٹ': { hi: 'रिपोर्ट', en: 'Report' },
+    'کارڈ': { hi: 'कार्ड', en: 'Card' },
+    'قرآن': { hi: 'क़ुरआन', en: 'Quran' },
+    'مجید': { hi: 'मजीद', en: 'Majeed' },
+    'پارہ': { hi: 'पारा', en: 'Para' },
+    'عم': { hi: 'अम्मा', en: 'Amma' },
+    'نورانی': { hi: 'नूरानी', en: 'Noorani' },
+    'قاعدہ': { hi: 'क़ायदा', en: 'Qaida' },
+    'جماعت': { hi: 'जमात', en: 'Jamat' },
+    'طلبہ': { hi: 'तलबा', en: 'Talaba' },
+    'طالبات': { hi: 'तालिबात', en: 'Talibat' },
+    'لڑکے': { hi: 'लड़के', en: 'Ladke' },
+    'لڑکیاں': { hi: 'लड़कियां', en: 'Ladkiyan' },
+    'تعداد': { hi: 'तादाद', en: 'Tadad' },
+    'فارغین': { hi: 'फ़ारिग़ीन', en: 'Farigheen' },
+    'فہرست': { hi: 'फ़हरिस्त', en: 'Fehrist' },
+    'شامل': { hi: 'शामिल', en: 'Shamil' },
+    'اوپری': { hi: 'ऊपरी', en: 'Oopri' },
+    'حصہ': { hi: 'हिस्सा', en: 'Hissa' },
+    'چھپائیں': { hi: 'छुपाएं', en: 'Chhupayen' },
+    'فل': { hi: 'फुल', en: 'Full' },
+    'اسکرین': { hi: 'स्क्रीन', en: 'Screen' },
+    'پچھلا': { hi: 'पिछला', en: 'Pichhla' },
+    'اگلا': { hi: 'अगला', en: 'Agla' },
+    'صفحہ': { hi: 'सफ़हा', en: 'Safha' },
+    'نیا': { hi: 'नया', en: 'Naya' },
+    'آج': { hi: 'आज', en: 'Aaj' },
+    'ہجری': { hi: 'हिजरी', en: 'Hijri' },
+    'تعطیلات': { hi: 'तातीलात', en: 'Tateelat' },
+    'چھٹی': { hi: 'छुट्टी', en: 'Chhutti' },
+    'پرنٹ': { hi: 'प्रिंट', en: 'Print' },
+    'نام': { hi: 'नाम', en: 'Naam' },
+    'طالب': { hi: 'तालिब-ए', en: 'Talib-e' },
+    'علم': { hi: 'इल्म', en: 'Ilm' },
+    'درست': { hi: 'दुरुस्त', en: 'Durust' },
+    'کٹ': { hi: 'कट', en: 'Cut' },
+    'بن': { hi: 'बिन', en: 'Bin' },
+    'بنت': { hi: 'बिन्त', en: 'Bint' },
+    'اتوار': { hi: 'इतवार', en: 'Itwar' },
+    'پیر': { hi: 'पीर', en: 'Peer' },
+    'منگل': { hi: 'मंगल', en: 'Mangal' },
+    'بدھ': { hi: 'बुध', en: 'Budh' },
+    'جمعرات': { hi: 'जुमेरात', en: 'Jumerat' },
+    'جمعہ': { hi: 'जुमा', en: 'Juma' },
+    'ہفتہ': { hi: 'हफ़्ता', en: 'Hafta' }
+  };
+
+  /* باقی ناموں اور الفاظ کے لیے بہتر صوتی تبدیلی (Phonetic Transliteration) */
+  const H_MAP = {'ا':'अ','آ':'आ','أ':'अ','إ':'इ','ب':'ब','پ':'प','ت':'त','ٹ':'ट','ث':'स','ج':'ज','چ':'च','ح':'ह','خ':'ख़','د':'द','ڈ':'ड','ذ':'ज़','ر':'र','ڑ':'ड़','ز':'ज़','ژ':'झ़','س':'स','ش':'श','ص':'स','ض':'ज़','ط':'त','ظ':'ज़','ع':'अ','غ':'ग़','ف':'फ़','ق':'क़','ک':'क','گ':'ग','ل':'ल','م':'म','ن':'न','ں':'ं','و':'व','ہ':'ह','ھ':'ह','ء':'','ی':'य','ے':'े','ئ':'ई','ۃ':'ह','َ':'','ِ':'ि','ُ':'ु','ً':'ं','ّ':'','ْ':'','ٰ':'ा'};
+  const E_MAP = {'ا':'a','آ':'aa','أ':'a','إ':'i','ب':'b','پ':'p','ت':'t','ٹ':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ڈ':'d','ذ':'z','ر':'r','ڑ':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ک':'k','گ':'g','ل':'l','م':'m','ن':'n','ں':'n','و':'o','ہ':'h','ھ':'h','ء':'','ی':'i','ے':'e','ئ':'i','ۃ':'h','َ':'a','ِ':'i','ُ':'u','ً':'an','ّ':'','ْ':'','ٰ':'a'};
+
+  function transliterateUrduWord(word, lang) {
+    const clean = word.replace(/[،۔:()]/g, '');
+    if (WORD_SCRIPTS[clean] && WORD_SCRIPTS[clean][lang] !== undefined) {
+      return word.replace(clean, WORD_SCRIPTS[clean][lang]);
+    }
+    let out = '';
+    for (let i = 0; i < word.length; i++) {
+      const ch = word[i];
+      if (!/[\u0600-\u06FF]/.test(ch)) { out += ch; continue; }
+      if (lang === 'hi') {
+        if (i === 0 && (ch === 'ا' || ch === 'أ')) out += 'अ';
+        else if (i === 0 && ch === 'آ') out += 'आ';
+        else if (ch === 'ا') out += 'ा';
+        else if (ch === 'ی' && i > 0) out += 'ी';
+        else if (ch === 'ے' && i > 0) out += 'े';
+        else if (ch === 'و' && i > 0) out += 'ू';
+        else if (ch === 'ہ' && i === word.length - 1) out += 'ा';
+        else out += (H_MAP[ch] !== undefined ? H_MAP[ch] : ch);
+      } else {
+        if (i === 0 && (ch === 'ا' || ch === 'أ')) out += 'a';
+        else if (ch === 'ا') out += 'a';
+        else if (ch === 'ہ' && i === word.length - 1) out += 'a';
+        else out += (E_MAP[ch] !== undefined ? E_MAP[ch] : ch);
+      }
+    }
+    return lang === 'en' ? (out.charAt(0).toUpperCase() + out.slice(1)) : out;
+  }
+
+  function convertSentenceScript(text, lang) {
+    return text.split(/(\s+)/).map(tok => /[\u0600-\u06FF]/.test(tok) ? transliterateUrduWord(tok, lang) : tok).join('');
+  }
+
+  /* 3. ہر اصل اردو تحریر کو ہمیشہ محفوظ رکھنا تاکہ اردو بٹن 100% کام کرے */
+  function backupPureUrduNodes() {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let nd;
+    while ((nd = w.nextNode())) {
+      const p = nd.parentElement;
+      if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE') continue;
+      if (/[\u0600-\u06FF]/.test(nd.nodeValue) && !nd._pureUrduSrc) {
+        nd._pureUrduSrc = nd.nodeValue;
+      }
+    }
+    document.querySelectorAll('select option').forEach(opt => {
+      if (/[\u0600-\u06FF]/.test(opt.textContent) && !opt._pureUrduOptSrc) {
+        opt._pureUrduOptSrc = opt.textContent;
+      }
+    });
+  }
+
+  /* 4. تینوں رسم الخط (اردو / ہندی / انگلش) میں تبدیلی کا پکا فنکشن */
+  window.setAppLang = function(lang) {
+    const modal = document.getElementById('mkSettingsModal');
+    if (modal) modal.classList.remove('open');
+
+    if (lang === 'ur') {
+      sessionStorage.setItem('mk_script_mode', 'ur');
+      let restored = 0;
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      let nd;
+      while ((nd = w.nextNode())) {
+        if (nd._pureUrduSrc) { nd.nodeValue = nd._pureUrduSrc; restored++; }
+      }
+      document.querySelectorAll('select option').forEach(opt => {
+        if (opt._pureUrduOptSrc) opt.textContent = opt._pureUrduOptSrc;
+      });
+      if (typeof window.buildTable === 'function') window.buildTable();
+      if (typeof window.buildMudTable === 'function') window.buildMudTable();
+      if (restored === 0) window.location.reload();
+      return;
+    }
+
+    sessionStorage.setItem('mk_script_mode', lang);
+    backupPureUrduNodes();
+
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let nd;
+    while ((nd = w.nextNode())) {
+      const p = nd.parentElement;
+      if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.classList.contains('slot')) continue;
+      if (nd._pureUrduSrc) {
+        nd.nodeValue = convertSentenceScript(nd._pureUrduSrc, lang);
+      }
+    }
+    document.querySelectorAll('select option').forEach(opt => {
+      if (opt._pureUrduOptSrc) opt.textContent = convertSentenceScript(opt._pureUrduOptSrc, lang);
+    });
+  };
+
+  /* 5. سیٹنگ پاپ اپ میں اردو / ہندی / انگلش بٹنوں پر کلک پکڑنا */
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button, .t-pill');
+    if (!btn || !btn.closest('#mkSettingsModal')) return;
+    const tx = (btn.textContent || '').trim();
+    if (tx === 'اردو') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      window.setAppLang('ur');
+    } else if (tx === 'हिन्दी') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      window.setAppLang('hi');
+    } else if (tx === 'English') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      window.setAppLang('en');
+    }
+  }, true);
+
+  ensureLangButtonsVisible();
+  backupPureUrduNodes();
+  setTimeout(function() {
+    ensureLangButtonsVisible();
+    backupPureUrduNodes();
+  }, 400);
+})();
+</script>
