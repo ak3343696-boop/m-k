@@ -6896,3 +6896,92 @@ document.addEventListener('click', function(e) {
   setTimeout(moveAllFloatingToolsToSettings, 900);
 })();
 </script>
+<script>
+(function fixHazriUrduButton100Percent() {
+  /* 1. اگر پہلے سے اردو منتخب ہے تو کوئی ہندی/انگلش میموری نہ چلنے دینا */
+  if (localStorage.getItem('mk_saved_app_lang') === 'ur') {
+    ['mk_app_lang', 'appLang', 'mk_lang', 'selectedLang'].forEach(k => localStorage.removeItem(k));
+  }
+
+  /* 2. صفحہ لوڈ ہوتے ہی ہر اصل اردو تحریر کو ہمیشہ کے لیے محفوظ کر لینا */
+  function snapshotOriginalUrdu() {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let nd;
+    while ((nd = w.nextNode())) {
+      const p = nd.parentElement;
+      if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE') continue;
+      if (/[\u0600-\u06FF]/.test(nd.nodeValue) && !nd._pureUrduBackup) {
+        nd._pureUrduBackup = nd.nodeValue;
+      }
+    }
+    document.querySelectorAll('select option').forEach(opt => {
+      if (/[\u0600-\u06FF]/.test(opt.textContent) && !opt._pureUrduOpt) {
+        opt._pureUrduOpt = opt.textContent;
+      }
+    });
+  }
+
+  /* 3. زبان تبدیلی کا نیا پکا فنکشن (اردو دباتے ہی فوری اصل اردو واپس لائے گا) */
+  const prevSetAppLang = window.setAppLang;
+  window.setAppLang = function(lang) {
+    localStorage.setItem('mk_saved_app_lang', lang);
+    ['mk_app_lang', 'appLang', 'mk_lang', 'selectedLang'].forEach(k => localStorage.removeItem(k));
+
+    const modal = document.getElementById('mkSettingsModal');
+    if (modal) modal.classList.remove('open');
+
+    if (lang === 'ur') {
+      /* اگر تمام تحریریں محفوظ ہیں تو بغیر ریفریش کیے فوری اصل اردو میں بدلیں */
+      let restoredCount = 0;
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      let nd;
+      while ((nd = w.nextNode())) {
+        if (nd._pureUrduBackup) {
+          nd.nodeValue = nd._pureUrduBackup;
+          restoredCount++;
+        }
+      }
+      document.querySelectorAll('select option').forEach(opt => {
+        if (opt._pureUrduOpt) opt.textContent = opt._pureUrduOpt;
+      });
+      if (typeof window.buildTable === 'function') window.buildTable();
+      if (typeof window.buildMudTable === 'function') window.buildMudTable();
+
+      /* اگر صفحہ پہلے سے انگلش/ہندی میں لوڈ ہوا تھا تو صاف اردو کے ساتھ ری لوڈ کریں */
+      if (restoredCount === 0) {
+        window.location.replace(window.location.pathname + window.location.search);
+      }
+      return;
+    }
+
+    snapshotOriginalUrdu();
+    if (typeof prevSetAppLang === 'function') {
+      prevSetAppLang(lang);
+    }
+  };
+
+  /* 4. سیٹنگ پاپ اپ یا اوپر کہیں بھی اردو / ہندی / انگلش بٹن پر کلک پکڑنا */
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button, .t-pill');
+    if (!btn) return;
+    const tx = (btn.textContent || '').trim();
+    const oc = btn.getAttribute('onclick') || '';
+
+    if (tx === 'اردو' || tx === 'Urdu' || tx === 'उर्दू' || oc.includes("setAppLang('ur')")) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.setAppLang('ur');
+    } else if (tx === 'हिन्दी' || tx === 'Hindi' || tx === 'ہندی' || oc.includes("setAppLang('hi')")) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.setAppLang('hi');
+    } else if (tx === 'English' || tx === 'انگلش' || oc.includes("setAppLang('en')")) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.setAppLang('en');
+    }
+  }, true);
+
+  snapshotOriginalUrdu();
+})();
+</script>
