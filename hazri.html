@@ -6801,3 +6801,98 @@ document.addEventListener('click', function(e) {
   }, 400);
 })();
 </script>
+<script>
+(function fixSettingsMoveAndUrduReset() {
+  /* 1. پورے صفحے میں جہاں بھی Chand: 0، A4 Prnt یا Maktab Setting ہو اسے چھپا کر ⚙️ سیٹنگ کے اندر لگانا */
+  function moveAllFloatingToolsToSettings() {
+    const setCard = document.querySelector('#mkSettingsModal .mk-set-card');
+    if (!setCard) return;
+
+    let box = document.getElementById('setExtraChandPrintBox');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'setExtraChandPrintBox';
+      box.style.cssText = 'margin-top:9px;padding-top:8px;border-top:1.5px solid #d4af37;';
+      box.innerHTML = `
+        <div style="font-size:11.5px;font-weight:bold;color:#08381f;margin-bottom:5px;">🌙 چاند کی تاریخ اور A4 پرنٹ:</div>
+        <div id="setExtraControlsRow" style="display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;"></div>
+      `;
+      setCard.appendChild(box);
+    }
+    const row = document.getElementById('setExtraControlsRow');
+
+    document.querySelectorAll('select, button, label, div, span').forEach(el => {
+      if (el.id === 'btnOpenMkSettings' || el.closest('#mkSettingsModal') || el.closest('#tabHazri') || el.closest('#tabMudarrisin')) return;
+      const tx = (el.textContent || '').trim();
+      const val = (el.value || '').trim();
+
+      /* چاند کا ڈراپ ڈاؤن یا بٹن */
+      if ((tx.includes('Chand') || tx.includes('چاند') || val.includes('Chand')) && (el.tagName === 'SELECT' || el.tagName === 'BUTTON')) {
+        if (!row.contains(el)) {
+          el.style.cssText = 'display:inline-block !important;background:#fffdf8;color:#08381f;border:1.5px solid #d4af37;border-radius:10px;padding:5px 8px;font-weight:bold;font-size:11px;';
+          row.appendChild(el);
+        }
+      }
+      /* A4 پرنٹ بٹن */
+      else if ((tx.includes('A4 Prnt') || tx.includes('A4 Print') || tx.includes('A4 پرنٹ')) && (el.tagName === 'BUTTON' || el.classList.contains('t-pill'))) {
+        if (!row.contains(el)) {
+          el.className = 't-pill gold';
+          el.style.cssText = 'display:inline-block !important;padding:6px 12px !important;font-size:11px !important;';
+          row.appendChild(el);
+        }
+      }
+      /* پرانا Maktab Setting بٹن اور خالی اوپری پٹی */
+      else if (tx.includes('Maktab Setting') || tx.includes('مکتب سیٹنگ')) {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  }
+
+  /* 2. بھاشا تبدیلی: اردو بٹن دباتے ہی تمام ہندی/انگلش میموری صاف کر کے اصل اردو واپس لانا */
+  const origSetAppLang = window.setAppLang;
+  window.setAppLang = function(lang) {
+    localStorage.setItem('mk_saved_app_lang', lang);
+    localStorage.removeItem('mk_app_lang');
+    localStorage.removeItem('appLang');
+
+    const modal = document.getElementById('mkSettingsModal');
+    if (modal) modal.classList.remove('open');
+
+    if (lang === 'ur') {
+      /* صاف اردو پر واپس جانے کے لیے محفوظ زبان ہٹا کر صفحہ ری لوڈ کریں */
+      window.location.href = window.location.pathname + window.location.search;
+      return;
+    }
+
+    if (typeof origSetAppLang === 'function') {
+      origSetAppLang(lang);
+    }
+  };
+
+  /* 3. ⚙️ سیٹنگ کے اندر موجود اردو / ہندی / انگلش بٹنوں پر براہِ راست کلک جوڑنا */
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const tx = (btn.textContent || '').trim();
+    if (btn.closest('#mkSettingsModal')) {
+      if (tx === 'اردو' || tx === 'Urdu' || tx === 'उर्दू') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.setAppLang('ur');
+      } else if (tx === 'हिन्दी' || tx === 'Hindi' || tx === 'ہندی') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.setAppLang('hi');
+      } else if (tx === 'English' || tx === 'انگلش') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.setAppLang('en');
+      }
+    }
+  }, true);
+
+  moveAllFloatingToolsToSettings();
+  setTimeout(moveAllFloatingToolsToSettings, 300);
+  setTimeout(moveAllFloatingToolsToSettings, 900);
+})();
+</script>
