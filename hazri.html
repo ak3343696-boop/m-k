@@ -6985,3 +6985,51 @@ document.addEventListener('click', function(e) {
   snapshotOriginalUrdu();
 })();
 </script>
+<script>
+(function forceLockPureUrduUntilUserClicksOtherLang() {
+  /* 1. اگر یوزر نے نیا کلک کر کے ہندی یا انگلش نہیں چنی تو ہمیشہ خالص اردو ہی رکھیں */
+  const activeMode = sessionStorage.getItem('mk_live_session_lang') || 'ur';
+  if (activeMode === 'ur') {
+    ['mk_saved_app_lang', 'mk_app_lang', 'appLang', 'mk_lang', 'selectedLang'].forEach(k => {
+      localStorage.removeItem(k);
+    });
+  }
+
+  /* 2. پرانے خودکار انگلش/ہندی فنکشنز کو صفحہ لوڈ پر خود چلنے سے روکنا */
+  const origSetAppLang = window.setAppLang;
+  window.setAppLang = function(lang) {
+    if (lang === 'ur') {
+      sessionStorage.setItem('mk_live_session_lang', 'ur');
+      ['mk_saved_app_lang', 'mk_app_lang', 'appLang', 'mk_lang', 'selectedLang'].forEach(k => {
+        localStorage.removeItem(k);
+      });
+      const modal = document.getElementById('mkSettingsModal');
+      if (modal) modal.classList.remove('open');
+      /* کیشے بائی پاس کرتے ہوئے تازہ ترین خالص اردو صفحہ کھولیں */
+      window.location.replace(window.location.pathname + '?v=' + Date.now());
+      return;
+    }
+
+    sessionStorage.setItem('mk_live_session_lang', lang);
+    localStorage.setItem('mk_saved_app_lang', lang);
+    const modal = document.getElementById('mkSettingsModal');
+    if (modal) modal.classList.remove('open');
+
+    if (typeof origSetAppLang === 'function') {
+      origSetAppLang(lang);
+    }
+  };
+
+  /* 3. سیٹنگ پاپ اپ کے اندر یا باہر اردو بٹن پر کلک کو سب سے پہلے پکڑنا */
+  document.addEventListener('click', function(e) {
+    const el = e.target.closest('button, .t-pill, div, span');
+    if (!el) return;
+    const tx = (el.textContent || '').trim();
+    if (tx === 'اردو' || tx === 'Urdu' || tx === 'उर्दू') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.setAppLang('ur');
+    }
+  }, true);
+})();
+</script>
