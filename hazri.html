@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>مکتب فیض ابوسفیان — 3D HD ایپ</title>
+<title>مکتب فیض ابوسفیان — 3D HD مکمل ایپ</title>
 <style>
   @import url('https://googleapis.com');
   :root { --c1:#15803d; --c2:#064e3b; --c3:#022c22; --g1:#fef08a; --g2:#eab308; --g3:#a16207; --bg:#ede7d5; --sc:1; }
   * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
-  body { font-family:'Noto Nastaliq Urdu',Tahoma,serif; background:radial-gradient(circle at top,#fdfbf7,var(--bg)); color:#111; padding-bottom:78px; zoom:var(--sc); direction:rtl; }
+  body { font-family:'Noto Nastaliq Urdu',Tahoma,serif; background:radial-gradient(circle at top,#fdfbf7,var(--bg)); color:#111; padding-bottom:82px; zoom:var(--sc); direction:rtl; }
   .top-hdr { background:linear-gradient(160deg,var(--c1),var(--c2),var(--c3)); color:var(--g1); text-align:center; padding:8px 10px 14px; border-bottom:3.5px solid var(--g2); border-radius:0 0 28px 28px; box-shadow:0 12px 24px rgba(0,0,0,0.45),inset 0 2px 4px rgba(255,255,255,0.4); margin-bottom:8px; }
   .hdr-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; }
   .btn-3d { background:linear-gradient(180deg,var(--g1),var(--g2)); color:#052e16; border:1.5px solid #fffbeb; border-radius:10px; padding:4px 10px; font-family:inherit; font-size:11px; font-weight:bold; cursor:pointer; box-shadow:0 4px 8px rgba(0,0,0,0.35),inset 0 1px 2px #fff; }
@@ -477,8 +477,4 @@ function toggleStHoliday(){
 }
 function addStudent(){const nm=prompt('نئے طالب علم کا نام لکھیں:');if(!nm||!nm.trim())return;const l=getStudents();l.push({id:Date.now(),name:nm.trim()});saveStudents(l);renderStTable();}
 function editStudent(){const l=getStudents();const n=parseInt(prompt('نمبر لکھیں (1 تا '+l.length+'):'),10);if(!n||n<1||n>l.length)return;const u=prompt('درست نام:',l[n-1].name);if(u&&u.trim()){l[n-1].name=u.trim();saveStudents(l);renderStTable();}}
-function delStudent(){const l=getStudents();const n=parseInt(prompt('کٹ کرنے کا نمبر (1 تا '+l.length+'):'),10);if(!n||n<1||n>l.length)return;if(confirm('کیا واقعی "'+l[n-1].name+'" کو کٹ کرنا ہے؟')){l.splice(n-1,1);saveStudents(l);renderStTable();}}
-
-function cycleStAtt(key,stName,shLbl){
-  const att=JSON.parse(localStorage.getItem('mk_att_v1')||'{}');
-  
+function delStudent(){const l=getStudents();const n=parseInt(prompt('کٹ کرنے کا نمبر (1 تا '+l.length+'):'),10);if(!n||n<1||n>l.length)return;if(confirm('کیا واقعی "'+l[n-1].name+'" کو کٹ کرنا ہے؟')){l.splice(n-1,1);saveStudents(l);render
