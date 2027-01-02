@@ -212,13 +212,13 @@
   <!-- اوپری تھری ڈی ہیڈر -->
   <div class="top-hdr">
     <div class="ctrl-top-row">
-      <button class="t-pill gold" onclick="openSettingsModal()">⚙️ مکتب سیٹنگ</button>
-      <button class="t-pill" onclick="changeAppZoom(0.05)">A+</button>
-      <button class="t-pill" onclick="changeAppZoom(-0.05)">A-</button>
-      <button class="t-pill" onclick="setAppLang('en')">English</button>
-      <button class="t-pill" onclick="setAppLang('hi')">हिन्दी</button>
-      <button class="t-pill" onclick="setAppLang('ur')">اردو</button>
-      <button class="t-pill gold" onclick="switchTab('tabHome')">🏠 ہوم</button>
+      <button type="button" class="t-pill gold" onclick="openSettingsModal()">⚙️ مکتب سیٹنگ</button>
+      <button type="button" class="t-pill" onclick="changeAppZoom(0.05)">A+</button>
+      <button type="button" class="t-pill" onclick="changeAppZoom(-0.05)">A-</button>
+      <button type="button" class="t-pill" onclick="setAppLang('en')">English</button>
+      <button type="button" class="t-pill" onclick="setAppLang('hi')">हिन्दी</button>
+      <button type="button" class="t-pill" onclick="setAppLang('ur')">اردو</button>
+      <button type="button" class="t-pill gold" onclick="switchTab('tabHome')">🏠 ہوم</button>
     </div>
     <div class="logo-circle"><img id="hdrLogoImg" src="./MK_Logo_Small.png" alt="M.K" onerror="this.style.display='none';this.parentElement.textContent='M.K';"></div>
     <div id="dispMaktabName" style="font-size:21px;font-weight:bold;text-shadow:0 2px 5px rgba(0,0,0,0.45);">مکتب فیض ابوسفیان</div>
@@ -229,14 +229,14 @@
     <!-- رنگ بدلنے والی پٹی -->
     <div class="color-bar-3d">
       <span style="font-size:11px;font-weight:bold;">رنگ بدلیں:</span>
-      <button class="c-dot-3d" style="background:#08381f;" onclick="set3DTheme('#16794a','#08381f','#e9e3d3')"></button>
-      <button class="c-dot-3d" style="background:#0d2b52;" onclick="set3DTheme('#1d5aa6','#0d2b52','#eaf1fc')"></button>
-      <button class="c-dot-3d" style="background:#590f1e;" onclick="set3DTheme('#9c1f38','#590f1e','#fceef1')"></button>
-      <button class="c-dot-3d" style="background:#593b0e;" onclick="set3DTheme('#a67324','#593b0e','#fbf4e8')"></button>
-      <button class="c-dot-3d" style="background:#381354;" onclick="set3DTheme('#6f2da8','#381354','#f4ecfc')"></button>
-      <button class="c-dot-3d" style="background:#084747;" onclick="set3DTheme('#149494','#084747','#eaf8f8')"></button>
-      <button class="c-dot-3d" style="background:#181a1e;" onclick="set3DTheme('#3d424a','#181a1e','#eef0f3')"></button>
-      <button class="c-dot-3d" style="background:#374713;" onclick="set3DTheme('#6d872c','#374713','#f2f8ea')"></button>
+      <button type="button" class="c-dot-3d" style="background:#08381f;" onclick="set3DTheme('#16794a','#08381f','#e9e3d3')"></button>
+      <button type="button" class="c-dot-3d" style="background:#0d2b52;" onclick="set3DTheme('#1d5aa6','#0d2b52','#eaf1fc')"></button>
+      <button type="button" class="c-dot-3d" style="background:#590f1e;" onclick="set3DTheme('#9c1f38','#590f1e','#fceef1')"></button>
+      <button type="button" class="c-dot-3d" style="background:#593b0e;" onclick="set3DTheme('#a67324','#593b0e','#fbf4e8')"></button>
+      <button type="button" class="c-dot-3d" style="background:#381354;" onclick="set3DTheme('#6f2da8','#381354','#f4ecfc')"></button>
+      <button type="button" class="c-dot-3d" style="background:#084747;" onclick="set3DTheme('#149494','#084747','#eaf8f8')"></button>
+      <button type="button" class="c-dot-3d" style="background:#181a1e;" onclick="set3DTheme('#3d424a','#181a1e','#eef0f3')"></button>
+      <button type="button" class="c-dot-3d" style="background:#374713;" onclick="set3DTheme('#6d872c','#374713','#f2f8ea')"></button>
     </div>
 
     <!-- ڈیش بورڈ تعداد -->
@@ -256,47 +256,47 @@
     <!-- 1. ہوم ٹیب -->
     <div id="tabHome" class="tab-view active">
       <div class="apps-grid-3d">
-        <button class="app-tile-3d" onclick="switchTab('tabHazri')"><div class="icon-sphere-3d">📅</div><div>حاضری رجسٹر</div></button>
-        <button class="app-tile-3d" onclick="switchTab('tabTeacher')"><div class="icon-sphere-3d">👨‍🏫</div><div>مدرسین حاضری</div></button>
-        <button class="app-tile-3d" onclick="switchTab('tabReport')"><div class="icon-sphere-3d">🕌</div><div>فوٹو رپورٹ کارڈ</div></button>
-        <button class="app-tile-3d" onclick="switchTab('tabSanad')"><div class="icon-sphere-3d">🎓</div><div>فوٹو سند و شہادت</div></button>
-        <button class="app-tile-3d" onclick="switchTab('tabResult')"><div class="icon-sphere-3d">📊</div><div>فوٹو رزلٹ کارڈ</div></button>
-        <button class="app-tile-3d" onclick="switchTab('tabLate')"><div class="icon-sphere-3d">⏰</div><div>لیٹ ٹائم ٹیبل</div></button>
+        <button type="button" class="app-tile-3d" onclick="switchTab('tabHazri')"><div class="icon-sphere-3d">📅</div><div>حاضری رجسٹر</div></button>
+        <button type="button" class="app-tile-3d" onclick="switchTab('tabTeacher')"><div class="icon-sphere-3d">👨‍🏫</div><div>مدرسین حاضری</div></button>
+        <button type="button" class="app-tile-3d" onclick="switchTab('tabReport')"><div class="icon-sphere-3d">🕌</div><div>فوٹو رپورٹ کارڈ</div></button>
+        <button type="button" class="app-tile-3d" onclick="switchTab('tabSanad')"><div class="icon-sphere-3d">🎓</div><div>فوٹو سند و شہادت</div></button>
+        <button type="button" class="app-tile-3d" onclick="switchTab('tabResult')"><div class="icon-sphere-3d">📊</div><div>فوٹو رزلٹ کارڈ</div></button>
+        <button type="button" class="app-tile-3d" onclick="switchTab('tabLate')"><div class="icon-sphere-3d">⏰</div><div>لیٹ ٹائم ٹیبل</div></button>
       </div>
     </div>
 
     <!-- 2. طلبہ حاضری رجسٹر ٹیب -->
     <div id="tabHazri" class="tab-view">
-      <button id="btnFullScreen" class="fullscreen-toggle-btn" onclick="toggleFullScreenMode()">↕️ اوپری حصہ چھپائیں (فل اسکرین حاضری)</button>
+      <button type="button" id="btnFullScreen" class="fullscreen-toggle-btn" onclick="toggleFullScreenMode()">↕️ اوپری حصہ چھپائیں (فل اسکرین حاضری)</button>
 
       <div class="panel no-print">
         <div class="page-nav-bar">
-          <button class="pg-btn" onclick="changeMonthPage(-1)">◀️ پچھلا صفحہ</button>
-          <button class="pg-btn active-pg" onclick="goToTodayPage()">📅 آج کا صفحہ</button>
-          <button class="pg-btn" onclick="changeMonthPage(1)">اگلا صفحہ (نیا) ▶️</button>
+          <button type="button" class="pg-btn" onclick="changeMonthPage(-1)">◀️ پچھلا صفحہ</button>
+          <button type="button" class="pg-btn active-pg" onclick="goToTodayPage()">📅 آج کا صفحہ</button>
+          <button type="button" class="pg-btn" onclick="changeMonthPage(1)">اگلا صفحہ (نیا) ▶️</button>
         </div>
         <select id="openPageSelect" class="sel-box" style="width:100%;text-align:center;margin-bottom:6px;" onchange="jumpToSelectedPage(this.value)"></select>
         
         <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;">
-          <select id="selMonth" class="sel-box" onchange="syncPageAndBuild()"><option value="0">جنوری</option><option value="1">فروری</option><option value="2">مارچ</option><option value="3">اپریل</option><option value="4">مئی</option><option value="5">جون</option><option value="6">جولائی</option><option value="7">اگست</option><option value="8">ستمبر</option><option value="9">اکتوبر</option><option value="10">نومبر</option><option value="11">دسمبر</option></select>
+          <select id="selMonth" class="sel-box" onchange="syncPageAndBuild()"><option value="0" selected>جنوری</option><option value="1">فروری</option><option value="2">مارچ</option><option value="3">اپریل</option><option value="4">مئی</option><option value="5">جون</option><option value="6">جولائی</option><option value="7">اگست</option><option value="8">ستمبر</option><option value="9">اکتوبر</option><option value="10">نومبر</option><option value="11">دسمبر</option></select>
           <select id="selYear" class="sel-box" onchange="syncPageAndBuild()"><option value="2025">2025</option><option value="2026">2026</option><option value="2027" selected>2027</option></select>
           <select id="selHoliday" class="sel-box" onchange="buildTable()"><option value="6" selected>ہفتہ چھٹی</option><option value="5">جمعہ چھٹی</option><option value="0">اتوار چھٹی</option></select>
-          <button style="background:#dc3545;color:#fff;border:none;border-radius:8px;padding:5px 8px;font-family:inherit;font-size:11px;font-weight:bold;" onclick="alert('ہفتہ وار چھٹی اوپر مینیو سے منتخب ہے')">🕌 تعطیلات</button>
+          <button type="button" style="background:#dc3545;color:#fff;border:none;border-radius:8px;padding:5px 8px;font-family:inherit;font-size:11px;font-weight:bold;" onclick="alert('ہفتہ وار چھٹی اوپر مینیو سے منتخب ہے')">🕌 تعطیلات</button>
         </div>
         <div style="text-align:center;font-size:10px;font-weight:bold;color:var(--c2);margin-top:5px;">
           کلک ترتیب: <span style="color:#157347;">ح (حاضر)</span> ← <span style="color:#dc3545;">غ (غیر حاضر)</span> ← <span style="color:#0d6efd;">ل (لیٹ + خودکار وقت)</span> ← <span style="color:#d97706;">ر (رخصت)</span>
         </div>
         <div class="row-actions">
-          <button class="act-btn" style="background:#198754;" onclick="addStudentPrompt()">+ نیا نام جوڑیں</button>
-          <button class="act-btn" style="background:#0d6efd;" onclick="editStudentPrompt()">✏️ نام درست کریں</button>
-          <button class="act-btn" style="background:#dc3545;" onclick="delStudentPrompt()">🗑️ نام کٹ کریں</button>
-          <button class="act-btn" style="background:#c59b27;color:#111;" onclick="window.print()">🖨️ پرنٹ / PDF</button>
+          <button type="button" class="act-btn" style="background:#198754;" onclick="addStudentPrompt()">+ نیا نام جوڑیں</button>
+          <button type="button" class="act-btn" style="background:#0d6efd;" onclick="editStudentPrompt()">✏️ نام درست کریں</button>
+          <button type="button" class="act-btn" style="background:#dc3545;" onclick="delStudentPrompt()">🗑️ نام کٹ کریں</button>
+          <button type="button" class="act-btn" style="background:#c59b27;color:#111;" onclick="window.print()">🖨️ پرنٹ / PDF</button>
         </div>
       </div>
 
       <div class="hijri-bar no-print">
         <div id="hijriText" class="h-title">🌙 رجب المرجب / شعبان المعظم 1448ھ</div>
-        <div style="display:flex;gap:4px;"><button class="h-adj" onclick="adjHijri(-1)">-1 ہجری</button><button class="h-adj" onclick="adjHijri(1)">+1 ہجری</button></div>
+        <div style="display:flex;gap:4px;"><button type="button" class="h-adj" onclick="adjHijri(-1)">-1 ہجری</button><button type="button" class="h-adj" onclick="adjHijri(1)">+1 ہجری</button></div>
       </div>
 
       <div class="table-frame"><table class="reg-tbl" id="attTable"></table></div>
@@ -307,17 +307,17 @@
       <div class="panel no-print">
         <div class="sec-title">📋 حاضری فارم برائے مدرسین (مع ہجری تاریخ)</div>
         <div class="page-nav-bar">
-          <button class="pg-btn" onclick="changeMonthPage(-1)">◀️ پچھلا صفحہ</button>
-          <button class="pg-btn active-pg" onclick="goToTodayPage()">📅 آج کا نیا صفحہ</button>
-          <button class="pg-btn" onclick="changeMonthPage(1)">اگلا صفحہ (نیا) ▶️</button>
+          <button type="button" class="pg-btn" onclick="changeMonthPage(-1)">◀️ پچھلا صفحہ</button>
+          <button type="button" class="pg-btn active-pg" onclick="goToTodayPage()">📅 آج کا نیا صفحہ</button>
+          <button type="button" class="pg-btn" onclick="changeMonthPage(1)">اگلا صفحہ (نیا) ▶️</button>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
           <input id="tNameInp" class="inp-box" value="محمد اختر خان" oninput="renderTeacherForm()">
-          <button class="btn-green" style="padding:5px;" onclick="renderTeacherForm()">💾 نام سیو</button>
+          <button type="button" class="btn-green" style="padding:5px;" onclick="renderTeacherForm()">💾 نام سیو</button>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-          <button class="act-btn" style="background:#dc3545;" onclick="markTeacherLeave()">📅 چھٹی لگائیں / بنائیں</button>
-          <button class="act-btn" style="background:#198754;" onclick="window.print()">🖨️ معلم حاضری فارم پرنٹ کریں</button>
+          <button type="button" class="act-btn" style="background:#dc3545;" onclick="markTeacherLeave()">📅 چھٹی لگائیں / بنائیں</button>
+          <button type="button" class="act-btn" style="background:#198754;" onclick="window.print()">🖨️ معلم حاضری فارم پرنٹ کریں</button>
         </div>
       </div>
 
@@ -353,10 +353,10 @@
               <div class="t-side-hdr">معلومات مرکز و معلم</div>
               <div class="t-stat-row"><span>مرکز:</span><span id="tfMarkaz" style="font-family:sans-serif;font-size:9px;">Riyazul Uloom Anwa</span></div>
               <div class="t-stat-row"><span>موبائل:</span><span id="tfMobile" style="font-family:sans-serif;">9766903066</span></div>
-              <div class="t-stat-row"><span>کل آبادی:</span><div class="t-cnt-ctrl"><button style="background:#dc3545;" onclick="adjStat('stPop',-1)">-</button><span id="stPop">6</span><button style="background:#198754;" onclick="adjStat('stPop',1)">+</button></div></div>
-              <div class="t-stat-row"><span>مسلم مکانات:</span><div class="t-cnt-ctrl"><button style="background:#dc3545;" onclick="adjStat('stHouse',-1)">-</button><span id="stHouse">8</span><button style="background:#198754;" onclick="adjStat('stHouse',1)">+</button></div></div>
-              <div class="t-stat-row"><span>جامعہ مشاہرہ:</span><div class="t-cnt-ctrl"><button style="background:#dc3545;" onclick="adjStat('stSalJ',-100)">-</button><span id="stSalJ">0</span><button style="background:#198754;" onclick="adjStat('stSalJ',100)">+</button></div></div>
-              <div class="t-stat-row"><span>مقامی مشاہرہ:</span><div class="t-cnt-ctrl"><button style="background:#dc3545;" onclick="adjStat('stSalL',-100)">-</button><span id="stSalL">0</span><button style="background:#198754;" onclick="adjStat('stSalL',100)">+</button></div></div>
+              <div class="t-stat-row"><span>کل آبادی:</span><div class="t-cnt-ctrl"><button type="button" style="background:#dc3545;" onclick="adjStat('stPop',-1)">-</button><span id="stPop">6</span><button type="button" style="background:#198754;" onclick="adjStat('stPop',1)">+</button></div></div>
+              <div class="t-stat-row"><span>مسلم مکانات:</span><div class="t-cnt-ctrl"><button type="button" style="background:#dc3545;" onclick="adjStat('stHouse',-1)">-</button><span id="stHouse">8</span><button type="button" style="background:#198754;" onclick="adjStat('stHouse',1)">+</button></div></div>
+              <div class="t-stat-row"><span>جامعہ مشاہرہ:</span><div class="t-cnt-ctrl"><button type="button" style="background:#dc3545;" onclick="adjStat('stSalJ',-100)">-</button><span id="stSalJ">0</span><button type="button" style="background:#198754;" onclick="adjStat('stSalJ',100)">+</button></div></div>
+              <div class="t-stat-row"><span>مقامی مشاہرہ:</span><div class="t-cnt-ctrl"><button type="button" style="background:#dc3545;" onclick="adjStat('stSalL',-100)">-</button><span id="stSalL">0</span><button type="button" style="background:#198754;" onclick="adjStat('stSalL',100)">+</button></div></div>
             </div>
 
             <div class="t-side-box">
@@ -387,7 +387,7 @@
             <div style="font-size:12px;">تعلیمی کارکردگی و اخلاق: <span style="color:#d4af37;font-size:16px;">★★★★★</span></div>
           </div>
         </div>
-        <button class="btn-green" style="width:100%;margin-top:8px;" onclick="exportCardImg('repStageBox','Report')">📲 رپورٹ کارڈ ڈاؤن لوڈ کریں</button>
+        <button type="button" class="btn-green" style="width:100%;margin-top:8px;" onclick="exportCardImg('repStageBox','Report')">📲 رپورٹ کارڈ ڈاؤن لوڈ کریں</button>
       </div>
     </div>
 
@@ -397,10 +397,10 @@
         <div class="sec-title">🎓 شہادتِ تکمیلِ ناظرہ و سندِ فراغت</div>
         <select id="sanStSel" class="sel-box" style="width:100%;margin-bottom:8px;" onchange="document.getElementById('shOutName').textContent=this.value"></select>
         <div class="row-actions" style="margin-bottom:8px;">
-          <button class="act-btn" style="background:#16794a;" onclick="editShField('shOutName','طالب علم کا نام لکھیں:')">✍️ نام</button>
-          <button class="act-btn" style="background:#0d6efd;" onclick="editShField('shOutHijri','ہجری تاریخ لکھیں:')">📅 ہجری</button>
-          <button class="act-btn" style="background:#c59b27;color:#111;" onclick="signShahadatTeacher()">🖋️ دستخط</button>
-          <button class="act-btn" style="background:#dc3545;" onclick="window.print()">🖨️ پرنٹ</button>
+          <button type="button" class="act-btn" style="background:#16794a;" onclick="editShField('shOutName','طالب علم کا نام لکھیں:')">✍️ نام</button>
+          <button type="button" class="act-btn" style="background:#0d6efd;" onclick="editShField('shOutHijri','ہجری تاریخ لکھیں:')">📅 ہجری</button>
+          <button type="button" class="act-btn" style="background:#c59b27;color:#111;" onclick="signShahadatTeacher()">🖋️ دستخط</button>
+          <button type="button" class="act-btn" style="background:#dc3545;" onclick="window.print()">🖨️ پرنٹ</button>
         </div>
 
         <div class="sh-frame" id="shPrintTarget">
@@ -449,7 +449,7 @@
             </table>
           </div>
         </div>
-        <button class="btn-green" style="width:100%;margin-top:8px;" onclick="exportCardImg('resStageBox','Result')">📲 رزلٹ کارڈ ڈاؤن لوڈ کریں</button>
+        <button type="button" class="btn-green" style="width:100%;margin-top:8px;" onclick="exportCardImg('resStageBox','Result')">📲 رزلٹ کارڈ ڈاؤن لوڈ کریں</button>
       </div>
     </div>
 
@@ -467,10 +467,10 @@
 
   <!-- نیچے نیویگیشن بار -->
   <div class="bottom-nav">
-    <button class="nav-btn active" id="navHome" onclick="switchTab('tabHome')">🏠 ہوم</button>
-    <button class="nav-btn" id="navHazri" onclick="switchTab('tabHazri')">📅 حاضری</button>
-    <button class="nav-btn" id="navTeacher" onclick="switchTab('tabTeacher')">👨‍🏫 مدرسین</button>
-    <button class="nav-btn" id="navLate" onclick="switchTab('tabLate')">⏰ لیٹ ٹائم</button>
+    <button type="button" class="nav-btn active" id="navHome" onclick="switchTab('tabHome')">🏠 ہوم</button>
+    <button type="button" class="nav-btn" id="navHazri" onclick="switchTab('tabHazri')">📅 حاضری</button>
+    <button type="button" class="nav-btn" id="navTeacher" onclick="switchTab('tabTeacher')">👨‍🏫 مدرسین</button>
+    <button type="button" class="nav-btn" id="navLate" onclick="switchTab('tabLate')">⏰ لیٹ ٹائم</button>
   </div>
 
   <!-- مکتب سیٹنگ ماڈل -->
@@ -486,8 +486,8 @@
       <label>Markaz (مرکز):</label><input id="cfgMarkaz" value="Riyazul Uloom Anwa">
       <label>Mobile (موبائل نمبر):</label><input id="cfgMobile" value="9766903066">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
-        <button class="btn-green" onclick="saveSettings()">💾 سیو کریں</button>
-        <button class="btn-green" style="background:#dc3545;" onclick="document.getElementById('settingsModal').style.display='none'">✕ بند کریں</button>
+        <button type="button" class="btn-green" onclick="saveSettings()">💾 سیو کریں</button>
+        <button type="button" class="btn-green" style="background:#dc3545;" onclick="document.getElementById('settingsModal').style.display='none'">✕ بند کریں</button>
       </div>
     </div>
   </div>
@@ -508,9 +508,10 @@
     let appZoom = 1;
 
     function switchTab(id) {
-      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-view').forEach(function(el) { el.classList.remove('active'); });
+      var target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
       if (id === 'tabHome') document.getElementById('navHome').classList.add('active');
       if (id === 'tabHazri') document.getElementById('navHazri').classList.add('active');
       if (id === 'tabTeacher') document.getElementById('navTeacher').classList.add('active');
@@ -519,7 +520,7 @@
 
     function toggleFullScreenMode() {
       document.body.classList.toggle('hide-top-mode');
-      const btn = document.getElementById('btnFullScreen');
+      var btn = document.getElementById('btnFullScreen');
       btn.textContent = document.body.classList.contains('hide-top-mode')
         ? '⬇️ اوپری حصہ واپس دکھائیں'
         : '↕️ اوپری حصہ چھپائیں (فل اسکرین حاضری)';
@@ -542,11 +543,11 @@
 
     function getHijriInfo(y, m, d) {
       try {
-        const dt = new Date(y, m, d + hijriOffset);
-        const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(dt);
-        const hd = Number(parts.find(p => p.type === 'day').value);
-        const hm = H_MONTHS[Number(parts.find(p => p.type === 'month').value) - 1];
-        const hy = parts.find(p => p.type === 'year').value.replace(/\D/g, '');
+        var dt = new Date(y, m, d + hijriOffset);
+        var parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(dt);
+        var hd = Number(parts.find(function(p) { return p.type === 'day'; }).value);
+        var hm = H_MONTHS[Number(parts.find(function(p) { return p.type === 'month'; }).value) - 1];
+        var hy = parts.find(function(p) { return p.type === 'year'; }).value.replace(/\D/g, '');
         return { day: hd, month: hm, year: hy };
       } catch (e) {
         return { day: d, month: 'رجب المرجب', year: '1448' };
@@ -560,15 +561,18 @@
       renderTeacherForm();
     }
 
-    /* ماہانہ صفحات کا نظام */
     function changeMonthPage(step) {
-      let m = Number(document.getElementById('selMonth').value) + step;
-      let y = Number(document.getElementById('selYear').value);
+      var m = Number(document.getElementById('selMonth').value) + step;
+      var y = Number(document.getElementById('selYear').value);
       if (m > 11) { m = 0; y++; }
       if (m < 0) { m = 11; y--; }
-      const ySel = document.getElementById('selYear');
-      if (![...ySel.options].some(o => Number(o.value) === y)) {
-        const opt = document.createElement('option'); opt.value = y; opt.text = y; ySel.add(opt);
+      var ySel = document.getElementById('selYear');
+      var exists = false;
+      for (var i = 0; i < ySel.options.length; i++) {
+        if (Number(ySel.options[i].value) === y) exists = true;
+      }
+      if (!exists) {
+        var opt = document.createElement('option'); opt.value = y; opt.text = y; ySel.add(opt);
       }
       document.getElementById('selMonth').value = m;
       ySel.value = y;
@@ -576,61 +580,67 @@
     }
 
     function goToTodayPage() {
-      const now = new Date();
+      var now = new Date();
       document.getElementById('selMonth').value = now.getMonth();
       document.getElementById('selYear').value = now.getFullYear();
       syncPageAndBuild();
     }
 
     function jumpToSelectedPage(val) {
-      const [y, m] = val.split('-');
-      document.getElementById('selYear').value = y;
-      document.getElementById('selMonth').value = m;
+      var parts = val.split('-');
+      document.getElementById('selYear').value = parts[0];
+      document.getElementById('selMonth').value = parts[1];
       buildTable();
       renderTeacherForm();
     }
 
     function syncPageAndBuild() {
-      const y = document.getElementById('selYear').value;
-      const m = document.getElementById('selMonth').value;
-      const openSel = document.getElementById('openPageSelect');
-      const key = `${y}-${m}`;
-      const label = `صفحہ: ${MONTHS_UR[m]} ${y}ء کھلا ہوا`;
-      if (![...openSel.options].some(o => o.value === key)) {
-        const opt = document.createElement('option'); opt.value = key; opt.text = label; openSel.add(opt);
+      var y = document.getElementById('selYear').value;
+      var m = document.getElementById('selMonth').value;
+      var openSel = document.getElementById('openPageSelect');
+      var key = y + '-' + m;
+      var label = 'صفحہ: ' + MONTHS_UR[m] + ' ' + y + 'ء کھلا ہوا';
+      var exists = false;
+      for (var i = 0; i < openSel.options.length; i++) {
+        if (openSel.options[i].value === key) exists = true;
+      }
+      if (!exists) {
+        var opt = document.createElement('option'); opt.value = key; opt.text = label; openSel.add(opt);
       }
       openSel.value = key;
       buildTable();
       renderTeacherForm();
     }
 
-    /* طلبہ حاضری جدول */
+    function getSlotCls(v) {
+      if (v === 'ح') return 'st-H';
+      if (v === 'غ') return 'st-G';
+      if (v === 'ل') return 'st-L';
+      if (v === 'ر') return 'st-R';
+      return 'st-unmarked';
+    }
+
     function buildTable() {
-      const m = Number(document.getElementById('selMonth').value);
-      const y = Number(document.getElementById('selYear').value);
-      const holDay = Number(document.getElementById('selHoliday').value);
-      const daysInMonth = new Date(y, m + 1, 0).getDate();
-      const now = new Date();
+      var m = Number(document.getElementById('selMonth').value);
+      var y = Number(document.getElementById('selYear').value);
+      var holDay = Number(document.getElementById('selHoliday').value);
+      var daysInMonth = new Date(y, m + 1, 0).getDate();
+      var now = new Date();
 
-      const hStart = getHijriInfo(y, m, 1);
-      const hEnd = getHijriInfo(y, m, daysInMonth);
+      var hStart = getHijriInfo(y, m, 1);
+      var hEnd = getHijriInfo(y, m, daysInMonth);
       document.getElementById('hijriText').textContent = (hStart.month === hEnd.month)
-        ? `🌙 ${hStart.month} ${hEnd.year}ھ`
-        : `🌙 ${hStart.month} / ${hEnd.month} ${hEnd.year}ھ`;
+        ? ('🌙 ' + hStart.month + ' ' + hEnd.year + 'ھ')
+        : ('🌙 ' + hStart.month + ' / ' + hEnd.month + ' ' + hEnd.year + 'ھ');
 
-      const tbl = document.getElementById('attTable');
-      let html = `<thead><tr><th class="th-sticky">نام طالب علم</th>`;
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dt = new Date(y, m, d);
-        const dow = dt.getDay();
-        const h = getHijriInfo(y, m, d);
-        const isOff = (dow === holDay);
-        const isToday = (d === now.getDate() && m === now.getMonth() && y === now.getFullYear());
-        html += `<th class="${isOff ? 'wk-off' : (isToday ? 'today-col-hdr' : '')}">${DAYS_UR[dow]}<br>${d}<br><span style="font-size:9px;opacity:0.9;">${h.day}</span>${isOff ? '<br>چھٹی' : (isToday ? '<br>آج' : '')}</th>`;
-      }
-      html += `<th>ح</th><th>غ</th><th>ر</th></tr></thead><tbody>`;
-
-      students.forEach((st, sIdx) => {
-        let cH = 0, cG = 0, cR = 0;
-        html += `<tr><td class="sticky-col"><div class="name-pill"><span class="num-badge">${sIdx + 1}</span><span class="st-txt">${st}</span><button class="wa-ico" onclick="alert('واٹس ایپ رپورٹ: ${st}')">💬</button></div></td>`;
-        for (let d = 1;
+      var tbl = document.getElementById('attTable');
+      var html = '<thead><tr><th class="th-sticky">نام طالب علم</th>';
+      for (var d = 1; d <= daysInMonth; d++) {
+        var dt = new Date(y, m, d);
+        var dow = dt.getDay();
+        var h = getHijriInfo(y, m, d);
+        var isOff = (dow === holDay);
+        var isToday = (d === now.getDate() && m === now.getMonth() && y === now.getFullYear());
+        var thCls = isOff ? 'wk-off' : (isToday ? 'today-col-hdr' : '');
+        var extra = isOff ? '<br>چھٹی' : (isToday ? '<br>آج' : '');
+        html += '<th class="' + thCls + '">' + DAYS_UR[dow] + '<br>' + d + '<br><span style="font-size:9px;opacity:0.9;">' + h.day + '</span>' + extra + '</th>
