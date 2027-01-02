@@ -6042,3 +6042,170 @@ document.addEventListener('click', function(e) {
   };
 })();
 </script>
+<style>
+  @media print {
+    /* پرنٹ میں تمام فالتو بٹن، کنٹرولز اور + / - کے نشان مکمل چھپانا */
+    .no-print, .top-hdr, .color-bar-3d, .bottom-nav,
+    #tabMudarrisin button, #mudPrintArea button {
+      display: none !important;
+      visibility: hidden !important;
+    }
+    /* پرنٹ میں عیسوی اور ہجری مہینے کے نام والا بینر ہر حال میں صاف دکھانا */
+    #mudDualMonthHeader {
+      display: flex !important;
+      visibility: visible !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      border-top: 2px solid #000 !important;
+      border-bottom: 2px solid #000 !important;
+      padding: 6px 10px !important;
+      margin: 6px 0 10px !important;
+      font-size: 13px !important;
+      font-weight: bold !important;
+      color: #000 !important;
+      background: #f9f9f9 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+</style>
+
+<script>
+(function finalMaktabPatch() {
+  const UR_MONTHS = ['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
+
+  /* 1. ڈبل + اور - کے نشان صاف کر کے صرف ایک + اور ایک - رکھنا */
+  function cleanDuplicatePlusMinus() {
+    const area = document.getElementById('mudPrintArea');
+    if (!area) return;
+    area.querySelectorAll('td, div').forEach(box => {
+      const plusBtns = Array.from(box.querySelectorAll('button')).filter(b => b.textContent.trim() === '+');
+      const minusBtns = Array.from(box.querySelectorAll('button')).filter(b => b.textContent.trim() === '-');
+      for (let i = 1; i < plusBtns.length; i++) plusBtns[i].remove();
+      for (let i = 1; i < minusBtns.length; i++) minusBtns[i].remove();
+    });
+  }
+
+  /* 2. فارم کے اوپر ایک طرف عیسوی اور دوسری طرف ہجری مہینے کا نام دکھانا (اسکرین، تصویر اور پرنٹ تینوں میں) */
+  function updateMudDualHeader() {
+    const printArea = document.getElementById('mudPrintArea');
+    const hBanner = document.getElementById('mudHijriBanner');
+    const mSel = document.getElementById('mudMonth');
+    const ySel = document.getElementById('mudYear');
+    if (!printArea || !mSel || !ySel) return;
+
+    const mName = UR_MONTHS[Number(mSel.value)] || '';
+    const yVal = ySel.value || '';
+    const hijriTxt = hBanner ? hBanner.textContent.replace('🌙', '').trim() : '';
+    if (hBanner) hBanner.style.display = 'none';
+
+    let dualBar = document.getElementById('mudDualMonthHeader');
+    if (!dualBar) {
+      dualBar = document.createElement('div');
+      dualBar.id = 'mudDualMonthHeader';
+      dualBar.style.cssText = 'display:flex;justify-content:space-between;align-items:center;border-top:2px solid #222;border-bottom:2px solid #222;padding:6px 10px;margin:6px 0 8px;font-size:12.5px;font-weight:bold;background:#fcfaf2;color:#08381f;';
+      if (hBanner && hBanner.parentNode) {
+        hBanner.parentNode.insertBefore(dualBar, hBanner.nextSibling);
+      } else {
+        printArea.insertBefore(dualBar, printArea.firstChild);
+      }
+    }
+
+    dualBar.innerHTML = `
+      <div>📅 عیسوی مہینہ: <span style="color:#0a1931;">${mName} ${yVal}ء</span></div>
+      <div>🌙 ہجری مہینہ: <span style="color:#5e0b15;">${hijriTxt}</span></div>
+    `;
+  }
+
+  /* 3. مہینہ بدلتے ہی مدرسین اور طلبہ دونوں کا الگ صفحہ محفوظ رکھنا */
+  function getMudKey() {
+    const m = document.getElementById('mudMonth') ? document.getElementById('mudMonth').value : '0';
+    const y = document.getElementById('mudYear') ? document.getElementById('mudYear').value : '2027';
+    return `${y}-${m}`;
+  }
+
+  function getStKey() {
+    const m = document.getElementById('selMonth') ? document.getElementById('selMonth').value : '0';
+    const y = document.getElementById('selYear') ? document.getElementById('selYear').value : '2027';
+    return `${y}-${m}`;
+  }
+
+  let lastMudKey = '';
+  let lastStKey = '';
+
+  function syncMonthlyStorage() {
+    /* مدرسین مہینہ وار محفوظگی */
+    if (document.getElementById('mudMonth')) {
+      const mk = getMudKey();
+      const allMud = JSON.parse(localStorage.getItem('mk_mud_all_months') || '{}');
+      const allSigns = JSON.parse(localStorage.getItem('mk_mud_all_signs') || '{}');
+      const allLeaves = JSON.parse(localStorage.getItem('mk_mud_all_leaves') || '{}');
+
+      if (lastMudKey && lastMudKey !== mk) {
+        localStorage.setItem('mk_mud_rows', JSON.stringify(allMud[mk] || {}));
+        localStorage.setItem('mk_mud_clicked_signs', JSON.stringify(allSigns[mk] || {}));
+        localStorage.setItem('mk_mud_custom_leaves', JSON.stringify(allLeaves[mk] || {}));
+        lastMudKey = mk;
+        if (typeof window.buildMudTable === 'function') window.buildMudTable();
+      } else {
+        lastMudKey = mk;
+        allMud[mk] = JSON.parse(localStorage.getItem('mk_mud_rows') || '{}');
+        allSigns[mk] = JSON.parse(localStorage.getItem('mk_mud_clicked_signs') || '{}');
+        allLeaves[mk] = JSON.parse(localStorage.getItem('mk_mud_custom_leaves') || '{}');
+        localStorage.setItem('mk_mud_all_months', JSON.stringify(allMud));
+        localStorage.setItem('mk_mud_all_signs', JSON.stringify(allSigns));
+        localStorage.setItem('mk_mud_all_leaves', JSON.stringify(allLeaves));
+      }
+    }
+
+    /* طلبہ مہینہ وار محفوظگی */
+    if (document.getElementById('selMonth')) {
+      const sk = getStKey();
+      const allSt = JSON.parse(localStorage.getItem('mk_st_all_months') || '{}');
+      if (lastStKey && lastStKey !== sk) {
+        localStorage.setItem('mk_att_data', JSON.stringify(allSt[sk] || {}));
+        localStorage.setItem('maktab_att', JSON.stringify(allSt[sk] || {}));
+        lastStKey = sk;
+        if (typeof window.buildTable === 'function') window.buildTable();
+      } else {
+        lastStKey = sk;
+        const curAtt = JSON.parse(localStorage.getItem('mk_att_data') || localStorage.getItem('maktab_att') || '{}');
+        allSt[sk] = curAtt;
+        localStorage.setItem('mk_st_all_months', JSON.stringify(allSt));
+      }
+    }
+
+    cleanDuplicatePlusMinus();
+    updateMudDualHeader();
+  }
+
+  /* 4. تصویر ڈاؤن لوڈ اور پرنٹ کرتے وقت + اور - کے نشان غائب رکھنا + اردو بحالی */
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+
+    if (btn.textContent.includes('تصویر ڈاؤن لوڈ') && btn.closest('#tabMudarrisin')) {
+      const area = document.getElementById('mudPrintArea');
+      if (!area) return;
+      const btns = area.querySelectorAll('button');
+      btns.forEach(b => b.style.setProperty('display', 'none', 'important'));
+      setTimeout(() => btns.forEach(b => b.style.display = ''), 2500);
+    }
+
+    /* اردو بٹن دبانے پر زبان واپس اصل اردو میں بحال کرنا */
+    if (btn.textContent.trim() === 'اردو') {
+      localStorage.setItem('mk_app_lang', 'ur');
+      document.documentElement.lang = 'ur';
+      document.documentElement.dir = 'rtl';
+      setTimeout(() => {
+        if (typeof window.buildMudTable === 'function') window.buildMudTable();
+        if (typeof window.buildTable === 'function') window.buildTable();
+        updateMudDualHeader();
+      }, 150);
+    }
+  }, true);
+
+  setInterval(syncMonthlyStorage, 350);
+  setTimeout(syncMonthlyStorage, 200);
+})();
+</script>
