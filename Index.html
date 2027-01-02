@@ -9,130 +9,39 @@
   <style>
     :root { --app-scale: 1; --c1: #16794a; --c2: #08381f; --bg: #e9e3d3; --gold: #d4af37; }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0; padding: 0 0 100px; font-family: 'Noto Nastaliq Urdu', serif;
-      background: radial-gradient(circle at top, #fdfbf7, var(--bg));
-      direction: rtl; zoom: var(--app-scale); overflow-x: hidden;
-    }
+    body { margin: 0; padding: 0 0 100px; font-family: 'Noto Nastaliq Urdu', serif; background: radial-gradient(circle at top, #fdfbf7, var(--bg)); direction: rtl; zoom: var(--app-scale); overflow-x: hidden; }
     .wrap { max-width: 460px; margin: 0 auto; padding: 8px; }
-
-    /* تھری ڈی ہیڈر */
-    .top-hdr {
-      background: linear-gradient(160deg, var(--c1), var(--c2));
-      color: #fce38a; text-align: center; padding: 12px 8px 24px;
-      border-bottom: 4px solid #f6e08b; border-radius: 0 0 42px 42px;
-      box-shadow: 0 16px 32px rgba(0,0,0,0.38), inset 0 3px 6px rgba(255,255,255,0.45);
-    }
+    .top-hdr { background: linear-gradient(160deg, var(--c1), var(--c2)); color: #fce38a; text-align: center; padding: 12px 8px 24px; border-bottom: 4px solid #f6e08b; border-radius: 0 0 42px 42px; box-shadow: 0 16px 32px rgba(0,0,0,0.38), inset 0 3px 6px rgba(255,255,255,0.45); }
     .ctrl-top-row { display: flex; justify-content: center; align-items: center; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
-    .t-pill {
-      background: rgba(0,0,0,0.32); color: #fce38a; border: 1.5px solid #f6e08b;
-      border-radius: 14px; padding: 3px 9px; font-size: 11px; font-weight: bold;
-      cursor: pointer; font-family: inherit; box-shadow: 0 3px 6px rgba(0,0,0,0.25);
-    }
+    .t-pill { background: rgba(0,0,0,0.32); color: #fce38a; border: 1.5px solid #f6e08b; border-radius: 14px; padding: 3px 9px; font-size: 11px; font-weight: bold; cursor: pointer; font-family: inherit; box-shadow: 0 3px 6px rgba(0,0,0,0.25); }
     .t-pill.gold { background: linear-gradient(180deg, #fae79c, #c59b27); color: #08381f; }
-    .logo-circle {
-      width: 68px; height: 68px; margin: 4px auto; border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #ffffff, #f2e8cf);
-      border: 3.5px solid #f6e08b; display: flex; align-items: center; justify-content: center;
-      overflow: hidden; font-size: 26px; font-weight: bold; color: #08381f;
-      box-shadow: 0 10px 22px rgba(0,0,0,0.45), inset 0 2px 4px #fff;
-    }
+    .logo-circle { width: 68px; height: 68px; margin: 4px auto; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ffffff, #f2e8cf); border: 3.5px solid #f6e08b; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 26px; font-weight: bold; color: #08381f; box-shadow: 0 10px 22px rgba(0,0,0,0.45); }
     .logo-circle img { width: 100%; height: 100%; object-fit: contain; }
-
-    /* تھری ڈی تھیم کلر پٹی */
-    .color-bar-3d {
-      background: linear-gradient(180deg, #ffffff, #f4ebd3); border: 2px solid var(--gold);
-      border-radius: 50px; padding: 7px 14px; margin-bottom: 10px;
-      display: flex; justify-content: space-between; align-items: center;
-      box-shadow: 0 8px 16px rgba(0,0,0,0.14), inset 0 2px 3px #fff;
-    }
+    .color-bar-3d { background: linear-gradient(180deg, #ffffff, #f4ebd3); border: 2px solid var(--gold); border-radius: 50px; padding: 7px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 8px 16px rgba(0,0,0,0.14); }
     .c-dot-3d { width: 23px; height: 23px; border-radius: 50%; border: 2px solid var(--gold); cursor: pointer; box-shadow: 0 3px 6px rgba(0,0,0,0.3); }
-
-    /* تھری ڈی ڈیش بورڈ باکس */
-    .top-box {
-      background: linear-gradient(155deg, #ffffff, #f6eedb); border: 2.5px solid var(--gold);
-      border-radius: 22px; padding: 10px; margin-bottom: 12px;
-      box-shadow: 0 14px 28px rgba(0,0,0,0.14), inset 0 3px 4px #fff;
-    }
+    .top-box { background: linear-gradient(155deg, #ffffff, #f6eedb); border: 2.5px solid var(--gold); border-radius: 22px; padding: 10px; margin-bottom: 12px; box-shadow: 0 14px 28px rgba(0,0,0,0.14); }
     .grid-3-j { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
-    .j-card {
-      background: linear-gradient(180deg, #ffffff, #f8f0da); border: 1.5px solid var(--gold);
-      border-radius: 14px; padding: 6px 2px; box-shadow: 0 4px 8px rgba(0,0,0,0.08);
-    }
+    .j-card { background: linear-gradient(180deg, #ffffff, #f8f0da); border: 1.5px solid var(--gold); border-radius: 14px; padding: 6px 2px; box-shadow: 0 4px 8px rgba(0,0,0,0.08); }
     .j-card label { display: block; font-size: 9.5px; font-weight: bold; color: #111; }
     .j-card input { width: 72%; margin-top: 2px; border: 1.5px solid #9e8236; border-radius: 7px; text-align: center; font-size: 14px; font-weight: bold; font-family: sans-serif; color: var(--c2); }
     .j-card span { display: block; font-size: 16px; font-weight: bold; font-family: sans-serif; color: var(--c2); margin-top: 2px; }
-
-    /* تھری ڈی ہوم آئیکنز */
     .apps-grid-3d { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .app-tile-3d {
-      background: linear-gradient(155deg, #ffffff, #f7efd9); border: 2.5px solid var(--gold);
-      border-radius: 26px; padding: 15px 8px; text-align: center; color: var(--c2);
-      font-family: inherit; font-size: 14px; font-weight: bold;
-      display: flex; flex-direction: column; align-items: center; gap: 7px; cursor: pointer;
-      box-shadow: 0 12px 24px rgba(0,0,0,0.16), inset 0 3px 4px #fff;
-    }
-    .app-tile-3d:active { transform: scale(0.97); }
-    .icon-sphere-3d {
-      width: 52px; height: 52px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, var(--c1), var(--c2));
-      border: 2.5px solid #f6e08b; color: #fce38a; font-size: 23px;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 8px 16px rgba(0,0,0,0.35), inset 0 2px 4px rgba(255,255,255,0.4);
-    }
-
-    /* تھری ڈی پینلز اور بٹن */
-    .panel {
-      background: linear-gradient(155deg, #ffffff, #f7efd9); border: 2.5px solid var(--gold);
-      border-radius: 20px; padding: 10px; margin-bottom: 10px;
-      box-shadow: 0 12px 24px rgba(0,0,0,0.14), inset 0 2px 3px #fff;
-    }
+    .app-tile-3d { background: linear-gradient(155deg, #ffffff, #f7efd9); border: 2.5px solid var(--gold); border-radius: 26px; padding: 15px 8px; text-align: center; color: var(--c2); font-family: inherit; font-size: 14px; font-weight: bold; display: flex; flex-direction: column; align-items: center; gap: 7px; cursor: pointer; box-shadow: 0 12px 24px rgba(0,0,0,0.16); }
+    .icon-sphere-3d { width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, var(--c1), var(--c2)); border: 2.5px solid #f6e08b; color: #fce38a; font-size: 23px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 16px rgba(0,0,0,0.35); }
+    .panel { background: linear-gradient(155deg, #ffffff, #f7efd9); border: 2.5px solid var(--gold); border-radius: 20px; padding: 10px; margin-bottom: 10px; box-shadow: 0 12px 24px rgba(0,0,0,0.14); }
     .sec-title { text-align: center; font-size: 15.5px; font-weight: bold; color: var(--c2); margin-bottom: 8px; }
     .sel-box, .inp-box { padding: 6px 8px; border: 1.5px solid var(--gold); border-radius: 10px; font-family: inherit; font-size: 11.5px; font-weight: bold; background: #fffdf8; color: #111; }
-    .btn-green {
-      background: linear-gradient(180deg, var(--c1), var(--c2)); color: #fff;
-      border: 2px solid #f6e08b; border-radius: 50px; padding: 8px 14px;
-      font-family: inherit; font-size: 12.5px; font-weight: bold; cursor: pointer;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.28), inset 0 2px 3px rgba(255,255,255,0.35);
-    }
-    .upload-gold-btn {
-      display: block; width: 100%; padding: 8px; text-align: center;
-      background: linear-gradient(180deg, #fae79c, #c59b27); color: #08381f;
-      border: 1.5px solid #8c6812; border-radius: 50px; font-size: 12.5px;
-      font-weight: bold; cursor: pointer; margin-bottom: 8px;
-      box-shadow: 0 5px 12px rgba(0,0,0,0.18), inset 0 2px 3px #fff;
-    }
-    .fullscreen-toggle-btn {
-      width: 100%; background: linear-gradient(180deg, #fae79c, #c59b27); color: #08381f;
-      border: 2px solid #8c6812; border-radius: 14px; padding: 7px 10px;
-      font-family: inherit; font-size: 12.5px; font-weight: bold; cursor: pointer;
-      margin-bottom: 8px; box-shadow: 0 5px 12px rgba(0,0,0,0.18), inset 0 2px 3px #fff;
-    }
-
-    /* ماہانہ صفحات کا کنٹرول */
+    .btn-green { background: linear-gradient(180deg, var(--c1), var(--c2)); color: #fff; border: 2px solid #f6e08b; border-radius: 50px; padding: 8px 14px; font-family: inherit; font-size: 12.5px; font-weight: bold; cursor: pointer; box-shadow: 0 6px 14px rgba(0,0,0,0.28); }
+    .upload-gold-btn { display: block; width: 100%; padding: 8px; text-align: center; background: linear-gradient(180deg, #fae79c, #c59b27); color: #08381f; border: 1.5px solid #8c6812; border-radius: 50px; font-size: 12.5px; font-weight: bold; cursor: pointer; margin-bottom: 8px; }
+    .fullscreen-toggle-btn { width: 100%; background: linear-gradient(180deg, #fae79c, #c59b27); color: #08381f; border: 2px solid #8c6812; border-radius: 14px; padding: 7px 10px; font-family: inherit; font-size: 12.5px; font-weight: bold; cursor: pointer; margin-bottom: 8px; box-shadow: 0 5px 12px rgba(0,0,0,0.18); }
     .page-nav-bar { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; margin-bottom: 7px; }
-    .pg-btn {
-      background: linear-gradient(180deg, #ffffff, #f2e6c9); border: 1.5px solid var(--gold);
-      border-radius: 10px; padding: 5px 4px; font-family: inherit; font-size: 11px;
-      font-weight: bold; color: var(--c2); cursor: pointer; box-shadow: 0 3px 6px rgba(0,0,0,0.1);
-    }
+    .pg-btn { background: linear-gradient(180deg, #ffffff, #f2e6c9); border: 1.5px solid var(--gold); border-radius: 10px; padding: 5px 4px; font-family: inherit; font-size: 11px; font-weight: bold; color: var(--c2); cursor: pointer; }
     .pg-btn.active-pg { background: linear-gradient(180deg, var(--c1), var(--c2)); color: #fce38a; }
-
-    /* ہجری بار */
-    .hijri-bar {
-      background: linear-gradient(180deg, #fffef9, #f5ecd5); border: 2px solid var(--gold);
-      border-radius: 14px; padding: 6px 10px; margin-bottom: 8px;
-      display: flex; justify-content: space-between; align-items: center;
-      box-shadow: 0 5px 12px rgba(0,0,0,0.1);
-    }
+    .hijri-bar { background: linear-gradient(180deg, #fffef9, #f5ecd5); border: 2px solid var(--gold); border-radius: 14px; padding: 6px 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
     .h-title { font-size: 13px; font-weight: bold; color: var(--c2); }
     .h-adj { background: linear-gradient(180deg, #fae79c, #c59b27); border: 1.5px solid #8c6812; border-radius: 8px; padding: 3px 8px; font-family: inherit; font-size: 11px; font-weight: bold; cursor: pointer; }
-
-    /* ایکشن بٹن */
     .row-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 7px; }
-    .act-btn { border: none; border-radius: 10px; padding: 7px 2px; font-family: inherit; font-size: 10.5px; font-weight: bold; color: #fff; cursor: pointer; box-shadow: 0 4px 9px rgba(0,0,0,0.22); }
-
-    /* حاضری ٹیبل */
+    .act-btn { border: none; border-radius: 10px; padding: 7px 2px; font-family: inherit; font-size: 10.5px; font-weight: bold; color: #fff; cursor: pointer; }
     .table-frame { background: #fff; border: 3px solid var(--c2); border-radius: 18px; overflow-x: auto; box-shadow: 0 14px 30px rgba(0,0,0,0.22); }
     table.reg-tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 11px; }
     .reg-tbl th { background: linear-gradient(180deg, var(--c1), var(--c2)); color: #fce38a; border: 1px solid rgba(255,255,255,0.22); padding: 5px 3px; text-align: center; min-width: 36px; }
@@ -140,21 +49,19 @@
     .reg-tbl th.today-col-hdr { background: linear-gradient(180deg, #ffd700, #b8860b) !important; color: #08381f !important; }
     .sticky-col { position: sticky; right: 0; z-index: 5; background: linear-gradient(180deg, #fffef9, #f6eedb); border-left: 3px solid var(--c2) !important; border-bottom: 1px solid #d9cca8; min-width: 155px; padding: 5px 6px !important; text-align: right !important; }
     .th-sticky { position: sticky; right: 0; z-index: 10; min-width: 155px; font-size: 12.5px; }
-    .name-pill { display: flex; justify-content: space-between; align-items: center; border: 1.5px solid var(--c1); border-radius: 10px; padding: 4px 6px; background: linear-gradient(180deg, #fff, #f3ebd3); gap: 4px; box-shadow: 0 3px 6px rgba(0,0,0,0.1); }
+    .name-pill { display: flex; justify-content: space-between; align-items: center; border: 1.5px solid var(--c1); border-radius: 10px; padding: 4px 6px; background: linear-gradient(180deg, #fff, #f3ebd3); gap: 4px; }
     .num-badge { background: linear-gradient(135deg, #fae79c, #c59b27); color: #08381f; width: 19px; height: 19px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; font-family: sans-serif; flex-shrink: 0; }
     .st-txt { font-size: 11px; font-weight: bold; color: #111; flex: 1; }
     .wa-ico { background: #25D366; color: #fff; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 10px; cursor: pointer; flex-shrink: 0; }
     .day-cell { border: 1px solid #d0d5dd; padding: 2px; text-align: center; background: #f8f9fb; }
-    .slot { display: block; padding: 3px 0; font-size: 10.5px; font-weight: bold; cursor: pointer; border-radius: 5px; margin-bottom: 2px; box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
+    .slot { display: block; padding: 3px 0; font-size: 10.5px; font-weight: bold; cursor: pointer; border-radius: 5px; margin-bottom: 2px; }
     .st-unmarked { color: #8c96a5; background: #fff; }
-    .st-H { color: #0f5132; background: linear-gradient(180deg, #d1f4df, #a3e4be); border: 1px solid #75c999; }
-    .st-G { color: #842029; background: linear-gradient(180deg, #fdd8dc, #f5aeb6); border: 1px solid #e08590; }
-    .st-L { color: #084298; background: linear-gradient(180deg, #d6e7ff, #accbfe); border: 1px solid #7eb0fa; }
-    .st-R { color: #664d03; background: linear-gradient(180deg, #fff0c2, #ffe08a); border: 1px solid #e6c15a; }
+    .st-H { color: #0f5132; background: #d1f4df; border: 1px solid #75c999; }
+    .st-G { color: #842029; background: #fdd8dc; border: 1px solid #e08590; }
+    .st-L { color: #084298; background: #d6e7ff; border: 1px solid #7eb0fa; }
+    .st-R { color: #664d03; background: #fff0c2; border: 1px solid #e6c15a; }
     .holiday-cell { background: #e5e7eb; color: #b02a37; font-size: 9.5px; font-weight: bold; text-align: center; border: 1px solid #d0d5dd; }
     .sum-col { background: #fffef8; border: 1px solid var(--gold); font-family: sans-serif; font-weight: bold; text-align: center; min-width: 32px; font-size: 11.5px; }
-
-    /* مدرسین حاضری فارم */
     .teacher-sheet { background: #fff; border: 3px solid var(--gold); border-radius: 18px; padding: 10px; box-shadow: 0 12px 26px rgba(0,0,0,0.2); }
     .t-month-banner { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(180deg, #fcf6e6, #f3e4be); border: 1.5px solid var(--gold); border-radius: 12px; padding: 6px 10px; margin: 6px 0; font-size: 12.5px; font-weight: bold; color: var(--c2); }
     .t-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; font-size: 11px; font-weight: bold; border-top: 1.5px dashed var(--gold); border-bottom: 1.5px dashed var(--gold); padding: 6px 0; margin-bottom: 8px; }
@@ -167,14 +74,10 @@
     .t-stat-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px; border-bottom: 1px solid #e5d8b0; font-size: 10px; font-weight: bold; }
     .t-cnt-ctrl { display: flex; align-items: center; gap: 3px; }
     .t-cnt-ctrl button { width: 18px; height: 18px; border: none; border-radius: 4px; color: #fff; font-weight: bold; cursor: pointer; font-size: 11px; }
-
-    /* فوٹو کارڈز و شہادت ناظرہ */
-    .photo-stage { width: 100%; min-height: 390px; border: 3.5px solid #c59b27; border-radius: 18px; background: #fcf8ee; background-size: 100% 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 16px 12px; position: relative; box-shadow: 0 10px 22px rgba(0,0,0,0.15); }
+    .photo-stage { width: 100%; min-height: 390px; border: 3.5px solid #c59b27; border-radius: 18px; background: #fcf8ee; background-size: 100% 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 16px 12px; position: relative; }
     .marks-tbl { width: 100%; border-collapse: collapse; background: rgba(255,255,255,0.92); margin: 8px 0; font-size: 11.5px; }
     .marks-tbl th { background: var(--c2); color: #fce38a; padding: 5px; border: 1px solid var(--gold); }
     .marks-tbl td { padding: 5px; border: 1px solid var(--gold); text-align: center; font-weight: bold; }
-
-    /* شہادتِ ناظرہ اسٹائل */
     .sh-frame { border: 2.5px solid #d4af37; padding: 7px; background: #fbf8ef; border-radius: 14px; }
     .sh-inner { border: 3px solid #8c6218; padding-bottom: 10px; background: #fffef9; }
     .sh-arch { background: linear-gradient(180deg, #0b4f2d, #063b21); color: #fff; text-align: center; padding: 12px; border-bottom: 4px solid #d4af37; border-radius: 0 0 48% 48%/0 0 26px 26px; }
@@ -185,20 +88,15 @@
     .sh-footer { display: grid; grid-template-columns: repeat(3,1fr); text-align: center; padding: 6px 10px; font-weight: bold; font-size: 11px; }
     .sh-sig-box { height: 42px; border-bottom: 1.5px solid #444; margin: 0 8px 3px; display: flex; align-items: flex-end; justify-content: center; }
     .sh-seal { width: 40px; height: 40px; border-radius: 50%; background: #eab308; border: 2px dashed #fef08a; margin: 0 auto; font-size: 6px; display: flex; flex-direction: column; justify-content: center; color: #063b21; }
-
-    /* نیچے نیویگیشن بار */
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: linear-gradient(180deg, var(--c1), var(--c2)); border-top: 3px solid #f6e08b; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px 5px; z-index: 999; box-shadow: 0 -6px 18px rgba(0,0,0,0.3); }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: linear-gradient(180deg, var(--c1), var(--c2)); border-top: 3px solid #f6e08b; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px 5px; z-index: 999; }
     .nav-btn { background: rgba(0,0,0,0.28); border: 1.5px solid rgba(246,224,139,0.5); border-radius: 11px; color: #fff; font-family: inherit; font-size: 10.5px; font-weight: bold; padding: 5px 2px; cursor: pointer; }
     .nav-btn.active { background: linear-gradient(180deg, #fae79c, #c59b27); color: #08381f; border-color: #fff; }
     .tab-view { display: none; } .tab-view.active { display: block; }
     .hide-top-mode .top-hdr, .hide-top-mode .color-bar-3d, .hide-top-mode .top-box { display: none !important; }
-
-    /* ماڈلز */
     .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 9999; align-items: center; justify-content: center; padding: 14px; }
     .modal-card { background: #fffdf7; border: 3px solid var(--gold); border-radius: 22px; padding: 16px; width: 100%; max-width: 360px; max-height: 90vh; overflow-y: auto; }
     .modal-card label { display: block; font-size: 11px; font-weight: bold; margin-top: 6px; color: var(--c2); }
     .modal-card input { width: 100%; padding: 6px 8px; border: 1.5px solid var(--gold); border-radius: 8px; font-family: inherit; font-size: 12px; font-weight: bold; }
-
     @media print {
       @page { size: A4 portrait; margin: 5mm; }
       .top-hdr, .color-bar-3d, .top-box, .bottom-nav, .no-print, .fullscreen-toggle-btn { display: none !important; }
@@ -209,7 +107,6 @@
 </head>
 <body>
 
-  <!-- اوپری تھری ڈی ہیڈر -->
   <div class="top-hdr">
     <div class="ctrl-top-row">
       <button type="button" class="t-pill gold" onclick="openSettingsModal()">⚙️ مکتب سیٹنگ</button>
@@ -221,12 +118,11 @@
       <button type="button" class="t-pill gold" onclick="switchTab('tabHome')">🏠 ہوم</button>
     </div>
     <div class="logo-circle"><img id="hdrLogoImg" src="./MK_Logo_Small.png" alt="M.K" onerror="this.style.display='none';this.parentElement.textContent='M.K';"></div>
-    <div id="dispMaktabName" style="font-size:21px;font-weight:bold;text-shadow:0 2px 5px rgba(0,0,0,0.45);">مکتب فیض ابوسفیان</div>
+    <div id="dispMaktabName" style="font-size:21px;font-weight:bold;">مکتب فیض ابوسفیان</div>
     <div id="dispMaktabSub" style="font-size:11px;color:#fff;">زیر نگرانی: جامعہ اسلامیہ ریاض العلوم انواء | معلم: محمد اختر خان</div>
   </div>
 
   <div class="wrap">
-    <!-- رنگ بدلنے والی پٹی -->
     <div class="color-bar-3d">
       <span style="font-size:11px;font-weight:bold;">رنگ بدلیں:</span>
       <button type="button" class="c-dot-3d" style="background:#08381f;" onclick="set3DTheme('#16794a','#08381f','#e9e3d3')"></button>
@@ -239,7 +135,6 @@
       <button type="button" class="c-dot-3d" style="background:#374713;" onclick="set3DTheme('#6d872c','#374713','#f2f8ea')"></button>
     </div>
 
-    <!-- ڈیش بورڈ تعداد -->
     <div class="top-box">
       <div class="grid-3-j" style="margin-bottom:6px;">
         <div class="j-card"><label>قرآن مجید کی جماعت</label><input type="number" id="jQuran" value="14"></div>
@@ -253,7 +148,6 @@
       </div>
     </div>
 
-    <!-- 1. ہوم ٹیب -->
     <div id="tabHome" class="tab-view active">
       <div class="apps-grid-3d">
         <button type="button" class="app-tile-3d" onclick="switchTab('tabHazri')"><div class="icon-sphere-3d">📅</div><div>حاضری رجسٹر</div></button>
@@ -265,10 +159,8 @@
       </div>
     </div>
 
-    <!-- 2. طلبہ حاضری رجسٹر ٹیب -->
     <div id="tabHazri" class="tab-view">
       <button type="button" id="btnFullScreen" class="fullscreen-toggle-btn" onclick="toggleFullScreenMode()">↕️ اوپری حصہ چھپائیں (فل اسکرین حاضری)</button>
-
       <div class="panel no-print">
         <div class="page-nav-bar">
           <button type="button" class="pg-btn" onclick="changeMonthPage(-1)">◀️ پچھلا صفحہ</button>
@@ -276,7 +168,6 @@
           <button type="button" class="pg-btn" onclick="changeMonthPage(1)">اگلا صفحہ (نیا) ▶️</button>
         </div>
         <select id="openPageSelect" class="sel-box" style="width:100%;text-align:center;margin-bottom:6px;" onchange="jumpToSelectedPage(this.value)"></select>
-        
         <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;">
           <select id="selMonth" class="sel-box" onchange="syncPageAndBuild()"><option value="0" selected>جنوری</option><option value="1">فروری</option><option value="2">مارچ</option><option value="3">اپریل</option><option value="4">مئی</option><option value="5">جون</option><option value="6">جولائی</option><option value="7">اگست</option><option value="8">ستمبر</option><option value="9">اکتوبر</option><option value="10">نومبر</option><option value="11">دسمبر</option></select>
           <select id="selYear" class="sel-box" onchange="syncPageAndBuild()"><option value="2025">2025</option><option value="2026">2026</option><option value="2027" selected>2027</option></select>
@@ -293,16 +184,13 @@
           <button type="button" class="act-btn" style="background:#c59b27;color:#111;" onclick="window.print()">🖨️ پرنٹ / PDF</button>
         </div>
       </div>
-
       <div class="hijri-bar no-print">
         <div id="hijriText" class="h-title">🌙 رجب المرجب / شعبان المعظم 1448ھ</div>
         <div style="display:flex;gap:4px;"><button type="button" class="h-adj" onclick="adjHijri(-1)">-1 ہجری</button><button type="button" class="h-adj" onclick="adjHijri(1)">+1 ہجری</button></div>
       </div>
-
       <div class="table-frame"><table class="reg-tbl" id="attTable"></table></div>
     </div>
 
-    <!-- 3. مدرسین حاضری فارم ٹیب -->
     <div id="tabTeacher" class="tab-view">
       <div class="panel no-print">
         <div class="sec-title">📋 حاضری فارم برائے مدرسین (مع ہجری تاریخ)</div>
@@ -324,13 +212,10 @@
       <div class="teacher-sheet" id="teacherSheetPrint">
         <div style="text-align:center;font-size:13px;font-weight:bold;color:var(--c2);">شعبہ مکاتب جامعہ اسلامیہ اشاعت العلوم اکل کوا، ضلع نندوربار، مہاراشٹر</div>
         <div style="text-align:center;font-size:11.5px;font-weight:bold;color:#111;">حاضری فارم برائے مدرسین (کسی بھی دستخط خانے پر کلک کر کے نیلا دستخط لگائیں)</div>
-
-        <!-- اوپر دائیں عیسوی مہینہ اور بائیں ہجری مہینہ -->
         <div class="t-month-banner">
           <div id="tGregMonthRight">📅 جنوری 2027ء</div>
           <div id="tHijriMonthLeft">🌙 رجب المرجب / شعبان المعظم 1448ھ</div>
         </div>
-
         <div class="t-info-grid">
           <div>مدرسہ کا نام: <span id="tfMaktab" style="font-family:sans-serif;">Maktab Faiz Abu Sufyan</span></div>
           <div>گاؤں: <span id="tfVillage" style="font-family:sans-serif;">Danapur</span></div>
@@ -339,15 +224,11 @@
           <div>معلم کا نام: <span id="tfTeacher" style="font-family:sans-serif;">Mohammad Akhtar Khan</span></div>
           <div>صوبہ: <span id="tfState" style="font-family:sans-serif;">Maharashtra</span></div>
         </div>
-
         <div class="t-main-split">
           <table class="t-att-tbl">
-            <thead>
-              <tr><th>تاریخ</th><th>ہجری</th><th>دن</th><th>وقت صبح</th><th>دستخط</th><th>وقت شام</th><th>دستخط</th></tr>
-            </thead>
+            <thead><tr><th>تاریخ</th><th>ہجری</th><th>دن</th><th>وقت صبح</th><th>دستخط</th><th>وقت شام</th><th>دستخط</th></tr></thead>
             <tbody id="teacherAttBody"></tbody>
           </table>
-
           <div>
             <div class="t-side-box">
               <div class="t-side-hdr">معلومات مرکز و معلم</div>
@@ -358,7 +239,6 @@
               <div class="t-stat-row"><span>جامعہ مشاہرہ:</span><div class="t-cnt-ctrl"><button type="button" style="background:#dc3545;" onclick="adjStat('stSalJ',-100)">-</button><span id="stSalJ">0</span><button type="button" style="background:#198754;" onclick="adjStat('stSalJ',100)">+</button></div></div>
               <div class="t-stat-row"><span>مقامی مشاہرہ:</span><div class="t-cnt-ctrl"><button type="button" style="background:#dc3545;" onclick="adjStat('stSalL',-100)">-</button><span id="stSalL">0</span><button type="button" style="background:#198754;" onclick="adjStat('stSalL',100)">+</button></div></div>
             </div>
-
             <div class="t-side-box">
               <div class="t-side-hdr">ضروری ہدایات</div>
               <div style="padding:5px;font-size:9.5px;line-height:1.5;font-weight:bold;">
@@ -374,7 +254,6 @@
       </div>
     </div>
 
-    <!-- 4. رپورٹ کارڈ ٹیب -->
     <div id="tabReport" class="tab-view">
       <div class="panel">
         <div class="sec-title">🕌 فوٹو رپورٹ کارڈ</div>
@@ -391,7 +270,6 @@
       </div>
     </div>
 
-    <!-- 5. سند و شہادتِ ناظرہ ٹیب -->
     <div id="tabSanad" class="tab-view">
       <div class="panel">
         <div class="sec-title">🎓 شہادتِ تکمیلِ ناظرہ و سندِ فراغت</div>
@@ -402,7 +280,6 @@
           <button type="button" class="act-btn" style="background:#c59b27;color:#111;" onclick="signShahadatTeacher()">🖋️ دستخط</button>
           <button type="button" class="act-btn" style="background:#dc3545;" onclick="window.print()">🖨️ پرنٹ</button>
         </div>
-
         <div class="sh-frame" id="shPrintTarget">
           <div class="sh-inner">
             <div class="sh-arch">
@@ -429,7 +306,6 @@
       </div>
     </div>
 
-    <!-- 6. رزلٹ کارڈ ٹیب -->
     <div id="tabResult" class="tab-view">
       <div class="panel">
         <div class="sec-title">📊 فوٹو رزلٹ کارڈ</div>
@@ -453,7 +329,6 @@
       </div>
     </div>
 
-    <!-- 7. لیٹ ٹائم ٹیبل ٹیب -->
     <div id="tabLate" class="tab-view">
       <div class="panel">
         <div class="sec-title">⏰ لیٹ آنے والے بچوں کا ٹائم ٹیبل</div>
@@ -465,7 +340,6 @@
     </div>
   </div>
 
-  <!-- نیچے نیویگیشن بار -->
   <div class="bottom-nav">
     <button type="button" class="nav-btn active" id="navHome" onclick="switchTab('tabHome')">🏠 ہوم</button>
     <button type="button" class="nav-btn" id="navHazri" onclick="switchTab('tabHazri')">📅 حاضری</button>
@@ -473,7 +347,6 @@
     <button type="button" class="nav-btn" id="navLate" onclick="switchTab('tabLate')">⏰ لیٹ ٹائم</button>
   </div>
 
-  <!-- مکتب سیٹنگ ماڈل -->
   <div id="settingsModal" class="modal-bg">
     <div class="modal-card">
       <div style="font-size:17px;font-weight:bold;color:var(--c2);text-align:center;">⚙️ مکتب سیٹنگ</div>
@@ -493,119 +366,129 @@
   </div>
 
   <script>
-    const MONTHS_UR = ['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
-    const DAYS_UR = ['اتوار','پیر','منگل','بدھ','جمعرات','جمعہ','ہفتہ'];
-    const H_MONTHS = ['محرم الحرام','صفر المظفر','ربیع الاول','ربیع الثانی','جمادی الاولیٰ','جمادی الاخریٰ','رجب المرجب','شعبان المعظم','رمضان المبارک','شوال المکرم','ذوالقعدہ','ذوالحجہ'];
-
-    let students = JSON.parse(localStorage.getItem('mk_students')) || [
-      'محمد صلاح الدین اختر خان', 'محمد عمرین اختر خان', 'رضوان بن صدام', 'باشم بن یوسف', 'عابد بن شاکر', 'جمعان بن رفیق', 'آرش بن اسلم'
-    ];
-    let attData = JSON.parse(localStorage.getItem('mk_att_data')) || {};
-    let lateRecords = JSON.parse(localStorage.getItem('mk_late_recs')) || [];
-    let teacherLeaves = JSON.parse(localStorage.getItem('mk_t_leaves')) || {};
-    let teacherSigns = JSON.parse(localStorage.getItem('mk_t_signs')) || {};
-    let hijriOffset = Number(localStorage.getItem('mk_hijri_off')) || 0;
-    let appZoom = 1;
+    var MONTHS_UR = ["جنوری","فروری","مارچ","اپریل","مئی","جون","جولائی","اگست","ستمبر","اکتوبر","نومبر","دسمبر"];
+    var DAYS_UR = ["اتوار","پیر","منگل","بدھ","جمعرات","جمعہ","ہفتہ"];
+    var H_MONTHS = ["محرم الحرام","صفر المظفر","ربیع الاول","ربیع الثانی","جمادی الاولیٰ","جمادی الاخریٰ","رجب المرجب","شعبان المعظم","رمضان المبارک","شوال المکرم","ذوالقعدہ","ذوالحجہ"];
+    var students = JSON.parse(localStorage.getItem("mk_students")) || ["محمد صلاح الدین اختر خان","محمد عمرین اختر خان","رضوان بن صدام","باشم بن یوسف","عابد بن شاکر","جمعان بن رفیق","آرش بن اسلم"];
+    var attData = JSON.parse(localStorage.getItem("mk_att_data")) || {};
+    var lateRecords = JSON.parse(localStorage.getItem("mk_late_recs")) || [];
+    var teacherLeaves = JSON.parse(localStorage.getItem("mk_t_leaves")) || {};
+    var teacherSigns = JSON.parse(localStorage.getItem("mk_t_signs")) || {};
+    var hijriOffset = Number(localStorage.getItem("mk_hijri_off")) || 0;
+    var appZoom = 1;
 
     function switchTab(id) {
-      document.querySelectorAll('.tab-view').forEach(function(el) { el.classList.remove('active'); });
+      var views = document.querySelectorAll(".tab-view");
+      for (var i = 0; i < views.length; i++) { views[i].classList.remove("active"); }
       var target = document.getElementById(id);
-      if (target) target.classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
-      if (id === 'tabHome') document.getElementById('navHome').classList.add('active');
-      if (id === 'tabHazri') document.getElementById('navHazri').classList.add('active');
-      if (id === 'tabTeacher') document.getElementById('navTeacher').classList.add('active');
-      if (id === 'tabLate') { document.getElementById('navLate').classList.add('active'); renderLateTable(); }
+      if (target) target.classList.add("active");
+      var btns = document.querySelectorAll(".nav-btn");
+      for (var j = 0; j < btns.length; j++) { btns[j].classList.remove("active"); }
+      if (id === "tabHome") document.getElementById("navHome").classList.add("active");
+      if (id === "tabHazri") document.getElementById("navHazri").classList.add("active");
+      if (id === "tabTeacher") document.getElementById("navTeacher").classList.add("active");
+      if (id === "tabLate") { document.getElementById("navLate").classList.add("active"); renderLateTable(); }
     }
 
     function toggleFullScreenMode() {
-      document.body.classList.toggle('hide-top-mode');
-      var btn = document.getElementById('btnFullScreen');
-      btn.textContent = document.body.classList.contains('hide-top-mode')
-        ? '⬇️ اوپری حصہ واپس دکھائیں'
-        : '↕️ اوپری حصہ چھپائیں (فل اسکرین حاضری)';
+      document.body.classList.toggle("hide-top-mode");
+      var btn = document.getElementById("btnFullScreen");
+      if (document.body.classList.contains("hide-top-mode")) {
+        btn.textContent = "⬇️ اوپری حصہ واپس دکھائیں";
+      } else {
+        btn.textContent = "↕️ اوپری حصہ چھپائیں (فل اسکرین حاضری)";
+      }
     }
 
     function set3DTheme(c1, c2, bg) {
-      document.documentElement.style.setProperty('--c1', c1);
-      document.documentElement.style.setProperty('--c2', c2);
-      document.documentElement.style.setProperty('--bg', bg);
+      document.documentElement.style.setProperty("--c1", c1);
+      document.documentElement.style.setProperty("--c2", c2);
+      document.documentElement.style.setProperty("--bg", bg);
     }
 
     function changeAppZoom(delta) {
       appZoom = Math.max(0.8, Math.min(1.25, appZoom + delta));
-      document.documentElement.style.setProperty('--app-scale', appZoom);
+      document.documentElement.style.setProperty("--app-scale", appZoom);
     }
 
     function setAppLang(lang) {
-      document.documentElement.dir = (lang === 'ur') ? 'rtl' : 'ltr';
+      document.documentElement.dir = (lang === "ur") ? "rtl" : "ltr";
     }
 
     function getHijriInfo(y, m, d) {
       try {
         var dt = new Date(y, m, d + hijriOffset);
-        var parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(dt);
-        var hd = Number(parts.find(function(p) { return p.type === 'day'; }).value);
-        var hm = H_MONTHS[Number(parts.find(function(p) { return p.type === 'month'; }).value) - 1];
-        var hy = parts.find(function(p) { return p.type === 'year'; }).value.replace(/\D/g, '');
+        var parts = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day: "numeric", month: "numeric", year: "numeric" }).formatToParts(dt);
+        var hd = d, hm = "رجب المرجب", hy = "1448";
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === "day") hd = Number(parts[i].value);
+          if (parts[i].type === "month") hm = H_MONTHS[Number(parts[i].value) - 1] || hm;
+          if (parts[i].type === "year") hy = parts[i].value.replace(/\D/g, "");
+        }
         return { day: hd, month: hm, year: hy };
       } catch (e) {
-        return { day: d, month: 'رجب المرجب', year: '1448' };
+        return { day: d, month: "رجب المرجب", year: "1448" };
       }
     }
 
     function adjHijri(step) {
       hijriOffset += step;
-      localStorage.setItem('mk_hijri_off', hijriOffset);
+      localStorage.setItem("mk_hijri_off", hijriOffset);
       buildTable();
       renderTeacherForm();
     }
 
     function changeMonthPage(step) {
-      var m = Number(document.getElementById('selMonth').value) + step;
-      var y = Number(document.getElementById('selYear').value);
+      var m = Number(document.getElementById("selMonth").value) + step;
+      var y = Number(document.getElementById("selYear").value);
       if (m > 11) { m = 0; y++; }
       if (m < 0) { m = 11; y--; }
-      var ySel = document.getElementById('selYear');
+      var ySel = document.getElementById("selYear");
       var exists = false;
       for (var i = 0; i < ySel.options.length; i++) {
         if (Number(ySel.options[i].value) === y) exists = true;
       }
       if (!exists) {
-        var opt = document.createElement('option'); opt.value = y; opt.text = y; ySel.add(opt);
+        var opt = document.createElement("option");
+        opt.value = y;
+        opt.text = y;
+        ySel.add(opt);
       }
-      document.getElementById('selMonth').value = m;
+      document.getElementById("selMonth").value = m;
       ySel.value = y;
       syncPageAndBuild();
     }
 
     function goToTodayPage() {
       var now = new Date();
-      document.getElementById('selMonth').value = now.getMonth();
-      document.getElementById('selYear').value = now.getFullYear();
+      document.getElementById("selMonth").value = now.getMonth();
+      document.getElementById("selYear").value = now.getFullYear();
       syncPageAndBuild();
     }
 
     function jumpToSelectedPage(val) {
-      var parts = val.split('-');
-      document.getElementById('selYear').value = parts[0];
-      document.getElementById('selMonth').value = parts[1];
+      var parts = val.split("-");
+      document.getElementById("selYear").value = parts[0];
+      document.getElementById("selMonth").value = parts[1];
       buildTable();
       renderTeacherForm();
     }
 
     function syncPageAndBuild() {
-      var y = document.getElementById('selYear').value;
-      var m = document.getElementById('selMonth').value;
-      var openSel = document.getElementById('openPageSelect');
-      var key = y + '-' + m;
-      var label = 'صفحہ: ' + MONTHS_UR[m] + ' ' + y + 'ء کھلا ہوا';
+      var y = document.getElementById("selYear").value;
+      var m = document.getElementById("selMonth").value;
+      var openSel = document.getElementById("openPageSelect");
+      var key = y + "-" + m;
+      var label = "صفحہ: " + MONTHS_UR[m] + " " + y + "ء کھلا ہوا";
       var exists = false;
       for (var i = 0; i < openSel.options.length; i++) {
         if (openSel.options[i].value === key) exists = true;
       }
       if (!exists) {
-        var opt = document.createElement('option'); opt.value = key; opt.text = label; openSel.add(opt);
+        var opt = document.createElement("option");
+        opt.value = key;
+        opt.text = label;
+        openSel.add(opt);
       }
       openSel.value = key;
       buildTable();
@@ -613,34 +496,69 @@
     }
 
     function getSlotCls(v) {
-      if (v === 'ح') return 'st-H';
-      if (v === 'غ') return 'st-G';
-      if (v === 'ل') return 'st-L';
-      if (v === 'ر') return 'st-R';
-      return 'st-unmarked';
+      if (v === "ح") return "st-H";
+      if (v === "غ") return "st-G";
+      if (v === "ل") return "st-L";
+      if (v === "ر") return "st-R";
+      return "st-unmarked";
     }
 
     function buildTable() {
-      var m = Number(document.getElementById('selMonth').value);
-      var y = Number(document.getElementById('selYear').value);
-      var holDay = Number(document.getElementById('selHoliday').value);
+      var m = Number(document.getElementById("selMonth").value);
+      var y = Number(document.getElementById("selYear").value);
+      var holDay = Number(document.getElementById("selHoliday").value);
       var daysInMonth = new Date(y, m + 1, 0).getDate();
       var now = new Date();
-
       var hStart = getHijriInfo(y, m, 1);
       var hEnd = getHijriInfo(y, m, daysInMonth);
-      document.getElementById('hijriText').textContent = (hStart.month === hEnd.month)
-        ? ('🌙 ' + hStart.month + ' ' + hEnd.year + 'ھ')
-        : ('🌙 ' + hStart.month + ' / ' + hEnd.month + ' ' + hEnd.year + 'ھ');
+      document.getElementById("hijriText").textContent = (hStart.month === hEnd.month) ? ("🌙 " + hStart.month + " " + hEnd.year + "ھ") : ("🌙 " + hStart.month + " / " + hEnd.month + " " + hEnd.year + "ھ");
 
-      var tbl = document.getElementById('attTable');
-      var html = '<thead><tr><th class="th-sticky">نام طالب علم</th>';
+      var tbl = document.getElementById("attTable");
+      var html = "<thead><tr><th class='th-sticky'>نام طالب علم</th>";
       for (var d = 1; d <= daysInMonth; d++) {
         var dt = new Date(y, m, d);
         var dow = dt.getDay();
         var h = getHijriInfo(y, m, d);
         var isOff = (dow === holDay);
         var isToday = (d === now.getDate() && m === now.getMonth() && y === now.getFullYear());
-        var thCls = isOff ? 'wk-off' : (isToday ? 'today-col-hdr' : '');
-        var extra = isOff ? '<br>چھٹی' : (isToday ? '<br>آج' : '');
-        html += '<th class="' + thCls + '">' + DAYS_UR[dow] + '<br>' + d + '<br><span style="font-size:9px;opacity:0.9;">' + h.day + '</span>' + extra + '</th>
+        var thCls = isOff ? "wk-off" : (isToday ? "today-col-hdr" : "");
+        var extra = isOff ? "<br>چھٹی" : (isToday ? "<br>آج" : "");
+        html += "<th class='" + thCls + "'>" + DAYS_UR[dow] + "<br>" + d + "<br><span style='font-size:9px;opacity:0.9;'>" + h.day + "</span>" + extra + "</th>";
+      }
+      html += "<th>ح</th><th>غ</th><th>ر</th></tr></thead><tbody>";
+
+      for (var sIdx = 0; sIdx < students.length; sIdx++) {
+        var st = students[sIdx];
+        var cH = 0, cG = 0, cR = 0;
+        html += "<tr><td class='sticky-col'><div class='name-pill'><span class='num-badge'>" + (sIdx + 1) + "</span><span class='st-txt'>" + st + "</span><button type='button' class='wa-ico' onclick='alert(\"واٹس ایپ: " + st + "\")'>💬</button></div></td>";
+        for (var d = 1; d <= daysInMonth; d++) {
+          var dow = new Date(y, m, d).getDay();
+          if (dow === holDay) {
+            html += "<td class='holiday-cell'>چھٹی<br>چھٹی</td>";
+            continue;
+          }
+          var kM = y + "-" + m + "-" + d + "-" + sIdx + "-M";
+          var kE = y + "-" + m + "-" + d + "-" + sIdx + "-E";
+          var vM = attData[kM] || "";
+          var vE = attData[kE] || "";
+          if (vM === "ح" || vM === "ل") cH++; else if (vM === "غ") cG++; else if (vM === "ر") cR++;
+          if (vE === "ح" || vE === "ل") cH++; else if (vE === "غ") cG++; else if (vE === "ر") cR++;
+          var dateLbl = d + " " + MONTHS_UR[m] + " " + y;
+          html += "<td class='day-cell'><span class='slot " + getSlotCls(vM) + "' onclick='cycleAtt(\"" + kM + "\",\"" + st + "\",\"" + dateLbl + " (صبح)\")'>" + (vM || "ص") + "</span><span class='slot " + getSlotCls(vE) + "' onclick='cycleAtt(\"" + kE + "\",\"" + st + "\",\"" + dateLbl + " (شام)\")'>" + (vE || "ش") + "</span></td>";
+        }
+        html += "<td class='sum-col' style='color:#157347;'>" + cH + "</td><td class='sum-col' style='color:#dc3545;'>" + cG + "</td><td class='sum-col' style='color:#d97706;'>" + cR + "</td></tr>";
+      }
+      html += "</tbody>";
+      tbl.innerHTML = html;
+      populateDropdowns();
+    }
+
+    function cycleAtt(key, stName, dateLbl) {
+      var seq = ["", "ح", "غ", "ل", "ر"];
+      var cur = attData[key] || "";
+      var nxt = seq[(seq.indexOf(cur) + 1) % seq.length];
+      attData[key] = nxt;
+      localStorage.setItem("mk_att_data", JSON.stringify(attData));
+      if (nxt === "ل") {
+        var tm = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+        lateRecords.unshift({ name: stName, date:
