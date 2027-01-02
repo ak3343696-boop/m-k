@@ -1,564 +1,1032 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مکتب فیض ابوسفیان - 3D HD ایپ</title>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <script src="https://cloudflare.com"></script>
-  <style>
-    :root { --app-scale: 1; --c1: #16794a; --c2: #08381f; --bg: #e9e3d3; --gold: #d4af37; }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; padding: 0 0 100px; font-family: 'Noto Nastaliq Urdu', serif; background: radial-gradient(circle at top, #fdfbf7, var(--bg)); direction: rtl; zoom: var(--app-scale); overflow-x: hidden; }
-    .wrap { max-width: 460px; margin: 0 auto; padding: 8px; }
-    .top-hdr { background: linear-gradient(160deg, var(--c1), var(--c2)); color: #fce38a; text-align: center; padding: 12px 8px 24px; border-bottom: 4px solid #f6e08b; border-radius: 0 0 42px 42px; box-shadow: 0 16px 32px rgba(0,0,0,0.38), inset 0 3px 6px rgba(255,255,255,0.45); }
-    .ctrl-top-row { display: flex; justify-content: center; align-items: center; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
-    .t-pill { background: rgba(0,0,0,0.32); color: #fce38a; border: 1.5px solid #f6e08b; border-radius: 14px; padding: 3px 9px; font-size: 11px; font-weight: bold; cursor: pointer; font-family: inherit; box-shadow: 0 3px 6px rgba(0,0,0,0.25); }
-    .t-pill.gold { background: linear-gradient(180deg, #fae79c, #c59b27); color: #08381f; }
-    .logo-circle { width: 68px; height: 68px; margin: 4px auto; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ffffff, #f2e8cf); border: 3.5px solid #f6e08b; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 26px; font-weight: bold; color: #08381f; box-shadow: 0 10px 22px rgba(0,0,0,0.45); }
-    .logo-circle img { width: 100%; height: 100%; object-fit: contain; }
-    .color-bar-3d { background: linear-gradient(180deg, #ffffff, #f4ebd3); border: 2px solid var(--gold); border-radius: 50px; padding: 7px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 8px 16px rgba(0,0,0,0.14); }
-    .c-dot-3d { width: 23px; height: 23px; border-radius: 50%; border: 2px solid var(--gold); cursor: pointer; box-shadow: 0 3px 6px rgba(0,0,0,0.3); }
-    .top-box { background: linear-gradient(155deg, #ffffff, #f6eedb); border: 2.5px solid var(--gold); border-radius: 22px; padding: 10px; margin-bottom: 12px; box-shadow: 0 14px 28px rgba(0,0,0,0.14); }
-    .grid-3-j { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
-    .j-card { background: linear-gradient(180deg, #ffffff, #f8f0da); border: 1.5px solid var(--gold); border-radius: 14px; padding: 6px 2px; box-shadow: 0 4px 8px rgba(0,0,0,0.08); }
-    .j-card label { display: block; font-size: 9.5px; font-weight: bold; color: #111; }
-    .j-card input { width: 72%; margin-top: 2px; border: 1.5px solid #9e8236; border-radius: 7px; text-align: center; font-size: 14px; font-weight: bold; font-family: sans-serif; color: var(--c2); }
-    .j-card span { display: block; font-size: 16px; font-weight: bold; font-family: sans-serif; color: var(--c2); margin-top: 2px; }
-    .apps-grid-3d { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .app-tile-3d { background: linear-gradient(155deg, #ffffff, #f7efd9); border: 2.5px solid var(--gold); border-radius: 26px; padding: 15px 8px; text-align: center; color: var(--c2); font-family: inherit; font-size: 14px; font-weight: bold; display: flex; flex-direction: column; align-items: center; gap: 7px; cursor: pointer; box-shadow: 0 12px 24px rgba(0,0,0,0.16); }
-    .icon-sphere-3d { width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, var(--c1), var(--c2)); border: 2.5px solid #f6e08b; color: #fce38a; font-size: 23px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 16px rgba(0,0,0,0.35); }
-    .panel { background: linear-gradient(155deg, #ffffff, #f7efd9); border: 2.5px solid var(--gold); border-radius: 20px; padding: 10px; margin-bottom: 10px; box-shadow: 0 12px 24px rgba(0,0,0,0.14); }
-    .sec-title { text-align: center; font-size: 15.5px; font-weight: bold; color: var(--c2); margin-bottom: 8px; }
-    .sel-box, .inp-box { padding: 6px 8px; border: 1.5px solid var(--gold); border-radius: 10px; font-family: inherit; font-size: 11.5px; font-weight: bold; background: #fffdf8; color: #111; }
-    .btn-green { background: linear-gradient(180deg, var(--c1), var(--c2)); color: #fff; border: 2px solid #f6e08b; border-radius: 50px; padding: 8px 14px; font-family: inherit; font-size: 12.5px; font-weight: bold; cursor: pointer; box-shadow: 0 6px 14px rgba(0,0,0,0.28); }
-    .upload-gold-btn { display: block; width: 100%; padding: 8px; text-align: center; background: linear-gradient(180deg, #fae79c, #c59b27); color: #08381f; border: 1.5px solid #8c6812; border-radius: 50px; font-size: 12.5px; font-weight: bold; cursor: pointer; margin-bottom: 8px; }
-    .fullscreen-toggle-btn { width: 100%; background: linear-gradient(180deg, #fae79c, #c59b27); color: #08381f; border: 2px solid #8c6812; border-radius: 14px; padding: 7px 10px; font-family: inherit; font-size: 12.5px; font-weight: bold; cursor: pointer; margin-bottom: 8px; box-shadow: 0 5px 12px rgba(0,0,0,0.18); }
-    .page-nav-bar { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; margin-bottom: 7px; }
-    .pg-btn { background: linear-gradient(180deg, #ffffff, #f2e6c9); border: 1.5px solid var(--gold); border-radius: 10px; padding: 5px 4px; font-family: inherit; font-size: 11px; font-weight: bold; color: var(--c2); cursor: pointer; }
-    .pg-btn.active-pg { background: linear-gradient(180deg, var(--c1), var(--c2)); color: #fce38a; }
-    .hijri-bar { background: linear-gradient(180deg, #fffef9, #f5ecd5); border: 2px solid var(--gold); border-radius: 14px; padding: 6px 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-    .h-title { font-size: 13px; font-weight: bold; color: var(--c2); }
-    .h-adj { background: linear-gradient(180deg, #fae79c, #c59b27); border: 1.5px solid #8c6812; border-radius: 8px; padding: 3px 8px; font-family: inherit; font-size: 11px; font-weight: bold; cursor: pointer; }
-    .row-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 7px; }
-    .act-btn { border: none; border-radius: 10px; padding: 7px 2px; font-family: inherit; font-size: 10.5px; font-weight: bold; color: #fff; cursor: pointer; }
-    .table-frame { background: #fff; border: 3px solid var(--c2); border-radius: 18px; overflow-x: auto; box-shadow: 0 14px 30px rgba(0,0,0,0.22); }
-    table.reg-tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 11px; }
-    .reg-tbl th { background: linear-gradient(180deg, var(--c1), var(--c2)); color: #fce38a; border: 1px solid rgba(255,255,255,0.22); padding: 5px 3px; text-align: center; min-width: 36px; }
-    .reg-tbl th.wk-off { background: linear-gradient(180deg, #dc3545, #8f1824) !important; color: #fff !important; }
-    .reg-tbl th.today-col-hdr { background: linear-gradient(180deg, #ffd700, #b8860b) !important; color: #08381f !important; }
-    .sticky-col { position: sticky; right: 0; z-index: 5; background: linear-gradient(180deg, #fffef9, #f6eedb); border-left: 3px solid var(--c2) !important; border-bottom: 1px solid #d9cca8; min-width: 155px; padding: 5px 6px !important; text-align: right !important; }
-    .th-sticky { position: sticky; right: 0; z-index: 10; min-width: 155px; font-size: 12.5px; }
-    .name-pill { display: flex; justify-content: space-between; align-items: center; border: 1.5px solid var(--c1); border-radius: 10px; padding: 4px 6px; background: linear-gradient(180deg, #fff, #f3ebd3); gap: 4px; }
-    .num-badge { background: linear-gradient(135deg, #fae79c, #c59b27); color: #08381f; width: 19px; height: 19px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; font-family: sans-serif; flex-shrink: 0; }
-    .st-txt { font-size: 11px; font-weight: bold; color: #111; flex: 1; }
-    .wa-ico { background: #25D366; color: #fff; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 10px; cursor: pointer; flex-shrink: 0; }
-    .day-cell { border: 1px solid #d0d5dd; padding: 2px; text-align: center; background: #f8f9fb; }
-    .slot { display: block; padding: 3px 0; font-size: 10.5px; font-weight: bold; cursor: pointer; border-radius: 5px; margin-bottom: 2px; }
-    .st-unmarked { color: #8c96a5; background: #fff; }
-    .st-H { color: #0f5132; background: #d1f4df; border: 1px solid #75c999; }
-    .st-G { color: #842029; background: #fdd8dc; border: 1px solid #e08590; }
-    .st-L { color: #084298; background: #d6e7ff; border: 1px solid #7eb0fa; }
-    .st-R { color: #664d03; background: #fff0c2; border: 1px solid #e6c15a; }
-    .holiday-cell { background: #e5e7eb; color: #b02a37; font-size: 9.5px; font-weight: bold; text-align: center; border: 1px solid #d0d5dd; }
-    .sum-col { background: #fffef8; border: 1px solid var(--gold); font-family: sans-serif; font-weight: bold; text-align: center; min-width: 32px; font-size: 11.5px; }
-    .teacher-sheet { background: #fff; border: 3px solid var(--gold); border-radius: 18px; padding: 10px; box-shadow: 0 12px 26px rgba(0,0,0,0.2); }
-    .t-month-banner { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(180deg, #fcf6e6, #f3e4be); border: 1.5px solid var(--gold); border-radius: 12px; padding: 6px 10px; margin: 6px 0; font-size: 12.5px; font-weight: bold; color: var(--c2); }
-    .t-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; font-size: 11px; font-weight: bold; border-top: 1.5px dashed var(--gold); border-bottom: 1.5px dashed var(--gold); padding: 6px 0; margin-bottom: 8px; }
-    .t-main-split { display: grid; grid-template-columns: 1.75fr 1fr; gap: 6px; align-items: start; }
-    .t-att-tbl { width: 100%; border-collapse: collapse; font-size: 9.5px; text-align: center; }
-    .t-att-tbl th { background: var(--c2); color: #fce38a; padding: 4px 2px; border: 1px solid #999; }
-    .t-att-tbl td { padding: 3px 2px; border: 1px solid #bbb; font-weight: bold; }
-    .t-side-box { border: 1.5px solid var(--c2); border-radius: 10px; overflow: hidden; margin-bottom: 8px; background: #fffdf7; }
-    .t-side-hdr { background: var(--c2); color: #fce38a; text-align: center; font-size: 10.5px; font-weight: bold; padding: 4px; }
-    .t-stat-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px; border-bottom: 1px solid #e5d8b0; font-size: 10px; font-weight: bold; }
-    .t-cnt-ctrl { display: flex; align-items: center; gap: 3px; }
-    .t-cnt-ctrl button { width: 18px; height: 18px; border: none; border-radius: 4px; color: #fff; font-weight: bold; cursor: pointer; font-size: 11px; }
-    .photo-stage { width: 100%; min-height: 390px; border: 3.5px solid #c59b27; border-radius: 18px; background: #fcf8ee; background-size: 100% 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 16px 12px; position: relative; }
-    .marks-tbl { width: 100%; border-collapse: collapse; background: rgba(255,255,255,0.92); margin: 8px 0; font-size: 11.5px; }
-    .marks-tbl th { background: var(--c2); color: #fce38a; padding: 5px; border: 1px solid var(--gold); }
-    .marks-tbl td { padding: 5px; border: 1px solid var(--gold); text-align: center; font-weight: bold; }
-    .sh-frame { border: 2.5px solid #d4af37; padding: 7px; background: #fbf8ef; border-radius: 14px; }
-    .sh-inner { border: 3px solid #8c6218; padding-bottom: 10px; background: #fffef9; }
-    .sh-arch { background: linear-gradient(180deg, #0b4f2d, #063b21); color: #fff; text-align: center; padding: 12px; border-bottom: 4px solid #d4af37; border-radius: 0 0 48% 48%/0 0 26px 26px; }
-    .sh-banner { border: 1.5px solid #facc15; border-radius: 22px; padding: 2px 16px; display: inline-block; font-size: 19px; font-weight: bold; color: #fef08a; }
-    .sh-pill { border: 1.5px solid #b45309; border-radius: 20px; padding: 2px 14px; background: #fef3c7; color: #064e3b; font-weight: bold; font-size: 11.5px; display: inline-block; margin: 7px 0; }
-    .sh-body { padding: 4px 12px; text-align: center; font-size: 11.5px; line-height: 2; }
-    .sh-line { border-bottom: 1.5px dotted #000; font-weight: bold; color: #064e3b; padding: 0 5px; cursor: pointer; }
-    .sh-footer { display: grid; grid-template-columns: repeat(3,1fr); text-align: center; padding: 6px 10px; font-weight: bold; font-size: 11px; }
-    .sh-sig-box { height: 42px; border-bottom: 1.5px solid #444; margin: 0 8px 3px; display: flex; align-items: flex-end; justify-content: center; }
-    .sh-seal { width: 40px; height: 40px; border-radius: 50%; background: #eab308; border: 2px dashed #fef08a; margin: 0 auto; font-size: 6px; display: flex; flex-direction: column; justify-content: center; color: #063b21; }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: linear-gradient(180deg, var(--c1), var(--c2)); border-top: 3px solid #f6e08b; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px 5px; z-index: 999; }
-    .nav-btn { background: rgba(0,0,0,0.28); border: 1.5px solid rgba(246,224,139,0.5); border-radius: 11px; color: #fff; font-family: inherit; font-size: 10.5px; font-weight: bold; padding: 5px 2px; cursor: pointer; }
-    .nav-btn.active { background: linear-gradient(180deg, #fae79c, #c59b27); color: #08381f; border-color: #fff; }
-    .tab-view { display: none; } .tab-view.active { display: block; }
-    .hide-top-mode .top-hdr, .hide-top-mode .color-bar-3d, .hide-top-mode .top-box { display: none !important; }
-    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 9999; align-items: center; justify-content: center; padding: 14px; }
-    .modal-card { background: #fffdf7; border: 3px solid var(--gold); border-radius: 22px; padding: 16px; width: 100%; max-width: 360px; max-height: 90vh; overflow-y: auto; }
-    .modal-card label { display: block; font-size: 11px; font-weight: bold; margin-top: 6px; color: var(--c2); }
-    .modal-card input { width: 100%; padding: 6px 8px; border: 1.5px solid var(--gold); border-radius: 8px; font-family: inherit; font-size: 12px; font-weight: bold; }
-    @media print {
-      @page { size: A4 portrait; margin: 5mm; }
-      .top-hdr, .color-bar-3d, .top-box, .bottom-nav, .no-print, .fullscreen-toggle-btn { display: none !important; }
-      body { background: #fff !important; padding: 0 !important; zoom: 1 !important; }
-      .wrap { max-width: 100% !important; padding: 0 !important; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مکتب فیض ابوسفیان - حاضری رجسٹر</title>
+<style>
+  @import url('https://googleapis.com');
+
+  :root {
+    --primary: #14532d;
+    --primary-dark: #052e16;
+    --accent: #ca8a04;
+    --bg: #f5f5dc;
+    --card-bg: #ffffff;
+    --text: #1f2937;
+    --border: #d4d4aa;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', Arial, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0 0 90px 0;
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  /* Top Bar */
+  .top-controls {
+    background: var(--primary-dark);
+    padding: 8px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .top-btn {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .top-btn.active-lang {
+    background: var(--accent);
+    color: #000;
+    font-weight: bold;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    text-align: center;
+    padding: 15px 10px 25px;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  .logo-box {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-weight: bold;
+    color: var(--primary);
+    font-size: 16px;
+  }
+
+  .logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .header h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #fde047;
+  }
+
+  .header p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    color: #e5e7eb;
+  }
+
+  /* Color Switcher */
+  .theme-bar {
+    background: var(--card-bg);
+    margin: -15px 15px 15px;
+    padding: 8px 12px;
+    border-radius: 25px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+
+  .color-dots {
+    display: flex;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #fff;
+    box-shadow: 0 0 3px rgba(0,0,0,0.4);
+  }
+
+  /* Sections */
+  .page {
+    display: none;
+    padding: 0 12px;
+  }
+  .page.active {
+    display: block;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+
+  /* Home Grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    text-align: center;
+  }
+
+  .stat-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 4px;
+    background: #fafaf0;
+  }
+
+  .stat-box label {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+
+  .stat-box input {
+    width: 60px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 2px;
+  }
+
+  .grad-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding: 8px 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fafaf0;
+  }
+
+  /* Form Controls */
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 7px 12px;
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .btn-green { background: #15803d; }
+  .btn-blue { background: #1d4ed8; }
+  .btn-red { background: #b91c1c; }
+  .btn-gold { background: linear-gradient(90deg, #ca8a04, #eab308); color: #000; }
+
+  .input-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .input-row input, .input-row select {
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 12px;
+    flex: 1;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  th {
+    background: var(--primary);
+    color: #fff;
+    padding: 8px 4px;
+    border: 1px solid #fff;
+  }
+
+  td {
+    border: 1px solid #ddd;
+    padding: 4px;
+  }
+
+  .att-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .att-btn {
+    padding: 2px 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-size: 11px;
+    cursor: pointer;
+    background: #f3f4f6;
+  }
+
+  .att-H { background: #16a34a; color: #fff; }
+  .att-A { background: #dc2626; color: #fff; }
+  .att-L { background: #eab308; color: #000; }
+  .att-R { background: #2563eb; color: #fff; }
+
+  .holiday-col {
+    background: #fef3c7 !important;
+    color: #b45309;
+    font-weight: bold;
+  }
+
+  /* Teacher Form */
+  .teacher-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .teacher-info-grid input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px dashed #666;
+    background: transparent;
+    padding: 2px 4px;
+    font-size: 12px;
+  }
+
+  .counter-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+
+  .counter-controls button {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--primary-dark);
+    padding: 8px 10px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    z-index: 100;
+    border-top: 2px solid var(--accent);
+  }
+
+  .nav-item {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 5px;
+    text-align: center;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .nav-item.active {
+    background: var(--accent);
+    color: #000;
+    font-weight: bold;
+  }
+
+  /* Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+  }
+
+  .modal-box {
+    background: var(--bg);
+    border: 3px solid var(--accent);
+    border-radius: 20px;
+    padding: 20px;
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+  }
+
+  .modal-box button {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  @media print {
+    .top-controls, .theme-bar, .bottom-nav, .no-print {
+      display: none !important;
     }
-  </style>
+    body { padding: 0; background: #fff; }
+    .card { border: none; box-shadow: none; }
+  }
+</style>
 </head>
 <body>
 
-  <div class="top-hdr">
-    <div class="ctrl-top-row">
-      <button type="button" class="t-pill gold" onclick="openSettingsModal()">⚙️ مکتب سیٹنگ</button>
-      <button type="button" class="t-pill" onclick="changeAppZoom(0.05)">A+</button>
-      <button type="button" class="t-pill" onclick="changeAppZoom(-0.05)">A-</button>
-      <button type="button" class="t-pill" onclick="setAppLang('en')">English</button>
-      <button type="button" class="t-pill" onclick="setAppLang('hi')">हिन्दी</button>
-      <button type="button" class="t-pill" onclick="setAppLang('ur')">اردو</button>
-      <button type="button" class="t-pill gold" onclick="switchTab('tabHome')">🏠 ہوم</button>
+  <!-- Top Controls -->
+  <div class="top-controls no-print">
+    <button class="top-btn" onclick="openModal('settingsModal')">⚙️ مکتب سیٹنگ</button>
+    <div>
+      <button class="top-btn" onclick="changeFont(1)">A+</button>
+      <button class="top-btn" onclick="changeFont(-1)">A-</button>
     </div>
-    <div class="logo-circle"><img id="hdrLogoImg" src="./MK_Logo_Small.png" alt="M.K" onerror="this.style.display='none';this.parentElement.textContent='M.K';"></div>
-    <div id="dispMaktabName" style="font-size:21px;font-weight:bold;">مکتب فیض ابوسفیان</div>
-    <div id="dispMaktabSub" style="font-size:11px;color:#fff;">زیر نگرانی: جامعہ اسلامیہ ریاض العلوم انواء | معلم: محمد اختر خان</div>
+    <div>
+      <button class="top-btn active-lang">اردو</button>
+      <button class="top-btn" onclick="alert('ہندی زبان فعال کی جا رہی ہے')">हिन्दी</button>
+      <button class="top-btn" onclick="alert('English mode activated')">English</button>
+    </div>
+    <button class="top-btn" onclick="switchPage('home')">🏠 ہوم</button>
   </div>
 
-  <div class="wrap">
-    <div class="color-bar-3d">
-      <span style="font-size:11px;font-weight:bold;">رنگ بدلیں:</span>
-      <button type="button" class="c-dot-3d" style="background:#08381f;" onclick="set3DTheme('#16794a','#08381f','#e9e3d3')"></button>
-      <button type="button" class="c-dot-3d" style="background:#0d2b52;" onclick="set3DTheme('#1d5aa6','#0d2b52','#eaf1fc')"></button>
-      <button type="button" class="c-dot-3d" style="background:#590f1e;" onclick="set3DTheme('#9c1f38','#590f1e','#fceef1')"></button>
-      <button type="button" class="c-dot-3d" style="background:#593b0e;" onclick="set3DTheme('#a67324','#593b0e','#fbf4e8')"></button>
-      <button type="button" class="c-dot-3d" style="background:#381354;" onclick="set3DTheme('#6f2da8','#381354','#f4ecfc')"></button>
-      <button type="button" class="c-dot-3d" style="background:#084747;" onclick="set3DTheme('#149494','#084747','#eaf8f8')"></button>
-      <button type="button" class="c-dot-3d" style="background:#181a1e;" onclick="set3DTheme('#3d424a','#181a1e','#eef0f3')"></button>
-      <button type="button" class="c-dot-3d" style="background:#374713;" onclick="set3DTheme('#6d872c','#374713','#f2f8ea')"></button>
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-box" id="logoContainer">M.K</div>
+    <h1 id="maktabTitle">مکتب فیض ابوسفیان</h1>
+    <p id="maktabSub">زیر نگرانی: جامعہ اسلامیہ ریاض العلوم انواہ | معلم: محمد اختر خان</p>
+  </div>
+
+  <!-- Theme Bar -->
+  <div class="theme-bar no-print">
+    <span style="font-size:12px; font-weight:bold;">رنگ بدلیں:</span>
+    <div class="color-dots">
+      <div class="dot" style="background:#14532d" onclick="setTheme('#14532d','#052e16')"></div>
+      <div class="dot" style="background:#7f1d1d" onclick="setTheme('#7f1d1d','#450a0a')"></div>
+      <div class="dot" style="background:#1e3a8a" onclick="setTheme('#1e3a8a','#172554')"></div>
+      <div class="dot" style="background:#581c87" onclick="setTheme('#581c87','#3b0764')"></div>
+      <div class="dot" style="background:#0f766e" onclick="setTheme('#0f766e','#115e59')"></div>
+      <div class="dot" style="background:#9a3412" onclick="setTheme('#9a3412','#431407')"></div>
+      <div class="dot" style="background:#1f2937" onclick="setTheme('#1f2937','#111827')"></div>
     </div>
+  </div>
 
-    <div class="top-box">
-      <div class="grid-3-j" style="margin-bottom:6px;">
-        <div class="j-card"><label>قرآن مجید کی جماعت</label><input type="number" id="jQuran" value="14"></div>
-        <div class="j-card"><label>پارہ عم کی جماعت</label><input type="number" id="jAmma" value="12"></div>
-        <div class="j-card"><label>نورانی قاعدہ کی جماعت</label><input type="number" id="jQaida" value="8"></div>
-      </div>
-      <div class="grid-3-j">
-        <div class="j-card"><label>کل طالبات (لڑکیاں)</label><span id="cGirls">19</span></div>
-        <div class="j-card"><label>کل طلبہ (لڑکے)</label><span id="cBoys">17</span></div>
-        <div class="j-card" style="background:#fffdf2;"><label>کل تعداد</label><span id="jTotal" style="color:#a87908;">36</span></div>
-      </div>
-    </div>
-
-    <div id="tabHome" class="tab-view active">
-      <div class="apps-grid-3d">
-        <button type="button" class="app-tile-3d" onclick="switchTab('tabHazri')"><div class="icon-sphere-3d">📅</div><div>حاضری رجسٹر</div></button>
-        <button type="button" class="app-tile-3d" onclick="switchTab('tabTeacher')"><div class="icon-sphere-3d">👨‍🏫</div><div>مدرسین حاضری</div></button>
-        <button type="button" class="app-tile-3d" onclick="switchTab('tabReport')"><div class="icon-sphere-3d">🕌</div><div>فوٹو رپورٹ کارڈ</div></button>
-        <button type="button" class="app-tile-3d" onclick="switchTab('tabSanad')"><div class="icon-sphere-3d">🎓</div><div>فوٹو سند و شہادت</div></button>
-        <button type="button" class="app-tile-3d" onclick="switchTab('tabResult')"><div class="icon-sphere-3d">📊</div><div>فوٹو رزلٹ کارڈ</div></button>
-        <button type="button" class="app-tile-3d" onclick="switchTab('tabLate')"><div class="icon-sphere-3d">⏰</div><div>لیٹ ٹائم ٹیبل</div></button>
-      </div>
-    </div>
-
-    <div id="tabHazri" class="tab-view">
-      <button type="button" id="btnFullScreen" class="fullscreen-toggle-btn" onclick="toggleFullScreenMode()">↕️ اوپری حصہ چھپائیں (فل اسکرین حاضری)</button>
-      <div class="panel no-print">
-        <div class="page-nav-bar">
-          <button type="button" class="pg-btn" onclick="changeMonthPage(-1)">◀️ پچھلا صفحہ</button>
-          <button type="button" class="pg-btn active-pg" onclick="goToTodayPage()">📅 آج کا صفحہ</button>
-          <button type="button" class="pg-btn" onclick="changeMonthPage(1)">اگلا صفحہ (نیا) ▶️</button>
+  <!-- PAGE 1: HOME -->
+  <div id="page-home" class="page active">
+    <div class="card">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <label>نورانی قاعدہ کی جماعت</label>
+          <input type="number" id="c-qaida" value="8" onchange="calcTotals()">
         </div>
-        <select id="openPageSelect" class="sel-box" style="width:100%;text-align:center;margin-bottom:6px;" onchange="jumpToSelectedPage(this.value)"></select>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;">
-          <select id="selMonth" class="sel-box" onchange="syncPageAndBuild()"><option value="0" selected>جنوری</option><option value="1">فروری</option><option value="2">مارچ</option><option value="3">اپریل</option><option value="4">مئی</option><option value="5">جون</option><option value="6">جولائی</option><option value="7">اگست</option><option value="8">ستمبر</option><option value="9">اکتوبر</option><option value="10">نومبر</option><option value="11">دسمبر</option></select>
-          <select id="selYear" class="sel-box" onchange="syncPageAndBuild()"><option value="2025">2025</option><option value="2026">2026</option><option value="2027" selected>2027</option></select>
-          <select id="selHoliday" class="sel-box" onchange="buildTable()"><option value="6" selected>ہفتہ چھٹی</option><option value="5">جمعہ چھٹی</option><option value="0">اتوار چھٹی</option></select>
-          <button type="button" style="background:#dc3545;color:#fff;border:none;border-radius:8px;padding:5px 8px;font-family:inherit;font-size:11px;font-weight:bold;" onclick="alert('ہفتہ وار چھٹی اوپر مینیو سے منتخب ہے')">🕌 تعطیلات</button>
+        <div class="stat-box">
+          <label>پارہ عم کی جماعت</label>
+          <input type="number" id="c-amma" value="12" onchange="calcTotals()">
         </div>
-        <div style="text-align:center;font-size:10px;font-weight:bold;color:var(--c2);margin-top:5px;">
-          کلک ترتیب: <span style="color:#157347;">ح (حاضر)</span> ← <span style="color:#dc3545;">غ (غیر حاضر)</span> ← <span style="color:#0d6efd;">ل (لیٹ + خودکار وقت)</span> ← <span style="color:#d97706;">ر (رخصت)</span>
+        <div class="stat-box">
+          <label>قرآن مجید کی جماعت</label>
+          <input type="number" id="c-quran" value="14" onchange="calcTotals()">
         </div>
-        <div class="row-actions">
-          <button type="button" class="act-btn" style="background:#198754;" onclick="addStudentPrompt()">+ نیا نام جوڑیں</button>
-          <button type="button" class="act-btn" style="background:#0d6efd;" onclick="editStudentPrompt()">✏️ نام درست کریں</button>
-          <button type="button" class="act-btn" style="background:#dc3545;" onclick="delStudentPrompt()">🗑️ نام کٹ کریں</button>
-          <button type="button" class="act-btn" style="background:#c59b27;color:#111;" onclick="window.print()">🖨️ پرنٹ / PDF</button>
+        <div class="stat-box">
+          <label>کل تعداد</label>
+          <input type="number" id="c-total" value="34" readonly>
         </div>
-      </div>
-      <div class="hijri-bar no-print">
-        <div id="hijriText" class="h-title">🌙 رجب المرجب / شعبان المعظم 1448ھ</div>
-        <div style="display:flex;gap:4px;"><button type="button" class="h-adj" onclick="adjHijri(-1)">-1 ہجری</button><button type="button" class="h-adj" onclick="adjHijri(1)">+1 ہجری</button></div>
-      </div>
-      <div class="table-frame"><table class="reg-tbl" id="attTable"></table></div>
-    </div>
-
-    <div id="tabTeacher" class="tab-view">
-      <div class="panel no-print">
-        <div class="sec-title">📋 حاضری فارم برائے مدرسین (مع ہجری تاریخ)</div>
-        <div class="page-nav-bar">
-          <button type="button" class="pg-btn" onclick="changeMonthPage(-1)">◀️ پچھلا صفحہ</button>
-          <button type="button" class="pg-btn active-pg" onclick="goToTodayPage()">📅 آج کا نیا صفحہ</button>
-          <button type="button" class="pg-btn" onclick="changeMonthPage(1)">اگلا صفحہ (نیا) ▶️</button>
+        <div class="stat-box">
+          <label>کل طلبہ (لڑکے)</label>
+          <input type="number" id="c-boys" value="15" onchange="saveData()">
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
-          <input id="tNameInp" class="inp-box" value="محمد اختر خان" oninput="renderTeacherForm()">
-          <button type="button" class="btn-green" style="padding:5px;" onclick="renderTeacherForm()">💾 نام سیو</button>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-          <button type="button" class="act-btn" style="background:#dc3545;" onclick="markTeacherLeave()">📅 چھٹی لگائیں / بنائیں</button>
-          <button type="button" class="act-btn" style="background:#198754;" onclick="window.print()">🖨️ معلم حاضری فارم پرنٹ کریں</button>
+        <div class="stat-box">
+          <label>کل طالبات (لڑکیاں)</label>
+          <input type="number" id="c-girls" value="19" onchange="saveData()">
         </div>
       </div>
 
-      <div class="teacher-sheet" id="teacherSheetPrint">
-        <div style="text-align:center;font-size:13px;font-weight:bold;color:var(--c2);">شعبہ مکاتب جامعہ اسلامیہ اشاعت العلوم اکل کوا، ضلع نندوربار، مہاراشٹر</div>
-        <div style="text-align:center;font-size:11.5px;font-weight:bold;color:#111;">حاضری فارم برائے مدرسین (کسی بھی دستخط خانے پر کلک کر کے نیلا دستخط لگائیں)</div>
-        <div class="t-month-banner">
-          <div id="tGregMonthRight">📅 جنوری 2027ء</div>
-          <div id="tHijriMonthLeft">🌙 رجب المرجب / شعبان المعظم 1448ھ</div>
-        </div>
-        <div class="t-info-grid">
-          <div>مدرسہ کا نام: <span id="tfMaktab" style="font-family:sans-serif;">Maktab Faiz Abu Sufyan</span></div>
-          <div>گاؤں: <span id="tfVillage" style="font-family:sans-serif;">Danapur</span></div>
-          <div>تعلقہ: <span id="tfTaluka" style="font-family:sans-serif;">Bhokardan</span></div>
-          <div>ضلع: <span id="tfDistrict" style="font-family:sans-serif;">Jalna</span></div>
-          <div>معلم کا نام: <span id="tfTeacher" style="font-family:sans-serif;">Mohammad Akhtar Khan</span></div>
-          <div>صوبہ: <span id="tfState" style="font-family:sans-serif;">Maharashtra</span></div>
-        </div>
-        <div class="t-main-split">
-          <table class="t-att-tbl">
-            <thead><tr><th>تاریخ</th><th>ہجری</th><th>دن</th><th>وقت صبح</th><th>دستخط</th><th>وقت شام</th><th>دستخط</th></tr></thead>
-            <tbody id="teacherAttBody"></tbody>
-          </table>
-          <div>
-            <div class="t-side-box">
-              <div class="t-side-hdr">معلومات مرکز و معلم</div>
-              <div class="t-stat-row"><span>مرکز:</span><span id="tfMarkaz" style="font-family:sans-serif;font-size:9px;">Riyazul Uloom Anwa</span></div>
-              <div class="t-stat-row"><span>موبائل:</span><span id="tfMobile" style="font-family:sans-serif;">9766903066</span></div>
-              <div class="t-stat-row"><span>کل آبادی:</span><div class="t-cnt-ctrl"><button type="button" style="background:#dc3545;" onclick="adjStat('stPop',-1)">-</button><span id="stPop">6</span><button type="button" style="background:#198754;" onclick="adjStat('stPop',1)">+</button></div></div>
-              <div class="t-stat-row"><span>مسلم مکانات:</span><div class="t-cnt-ctrl"><button type="button" style="background:#dc3545;" onclick="adjStat('stHouse',-1)">-</button><span id="stHouse">8</span><button type="button" style="background:#198754;" onclick="adjStat('stHouse',1)">+</button></div></div>
-              <div class="t-stat-row"><span>جامعہ مشاہرہ:</span><div class="t-cnt-ctrl"><button type="button" style="background:#dc3545;" onclick="adjStat('stSalJ',-100)">-</button><span id="stSalJ">0</span><button type="button" style="background:#198754;" onclick="adjStat('stSalJ',100)">+</button></div></div>
-              <div class="t-stat-row"><span>مقامی مشاہرہ:</span><div class="t-cnt-ctrl"><button type="button" style="background:#dc3545;" onclick="adjStat('stSalL',-100)">-</button><span id="stSalL">0</span><button type="button" style="background:#198754;" onclick="adjStat('stSalL',100)">+</button></div></div>
-            </div>
-            <div class="t-side-box">
-              <div class="t-side-hdr">ضروری ہدایات</div>
-              <div style="padding:5px;font-size:9.5px;line-height:1.5;font-weight:bold;">
-                1. دستخط روزانہ کریں۔<br>
-                2. آمد و رفت کا وقت دیانتداری سے تحریر کریں۔<br>
-                3. دو وقت مدرسہ لازمی ہوگا۔<br>
-                4. مندرجہ ذیل تعطیلات کے علاوہ غیر حاضری کی تنخواہ وضع ہوگی۔<br>
-                5. بار بار تعلیمی کمزوری پر بھی تنخواہ موقوف ہو سکتی ہے۔
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="grad-banner">
+        <span style="font-weight:bold;">🎓 تعداد کل فارغین</span>
+        <strong id="gradCount" style="font-size:18px;">0</strong>
       </div>
     </div>
 
-    <div id="tabReport" class="tab-view">
-      <div class="panel">
-        <div class="sec-title">🕌 فوٹو رپورٹ کارڈ</div>
-        <label class="upload-gold-btn">🖼️ گیلری سے رپورٹ کارڈ فوٹو لگائیں<input type="file" accept="image/*" style="display:none;" onchange="applyStagePhoto(event,'repStageBox')"></label>
-        <select id="repStSel" class="sel-box" style="width:100%;margin-bottom:8px;" onchange="document.getElementById('rpName').textContent=this.value"></select>
-        <div id="repStageBox" class="photo-stage">
-          <div style="background:rgba(255,255,255,0.92);padding:12px;border-radius:14px;border:2px solid var(--gold);width:100%;">
-            <div style="font-size:17px;font-weight:bold;">مکتب فیض ابوسفیان</div>
-            <div style="margin:8px 0;font-size:13.5px;font-weight:bold;">نام طالب علم: <span id="rpName">محمد صلاح الدین اختر خان</span></div>
-            <div style="font-size:12px;">تعلیمی کارکردگی و اخلاق: <span style="color:#d4af37;font-size:16px;">★★★★★</span></div>
-          </div>
-        </div>
-        <button type="button" class="btn-green" style="width:100%;margin-top:8px;" onclick="exportCardImg('repStageBox','Report')">📲 رپورٹ کارڈ ڈاؤن لوڈ کریں</button>
+    <div class="card">
+      <h4 style="margin:0 0 10px;">📜 فارغین کی فہرست درج کریں:</h4>
+      <div class="input-row">
+        <input type="text" id="gradName" placeholder="طالب علم کا نام">
+        <input type="text" id="gradCourse" placeholder="کورس (ناظرہ / حفظ)">
+        <input type="number" id="gradYear" value="2026" style="max-width:75px;">
+        <button class="btn btn-green" onclick="addGraduate()">+ شامل</button>
       </div>
-    </div>
-
-    <div id="tabSanad" class="tab-view">
-      <div class="panel">
-        <div class="sec-title">🎓 شہادتِ تکمیلِ ناظرہ و سندِ فراغت</div>
-        <select id="sanStSel" class="sel-box" style="width:100%;margin-bottom:8px;" onchange="document.getElementById('shOutName').textContent=this.value"></select>
-        <div class="row-actions" style="margin-bottom:8px;">
-          <button type="button" class="act-btn" style="background:#16794a;" onclick="editShField('shOutName','طالب علم کا نام لکھیں:')">✍️ نام</button>
-          <button type="button" class="act-btn" style="background:#0d6efd;" onclick="editShField('shOutHijri','ہجری تاریخ لکھیں:')">📅 ہجری</button>
-          <button type="button" class="act-btn" style="background:#c59b27;color:#111;" onclick="signShahadatTeacher()">🖋️ دستخط</button>
-          <button type="button" class="act-btn" style="background:#dc3545;" onclick="window.print()">🖨️ پرنٹ</button>
-        </div>
-        <div class="sh-frame" id="shPrintTarget">
-          <div class="sh-inner">
-            <div class="sh-arch">
-              <div style="font-size:12px;color:#fef08a;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
-              <div class="sh-banner">مکتب فیض ابوسفیان</div>
-              <div style="font-size:10.5px;color:#fef9c3;margin-top:2px;">بلال مسجد، داناپور تعلقہ بھوکردن ضلع جالنہ</div>
-            </div>
-            <div style="text-align:center;"><div class="sh-pill">✦ شہادتِ تکمیلِ ناظرہ قرآن مجید ✦</div></div>
-            <div class="sh-body">
-              یہ عظیم تحریر مکتب فیض ابوسفیان کی جانب سے عزیزِ محترم<br>
-              <span class="sh-line" id="shOutName" onclick="editShField('shOutName','طالب علم کا نام لکھیں:')">محمد صلاح الدین اختر خان</span><br>
-              متوطن داناپور تعلقہ بھوکردن کو تکمیلِ ناظرہ قرآن مجید بطور سند دی جاتی ہے۔<br>
-              بتاریخ <span class="sh-line" id="shOutHijri" onclick="editShField('shOutHijri','ہجری تاریخ لکھیں:')">۱۰ رجب المرجب ۱۴۴۸ھ</span> بمطابق
-              <span class="sh-line" id="shOutGreg" onclick="editShField('shOutGreg','عیسوی تاریخ لکھیں:')">۲ جنوری ۲۰۲۷ء</span><br>
-              درجہ <span class="sh-line" id="shOutGrade" onclick="editShField('shOutGrade','درجہ لکھیں:')">ممتاز (اول)</span> سے کامیابی حاصل کی۔
-            </div>
-            <div class="sh-footer">
-              <div onclick="signShahadatTeacher()"><div class="sh-sig-box" id="shTeacherSig"></div><div>دستخط معلم</div></div>
-              <div><div class="sh-sig-box" style="color:#082567;font-size:11px;">مہتمم مکتب</div><div>دستخط صدر</div></div>
-              <div><div class="sh-sig-box" style="border:none;"><div class="sh-seal"><span>مکتب فیض</span><span>ابوسفیان</span><span>M.K</span></div></div><div>مہر مدرسہ</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="tabResult" class="tab-view">
-      <div class="panel">
-        <div class="sec-title">📊 فوٹو رزلٹ کارڈ</div>
-        <label class="upload-gold-btn">🖼️ گیلری سے رزلٹ کارڈ فوٹو لگائیں<input type="file" accept="image/*" style="display:none;" onchange="applyStagePhoto(event,'resStageBox')"></label>
-        <select id="resStSel" class="sel-box" style="width:100%;margin-bottom:8px;" onchange="document.getElementById('rsDispName').textContent=this.value"></select>
-        <div id="resStageBox" class="photo-stage">
-          <div style="background:rgba(255,255,255,0.94);padding:10px;border-radius:14px;border:2px solid var(--gold);width:100%;">
-            <div style="font-size:17px;font-weight:bold;">ماہانہ / سالانہ رزلٹ کارڈ</div>
-            <div style="font-size:13px;font-weight:bold;margin:6px 0;">نام: <span id="rsDispName">محمد صلاح الدین اختر خان</span></div>
-            <table class="marks-tbl">
-              <thead><tr><th>مضمون</th><th>کل نمبر</th><th>حاصل کردہ</th></tr></thead>
-              <tbody>
-                <tr><td>قرآن مجید / ناظرہ</td><td>100</td><td>92</td></tr>
-                <tr><td>دینیات و اسلامیات</td><td>100</td><td>88</td></tr>
-                <tr><td>ادعیہ و مسنونات</td><td>100</td><td>95</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <button type="button" class="btn-green" style="width:100%;margin-top:8px;" onclick="exportCardImg('resStageBox','Result')">📲 رزلٹ کارڈ ڈاؤن لوڈ کریں</button>
-      </div>
-    </div>
-
-    <div id="tabLate" class="tab-view">
-      <div class="panel">
-        <div class="sec-title">⏰ لیٹ آنے والے بچوں کا ٹائم ٹیبل</div>
-        <table class="marks-tbl">
-          <thead><tr><th>نمبر</th><th>نام طالب علم</th><th>تاریخ</th><th>وقت</th></tr></thead>
-          <tbody id="lateTableBody"><tr><td colspan="4">حاضری میں "ل" لگانے پر لیٹ ریکارڈ یہاں خودکار درج ہوگا</td></tr></tbody>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>نمبر</th>
+              <th>نام طالب علم</th>
+              <th>کورس</th>
+              <th>سال</th>
+              <th>حذف</th>
+            </tr>
+          </thead>
+          <tbody id="gradTableBody">
+            <tr><td colspan="5">ابھی کوئی نام شامل نہیں ہے</td></tr>
+          </tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <div class="bottom-nav">
-    <button type="button" class="nav-btn active" id="navHome" onclick="switchTab('tabHome')">🏠 ہوم</button>
-    <button type="button" class="nav-btn" id="navHazri" onclick="switchTab('tabHazri')">📅 حاضری</button>
-    <button type="button" class="nav-btn" id="navTeacher" onclick="switchTab('tabTeacher')">👨‍🏫 مدرسین</button>
-    <button type="button" class="nav-btn" id="navLate" onclick="switchTab('tabLate')">⏰ لیٹ ٹائم</button>
-  </div>
+  <!-- PAGE 2: STUDENT ATTENDANCE -->
+  <div id="page-attendance" class="page">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong id="hijriBanner" style="color:var(--primary);">🌙 رجب المرجب / شعبان المعظم 1448ھ</strong>
+        <div class="no-print">
+          <button class="btn btn-gold" onclick="adjustHijri(-1)">-1 ہجری</button>
+          <button class="btn btn-gold" onclick="adjustHijri(1)">+1 ہجری</button>
+        </div>
+      </div>
 
-  <div id="settingsModal" class="modal-bg">
-    <div class="modal-card">
-      <div style="font-size:17px;font-weight:bold;color:var(--c2);text-align:center;">⚙️ مکتب سیٹنگ</div>
-      <label>مکتب کا نام (اردو):</label><input id="cfgMaktabUr" value="مکتب فیض ابوسفیان">
-      <label>Maktab Name (English):</label><input id="cfgMaktabEn" value="Maktab Faiz Abu Sufyan">
-      <label>Village (گاؤں):</label><input id="cfgVillage" value="Danapur">
-      <label>Taluka (تعلقہ):</label><input id="cfgTaluka" value="Bhokardan">
-      <label>District (ضلع):</label><input id="cfgDistrict" value="Jalna">
-      <label>State (صوبہ):</label><input id="cfgState" value="Maharashtra">
-      <label>Markaz (مرکز):</label><input id="cfgMarkaz" value="Riyazul Uloom Anwa">
-      <label>Mobile (موبائل نمبر):</label><input id="cfgMobile" value="9766903066">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
-        <button type="button" class="btn-green" onclick="saveSettings()">💾 سیو کریں</button>
-        <button type="button" class="btn-green" style="background:#dc3545;" onclick="document.getElementById('settingsModal').style.display='none'">✕ بند کریں</button>
+      <div class="input-row no-print">
+        <select id="attMonth" onchange="renderStudentTable()">
+          <option value="0">جنوری</option><option value="1">فروری</option>
+          <option value="2">مارچ</option><option value="3">اپریل</option>
+          <option value="4">مئی</option><option value="5">جون</option>
+          <option value="6">جولائی</option><option value="7">اگست</option>
+          <option value="8">ستمبر</option><option value="9">اکتوبر</option>
+          <option value="10">نومبر</option><option value="11" selected>دسمبر</option>
+        </select>
+        <select id="attYear" onchange="renderStudentTable()">
+          <option>2026</option><option>2027</option>
+        </select>
+        <select id="weeklyHoliday" onchange="renderStudentTable()">
+          <option value="6">ہفتہ چھٹی</option>
+          <option value="5">جمعہ چھٹی</option>
+          <option value="4">جمعرات چھٹی</option>
+          <option value="0">اتوار چھٹی</option>
+        </select>
+      </div>
+
+      <div style="font-size:11px; margin-bottom:8px; text-align:center;">
+        کلک ترتیب: <span style="color:green">ح (حاضر)</span> - <span style="color:red">غ (غیر حاضر)</span> - <span style="color:#b45309">ل (لیٹ)</span> - <span style="color:blue">ر (رخصت)</span>
+      </div>
+
+      <div class="input-row no-print">
+        <button class="btn btn-green" onclick="addStudent()">+ نیا نام جوڑیں</button>
+        <button class="btn btn-blue" onclick="editStudent()">✏️ نام درست کریں</button>
+        <button class="btn btn-red" onclick="deleteStudent()">🗑️ نام کٹ کریں</button>
+        <button class="btn btn-gold" onclick="window.print()">🖨️ پرنٹ / PDF</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="studentAttTable"></table>
       </div>
     </div>
   </div>
 
-  <script>
-    var MONTHS_UR = ["جنوری","فروری","مارچ","اپریل","مئی","جون","جولائی","اگست","ستمبر","اکتوبر","نومبر","دسمبر"];
-    var DAYS_UR = ["اتوار","پیر","منگل","بدھ","جمعرات","جمعہ","ہفتہ"];
-    var H_MONTHS = ["محرم الحرام","صفر المظفر","ربیع الاول","ربیع الثانی","جمادی الاولیٰ","جمادی الاخریٰ","رجب المرجب","شعبان المعظم","رمضان المبارک","شوال المکرم","ذوالقعدہ","ذوالحجہ"];
-    var students = JSON.parse(localStorage.getItem("mk_students")) || ["محمد صلاح الدین اختر خان","محمد عمرین اختر خان","رضوان بن صدام","باشم بن یوسف","عابد بن شاکر","جمعان بن رفیق","آرش بن اسلم"];
-    var attData = JSON.parse(localStorage.getItem("mk_att_data")) || {};
-    var lateRecords = JSON.parse(localStorage.getItem("mk_late_recs")) || [];
-    var teacherLeaves = JSON.parse(localStorage.getItem("mk_t_leaves")) || {};
-    var teacherSigns = JSON.parse(localStorage.getItem("mk_t_signs")) || {};
-    var hijriOffset = Number(localStorage.getItem("mk_hijri_off")) || 0;
-    var appZoom = 1;
+  <!-- PAGE 3: TEACHERS FORM -->
+  <div id="page-teachers" class="page">
+    <div class="card">
+      <h3 style="text-align:center; margin:0 0 10px;">📋 حاضری فارم برائے مدرسین (مع ہجری تاریخ)</h3>
+      <div class="input-row no-print">
+        <input type="text" id="teacherNameInput" value="محمد اختر خان">
+        <button class="btn btn-green" onclick="saveTeacherName()">💾 نام سیو</button>
+      </div>
+      <div class="input-row no-print">
+        <select id="leaveDateSelect"></select>
+        <select id="leaveTypeSelect">
+          <option value="چھٹی">پورا دن</option>
+          <option value="نصف چھٹی">نصف دن</option>
+        </select>
+        <button class="btn btn-red" onclick="markTeacherLeave()">📅 چھٹی لگائیں / ہٹائیں</button>
+      </div>
+      <button class="btn btn-green no-print" style="width:100%; margin-bottom:10px;" onclick="window.print()">🖨️ معلم حاضری فارم پرنٹ کریں (A4 / PDF)</button>
 
-    function switchTab(id) {
-      var views = document.querySelectorAll(".tab-view");
-      for (var i = 0; i < views.length; i++) { views[i].classList.remove("active"); }
-      var target = document.getElementById(id);
-      if (target) target.classList.add("active");
-      var btns = document.querySelectorAll(".nav-btn");
-      for (var j = 0; j < btns.length; j++) { btns[j].classList.remove("active"); }
-      if (id === "tabHome") document.getElementById("navHome").classList.add("active");
-      if (id === "tabHazri") document.getElementById("navHazri").classList.add("active");
-      if (id === "tabTeacher") document.getElementById("navTeacher").classList.add("active");
-      if (id === "tabLate") { document.getElementById("navLate").classList.add("active"); renderLateTable(); }
+      <!-- Printable A4 Header -->
+      <div style="border:2px solid var(--primary); border-radius:12px; padding:10px;">
+        <div style="text-align:center; border-bottom:1px solid #ccc; padding-bottom:8px; margin-bottom:8px;">
+          <strong>شعبہ مکاتب جامعہ اسلامیہ اشاعت العلوم اکل کوا، ضلع نندوربار، مہاراشٹر</strong><br>
+          <span>حاضری فارم برائے مدرسین</span>
+        </div>
+
+        <div class="teacher-info-grid">
+          <div>مدرسہ کا نام: <input type="text" value="مکتب فیض ابوسفیان"></div>
+          <div>گاؤں: <input type="text" value="Danapor"></div>
+          <div>تعلقہ: <input type="text" value="Bhokrdn"></div>
+          <div>ضلع: <input type="text" value="Jalna"></div>
+          <div>معلم کا نام: <input type="text" id="formTeacherName" value="محمد اختر خان"></div>
+          <div>صوبہ: <input type="text" value="Maharashtra"></div>
+        </div>
+
+        <hr style="border:0.5px solid #ddd; margin:10px 0;">
+
+        <div style="display:grid; grid-template-columns: 1fr 1.6fr; gap:10px;">
+          <!-- Left Info & Instructions -->
+          <div>
+            <div style="background:var(--primary); color:#fff; text-align:center; padding:4px; border-radius:6px; font-size:12px; margin-bottom:8px;">معلومات مرکز و معلم</div>
+            <div class="counter-row"><span>مرکز کا نام:</span><input type="text" value="Imtiaz Al-alom Anoa" style="width:95px; font-size:11px;"></div>
+            <div class="counter-row"><span>موبائل نمبر:</span><input type="text" value="9766903066" style="width:95px; font-size:11px;"></div>
+            
+            <div class="counter-row">
+              <span>کل آبادی:</span>
+              <div class="counter-controls">
+                <button style="background:#16a34a" onclick="stepVal('popVal',1)">+</button>
+                <span id="popVal" style="margin:0 4px; font-weight:bold;">56</span>
+                <button style="background:#dc2626" onclick="stepVal('popVal',-1)">-</button>
+              </div>
+            </div>
+            <div class="counter-row">
+              <span>مسلم مکانات:</span>
+              <div class="counter-controls">
+                <button style="background:#16a34a" onclick="stepVal('houseVal',1)">+</button>
+                <span id="houseVal" style="margin:0 4px; font-weight:bold;">58</span>
+                <button style="background:#dc2626" onclick="stepVal('houseVal',-1)">-</button>
+              </div>
+            </div>
+            <div class="counter-row">
+              <span>جامعہ مشاہرہ:</span>
+              <div class="counter-controls">
+                <button style="background:#16a34a" onclick="stepVal('jamiaSal',100)">+</button>
+                <span id="jamiaSal" style="margin:0 4px; font-weight:bold;">1300</span>
+                <button style="background:#dc2626" onclick="stepVal('jamiaSal',-100)">-</button>
+              </div>
+            </div>
+            <div class="counter-row">
+              <span>مقامی مشاہرہ:</span>
+              <div class="counter-controls">
+                <button style="background:#16a34a" onclick="stepVal('localSal',100)">+</button>
+                <span id="localSal" style="margin:0 4px; font-weight:bold;">3000</span>
+                <button style="background:#dc2626" onclick="stepVal('localSal',-100)">-</button>
+              </div>
+            </div>
+
+            <div style="border:1px solid #ccc; border-radius:8px; padding:6px; margin-top:10px; font-size:11px;">
+              <div style="background:#333; color:#fff; text-align:center; border-radius:4px; padding:2px; margin-bottom:4px;">ضروری ہدایات</div>
+              1. دستخط روزانہ کریں۔<br>
+              2. آمد و رفت کا وقت دیانتداری سے تحریر کریں۔<br>
+              3. دو وقت مدرسہ لازمی ہوگا۔<br>
+              4. مندرجہ ذیل تعطیلات کے علاوہ غیر حاضری کی تنخواہ وضع ہوگی۔<br>
+              5. بار بار تعلیمی کمزوری پر بھی تنخواہ موقوف ہو سکتی ہے۔
+            </div>
+
+            <div style="border:1px solid #ccc; border-radius:8px; padding:6px; margin-top:8px; font-size:11px;">
+              <div style="background:#333; color:#fff; text-align:center; border-radius:4px; padding:2px; margin-bottom:4px;">تعطیلات (چھٹیاں)</div>
+              • یوم الجمعہ / ہفتہ<br>
+              • ہر ماہ ایک کیجول<br>
+              • یوم جمہوریہ / یوم آزادی<br>
+              • 29 رمضان تا 13 شوال<br>
+              • 9، 10، 11، 12 ذی الحجہ
+            </div>
+          </div>
+
+          <!-- Right Teacher Attendance Table -->
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>تاریخ</th>
+                  <th>ہجری</th>
+                  <th>دن</th>
+                  <th>وقت صبح</th>
+                  <th>دستخط</th>
+                  <th>وقت شام</th>
+                  <th>دستخط</th>
+                </tr>
+              </thead>
+              <tbody id="teacherTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 4: LATE TIME -->
+  <div id="page-latetime" class="page">
+    <div class="card">
+      <h3 style="margin:0 0 10px;">⏰ لیٹ ٹائم ریکارڈ (تاخیر سے آنے والے طلبہ)</h3>
+      <div class="input-row">
+        <select id="lateStudentSelect"></select>
+        <input type="time" id="lateTimeInput" value="07:15">
+        <button class="btn btn-red" onclick="addLateRecord()">+ درج کریں</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>تاریخ</th>
+              <th>نام طالب علم</th>
+              <th>آمد کا وقت</th>
+              <th>حذف</th>
+            </tr>
+          </thead>
+          <tbody id="lateTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav no-print">
+    <div class="nav-item active" id="nav-home" onclick="switchPage('home')">🏠 ہوم</div>
+    <div class="nav-item" id="nav-attendance" onclick="switchPage('attendance')">📅 حاضری</div>
+    <div class="nav-item" id="nav-teachers" onclick="switchPage('teachers')">👨‍🏫 مدرسین</div>
+    <div class="nav-item" id="nav-latetime" onclick="switchPage('latetime')">⏰ لیٹ ٹائم</div>
+    <div class="nav-item" onclick="exportBackup()">💾 بیک اپ</div>
+    <div class="nav-item" onclick="document.getElementById('restoreFile').click()">📂 بحال</div>
+    <input type="file" id="restoreFile" style="display:none" accept=".json" onchange="importBackup(event)">
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal">
+    <div class="modal-box">
+      <h3 style="margin-top:0;">⚙️ مکتب سیٹنگ</h3>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-green" onclick="adjustHijri(1)">🌙 +1 چاند</button>
+        <button class="btn btn-green" onclick="adjustHijri(-1)">🌙 -1 چاند</button>
+      </div>
+      <button class="btn btn-gold" onclick="changeMaktabName()">✏️ مکتب کا نام چینج کریں</button>
+      <button class="btn btn-green" onclick="document.getElementById('logoUpload').click()">🖼️ لوگو تبدیل کریں</button>
+      <input type="file" id="logoUpload" style="display:none" accept="image/*" onchange="uploadLogo(event)">
+      <button class="btn btn-red" onclick="closeModal('settingsModal')">✖ بند کریں</button>
+    </div>
+  </div>
+
+<script>
+  let appData = JSON.parse(localStorage.getItem('maktabData')) || {
+    maktabName: "مکتب فیض ابوسفیان",
+    logo: "",
+    hijriOffset: 0,
+    qaida: 8, amma: 12, quran: 14, boys: 15, girls: 19,
+    graduates: [],
+    students: [
+      { id: 1, name: "محمد صلاح الدین اختر خان", phone: "", att: {} },
+      { id: 2, name: "محمد عمرین اختر خان", phone: "", att: {} },
+      { id: 3, name: "رضوان بن صدام", phone: "", att: {} },
+      { id: 4, name: "ہاشم بن یوسف", phone: "", att: {} },
+      { id: 5, name: "عابد بن شاکر", phone: "", att: {} }
+    ],
+    teacherLeaves: {},
+    lateRecords: []
+  };
+
+  const daysUrdu = ["اتوار", "پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ"];
+  const attStates = ["", "ح", "غ", "ل", "ر"];
+  const attClasses = { "": "", "ح": "att-H", "غ": "att-A", "ل": "att-L", "ر": "att-R" };
+
+  function saveData() {
+    appData.qaida = parseInt(document.getElementById('c-qaida').value) || 0;
+    appData.amma = parseInt(document.getElementById('c-amma').value) || 0;
+    appData.quran = parseInt(document.getElementById('c-quran').value) || 0;
+    appData.boys = parseInt(document.getElementById('c-boys').value) || 0;
+    appData.girls = parseInt(document.getElementById('c-girls').value) || 0;
+    localStorage.setItem('maktabData', JSON.stringify(appData));
+  }
+
+  function calcTotals() {
+    const q = parseInt(document.getElementById('c-qaida').value) || 0;
+    const a = parseInt(document.getElementById('c-amma').value) || 0;
+    const qr = parseInt(document.getElementById('c-quran').value) || 0;
+    document.getElementById('c-total').value = q + a + qr;
+    saveData();
+  }
+
+  function switchPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    const nav = document.getElementById('nav-' + pageId);
+    if(nav) nav.classList.add('active');
+    if(pageId === 'attendance') renderStudentTable();
+    if(pageId === 'teachers') renderTeacherTable();
+    if(pageId === 'latetime') renderLatePage();
+  }
+
+  function setTheme(p, pd) {
+    document.documentElement.style.setProperty('--primary', p);
+    document.documentElement.style.setProperty('--primary-dark', pd);
+  }
+
+  let fontScale = 100;
+  function changeFont(delta) {
+    fontScale += delta * 5;
+    document.body.style.fontSize = fontScale + "%";
+  }
+
+  function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+  function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+  function changeMaktabName() {
+    const n = prompt("مکتب کا نیا نام درج کریں:", appData.maktabName);
+    if(n) {
+      appData.maktabName = n;
+      document.getElementById('maktabTitle').innerText = n;
+      saveData();
     }
+  }
 
-    function toggleFullScreenMode() {
-      document.body.classList.toggle("hide-top-mode");
-      var btn = document.getElementById("btnFullScreen");
-      if (document.body.classList.contains("hide-top-mode")) {
-        btn.textContent = "⬇️ اوپری حصہ واپس دکھائیں";
+  function uploadLogo(e) {
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      appData.logo = ev.target.result;
+      document.getElementById('logoContainer').innerHTML = `<img src="${appData.logo}">`;
+      saveData();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function adjustHijri(val) {
+    appData.hijriOffset += val;
+    saveData();
+    renderStudentTable();
+    renderTeacherTable();
+  }
+
+  // Graduates
+  function addGraduate() {
+    const name = document.getElementById('gradName').value.trim();
+    const course = document.getElementById('gradCourse').value.trim() || "ناظرہ";
+    const year = document.getElementById('gradYear').value;
+    if(!name) return alert("طالب علم کا نام لکھیں");
+    appData.graduates.push({ name, course, year });
+    document.getElementById('gradName').value = "";
+    saveData();
+    renderGraduates();
+  }
+
+  function renderGraduates() {
+    const tbody = document.getElementById('gradTableBody');
+    document.getElementById('gradCount').innerText = appData.graduates.length;
+    if(appData.graduates.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5">ابھی کوئی نام شامل نہیں ہے</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = appData.graduates.map((g, i) => `
+      <tr>
+        <td>${i+1}</td>
+        <td>${g.name}</td>
+        <td>${g.course}</td>
+        <td>${g.year}</td>
+        <td><button class="btn btn-red" style="padding:2px 6px;" onclick="deleteGrad(${i})">✖</button></td>
+      </tr>
+    `).join('');
+  }
+
+  function deleteGrad(i) {
+    appData.graduates.splice(i, 1);
+    saveData();
+    renderGraduates();
+  }
+
+  // Student Attendance
+  function renderStudentTable() {
+    const month = parseInt(document.getElementById('attMonth').value);
+    const year = parseInt(document.getElementById('attYear').value);
+    const holidayDay = parseInt(document.getElementById('weeklyHoliday').value);
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    let html = `<thead><tr><th style="min-width:130px;">نام طالب علم</th>`;
+    for(let d = 1; d <= daysInMonth; d++) {
+      const dateObj = new Date(year, month, d);
+      const dayIdx = dateObj.getDay();
+      const hijriDay = ((d + 20 + appData.hijriOffset) % 30) + 1;
+      const isHol = dayIdx === holidayDay;
+      html += `<th class="${isHol ? 'holiday-col' : ''}">
+        ${daysUrdu[dayIdx]}<br>${d}<br><small>${hijriDay}</small>
+      </th>`;
+    }
+    html += `</tr></thead><tbody>`;
+
+    appData.students.forEach((st, idx) => {
+      html += `<tr><td style="text-align:right; font-weight:bold;">
+        <span style="background:var(--accent); padding:1px 5px; border-radius:50%; font-size:10px;">${idx+1}</span>
+        ${st.name}
+        <a href="https://wa.me{encodeURIComponent('السلام علیکم! مکتب حاضری رپورٹ برائے ' + st.name)}" target="_blank" style="text-decoration:none;">💬</a>
+      </td>`;
+
+      for(let d = 1; d <= daysInMonth; d++) {
+        const dateObj = new Date(year, month, d);
+        const isHol = dateObj.getDay() === holidayDay;
+        if(isHol) {
+          html += `<td class="holiday-col">چھٹی<br>چھٹی</td>`;
+        } else {
+          const keyM = `${year}-${month}-${d}-M`;
+          const keyE = `${year}-${month}-${d}-E`;
+          const valM = st.att[keyM] || "";
+          const valE = st.att[keyE] || "";
+          html += `<td><div class="att-cell">
+            <button class="att-btn ${attClasses[valM]}" onclick="toggleAtt(${st.id}, '${keyM}')">${valM || 'ص'}</button>
+            <button class="att-btn ${attClasses[valE]}" onclick="toggleAtt(${st.id}, '${keyE}')">${valE || 'ش'}</button>
+          </div></td>`;
+        }
+      }
+      html += `</tr>`;
+    });
+
+    html += `</tbody>`;
+    document.getElementById('studentAttTable').innerHTML = html;
+  }
+
+  function toggleAtt(stId, key) {
+    const st = appData.students.find(s => s.id === stId);
+    const cur = st.att[key] || "";
+    const next = attStates[(attStates.indexOf(cur) + 1) % attStates.length];
+    st.att[key] = next;
+    saveData();
+    renderStudentTable();
+  }
+
+  function addStudent() {
+    const name = prompt("نئے طالب علم کا نام درج کریں:");
+    if(!name) return;
+    appData.students.push({ id: Date.now(), name: name.trim(), att: {} });
+    saveData();
+    renderStudentTable();
+  }
+
+  function editStudent() {
+    const num = prompt("جس طالب علم کا نام درست کرنا ہے اس کا نمبر درج کریں:");
+    const idx = parseInt(num) - 1;
+    if(appData.students[idx]) {
+      const newName = prompt("نیا نام لکھیں:", appData.students[idx].name);
+      if(newName) {
+        appData.students[idx].name = newName.trim();
+        saveData();
+        renderStudentTable();
+      }
+    }
+  }
+
+  function deleteStudent() {
+    const num = prompt("جس طالب علم کا نام حذف کرنا ہے اس کا نمبر درج کریں:");
+    const idx = parseInt(num) - 1;
+    if(appData.students[idx] && confirm("کیا آپ واقعی یہ نام حذف کرنا چاہتے ہیں؟")) {
+      appData.students.splice(idx, 1);
+      saveData();
+      renderStudentTable();
+    }
+  }
+
+  // Teacher Form
+  function saveTeacherName() {
+    const n = document.getElementById('teacherNameInput').value;
+    document.getElementById('formTeacherName').value = n;
+    alert("معلم کا نام محفوظ ہو گیا!");
+  }
+
+  function stepVal(id, delta) {
+    const el = document.getElementById(id);
+    el.innerText = Math.max(0, parseInt(el.innerText) + delta);
+  }
+
+  function renderTeacherTable() {
+    const tbody = document.getElementById('teacherTableBody');
+    const leaveSelect = document.getElementById('leaveDateSelect');
+    leaveSelect.innerHTML = "";
+    let rows = "";
+
+    for(let d = 1; d <= 31; d++) {
+      leaveSelect.innerHTML += `<option value="${d}">تاریخ ${d}</option>`;
+      const dateObj = new Date(2026, 11, d);
+      const dayName = daysUrdu[dateObj.getDay()];
+      const hijri = ((d + 19 + appData.hijriOffset) % 30) + 1;
+      const isSat = dateObj.getDay() === 6;
+      const customLeave = appData.teacherLeaves[d];
+
+      if(isSat || customLeave) {
+        const label = customLeave || "ہفتہ";
+        rows += `<tr class="holiday-col">
+          <td>${d}</td><td>${hijri}</td><td>${dayName}</td>
+          <td colspan="4">${label}</td>
+        </tr>`;
       } else {
-        btn.textContent = "↕️ اوپری حصہ چھپائیں (فل اسکرین حاضری)";
+        rows += `<tr>
+          <td>${d}</td><td>${hijri}</td><td>${dayName}</td>
+          <td>7:00 تا 9:00</td><td style="color:#999;">دستخط</td>
+          <td>5:00 تا 7:00</td><td style="color:#999;">دستخط</td>
+        </tr>`;
       }
     }
+    tbody.innerHTML = rows;
+  }
 
-    function set3DTheme(c1, c2, bg) {
-      document.documentElement.style.setProperty("--c1", c1);
-      document.documentElement.style.setProperty("--c2", c2);
-      document.documentElement.style.setProperty("--bg", bg);
+  function markTeacherLeave() {
+    const d = document.getElementById('leaveDateSelect').value;
+    const type = document.getElementById('leaveTypeSelect').value;
+    if(appData.teacherLeaves[d]) {
+      delete appData.teacherLeaves[d];
+    } else {
+      appData.teacherLeaves[d] = type;
     }
+    saveData();
+    renderTeacherTable();
+  }
 
-    function changeAppZoom(delta) {
-      appZoom = Math.max(0.8, Math.min(1.25, appZoom + delta));
-      document.documentElement.style.setProperty("--app-scale", appZoom);
-    }
+  // Late Time
+  function renderLatePage() {
+    const sel = document.getElementById('lateStudentSelect');
+    sel.innerHTML = appData.students.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+    const tbody = document.getElementById('lateTableBody');
+    tbody.innerHTML = appData.lateRecords.map((r, i) => `
+      <tr>
+        <td>${r.date}</td>
+        <td>${r.name}</td>
+        <td>${r.time}</td>
+        <td><button class="btn btn-red" style="padding:2px 6px;" onclick="deleteLate(${i})">✖</button></td>
+      </tr>
+    `).join('');
+  }
 
-    function setAppLang(lang) {
-      document.documentElement.dir = (lang === "ur") ? "rtl" : "ltr";
-    }
+  function addLateRecord() {
+    const name = document.getElementById('lateStudentSelect').value;
+    const time = document.getElementById('lateTimeInput').value;
+    const date = new Date().toLocaleDateString('ur-PK');
+    appData.lateRecords.push({ date, name, time });
+    saveData();
+    renderLatePage();
+  }
 
-    function getHijriInfo(y, m, d) {
-      try {
-        var dt = new Date(y, m, d + hijriOffset);
-        var parts = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day: "numeric", month: "numeric", year: "numeric" }).formatToParts(dt);
-        var hd = d, hm = "رجب المرجب", hy = "1448";
-        for (var i = 0; i < parts.length; i++) {
-          if (parts[i].type === "day") hd = Number(parts[i].value);
-          if (parts[i].type === "month") hm = H_MONTHS[Number(parts[i].value) - 1] || hm;
-          if (parts[i].type === "year") hy = parts[i].value.replace(/\D/g, "");
-        }
-        return { day: hd, month: hm, year: hy };
-      } catch (e) {
-        return { day: d, month: "رجب المرجب", year: "1448" };
-      }
-    }
+  function deleteLate(i) {
+    appData.lateRecords.splice(i, 1);
+    saveData();
+    renderLatePage();
+  }
 
-    function adjHijri(step) {
-      hijriOffset += step;
-      localStorage.setItem("mk_hijri_off", hijriOffset);
-      buildTable();
-      renderTeacherForm();
-    }
+  // Backup & Restore
+  function exportBackup() {
+    const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = "Maktab_Backup.json";
+    a.click();
+  }
 
-    function changeMonthPage(step) {
-      var m = Number(document.getElementById("selMonth").value) + step;
-      var y = Number(document.getElementById("selYear").value);
-      if (m > 11) { m = 0; y++; }
-      if (m < 0) { m = 11; y--; }
-      var ySel = document.getElementById("selYear");
-      var exists = false;
-      for (var i = 0; i < ySel.options.length; i++) {
-        if (Number(ySel.options[i].value) === y) exists = true;
-      }
-      if (!exists) {
-        var opt = document.createElement("option");
-        opt.value = y;
-        opt.text = y;
-        ySel.add(opt);
-      }
-      document.getElementById("selMonth").value = m;
-      ySel.value = y;
-      syncPageAndBuild();
-    }
+  function importBackup(e) {
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      appData = JSON.parse(ev.target.result);
+      saveData();
+      location.reload();
+    };
+    reader.readAsText(file);
+  }
 
-    function goToTodayPage() {
-      var now = new Date();
-      document.getElementById("selMonth").value = now.getMonth();
-      document.getElementById("selYear").value = now.getFullYear();
-      syncPageAndBuild();
-    }
-
-    function jumpToSelectedPage(val) {
-      var parts = val.split("-");
-      document.getElementById("selYear").value = parts[0];
-      document.getElementById("selMonth").value = parts[1];
-      buildTable();
-      renderTeacherForm();
-    }
-
-    function syncPageAndBuild() {
-      var y = document.getElementById("selYear").value;
-      var m = document.getElementById("selMonth").value;
-      var openSel = document.getElementById("openPageSelect");
-      var key = y + "-" + m;
-      var label = "صفحہ: " + MONTHS_UR[m] + " " + y + "ء کھلا ہوا";
-      var exists = false;
-      for (var i = 0; i < openSel.options.length; i++) {
-        if (openSel.options[i].value === key) exists = true;
-      }
-      if (!exists) {
-        var opt = document.createElement("option");
-        opt.value = key;
-        opt.text = label;
-        openSel.add(opt);
-      }
-      openSel.value = key;
-      buildTable();
-      renderTeacherForm();
-    }
-
-    function getSlotCls(v) {
-      if (v === "ح") return "st-H";
-      if (v === "غ") return "st-G";
-      if (v === "ل") return "st-L";
-      if (v === "ر") return "st-R";
-      return "st-unmarked";
-    }
-
-    function buildTable() {
-      var m = Number(document.getElementById("selMonth").value);
-      var y = Number(document.getElementById("selYear").value);
-      var holDay = Number(document.getElementById("selHoliday").value);
-      var daysInMonth = new Date(y, m + 1, 0).getDate();
-      var now = new Date();
-      var hStart = getHijriInfo(y, m, 1);
-      var hEnd = getHijriInfo(y, m, daysInMonth);
-      document.getElementById("hijriText").textContent = (hStart.month === hEnd.month) ? ("🌙 " + hStart.month + " " + hEnd.year + "ھ") : ("🌙 " + hStart.month + " / " + hEnd.month + " " + hEnd.year + "ھ");
-
-      var tbl = document.getElementById("attTable");
-      var html = "<thead><tr><th class='th-sticky'>نام طالب علم</th>";
-      for (var d = 1; d <= daysInMonth; d++) {
-        var dt = new Date(y, m, d);
-        var dow = dt.getDay();
-        var h = getHijriInfo(y, m, d);
-        var isOff = (dow === holDay);
-        var isToday = (d === now.getDate() && m === now.getMonth() && y === now.getFullYear());
-        var thCls = isOff ? "wk-off" : (isToday ? "today-col-hdr" : "");
-        var extra = isOff ? "<br>چھٹی" : (isToday ? "<br>آج" : "");
-        html += "<th class='" + thCls + "'>" + DAYS_UR[dow] + "<br>" + d + "<br><span style='font-size:9px;opacity:0.9;'>" + h.day + "</span>" + extra + "</th>";
-      }
-      html += "<th>ح</th><th>غ</th><th>ر</th></tr></thead><tbody>";
-
-      for (var sIdx = 0; sIdx < students.length; sIdx++) {
-        var st = students[sIdx];
-        var cH = 0, cG = 0, cR = 0;
-        html += "<tr><td class='sticky-col'><div class='name-pill'><span class='num-badge'>" + (sIdx + 1) + "</span><span class='st-txt'>" + st + "</span><button type='button' class='wa-ico' onclick='alert(\"واٹس ایپ: " + st + "\")'>💬</button></div></td>";
-        for (var d = 1; d <= daysInMonth; d++) {
-          var dow = new Date(y, m, d).getDay();
-          if (dow === holDay) {
-            html += "<td class='holiday-cell'>چھٹی<br>چھٹی</td>";
-            continue;
-          }
-          var kM = y + "-" + m + "-" + d + "-" + sIdx + "-M";
-          var kE = y + "-" + m + "-" + d + "-" + sIdx + "-E";
-          var vM = attData[kM] || "";
-          var vE = attData[kE] || "";
-          if (vM === "ح" || vM === "ل") cH++; else if (vM === "غ") cG++; else if (vM === "ر") cR++;
-          if (vE === "ح" || vE === "ل") cH++; else if (vE === "غ") cG++; else if (vE === "ر") cR++;
-          var dateLbl = d + " " + MONTHS_UR[m] + " " + y;
-          html += "<td class='day-cell'><span class='slot " + getSlotCls(vM) + "' onclick='cycleAtt(\"" + kM + "\",\"" + st + "\",\"" + dateLbl + " (صبح)\")'>" + (vM || "ص") + "</span><span class='slot " + getSlotCls(vE) + "' onclick='cycleAtt(\"" + kE + "\",\"" + st + "\",\"" + dateLbl + " (شام)\")'>" + (vE || "ش") + "</span></td>";
-        }
-        html += "<td class='sum-col' style='color:#157347;'>" + cH + "</td><td class='sum-col' style='color:#dc3545;'>" + cG + "</td><td class='sum-col' style='color:#d97706;'>" + cR + "</td></tr>";
-      }
-      html += "</tbody>";
-      tbl.innerHTML = html;
-      populateDropdowns();
-    }
-
-    function cycleAtt(key, stName, dateLbl) {
-      var seq = ["", "ح", "غ", "ل", "ر"];
-      var cur = attData[key] || "";
-      var nxt = seq[(seq.indexOf(cur) + 1) % seq.length];
-      attData[key] = nxt;
-      localStorage.setItem("mk_att_data", JSON.stringify(attData));
-      if (nxt === "ل") {
-        var tm = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
-        lateRecords.unshift({ name: stName, date:
+  // Init
+  document.getElementById('maktabTitle').innerText = appData.maktabName;
+  if(appData.logo) document.getElementById('logoContainer').innerHTML = `<img src="${appData.logo}">`;
+  document.getElementById('c-qaida').value = appData.qaida;
+  document.getElementById('c-amma').value = appData.amma;
+  document.getElementById('c-quran').value = appData.quran;
+  document.getElementById('c-boys').value = appData.boys;
+  document.getElementById('c-girls').value = appData.girls;
+  calcTotals();
+  renderGraduates();
+</script>
+</body>
+</html>
