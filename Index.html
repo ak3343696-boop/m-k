@@ -6985,51 +6985,173 @@ document.addEventListener('click', function(e) {
   snapshotOriginalUrdu();
 })();
 </script>
+<!-- مکمل زبان تبدیلی (اردو / हिन्दी / English) کا درست کوڈ -->
 <script>
-(function forceLockPureUrduUntilUserClicksOtherLang() {
-  /* 1. اگر یوزر نے نیا کلک کر کے ہندی یا انگلش نہیں چنی تو ہمیشہ خالص اردو ہی رکھیں */
-  const activeMode = sessionStorage.getItem('mk_live_session_lang') || 'ur';
-  if (activeMode === 'ur') {
-    ['mk_saved_app_lang', 'mk_app_lang', 'appLang', 'mk_lang', 'selectedLang'].forEach(k => {
-      localStorage.removeItem(k);
+(function() {
+  const dictionary = [
+    // ہیڈر اور نیویگیشن
+    { ur: "مکتب فیض ابوسفیان", hi: "मकतब फ़ैज़ अबू सुफ़यान", en: "Maktab Faiz Abu Sufyan" },
+    { ur: "زیر نگرانی: جامعہ اسلامیہ ریاض العلوم انواہ | معلم: محمد اختر خان", hi: "ज़ेर-ए-निगरानी: जामिया इस्लामिया रियाज़ुल उलूम अनवा | मुअल्लिम: मुहम्मद अख्तर खान", en: "Under Supervision: Jamia Islamia Riyazul Uloom Anoa | Teacher: Mohd Akhtar Khan" },
+    { ur: "رنگ بدلیں:", hi: "रंग बदलें:", en: "Change Color:" },
+    { ur: "مکتب سیٹنگ", hi: "मकतब सेटिंग", en: "Maktab Settings" },
+    { ur: "سیٹنگ", hi: "सेटिंग", en: "Settings" },
+    { ur: "ہوم", hi: "होम", en: "Home" },
+    { ur: "حاضری", hi: "हाज़िरी", en: "Attendance" },
+    { ur: "مدرسین", hi: "मुदर्रिसीन", en: "Teachers" },
+    { ur: "لیٹ ٹائم", hi: "लेट टाइम", en: "Late Time" },
+    { ur: "بیک اپ", hi: "बैकअप", en: "Backup" },
+    { ur: "بحال", hi: "बहाल", en: "Restore" },
+
+    // ہوم پیج
+    { ur: "نورانی قاعدہ کی جماعت", hi: "नूरानी कायदा जमात", en: "Noorani Qaida Class" },
+    { ur: "پارہ عم کی جماعت", hi: "पारा अम्मा जमात", en: "Para Amma Class" },
+    { ur: "قرآن مجید کی جماعت", hi: "कुरआन मजीद जमात", en: "Quran Majeed Class" },
+    { ur: "کل تعداد", hi: "कुल तादाद", en: "Total Students" },
+    { ur: "کل طلبہ (لڑکے)", hi: "कुल तलबा (लड़के)", en: "Total Boys" },
+    { ur: "کل طالبات (لڑکیاں)", hi: "कुल तालिबात (लड़कियां)", en: "Total Girls" },
+    { ur: "تعداد کل فارغین", hi: "कुल फ़ारिग़ीन की तादाद", en: "Total Graduates" },
+    { ur: "فارغین کی فہرست درج کریں:", hi: "फ़ारिग़ीन की फ़ेहरिस्त दर्ज करें:", en: "Enter Graduates List:" },
+    { ur: "ابھی کوئی نام شامل نہیں ہے", hi: "अभी कोई नाम शामिल नहीं है", en: "No names added yet" },
+
+    // حاضری صفحہ
+    { ur: "اوپری حصہ چھپائیں (فل اسکرین حاضری)", hi: "ऊपरी हिस्सा छुपाएं (फुल स्क्रीन हाज़िरी)", en: "Hide Top Header (Full Screen)" },
+    { ur: "اوپری حصہ دکھائیں", hi: "ऊपरी हिस्सा दिखाएं", en: "Show Top Header" },
+    { ur: "پچھلا صفحہ", hi: "पिछला पेज", en: "Prev Page" },
+    { ur: "اگلا صفحہ", hi: "अगला पेज", en: "Next Page" },
+    { ur: "آج کا صفحہ", hi: "आज का पेज", en: "Today's Page" },
+    { ur: "تعطیلات", hi: "छुट्टियां", en: "Holidays" },
+    { ur: "ہفتہ چھٹی", hi: "शनिवार छुट्टी", en: "Saturday Holiday" },
+    { ur: "جمعہ چھٹی", hi: "जुमा छुट्टी", en: "Friday Holiday" },
+    { ur: "اتوار چھٹی", hi: "रविवार छुट्टी", en: "Sunday Holiday" },
+    { ur: "نیا نام جوڑیں", hi: "नया नाम जोड़ें", en: "Add Name" },
+    { ur: "نام درست کریں", hi: "नाम सुधारें", en: "Edit Name" },
+    { ur: "نام کٹ کریں", hi: "नाम हटाएं", en: "Delete Name" },
+    { ur: "پرنٹ / PDF", hi: "प्रिंट / PDF", en: "Print / PDF" },
+    { ur: "نام طالب علم", hi: "तालिव-ए-इल्म का नाम", en: "Student Name" },
+    { ur: "چھٹی", hi: "छुट्टी", en: "Holiday" },
+
+    // مدرسین فارم
+    { ur: "حاضری فارم برائے مدرسین (مع ہجری تاریخ)", hi: "मुदर्रिसीन हाज़िरी फ़ॉर्म (हिजरी तारीख़ के साथ)", en: "Teachers Attendance Form (With Hijri Date)" },
+    { ur: "حاضری فارم برائے مدرسین", hi: "हाज़िरी फ़ॉर्म बराए मुदर्रिसीन", en: "Teachers Attendance Form" },
+    { ur: "نام سیو", hi: "नाम सेव", en: "Save Name" },
+    { ur: "چھٹی لگائیں / بنائیں", hi: "छुट्टी लगाएं / बनाएं", en: "Mark / Set Leave" },
+    { ur: "چھٹی لگائیں / ہٹائیں", hi: "छुट्टी लगाएं / हटाएं", en: "Toggle Leave" },
+    { ur: "تصویر ڈاؤن لوڈ", hi: "इमेज डाउनलोड", en: "Download Image" },
+    { ur: "معلم حاضری فارم پرنٹ کریں (A4 / PDF)", hi: "मुअल्लिम हाज़िरी फ़ॉर्म प्रिंट करें (A4 / PDF)", en: "Print Teacher Form (A4 / PDF)" },
+    { ur: "مدرسہ کا نام:", hi: "मदरसा का नाम:", en: "Madrasa Name:" },
+    { ur: "گاؤں:", hi: "गांव:", en: "Village:" },
+    { ur: "تعلقہ:", hi: "तालुका:", en: "Taluka:" },
+    { ur: "ضلع:", hi: "ज़िला:", en: "District:" },
+    { ur: "معلم کا نام:", hi: "मुअल्लिम का नाम:", en: "Teacher Name:" },
+    { ur: "صوبہ:", hi: "राज्य:", en: "State:" },
+    { ur: "معلومات مرکز و معلم", hi: "मरकज़ व मुअल्लिम की जानकारी", en: "Center & Teacher Info" },
+    { ur: "مرکز کا نام:", hi: "मरकज़ का नाम:", en: "Center Name:" },
+    { ur: "موبائل نمبر:", hi: "मोबाइल नंबर:", en: "Mobile No:" },
+    { ur: "کل آبادی:", hi: "कुल आबादी:", en: "Total Population:" },
+    { ur: "مسلم مکانات:", hi: "मुस्लिम मकानात:", en: "Muslim Houses:" },
+    { ur: "جامعہ مشاہرہ:", hi: "जामिया मुशाहरा:", en: "Jamia Salary:" },
+    { ur: "مقامی مشاہرہ:", hi: "मकामी मुशाहरा:", en: "Local Salary:" },
+    { ur: "ضروری ہدایات", hi: "ज़रूरी हिदायात", en: "Important Instructions" },
+    { ur: "تعطیلات (چھٹیاں)", hi: "तातीलात (छुट्टियां)", en: "Official Holidays" },
+    { ur: "وقت صبح", hi: "सुबह का वक़्त", en: "Morning Time" },
+    { ur: "وقت شام", hi: "शाम का वक़्त", en: "Evening Time" },
+    { ur: "دستخط", hi: "दस्तख़त", en: "Signature" },
+
+    // دنوں اور مہینوں کے نام
+    { ur: "اتوار", hi: "रविवार", en: "Sun" },
+    { ur: "پیر", hi: "सोमवार", en: "Mon" },
+    { ur: "منگل", hi: "मंगलवार", en: "Tue" },
+    { ur: "بدھ", hi: "बुधवार", en: "Wed" },
+    { ur: "جمعرات", hi: "गुरुवार", en: "Thu" },
+    { ur: "جمعہ", hi: "जुमा", en: "Fri" },
+    { ur: "ہفتہ", hi: "शनिवार", en: "Sat" },
+    { ur: "جنوری", hi: "जनवरी", en: "January" },
+    { ur: "فروری", hi: "फ़रवरी", en: "February" },
+    { ur: "مارچ", hi: "मार्च", en: "March" },
+    { ur: "اپریل", hi: "अप्रैल", en: "April" },
+    { ur: "مئی", hi: "मई", en: "May" },
+    { ur: "جون", hi: "जून", en: "June" },
+    { ur: "جولائی", hi: "जुलाई", en: "July" },
+    { ur: "اگست", hi: "अगस्त", en: "August" },
+    { ur: "ستمبر", hi: "सितंबर", en: "September" },
+    { ur: "اکتوبر", hi: "अक्टूबर", en: "October" },
+    { ur: "نومبر", hi: "नवंबर", en: "November" },
+    { ur: "دسمبر", hi: "दिसंबर", en: "December" }
+  ];
+
+  let currentLang = localStorage.getItem('maktab_selected_lang') || 'ur';
+
+  function translateDOM(targetLang) {
+    currentLang = targetLang;
+    localStorage.setItem('maktab_selected_lang', targetLang);
+
+    // صفحہ کی سمت (RTL / LTR) درست کریں
+    document.documentElement.dir = (targetLang === 'ur') ? 'rtl' : 'ltr';
+    document.documentElement.lang = targetLang;
+
+    // تمام ٹیکسٹ نوڈز کا ترجمہ کریں
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let node;
+    while (node = walker.nextNode()) {
+      if (node.parentElement && ['SCRIPT', 'STYLE'].includes(node.parentElement.tagName)) continue;
+      let text = node.nodeValue;
+      if (!text || !text.trim()) continue;
+
+      for (const item of dictionary) {
+        for (const langKey of ['ur', 'hi', 'en']) {
+          if (langKey !== targetLang && text.includes(item[langKey])) {
+            text = text.replaceAll(item[langKey], item[targetLang]);
+          }
+        }
+      }
+      if (node.nodeValue !== text) {
+        node.nodeValue = text;
+      }
+    }
+
+    // بٹنوں کا ایکٹو رنگ اپڈیٹ کریں
+    document.querySelectorAll('button').forEach(btn => {
+      const txt = btn.innerText.trim();
+      if (txt === 'اردو' || txt === 'हिन्दी' || txt === 'English') {
+        btn.style.background = '';
+        btn.style.color = '';
+        if ((targetLang === 'ur' && txt === 'اردو') ||
+            (targetLang === 'hi' && txt === 'हिन्दी') ||
+            (targetLang === 'en' && txt === 'English')) {
+          btn.style.background = '#eab308';
+          btn.style.color = '#000';
+          btn.style.fontWeight = 'bold';
+        }
+      }
     });
   }
 
-  /* 2. پرانے خودکار انگلش/ہندی فنکشنز کو صفحہ لوڈ پر خود چلنے سے روکنا */
-  const origSetAppLang = window.setAppLang;
-  window.setAppLang = function(lang) {
-    if (lang === 'ur') {
-      sessionStorage.setItem('mk_live_session_lang', 'ur');
-      ['mk_saved_app_lang', 'mk_app_lang', 'appLang', 'mk_lang', 'selectedLang'].forEach(k => {
-        localStorage.removeItem(k);
-      });
-      const modal = document.getElementById('mkSettingsModal');
-      if (modal) modal.classList.remove('open');
-      /* کیشے بائی پاس کرتے ہوئے تازہ ترین خالص اردو صفحہ کھولیں */
-      window.location.replace(window.location.pathname + '?v=' + Date.now());
-      return;
-    }
-
-    sessionStorage.setItem('mk_live_session_lang', lang);
-    localStorage.setItem('mk_saved_app_lang', lang);
-    const modal = document.getElementById('mkSettingsModal');
-    if (modal) modal.classList.remove('open');
-
-    if (typeof origSetAppLang === 'function') {
-      origSetAppLang(lang);
-    }
-  };
-
-  /* 3. سیٹنگ پاپ اپ کے اندر یا باہر اردو بٹن پر کلک کو سب سے پہلے پکڑنا */
+  // اردو، ہندی، انگلش بٹنوں پر کلک ایونٹ خودکار جوڑیں
   document.addEventListener('click', function(e) {
-    const el = e.target.closest('button, .t-pill, div, span');
-    if (!el) return;
-    const tx = (el.textContent || '').trim();
-    if (tx === 'اردو' || tx === 'Urdu' || tx === 'उर्दू') {
+    const btn = e.target.closest('button, .top-btn, div');
+    if (!btn) return;
+    const label = btn.innerText.trim();
+    if (label === 'اردو') {
       e.preventDefault();
-      e.stopImmediatePropagation();
-      window.setAppLang('ur');
+      translateDOM('ur');
+    } else if (label === 'हिन्दी' || label === 'ہندی') {
+      e.preventDefault();
+      translateDOM('hi');
+    } else if (label === 'English') {
+      e.preventDefault();
+      translateDOM('en');
     }
   }, true);
+
+  // صفحہ لوڈ ہونے یا جدول (Table) دوبارہ بننے پر زبان برقرار رکھیں
+  window.addEventListener('DOMContentLoaded', () => translateDOM(currentLang));
+  const observer = new MutationObserver(() => {
+    if (currentLang !== 'ur') {
+      observer.disconnect();
+      translateDOM(currentLang);
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
 })();
 </script>
